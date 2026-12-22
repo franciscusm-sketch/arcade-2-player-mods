@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghosts&#x27;n Goblins: editor y Spectrum · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html" class="act">Ghosts&#x27;n Goblins: editor y Spectrum</a></nav>
+<main><h1 id="ghostsn-goblins-editor-de-niveles-y-port-a-spectrum">Ghosts'n Goblins: editor de niveles y port a Spectrum</h1>
+<p>Un proyecto aparte del de dos jugadores, sobre el mismo juego (set <code>gngb</code>):</p>
+<ul>
+<li><strong>El arcade, desmontado y documentado:</strong> hardware, mapa de memoria, bancos de ROM, formatos gráficos, cómo se guardan los niveles, las colisiones, la física de Arthur y las sumas de comprobación.</li>
+<li><strong>Un editor de niveles</strong> que funciona en el navegador y genera ROM de arcade <em>homebrew</em> con tus propios niveles.</li>
+<li><strong>El nivel 1 portado al ZX Spectrum 48K,</strong> con un motor escrito desde cero en ensamblador Z80.</li>
+</ul>
+<h2 id="el-editor-de-niveles">El editor de niveles</h2>
+<p><strong><a href="editor-gng/index.html">Abrir el editor</a></strong> · funciona en Chrome, Edge o Firefox. No incluye nada del juego: pide <strong>tu</strong> <code>gng.zip</code> y todo se procesa en tu ordenador.</p>
+<p><img alt="El editor con el nivel 1 cargado" src="img/gng-extra/editor.png" /></p>
+<p class="pie">El editor con el nivel 1 cargado: el mapa en el centro, los tiles del nivel a la derecha y el minimapa abajo.</p>
+
+<ul>
+<li><strong>Los 7 niveles,</strong> con tres capas: gráficos, colisión y objetos (lápidas, enemigos, plataformas, inicio y punto de control).</li>
+<li><strong>Herramientas de editor de dibujo:</strong> lápiz, rectángulo, bote, cuentagotas, sellos de varios tiles, copiar y pegar, deshacer.</li>
+<li><strong>Suelo a mano alzada:</strong> se dibuja la línea por la que se camina y el editor calcula la colisión de cada columna. Así se hacen rampas y plataformas.</li>
+<li><strong>Exportar una ROM de arcade:</strong> el editor recompila todo al formato del juego (bloques, tablas de colisión, listas de objetos, sumas de comprobación). Recompilar sin cambios da la ROM original byte a byte. Se juega en MAME como <code>gngb</code>.</li>
+<li><strong>Exportar un nivel para el Spectrum.</strong></li>
+</ul>
+<h3 id="niveles-aleatorios">Niveles aleatorios</h3>
+<p>El botón <strong>Generar</strong> inventa niveles nuevos para los niveles horizontales (1 a 4):</p>
+<ol>
+<li><strong>Inventa el relieve:</strong> dónde va el suelo, los fosos, las plataformas y las escaleras.</li>
+<li><strong>Lo rellena con <em>Wave Function Collapse</em>:</strong> solo junta bloques que aparecen juntos en el original, o cuyos bordes tienen casi los mismos colores.</li>
+<li><strong>Comprueba que se puede recorrer</strong> de punta a punta saltando. Si no, lo simplifica y lo vuelve a intentar.</li>
+</ol>
+<p>Unas dos terceras partes de las columnas no existen en el original. También puede mezclar estilos de niveles que comparten paleta, como el cementerio con el pueblo.</p>
+<p><img alt="Niveles originales y generados" src="img/gng-extra/generador.jpg" /></p>
+<p class="pie">Niveles 1 a 4: arriba el original, debajo uno generado. El nivel 2 está mezclado con bloques del cementerio.</p>
+
+<h2 id="el-port-a-zx-spectrum">El port a ZX Spectrum</h2>
+<p>El nivel 1 completo (3.584 píxeles de recorrido) convertido automáticamente desde las ROM del arcade. Incluye:</p>
+<ul>
+<li>Arthur con la física medida en el arcade: andar, saltar, agacharse, escaleras, hasta 3 lanzas, armadura y esqueleto al morir.</li>
+<li>Zombis que salen de la tierra, punto de control a mitad del nivel y muerte al caer al agua.</li>
+<li>Marcador con puntos, tiempo y vidas.</li>
+</ul>
+<p><img alt="Arcade y Spectrum" src="img/gng-extra/arcade_vs_spectrum.png" /></p>
+<p class="pie">El principio del nivel 1: arriba el arcade, abajo la conversión al Spectrum.</p>
+
+<p><img alt="Sprites convertidos" src="img/gng-extra/sprites_spectrum.png" /></p>
+<p class="pie">Los sprites convertidos: un solo color por sprite, con máscara y contorno negro.</p>
+
+<p>Lo que más costó encajar:</p>
+<ul>
+<li><strong>Color:</strong> el arcade usa 8 colores por tile y el Spectrum solo 2 por cada cuadro de 8×8 píxeles. La conversión elige los dos por tono: los grises pasan a blanco y los marrones a amarillo.</li>
+<li><strong>Pantalla:</strong> caben 176 líneas de juego. Se recortan el cielo y las copas de los árboles; el suelo y la colina caben enteros. El ancho es el mismo, 256 píxeles, así que no hace falta escalar.</li>
+<li><strong>Scroll a saltos de 8 píxeles,</strong> como la mayoría de juegos de Spectrum. Cada salto mueve la pantalla y pinta solo la columna nueva. Unos 25 fotogramas por segundo andando y unos 14 durante el scroll.</li>
+<li><strong>Memoria:</strong> 33,9 KB de los 48 KB del Spectrum. Casi la mitad son sprites, guardados dos veces (mirando a cada lado) para ir más rápido.</li>
+<li><strong>Falta:</strong> cuervos, plantas, Red Arremer, el jefe, las otras armas y la música.</li>
+</ul>
+<h3 id="las-herramientas-hechas-para-el-proyecto">Las herramientas, hechas para el proyecto</h3>
+<p>Todo en Python: un emulador del 6809 y de la placa del arcade (para medir la física y probar las ROM generadas), un desensamblador comentado, un ensamblador Z80 propio y un emulador de Spectrum para las pruebas automáticas. Las pruebas comprueban que Arthur arranca, anda, salta, sube escaleras, muere en el agua y llega a la puerta. Además, después de cada scroll, comparan el fondo píxel a píxel con la imagen de referencia.</p>
+<p>El juego de Spectrum ya montado no se publica aquí, porque lleva los gráficos del arcade convertidos.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

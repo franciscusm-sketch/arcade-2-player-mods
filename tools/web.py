@@ -25,6 +25,7 @@ def tabla():
     f=['| Juego | Jugadores | Máquina | Estado |','|---|---|---|---|']
     for g in JUEGOS: f.append(f"| [{g['nombre']}](juego-{g['id']}.html) ({g['fab']}, {g['anio']}) | {g['jug']} | {g['cpu']} | {g['estado']} |")
     return '\n'.join(f)
+OTROS=[('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum")]
 MENU=[('index.html','Inicio'),('jugar.html','Jugar')]+[('juego-%s.html'%g['id'],g['nombre']) for g in JUEGOS]+[('guia.html','Cómo se hace'),('prompt.html','El prompt')]
 def pagina(nombre,titulo,md,juego=None):
     md=md.replace('{{TABLA_JUEGOS}}',tabla()).replace('{{REPO}}',REPO).replace('{{ISSUE}}',ISSUE)
@@ -37,6 +38,7 @@ def pagina(nombre,titulo,md,juego=None):
         if h=='guia.html': nav.append('<div class="sec">Para replicarlo</div>')
         nav.append(f'<a href="{h}"{cls}>{html.escape(t)}</a>')
     nav.append(f'<div class="sec">Contacto</div><a href="{ISSUE}">Avisar de un fallo</a><a href="{REPO}">Código en GitHub</a>')
+    nav.append('<div class="sec">Otros proyectos</div>'+''.join(f'<a href="{h}"'+(' class="act"' if h==nombre else '')+f'>{html.escape(t)}</a>' for h,t in OTROS))
     pj='<script src="jszip.min.js"></script><script src="parcheador.js"></script>' if 'parcheador' in body else ''
     out=f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -51,6 +53,7 @@ pagina('index.html','Inicio',open('contenido/inicio.md').read())
 pagina('jugar.html','Jugar',open('contenido/jugar.md').read())
 for g in JUEGOS: pagina('juego-%s.html'%g['id'],g['nombre'],open('contenido/juegos/%s.md'%g['id']).read(),g['id'])
 pagina('guia.html','Cómo se hace',open('contenido/guia.md').read())
+pagina('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum",open('contenido/proyectos/gng-editor-spectrum.md').read())
 p=open('prompt/PROMPT_HACK_2JUGADORES_v8.md').read()
 pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/prompt/PROMPT_HACK_2JUGADORES_v8.md) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
 print('ok')

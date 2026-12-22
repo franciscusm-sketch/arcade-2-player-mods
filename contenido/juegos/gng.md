@@ -58,6 +58,10 @@
 - La llave del final de fase la recoge el jugador del hueco principal.
 - Las fases 3 a 7 están poco probadas, sobre todo las plataformas verticales.
 
+## Otro proyecto con este juego
+
+Un editor de niveles en el navegador que genera ROM con tus propios niveles (incluso aleatorios), y el nivel 1 portado al ZX Spectrum: **[Ghosts'n Goblins: editor y Spectrum](gng-editor-spectrum.html)**.
+
 ## Notas
 
 [`fuente/gng`]({{REPO}}/tree/main/fuente/gng): [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/gng/NOTAS_JUEGO.md) y las pruebas del autor con las respuestas a cada fallo ([`beta-testing.txt`]({{REPO}}/blob/main/fuente/gng/beta-testing.txt)).

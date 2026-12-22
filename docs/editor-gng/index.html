@@ -1,0 +1,1829 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Editor de niveles · Ghosts'n Goblins</title>
+<style>
+:root{--bg:#121218;--pan:#1c1c25;--pan2:#252532;--line:#33333f;--fg:#e8e8ee;--dim:#9696a6;--acc:#e8b84a;--acc2:#5aa0ff;--red:#ff5a5a;--grn:#5adc78}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:13px/1.35 system-ui,Segoe UI,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:var(--fg)}
+button,select,.btn{background:var(--pan2);border:1px solid var(--line);border-radius:5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+button:hover,.btn:hover{border-color:var(--acc)}
+button:disabled{opacity:.35;cursor:default}
+button.on{background:#3a3220;border-color:var(--acc);color:var(--acc)}
+input[type=number]{width:62px;background:var(--pan2);border:1px solid var(--line);border-radius:4px;padding:3px 5px}
+input[type=file]{display:none}
+#app{display:grid;grid-template-rows:auto 1fr auto auto;grid-template-columns:52px 1fr 300px;height:100%}
+#top{grid-column:1/4;display:flex;gap:6px;align-items:center;padding:6px 10px;background:var(--pan);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#top h1{font-size:14px;margin:0 6px 0 2px;color:var(--acc);white-space:nowrap}
+#top button,#top select{padding:4px 7px}
+#levelSel{max-width:210px}
+@media (max-width:1600px){#top .lbl,#top h1 span{display:none}}
+.sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.menu{position:relative}
+.menu>div{display:none;position:absolute;top:100%;left:0;z-index:20;background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:4px;min-width:250px;box-shadow:0 8px 24px #0008}
+.menu.open>div{display:block}
+.menu>div button,.menu>div label{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:4px;cursor:pointer}
+.menu>div button:hover,.menu>div label:hover{background:var(--pan2)}
+#tools{grid-row:2/4;background:var(--pan);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0}
+#tools button{width:38px;height:36px;padding:0;font-size:17px;position:relative}
+#tools button small{position:absolute;right:2px;bottom:0;font-size:9px;color:var(--dim)}
+#center{position:relative;overflow:hidden;background:#08080c}
+#view{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;cursor:crosshair}
+#mini{grid-column:2;height:58px;background:var(--pan);border-top:1px solid var(--line);position:relative}
+#mini canvas{width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+#side{grid-row:2/5;grid-column:3;background:var(--pan);border-left:1px solid var(--line);overflow-y:auto;padding:8px 10px}
+#side h3{margin:12px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim)}
+#side h3:first-child{margin-top:2px}
+#status{grid-column:1/3;display:flex;gap:16px;padding:4px 10px;background:var(--pan);border-top:1px solid var(--line);color:var(--dim);font:12px ui-monospace,Consolas,monospace;white-space:nowrap;overflow:hidden}
+#status b{color:var(--fg);font-weight:normal}
+.layers{display:flex;gap:4px}
+.layers button{flex:1}
+.row{display:flex;gap:6px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.hint{color:var(--dim);font-size:12px}
+.sw{width:22px;height:22px;border-radius:4px;border:2px solid transparent;cursor:pointer;display:inline-flex}
+.sw.on{border-color:var(--acc)}
+.sw span{flex:1}
+#picker{width:100%;image-rendering:pixelated;cursor:pointer;border:1px solid var(--line);border-radius:4px;background:#000}
+#pickerWrap{max-height:330px;overflow-y:auto}
+#brushPrev{image-rendering:pixelated;border:1px solid var(--line);background:#000;width:64px;height:64px}
+.objlist{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:4px}
+.objlist div{padding:3px 6px;cursor:pointer;display:flex;justify-content:space-between}
+.objlist div:hover{background:var(--pan2)}
+.objlist div.sel{background:#3a3220;color:var(--acc)}
+.objbtns{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.objbtns button{font-size:12px;text-align:left;white-space:normal}
+label.row input{margin:0}
+.objbtns button.on{background:#3a3220}
+#drop{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--dim);font-size:15px;text-align:center;pointer-events:none}
+#drop b{color:var(--acc)}
+#toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#000c;border:1px solid var(--acc);color:var(--fg);padding:8px 16px;border-radius:6px;display:none;z-index:50;max-width:70vw}
+#help{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:60}
+#help>div{background:var(--pan);border:1px solid var(--line);border-radius:8px;padding:18px 24px;max-width:760px;max-height:85vh;overflow:auto}
+#help table{border-collapse:collapse;width:100%}
+#help td{padding:3px 8px;border-bottom:1px solid var(--line)}
+#help td:first-child{color:var(--acc);white-space:nowrap;font-family:ui-monospace,monospace}
+.warn{color:var(--red)}
+.ok{color:var(--grn)}
+kbd{background:var(--pan2);border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:11px}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="top">
+  <h1>GnG<span> · editor de niveles</span></h1>
+  <select id="levelSel" title="Nivel (PgUp / PgDn)"></select>
+  <button id="bGen" title="Generar un nivel aleatorio jugable">🎲 Generar</button>
+  <div class="menu" id="mFile"><button>Archivo ▾</button><div>
+   <label>Cargar ROM (gng.zip)…<input type="file" id="fZip" accept=".zip"></label>
+   <label>Abrir proyecto (.json)…<input type="file" id="fProj" accept=".json"></label>
+   <button id="bSave">Guardar proyecto (.json)</button>
+   <button id="bRevert">Volver al nivel original de la ROM</button>
+   <hr style="border-color:#333">
+   <button id="bExpZip">Exportar ROM arcade homebrew (.zip)…</button>
+   <button id="bExpZX">Exportar para Spectrum (.json)</button>
+   <button id="bExpPng">Exportar imagen del nivel (.png)</button>
+  </div></div>
+  <div class="sep"></div>
+  <button id="bUndo" title="Deshacer (Ctrl+Z)">↶</button>
+  <button id="bRedo" title="Rehacer (Ctrl+Y)">↷</button>
+  <div class="sep"></div>
+  <span class="hint lbl">Capa:</span>
+  <div class="layers">
+   <button data-layer="tiles" title="1">1 Gráficos</button>
+   <button data-layer="coll" title="2">2 Colisión</button>
+   <button data-layer="objs" title="3">3 Objetos</button>
+  </div>
+  <div class="sep"></div>
+  <span class="hint lbl">Ver:</span>
+  <button class="tog on" data-v="coll" title="Colisiones (H)">Colis.</button>
+  <button class="tog on" data-v="objs">Objetos</button>
+  <button class="tog" data-v="grid" title="G con Ctrl">Rejilla</button>
+  <button class="tog on" data-v="chunks">Chunks</button>
+  <button class="tog" data-v="zx" title="Franja que se ve en el Spectrum">ZX</button>
+  <div class="sep"></div>
+  <button id="bZoomOut" title="-">−</button><span id="zoomLbl" class="hint">200%</span><button id="bZoomIn" title="+">+</button>
+  <button id="bFit" title="Ajustar alto">⤢</button>
+  <span style="flex:1"></span>
+  <button id="bHelp">?</button>
+ </div>
+ <div id="tools">
+  <button data-tool="select" title="Seleccionar / mover (V)">⬚<small>V</small></button>
+  <button data-tool="pencil" title="Lápiz (B)">✎<small>B</small></button>
+  <button data-tool="rect" title="Rectángulo relleno (R)">▭<small>R</small></button>
+  <button data-tool="fill" title="Bote de relleno (F)">◈<small>F</small></button>
+  <button data-tool="line" title="Línea de suelo a mano alzada (L) — capa colisiones">〰<small>L</small></button>
+  <button data-tool="pick" title="Cuentagotas (I): clic = coger, arrastrar = coger zona como sello">⌖<small>I</small></button>
+  <button data-tool="erase" title="Goma (E)">⌫<small>E</small></button>
+  <button data-tool="obj" title="Colocar / mover objetos (O)">☗<small>O</small></button>
+  <button data-tool="pan" title="Mano: desplazar (espacio)">✋<small>␣</small></button>
+ </div>
+ <div id="center">
+  <canvas id="view"></canvas>
+  <div id="drop"><div>Carga tu romset <b>gng.zip</b> (set gngb) desde <b>Archivo → Cargar ROM</b><br>o arrástralo aquí.</div>
+   <div class="hint">Nada sale de tu navegador. Pulsa <kbd>?</kbd> para ver la ayuda.</div></div>
+ </div>
+ <div id="side"></div>
+ <div id="mini"><canvas id="miniC" width="1792" height="128"></canvas></div>
+ <div id="status"><span>X <b id="sX">-</b> Y <b id="sY">-</b></span><span>casilla <b id="sC">-</b></span><span>chunk <b id="sK">-</b></span><span>tile <b id="sT">-</b></span><span>colisión <b id="sCo">-</b></span><span id="sMsg"></span></div>
+</div>
+<div id="toast"></div>
+<div id="help"><div>
+ <h2 style="margin-top:0;color:var(--acc)">Ayuda rápida</h2>
+ <table>
+  <tr><td>1 / 2 / 3</td><td>Capa: gráficos, colisiones, objetos</td></tr>
+  <tr><td>V</td><td>Seleccionar: arrastra para marcar una zona; arrastra dentro para moverla. Con zona: Ctrl+C / Ctrl+X / Supr, cambiar color, voltear, poner colisión… (panel derecho)</td></tr>
+  <tr><td>Ctrl+V</td><td>Pegar: el contenido sigue al ratón; clic para soltar (Esc cancela). Se puede pegar varias veces</td></tr>
+  <tr><td>B</td><td>Lápiz: pinta el tile/sello actual (o la colisión actual). Arrastra para pintar seguido</td></tr>
+  <tr><td>R</td><td>Rectángulo: rellena la zona arrastrada</td></tr>
+  <tr><td>F</td><td>Bote: rellena las casillas contiguas iguales</td></tr>
+  <tr><td>L</td><td>Línea de suelo (capa colisiones): dibuja a mano alzada; cada columna de 16 px recibe un suelo a la altura exacta de tu trazo (rampas, cuestas, plataformas). Mayús = línea recta. Botón derecho borra los suelos que toque</td></tr>
+  <tr><td>I</td><td>Cuentagotas: clic coge tile+color (o colisión). Arrastrar coge una zona como sello de varios tiles</td></tr>
+  <tr><td>E / botón derecho</td><td>Goma (tile vacío, colisión nula o borrar objeto)</td></tr>
+  <tr><td>O</td><td>Objetos: clic en vacío coloca el tipo elegido; arrastrar mueve; Supr borra. Propiedades en el panel</td></tr>
+  <tr><td>X / Y</td><td>Voltear el pincel (o la selección) en horizontal / vertical</td></tr>
+  <tr><td>[ ] </td><td>Grupo de color anterior / siguiente</td></tr>
+  <tr><td>Rueda</td><td>Desplazar el nivel · Ctrl+rueda: zoom · Espacio o botón central + arrastrar: mover la vista</td></tr>
+  <tr><td>H</td><td>Mostrar/ocultar colisiones</td></tr>
+  <tr><td>Ctrl+Z / Ctrl+Y</td><td>Deshacer / rehacer (sin límite práctico)</td></tr>
+  <tr><td>Ctrl+S</td><td>Guardar proyecto</td></tr>
+ </table>
+ <p class="hint">El proyecto se guarda solo en el navegador cada pocos segundos. Para el arcade, <b>Exportar ROM</b> recompila el nivel: crea variantes de tiles para las colisiones nuevas, reparte los bloques en las tablas libres, asigna chunks, reubica las listas de objetos y corrige las sumas de control. Para el Spectrum, <b>Exportar para Spectrum</b> y luego <code>python tools/build_all.py --project nivel.json</code>.</p>
+ <button onclick="document.getElementById('help').style.display='none'">Cerrar</button>
+</div></div>
+
+<script>
+"use strict";
+// =====================================================================================
+//  CONSTANTES DEL ARCADE (ver Proyecto/doc/01_arcade_tecnico.md)
+// =====================================================================================
+// El mundo del arcade es una rejilla de chunks de 256x256: 32 columnas x 11 filas usadas.
+// La fila 0 es la de abajo (la Y del arcade crece hacia arriba). En el editor la fila de
+// imagen 0 es la de arriba: Y_arcade = Y0 - y_imagen.
+const WC = 32, WR = 11, W = WC * 16, H = WR * 16, PX_W = W * 16, PX_H = H * 16, Y0 = 10 * 256 + 272;
+const LADDER_MIN = 0x40, LADDER_MAX = 0x7D;              // el arcade reconoce escaleras por código (par=izq, impar=der)
+const STATIC_MAX = 30, ENEMY_MAX = 30;                   // huecos de objetos del arcade (pools <$98 y <$93)
+const OBJ_AREAS = [[0x4B1C, 0x4FCE], [0x5A82, 0x6000]];  // banco 2: listas originales + zona libre (FF)
+const LEVEL_TAB_START = 0x6CED, LEVEL_TAB_CHECK = 0x6D09; // ROM fija: celda de inicio y posición (4 bytes por nivel)
+const cellsRow = (r, c0, c1) => { const o = []; for (let c = c0; c <= c1; c++) o.push([c, r]); return o; };
+// celdas de cada nivel (columna, fila del mundo); pal = índice de paleta (banco 3 $4000 + n*$80)
+const LEVELS = [
+  {name: "1 · Cementerio y bosque", pal: 0, cells: cellsRow(0, 0, 13), gen: true},
+  {name: "2 · Torres de hielo y pueblo", pal: 0, cells: [...cellsRow(0, 14, 27), ...cellsRow(1, 14, 16), ...cellsRow(1, 20, 25)], gen: true},
+  {name: "3 · Cueva y caverna verde", pal: 2, cells: [...cellsRow(2, 0, 12), ...cellsRow(3, 4, 12), ...cellsRow(4, 6, 12), ...cellsRow(5, 6, 12)],
+   palOver: {"6,4": 3, "7,4": 3, "8,4": 3, "9,4": 3, "10,4": 3, "11,4": 3, "12,4": 3, "6,5": 3, "7,5": 3, "8,5": 3, "9,5": 3, "10,5": 3, "11,5": 3, "12,5": 3}, gen: true},
+  {name: "4 · Cueva del puente", pal: 2, cells: cellsRow(2, 13, 25), gen: true},
+  {name: "5 · Cavernas (subida)", pal: 3, cells: [...cellsRow(2, 26, 28), ...cellsRow(3, 26, 28), ...cellsRow(4, 26, 28), ...cellsRow(5, 26, 28), ...cellsRow(6, 26, 30), ...cellsRow(7, 29, 30)]},
+  {name: "6 · Torre del castillo", pal: 12, cells: [...cellsRow(8, 29, 30), ...cellsRow(9, 29, 30), ...cellsRow(10, 29, 30)]},
+  {name: "7 · Sala de Astaroth", pal: 13, cells: [[31, 10]]},
+];
+LEVELS.forEach((L, n) => { L.n = n; L.set = new Set(L.cells.map(([c, r]) => r * WC + c));
+  L.c0 = Math.min(...L.cells.map(x => x[0])); L.c1 = Math.max(...L.cells.map(x => x[0]));
+  L.r0 = Math.min(...L.cells.map(x => x[1])); L.r1 = Math.max(...L.cells.map(x => x[1])); });
+const cellOwner = new Int8Array(WC * WR).fill(-1);       // primer nivel que contiene cada celda
+LEVELS.forEach(L => L.cells.forEach(([c, r]) => { if (cellOwner[r * WC + c] < 0) cellOwner[r * WC + c] = L.n; }));
+const chunkOfCell = i => { const x = (i % W) >> 4, yi = ((i / W) | 0) >> 4; return (WR - 1 - yi) * WC + x; };   // índice de celda del mundo
+const editable = i => cellOwner[chunkOfCell(i)] >= 0;
+// Tipos identificados ejecutando cada nivel en el emulador (sprite que dibuja cada objeto).
+// list: 'A' = objetos fijos, 'B' = enemigos; levels = niveles donde aparecen en el original.
+const OBJTYPES = [
+  {k:"tomb0", name:"Lápida (cruz)",          list:"A", type:0x01, sub:0, spr:0x172, col:3, zx:true, levels:[0]},
+  {k:"tomb1", name:"Lápida (redonda)",       list:"A", type:0x01, sub:1, spr:0x174, col:3, zx:true, levels:[0]},
+  {k:"tomb2", name:"Lápida (alta)",          list:"A", type:0x01, sub:2, spr:0x176, col:3, zx:true, levels:[0]},
+  {k:"rock",  name:"Roca (cueva)",           list:"A", type:0x01, sub:3, spr:0x178, col:1, sw:2, sh:1, levels:[2]},
+  {k:"item0", name:"Tesoro 0",               list:"A", type:0x00, sub:0, spr:0x03B, col:2, sw:1, sh:1, levels:[0,1,2,3,4,5,6]},
+  {k:"item1", name:"Tesoro 1",               list:"A", type:0x00, sub:1, spr:0x03B, col:2, sw:1, sh:1, levels:[0,1,2,3,4,5,6]},
+  {k:"item",  name:"Tesoro oculto 2",        list:"A", type:0x00, sub:2, spr:0x03B, col:2, sw:1, sh:1, levels:[0,1,2,3,4,5,6]},
+  {k:"item3", name:"Tesoro oculto 3",        list:"A", type:0x00, sub:3, spr:0x03B, col:2, sw:1, sh:1, levels:[0,1,2,3,4,5,6]},
+  {k:"raft",  name:"Balsa (agua)",           list:"A", type:0x02, sub:0, spr:0x168, col:1, sw:2, sh:1, levels:[0], fly:true},
+  {k:"plat0", name:"Plataforma móvil 0",     list:"A", type:0x03, sub:0, spr:0x160, col:1, sw:2, sh:1, levels:[1], fly:true},
+  {k:"plat1", name:"Plataforma móvil 1",     list:"A", type:0x03, sub:1, spr:0x160, col:1, sw:2, sh:1, levels:[1], fly:true},
+  {k:"obj4",  name:"Objeto 04 (pueblo)",     list:"A", type:0x04, sub:0, spr:-1, anySub:true, levels:[1]},
+  {k:"lava",  name:"Burbujas de lava",       list:"A", type:0x05, sub:0, spr:0x0E4, col:1, sw:2, sh:1, anySub:true, levels:[3,4], fly:true},
+  {k:"crow",  name:"Cuervo",                 list:"B", type:0x01, sub:5, spr:0x0C0, col:3, sw:1, sh:1, levels:[0]},
+  {k:"crow3", name:"Cuervo (pueblo)",        list:"B", type:0x01, sub:3, spr:0x0C0, col:3, sw:1, sh:1, levels:[1]},
+  {k:"bat",   name:"Murciélago",             list:"B", type:0x01, sub:2, spr:0x0E0, col:0, sw:1, sh:1, levels:[2,4], fly:true},
+  {k:"plant", name:"Planta carnívora",       list:"B", type:0x11, sub:0, spr:0x0D0, col:1, sw:1, sh:2, levels:[0,1]},
+  {k:"arem",  name:"Red Arremer",            list:"B", type:0x05, sub:1, spr:0x190, col:3, anySub:true, levels:[0,2,3,4,5], fly:true},
+  {k:"ogre",  name:"Ogro (Big Man)",         list:"B", type:0x0A, sub:0, spr:0x1E0, col:2, anySub:true, levels:[1,4]},
+  {k:"skull", name:"Calavera de fuego",      list:"B", type:0x09, sub:0, spr:0x0A7, col:1, sw:1, sh:1, anySub:true, levels:[4,5], fly:true},
+  {k:"devil", name:"Demonio azul (Satán)",   list:"B", type:0x06, sub:0, spr:0x280, col:3, anySub:true, levels:[4,5], fly:true},
+  {k:"fire",  name:"Columna de fuego",       list:"B", type:0x12, sub:0, spr:0x090, col:1, anySub:true, levels:[2]},
+  {k:"bridge",name:"Enemigo 0E (puente)",    list:"B", type:0x0E, sub:0, spr:-1, anySub:true, levels:[3]},
+  {k:"astar", name:"Astaroth (jefe)",        list:"B", type:0x0D, sub:0, spr:0x2C0, col:3, anySub:true, levels:[6]},
+  {k:"zomb",  name:"Zona de zombis (Spectrum)", list:"Z", type:0, sub:0, spr:0x0B0, col:2, zx:true, zone:true},
+  {k:"start", name:"Inicio del nivel",       list:"S", type:0, sub:0, spr:-1, zx:true},
+  {k:"chk",   name:"Punto de control",       list:"S", type:1, sub:0, spr:-1, zx:true},
+  {k:"goal",  name:"Meta (Spectrum)",        list:"S", type:2, sub:0, spr:-1, zx:true},
+];
+const OT = Object.fromEntries(OBJTYPES.map(o => [o.k, o]));
+
+// =====================================================================================
+//  ESTADO
+// =====================================================================================
+const S = {
+  rom: null,              // {files, gg4, gg5, tileRaw, sprRaw, palBG, palSP, FT, WT, used0}
+  P: null,                // proyecto: {code:Uint16Array, attr:Uint8Array, coll:Uint8Array, objs:[]}
+  layer: "tiles", tool: "pencil", level: 0,
+  zoom: 2, ox: 0, oy: 0,
+  view: {coll: true, objs: true, grid: false, chunks: true, zx: false},
+  brush: {w: 1, h: 1, code: [0x46], attr: [0], coll: [0]},     // sello de tiles
+  color: 0, flipX: false, flipY: false, prio: false,
+  cb: {kind: "floor", h: 16, side: 0},                          // pincel de colisión
+  objKind: "tomb0", selObj: -1,
+  sel: null, clip: null, paste: null,
+  undo: [], redo: [], act: null,
+  mouse: {x: 0, y: 0, cx: -1, cy: -1, down: 0, sx: 0, sy: 0},
+  pickerFilter: "used",
+};
+const $ = id => document.getElementById(id);
+const hex = (v, n = 2) => (v >>> 0).toString(16).toUpperCase().padStart(n, "0");
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function toast(msg, ms = 2600) { const t = $("toast"); t.innerHTML = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", ms); }
+
+// =====================================================================================
+//  ZIP (lectura con DecompressionStream, escritura "store")
+// =====================================================================================
+async function unzip(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf), out = {};
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("no es un zip");
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+  for (let k = 0; k < n; k++) {
+    const method = dv.getUint16(p + 10, true), csize = dv.getUint32(p + 20, true);
+    const nlen = dv.getUint16(p + 28, true), xlen = dv.getUint16(p + 30, true), clen = dv.getUint16(p + 32, true);
+    const loff = dv.getUint32(p + 42, true);
+    const name = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nlen)).toLowerCase().split("/").pop();
+    const lnl = dv.getUint16(loff + 26, true), lxl = dv.getUint16(loff + 28, true);
+    const data = u8.subarray(loff + 30 + lnl + lxl, loff + 30 + lnl + lxl + csize);
+    if (method === 0) out[name] = data.slice();
+    else if (method === 8) {
+      const ds = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      out[name] = new Uint8Array(await new Response(ds).arrayBuffer());
+    }
+    p += 46 + nlen + xlen + clen;
+  }
+  return out;
+}
+const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(map) {
+  const enc = new TextEncoder(), parts = [], central = []; let off = 0;
+  for (const [name, data] of Object.entries(map)) {
+    const nm = enc.encode(name), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nm.length, true);
+    parts.push(new Uint8Array(lh.buffer), nm, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nm.length, true); ch.setUint32(42, off, true);
+    central.push(new Uint8Array(ch.buffer), nm);
+    off += 30 + nm.length + data.length;
+  }
+  const csize = central.reduce((a, b) => a + b.length, 0), n = Object.keys(map).length;
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, n, true); end.setUint16(10, n, true);
+  end.setUint32(12, csize, true); end.setUint32(16, off, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], {type: "application/zip"});
+}
+function download(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }
+
+// =====================================================================================
+//  ROM: carga, gráficos y lectura del nivel original
+// =====================================================================================
+const TILE_FILES = ["gg11.bin", "gg10.bin", "gg9.bin", "gg8.bin", "gg7.bin", "gg6.bin"];
+const SPR_FILES = [["gg17.bin", 0], ["gg16.bin", 0x4000], ["gg15.bin", 0x8000], ["gg14.bin", 0x10000], ["gg13.bin", 0x14000], ["gg12.bin", 0x18000]];
+const bank = n => n * 0x2000;                                   // offset de un banco en gg5.bin
+const rd16 = (b, o) => (b[o] << 8) | b[o + 1];
+
+function loadRom(files) {
+  for (const n of ["gg4.bin", "gg5.bin", ...TILE_FILES, ...SPR_FILES.map(x => x[0])])
+    if (!files[n]) throw new Error("falta " + n + " (se necesita el set gngb)");
+  const R = {files, gg4: files["gg4.bin"], gg5: files["gg5.bin"]};
+  R.tileRaw = new Uint8Array(0x18000); TILE_FILES.forEach((n, i) => R.tileRaw.set(files[n], i * 0x4000));
+  R.sprRaw = new Uint8Array(0x20000).fill(0xFF); SPR_FILES.forEach(([n, o]) => R.sprRaw.set(files[n], o));
+  const pal = (b, oe, ob, n) => { const p = []; for (let i = 0; i < n; i++) { const e = b[oe + i], c = b[ob + i]; p.push([(e >> 4) * 17, (e & 15) * 17, (c >> 4) * 17]); } return p; };
+  R.pals = []; for (let n = 0; n < 16; n++) R.pals.push(pal(R.gg5, 0x6000 + n * 0x80, 0x6040 + n * 0x80, 64));  // paletas de fondo (banco 3)
+  R.palBG = R.pals[0];
+  R.palSP = pal(R.gg4, 0x0080, 0x00C0, 64);                  // paleta de sprites
+  R.FT = R.gg4.slice(0x02C0, 0x03C0);                        // altura de suelo por código (banco 4 $42C0)
+  R.WT = R.gg4.slice(0x03C0, 0x04C0);                        // tabla de paredes (banco 4 $43C0)
+  // códigos usados por todos los niveles (para saber qué códigos están libres)
+  R.used0 = new Set();
+  for (let i = 0; i < 512; i++) {
+    const id = R.gg5[bank(2) + i]; if (id >= 128) continue;
+    const ptr = rd16(R.gg5, bank(2) + 0x200 + id * 2);
+    for (let k = 0; k < 64; k++) {
+      const b = R.gg5[bank(0) + id * 64 + k], o = bank(1) + (ptr - 0x4000) + b * 8;
+      for (let t = 0; t < 4; t++) R.used0.add(R.gg5[o + t] | ((R.gg5[o + 4 + t] & 0xC0) << 2));
+    }
+  }
+  if (!files["gg3.bin"]) throw new Error("falta gg3.bin");
+  R.fixed = new Uint8Array(0x10000); R.fixed.set(R.gg4.subarray(0x2000, 0x4000), 0x6000); R.fixed.set(files["gg3.bin"], 0x8000);
+  R.tileCache = new Map(); R.sprCache = new Map();
+  return R;
+}
+function tilePens(code) {                                       // 256 pens 0..7
+  const R = S.rom, frac = 0x8000 * 8, raw = R.tileRaw, px = new Uint8Array(256);
+  const bit = o => (raw[o >> 3] >> (7 - (o & 7))) & 1;
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const o = code * 256 + y * 8 + (x < 8 ? x : 120 + x);
+    px[y * 16 + x] = (bit(o + 2 * frac) << 2) | (bit(o + frac) << 1) | bit(o);
+  }
+  return px;
+}
+function tileImg(code, attr, pi) {                              // ImageData 16x16 cacheada (pi = paleta)
+  if (pi === undefined) pi = LEVELS[S.level].pal;
+  const key = (pi * 1024 + code) * 64 + (attr & 0x37);
+  let im = S.rom.tileCache.get(key); if (im) return im;
+  const pens = tilePens(code), pal = S.rom.pals[pi], col = (attr & 7) * 8, fx = attr & 0x10, fy = attr & 0x20;
+  im = new ImageData(16, 16);
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const c = pal[col + pens[(fy ? 15 - y : y) * 16 + (fx ? 15 - x : x)]], o = (y * 16 + x) * 4;
+    im.data[o] = c[0]; im.data[o + 1] = c[1]; im.data[o + 2] = c[2]; im.data[o + 3] = 255;
+  }
+  S.rom.tileCache.set(key, im); return im;
+}
+function sprCanvas(base, col, w = 2, h = 2) {                    // metasprite como canvas (transparente)
+  const key = base + "_" + col + "_" + w + h; let cv = S.rom.sprCache.get(key); if (cv) return cv;
+  const raw = S.rom.sprRaw, half = 0x10000 * 8, bit = o => (raw[o >> 3] >> (7 - (o & 7))) & 1;
+  const xo = [0, 1, 2, 3, 8, 9, 10, 11, 256, 257, 258, 259, 264, 265, 266, 267];
+  cv = document.createElement("canvas"); cv.width = 16 * w; cv.height = 16 * h;
+  const im = cv.getContext("2d").createImageData(cv.width, cv.height), pal = S.rom.palSP;
+  for (let ty = 0; ty < h; ty++) for (let tx = 0; tx < w; tx++) {
+    const code = base + tx + ty * 8;
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+      const o = code * 512 + xo[x] + y * 16;
+      const p = (bit(o + half + 4) << 3) | (bit(o + half) << 2) | (bit(o + 4) << 1) | bit(o);
+      if (p === 15) continue;
+      const c = pal[col * 16 + p], q = ((ty * 16 + y) * cv.width + tx * 16 + x) * 4;
+      im.data[q] = c[0]; im.data[q + 1] = c[1]; im.data[q + 2] = c[2]; im.data[q + 3] = 255;
+    }
+  }
+  cv.getContext("2d").putImageData(im, 0, 0); S.rom.sprCache.set(key, cv); return cv;
+}
+// colisión que da el arcade a un código de tile
+function deriveColl(full) {
+  const R = S.rom; let c = 0;
+  if (full < 256) {
+    if (R.FT[full]) c |= Math.min(16, R.FT[full] + 1);
+    if (R.WT[full]) c |= 0x80;
+  }
+  if (full >= LADDER_MIN && full <= LADDER_MAX) c |= 0x20 | ((full & 1) ? 0x40 : 0);
+  return c;
+}
+// coll: b0-4 altura de suelo (0..16)  b5 escalera  b6 lado derecho de la escalera  b7 pared
+const collH = c => c & 0x1F, collLad = c => !!(c & 0x20), collWall = c => !!(c & 0x80);
+function collText(c) {
+  if (!c) return "nada";
+  const t = []; if (collH(c)) t.push("suelo " + collH(c) + "px"); if (collLad(c)) t.push("escalera " + (c & 0x40 ? "der" : "izq")); if (collWall(c)) t.push("pared");
+  return t.join(", ");
+}
+function readOriginalLevel() {
+  const g = S.rom.gg5, P = {code: new Uint16Array(W * H), attr: new Uint8Array(W * H), coll: new Uint8Array(W * H), objs: []};
+  for (let r = 0; r < WR; r++) for (let cc = 0; cc < WC; cc++) {
+    const id = g[bank(2) + r * WC + cc]; if (id >= 128) continue;
+    const ptr = rd16(g, bank(2) + 0x200 + id * 2), oy = (WR - 1 - r) * 16, ox = cc * 16;
+    for (let i = 0; i < 64; i++) {
+      const bc = i >> 3, br = 7 - (i & 7), b = g[bank(0) + id * 64 + i], o = bank(1) + (ptr - 0x4000) + b * 8;
+      const put = (dx, dy, ci, ai) => {
+        const idx = (oy + br * 2 + dy) * W + ox + bc * 2 + dx, a = g[o + ai];
+        P.code[idx] = g[o + ci] | ((a & 0xC0) << 2); P.attr[idx] = a & 0x3F; P.coll[idx] = deriveColl(P.code[idx]);
+      };
+      put(0, 0, 1, 5); put(0, 1, 0, 4); put(1, 0, 3, 7); put(1, 1, 2, 6);
+    }
+  }
+  // objetos: banco 2 $4B00 + nivel*4 (+0 enemigos, +2 fijos). Coordenadas absolutas del mundo.
+  for (let lv = 0; lv < 7; lv++) {
+    const rdList = (ptr, list) => {
+      let o = bank(2) + (ptr - 0x4000); const n = g[o++];
+      for (let i = 0; i < n; i++, o += 6) {
+        const type = g[o], sub = g[o + 1], x = rd16(g, o + 2), y = rd16(g, o + 4);
+        const def = OBJTYPES.find(t => t.list === list && t.type === type && t.sub === sub) || OBJTYPES.find(t => t.list === list && t.type === type && t.anySub) || null;
+        P.objs.push({lv, k: def ? def.k : "raw", list, type, sub, x, y});
+      }
+    };
+    rdList(rd16(g, bank(2) + 0xB00 + lv * 4 + 2), "A");
+    rdList(rd16(g, bank(2) + 0xB00 + lv * 4 + 0), "B");
+    // inicio y punto de control (ROM fija $6CED / $6D09): celda del mundo + x, y dentro del chunk
+    const fx = R => { const fixed = S.rom.fixed; const o = R + lv * 4; const cell = rd16(fixed, o) - 0x4000;
+      return {x: (cell % WC) * 256 + fixed[o + 2], y: ((cell / WC) | 0) * 256 + fixed[o + 3]}; };
+    P.objs.push({lv, k: "start", list: "S", ...fx(LEVEL_TAB_START)});
+    P.objs.push({lv, k: "chk", list: "S", ...fx(LEVEL_TAB_CHECK)});
+  }
+  // objetos propios del port de Spectrum (valores por defecto del nivel 1)
+  P.objs.push({lv: 0, k: "zomb", list: "Z", x: 0, y: 62, w: 1700});
+  P.objs.push({lv: 0, k: "goal", list: "S", x: 3440, y: 62});
+  return P;
+}
+
+// =====================================================================================
+//  RENDER
+// =====================================================================================
+// caché de imágenes por chunk (celda del mundo) y paleta; se invalida al editar
+const chunkCache = new Map();
+function cellPal(ci) {                       // paleta con la que se ve una celda en el nivel actual
+  const L = LEVELS[S.level], c = ci % WC, r = (ci / WC) | 0;
+  if (L.set.has(ci)) return (L.palOver && L.palOver[c + "," + r]) ?? L.pal;
+  const o = cellOwner[ci]; if (o < 0) return L.pal;
+  const L2 = LEVELS[o]; return (L2.palOver && L2.palOver[c + "," + r]) ?? L2.pal;
+}
+function chunkCanvas(ci) {
+  const pi = cellPal(ci), key = ci * 16 + pi; let cv = chunkCache.get(key); if (cv) return cv;
+  cv = document.createElement("canvas"); cv.width = cv.height = 256; const c = cv.getContext("2d");
+  const x0 = (ci % WC) * 16, y0 = (WR - 1 - ((ci / WC) | 0)) * 16;
+  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const i = (y0 + y) * W + x0 + x; c.putImageData(tileImg(S.P.code[i], S.P.attr[i], pi), x * 16, y * 16); }
+  chunkCache.set(key, cv); return cv;
+}
+const dirtyChunks = new Set();
+function drawCell(i) { dirtyChunks.add(chunkOfCell(i)); }
+function flushDirty() { for (const ci of dirtyChunks) for (let p = 0; p < 16; p++) chunkCache.delete(ci * 16 + p); if (dirtyChunks.size) miniDirty = true; dirtyChunks.clear(); }
+function redrawLevel() { chunkCache.clear(); miniDirty = true; requestDraw(); }
+let miniDirty = true;
+const view = $("view"), vctx = view.getContext("2d");
+let needDraw = true;
+function requestDraw() { needDraw = true; }
+function resize() { const r = $("center").getBoundingClientRect(); view.width = r.width * devicePixelRatio; view.height = r.height * devicePixelRatio; requestDraw(); }
+window.addEventListener("resize", resize);
+const toScreen = (x, y) => [(x - S.ox) * S.zoom * devicePixelRatio, (y - S.oy) * S.zoom * devicePixelRatio];
+function screenToWorld(ev) {
+  const r = view.getBoundingClientRect();
+  return [(ev.clientX - r.left) / S.zoom + S.ox, (ev.clientY - r.top) / S.zoom + S.oy];
+}
+function draw() {
+  needDraw = false;
+  const c = vctx, z = S.zoom * devicePixelRatio;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.fillStyle = "#08080c"; c.fillRect(0, 0, view.width, view.height);
+  if (!S.P) return;
+  c.imageSmoothingEnabled = false;
+  c.setTransform(z, 0, 0, z, -S.ox * z, -S.oy * z);
+  flushDirty();
+  const L = LEVELS[S.level];
+  const vx0 = Math.max(0, Math.floor(S.ox / 16)), vx1 = Math.min(W, Math.ceil((S.ox + view.width / z) / 16) + 1);
+  const vy0 = Math.max(0, Math.floor(S.oy / 16)), vy1 = Math.min(H, Math.ceil((S.oy + view.height / z) / 16) + 1);
+  for (let cy = vy0 >> 4; cy <= Math.min(WR - 1, (vy1 - 1) >> 4); cy++) for (let cx = vx0 >> 4; cx <= Math.min(WC - 1, (vx1 - 1) >> 4); cx++) {
+    const ci = (WR - 1 - cy) * WC + cx;
+    if (cellOwner[ci] < 0 && S.rom.gg5[bank(2) + ci] === 0x67) continue;          // celda vacía del mundo
+    c.drawImage(chunkCanvas(ci), cx * 256, cy * 256);
+    if (!L.set.has(ci)) { c.fillStyle = cellOwner[ci] < 0 ? "rgba(8,8,12,.82)" : "rgba(8,8,12,.6)"; c.fillRect(cx * 256, cy * 256, 256, 256); }
+  }
+  // marco del nivel
+  c.strokeStyle = "rgba(232,184,74,.9)"; c.lineWidth = 3 / z;
+  for (const [cc, r] of L.cells) {
+    const x = cc * 256, y = (WR - 1 - r) * 256, has = (dc, dr) => L.set.has((r + dr) * WC + cc + dc);
+    c.beginPath();
+    if (!has(0, 1)) { c.moveTo(x, y); c.lineTo(x + 256, y); }
+    if (!has(0, -1)) { c.moveTo(x, y + 256); c.lineTo(x + 256, y + 256); }
+    if (!has(-1, 0)) { c.moveTo(x, y); c.lineTo(x, y + 256); }
+    if (!has(1, 0)) { c.moveTo(x + 256, y); c.lineTo(x + 256, y + 256); }
+    c.stroke();
+  }
+  const lw = 1 / z;
+  if (S.view.zx) {   // franja visible en Spectrum: y 64..239 de la fila de chunks donde empieza el nivel
+    const st = S.P.objs.find(o => o.lv === S.level && o.k === "start"), r = st ? (st.y >> 8) : L.r0, yy = (WR - 1 - r) * 256;
+    c.strokeStyle = "#5aa0ff"; c.lineWidth = 2 * lw; c.strokeRect(L.c0 * 256, yy + 64, (L.c1 - L.c0 + 1) * 256, 176);
+  }
+  if (S.view.grid) {
+    c.strokeStyle = "rgba(255,255,255,.12)"; c.lineWidth = lw; c.beginPath();
+    for (let x = vx0; x <= vx1; x++) { c.moveTo(x * 16, 0); c.lineTo(x * 16, PX_H); }
+    for (let y = vy0; y <= vy1; y++) { c.moveTo(vx0 * 16, y * 16); c.lineTo(vx1 * 16, y * 16); }
+    c.stroke();
+  }
+  if (S.view.chunks) {
+    c.strokeStyle = "rgba(232,184,74,.45)"; c.lineWidth = 2 * lw; c.beginPath();
+    for (let k = vx0 >> 4; k <= (vx1 >> 4) + 1; k++) { c.moveTo(k * 256, vy0 * 16); c.lineTo(k * 256, vy1 * 16); }
+    for (let k = vy0 >> 4; k <= (vy1 >> 4) + 1; k++) { c.moveTo(vx0 * 16, k * 256); c.lineTo(vx1 * 16, k * 256); } c.stroke();
+  }
+  if (S.view.coll || S.layer === "coll") drawCollOverlay(c, vx0, vx1, vy0, vy1, lw);
+  if (S.view.objs || S.layer === "objs") drawObjects(c, lw);
+  // selección
+  if (S.sel) {
+    const s = normSel(S.sel);
+    c.fillStyle = "rgba(90,160,255,.15)"; c.fillRect(s.x0 * 16, s.y0 * 16, (s.x1 - s.x0 + 1) * 16, (s.y1 - s.y0 + 1) * 16);
+    c.setLineDash([4 * lw, 3 * lw]); c.strokeStyle = "#5aa0ff"; c.lineWidth = 2 * lw;
+    c.strokeRect(s.x0 * 16, s.y0 * 16, (s.x1 - s.x0 + 1) * 16, (s.y1 - s.y0 + 1) * 16); c.setLineDash([]);
+  }
+  // pegado flotante / previsualización del pincel
+  const m = S.mouse;
+  if (S.paste && m.cx >= 0) drawStampPreview(c, S.paste, m.cx - S.paste.ax, m.cy - S.paste.ay, lw);
+  else if (m.cx >= 0 && !m.down && (S.tool === "pencil" || S.tool === "rect" || S.tool === "fill") && S.layer === "tiles") drawStampPreview(c, S.brush, m.cx, m.cy, lw, .55);
+  else if (m.cx >= 0 && S.layer !== "objs" && S.tool !== "pan" && S.tool !== "line") {
+    c.strokeStyle = "#fff"; c.lineWidth = lw; c.strokeRect(m.cx * 16, m.cy * 16, 16, 16);
+  }
+  if (S.rectDrag) { const s = normSel(S.rectDrag); c.strokeStyle = "#e8b84a"; c.lineWidth = 2 * lw; c.strokeRect(s.x0 * 16, s.y0 * 16, (s.x1 - s.x0 + 1) * 16, (s.y1 - s.y0 + 1) * 16); }
+  if (S.stroke && S.stroke.length > 1) {
+    c.strokeStyle = "#ff3"; c.lineWidth = 2 * lw; c.beginPath(); c.moveTo(S.stroke[0][0], S.stroke[0][1]);
+    for (const p of S.stroke) c.lineTo(p[0], p[1]); c.stroke();
+  }
+  drawMiniView();
+}
+function drawCollOverlay(c, vx0, vx1, vy0, vy1, lw) {
+  const P = S.P, strong = S.layer === "coll";
+  for (let cy = vy0; cy < vy1; cy++) for (let cx = vx0; cx < vx1; cx++) {
+    if (!LEVELS[S.level].set.has(chunkOfCell(cy * W + cx))) continue;
+    const v = P.coll[cy * W + cx]; if (!v) continue;
+    const x = cx * 16, y = cy * 16, h = collH(v);
+    if (h) {
+      c.fillStyle = strong ? "rgba(255,70,70,.38)" : "rgba(255,70,70,.22)"; c.fillRect(x, y + 16 - h, 16, h);
+      c.fillStyle = "#ff4646"; c.fillRect(x, y + 16 - h, 16, Math.max(lw * 2, 1));
+    }
+    if (collLad(v)) {
+      c.fillStyle = strong ? "rgba(255,220,0,.45)" : "rgba(255,220,0,.25)"; c.fillRect(x, y, 16, 16);
+      c.strokeStyle = "#ffdc00"; c.lineWidth = lw; c.beginPath();
+      const ex = v & 0x40 ? x + 15 : x + 1; c.moveTo(ex, y); c.lineTo(ex, y + 16); c.stroke();
+    }
+    if (collWall(v)) { c.strokeStyle = "#ff8cff"; c.lineWidth = 2 * lw; c.strokeRect(x + 1, y + 1, 14, 14); }
+  }
+}
+function objRect(o) {           // caja del objeto en coordenadas del nivel (y hacia abajo)
+  const t = OT[o.k];
+  if (t && t.zone) return {x: o.x, y: Y0 - o.y - 40, w: o.w || 64, h: 40};
+  if (t && t.list === "S") return {x: o.x - 8, y: Y0 - o.y - 40, w: 16, h: 40};
+  const w = (t && t.sw || 2) * 16, h = (t && t.sh || 2) * 16;
+  return {x: o.x - w / 2, y: Y0 - o.y - h, w, h};
+}
+function drawObjects(c, lw) {
+  const P = S.P;
+  P.objs.forEach((o, i) => {
+    if (o.lv !== S.level) return;
+    const t = OT[o.k], r = objRect(o), sel = i === S.selObj;
+    if (t && t.zone) {
+      c.fillStyle = "rgba(90,220,120,.13)"; c.fillRect(r.x, r.y, r.w, r.h);
+      c.strokeStyle = sel ? "#e8b84a" : "#5adc78"; c.lineWidth = 2 * lw; c.strokeRect(r.x, r.y, r.w, r.h);
+      c.drawImage(sprCanvas(t.spr, t.col), r.x + 2, r.y + 4, 32, 32);
+      c.fillStyle = "#5adc78"; c.font = `${10 * lw * S.zoom}px sans-serif`; c.fillText("zombis (Spectrum)", r.x + 38, r.y + 14);
+      return;
+    }
+    if (t && t.list === "S") {
+      const col = {start: "rgba(255,220,0,.95)", chk: "rgba(90,220,120,.95)", goal: "rgba(90,160,255,.95)"}[t.k];
+      c.fillStyle = col; c.fillRect(o.x - 1, r.y, 2, r.h); c.beginPath(); c.moveTo(o.x + 1, r.y); c.lineTo(o.x + 14, r.y + 6); c.lineTo(o.x + 1, r.y + 12); c.fill();
+      c.font = `bold ${11 * lw * S.zoom}px sans-serif`; c.fillText({start: "INICIO", chk: "CONTROL", goal: "META"}[t.k], o.x + 4, r.y - 4);
+      if (sel) { c.strokeStyle = "#e8b84a"; c.lineWidth = 2 * lw; c.strokeRect(r.x, r.y, r.w, r.h); }
+      return;
+    }
+    if (t && t.spr >= 0) c.drawImage(sprCanvas(t.spr, t.col, t.sw || 2, t.sh || 2), r.x, r.y);
+    else { c.fillStyle = "rgba(255,0,255,.35)"; c.fillRect(r.x, r.y, r.w, r.h); c.fillStyle = "#fff"; c.font = `${9 * lw * S.zoom}px monospace`; c.fillText(hex(o.type) + "/" + hex(o.sub), r.x + 2, r.y + 12); }
+    c.strokeStyle = sel ? "#e8b84a" : (o.list === "B" ? "rgba(255,120,120,.9)" : "rgba(200,200,255,.6)");
+    c.lineWidth = (sel ? 2 : 1) * lw; c.strokeRect(r.x, r.y, r.w, r.h);
+  });
+}
+function drawStampPreview(c, st, cx, cy, lw, alpha = .8) {
+  c.globalAlpha = alpha;
+  for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) {
+    const X = cx + x, Y = cy + y; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+    const k = y * st.w + x;
+    if (S.layer === "coll" && st.coll) { /* sólo marco */ }
+    else { const im = tileImg(st.code[k], st.attr[k]); tmpCtx.putImageData(im, 0, 0); c.drawImage(tmpCv, X * 16, Y * 16); }
+  }
+  c.globalAlpha = 1; c.strokeStyle = "#e8b84a"; c.lineWidth = lw; c.strokeRect(cx * 16, cy * 16, st.w * 16, st.h * 16);
+}
+const tmpCv = document.createElement("canvas"); tmpCv.width = tmpCv.height = 16; const tmpCtx = tmpCv.getContext("2d");
+// minimapa
+const mini = $("miniC"), mctx = mini.getContext("2d");
+function drawMini() {          // vista de todo el nivel actual
+  if (!S.P) return; const L = LEVELS[S.level], wc = L.c1 - L.c0 + 1, wr = L.r1 - L.r0 + 1;
+  const sc = Math.min(mini.width / (wc * 256), mini.height / (wr * 256));
+  mctx.fillStyle = "#08080c"; mctx.fillRect(0, 0, mini.width, mini.height); mctx.imageSmoothingEnabled = true;
+  S.miniGeom = {sc, ox: (mini.width - wc * 256 * sc) / 2, x0: L.c0 * 256, y0: (WR - 1 - L.r1) * 256};
+  for (const [cc, r] of L.cells) {
+    const ci = r * WC + cc; mctx.drawImage(chunkCanvas(ci), S.miniGeom.ox + (cc - L.c0) * 256 * sc, (L.r1 - r) * 256 * sc, 256 * sc, 256 * sc);
+  }
+  miniBase = mctx.getImageData(0, 0, mini.width, mini.height); miniDirty = false;
+}
+let miniBase = null;
+function drawMiniView() {
+  if (miniDirty) drawMini(); if (!miniBase) return; mctx.putImageData(miniBase, 0, 0);
+  const g = S.miniGeom, r = view.getBoundingClientRect();
+  mctx.strokeStyle = "#e8b84a"; mctx.lineWidth = 3;
+  mctx.strokeRect(g.ox + (S.ox - g.x0) * g.sc, (S.oy - g.y0) * g.sc, r.width / S.zoom * g.sc, r.height / S.zoom * g.sc);
+}
+
+// =====================================================================================
+//  EDICIÓN CON DESHACER
+// =====================================================================================
+function begin() { S.act = {cells: new Map(), objs: null}; }
+function setCell(i, code, attr, coll) {
+  const P = S.P; if (i < 0 || i >= W * H || !editable(i)) return;
+  if (code === undefined) code = P.code[i]; if (attr === undefined) attr = P.attr[i]; if (coll === undefined) coll = P.coll[i];
+  if (P.code[i] === code && P.attr[i] === attr && P.coll[i] === coll) return;
+  if (S.act && !S.act.cells.has(i)) S.act.cells.set(i, [P.code[i], P.attr[i], P.coll[i]]);
+  const gfx = P.code[i] !== code || P.attr[i] !== attr;
+  P.code[i] = code; P.attr[i] = attr; P.coll[i] = coll;
+  if (gfx) drawCell(i);
+}
+function snapObjs() { if (S.act && !S.act.objs) S.act.objs = JSON.stringify(S.P.objs); }
+function commit(label) {
+  const a = S.act; S.act = null; if (!a) return;
+  if (!a.cells.size && !a.objs) return;
+  const redoCells = new Map(); for (const i of a.cells.keys()) redoCells.set(i, [S.P.code[i], S.P.attr[i], S.P.coll[i]]);
+  S.undo.push({cells: a.cells, redoCells, objs: a.objs, objsAfter: a.objs ? JSON.stringify(S.P.objs) : null, label});
+  if (S.undo.length > 400) S.undo.shift();
+  S.redo = []; afterEdit();
+}
+function applyCells(m) { for (const [i, v] of m) { const gfx = S.P.code[i] !== v[0] || S.P.attr[i] !== v[1]; S.P.code[i] = v[0]; S.P.attr[i] = v[1]; S.P.coll[i] = v[2]; if (gfx) drawCell(i); } }
+function undo() { const u = S.undo.pop(); if (!u) return; applyCells(u.cells); if (u.objs) S.P.objs = JSON.parse(u.objs); S.redo.push(u); afterEdit(); toast("Deshecho: " + (u.label || "")); }
+function redo() { const u = S.redo.pop(); if (!u) return; applyCells(u.redoCells); if (u.objsAfter) S.P.objs = JSON.parse(u.objsAfter); S.undo.push(u); afterEdit(); }
+let saveTimer = 0;
+function afterEdit() {
+  $("bUndo").disabled = !S.undo.length; $("bRedo").disabled = !S.redo.length;
+  const un = $("undoN"); if (un) un.textContent = S.undo.length;
+  miniDirty = true; requestDraw(); if (S.layer === "objs") renderSide();
+  clearTimeout(saveTimer); saveTimer = setTimeout(autosave, 1500);
+}
+function autosave() { try { localStorage.setItem("gng_editor_proj", JSON.stringify(projToJSON())); } catch (e) { /* almacenamiento no disponible */ } }
+
+// pinceles
+function brushAt(k) {                    // tile del sello con color/flip aplicados
+  const b = S.brush; return [b.code[k], b.attr[k]];
+}
+function paintStamp(cx, cy, st) {
+  for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) {
+    const X = cx + x, Y = cy + y; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+    const k = y * st.w + x, i = Y * W + X;
+    if (S.layer === "coll") setCell(i, undefined, undefined, st.coll ? st.coll[k] : collBrushValue(X, Y));
+    else {
+      const code = st.code[k], attr = st.attr[k];
+      // la colisión acompaña al tile (la del sello si viene de una copia, si no la del arcade)
+      const coll = st.coll ? st.coll[k] : deriveColl(code);
+      setCell(i, code, attr, S.keepColl ? undefined : coll);
+    }
+  }
+}
+function collBrushValue(cx) {
+  const b = S.cb;
+  if (b.kind === "floor") return Math.max(1, Math.min(16, b.h));
+  if (b.kind === "ladder") return 0x20 | (b.side === 2 ? (cx & 1 ? 0x40 : 0) : (b.side ? 0x40 : 0)) | 0;
+  if (b.kind === "ladderfloor") return 0x20 | (cx & 1 ? 0x40 : 0) | 15;
+  if (b.kind === "wall") return 0x80 | 16;
+  return 0;
+}
+function paintCell(cx, cy, erase) {
+  if (cx < 0 || cy < 0 || cx >= W || cy >= H) return;
+  if (S.layer === "coll") { setCell(cy * W + cx, undefined, undefined, erase ? 0 : collBrushValue(cx, cy)); return; }
+  if (erase) { setCell(cy * W + cx, 0, 0, 0); return; }
+  paintStamp(cx - (S.brush.w > 1 ? 0 : 0), cy, S.brush);
+}
+function fillRect(s, erase) {
+  for (let y = s.y0; y <= s.y1; y++) for (let x = s.x0; x <= s.x1; x++) {
+    if (S.layer === "coll") setCell(y * W + x, undefined, undefined, erase ? 0 : collBrushValue(x, y));
+    else if (erase) setCell(y * W + x, 0, 0, 0);
+    else { const b = S.brush, k = ((y - s.y0) % b.h) * b.w + ((x - s.x0) % b.w); setCell(y * W + x, b.code[k], b.attr[k], b.coll ? b.coll[k] : deriveColl(b.code[k])); }
+  }
+}
+function floodFill(cx, cy, erase) {
+  const P = S.P, i0 = cy * W + cx;
+  const same = S.layer === "coll" ? (i => P.coll[i] === P.coll[i0]) : (i => P.code[i] === P.code[i0] && P.attr[i] === P.attr[i0]);
+  const seen = new Uint8Array(W * H), st = [i0], list = [];
+  while (st.length) { const i = st.pop(); if (seen[i] || !same(i)) continue; seen[i] = 1; list.push(i); const x = i % W, y = (i / W) | 0;
+    if (x > 0) st.push(i - 1); if (x < W - 1) st.push(i + 1); if (y > 0) st.push(i - W); if (y < H - 1) st.push(i + W); }
+  if (list.length > 2500 && !confirm("El relleno afecta a " + list.length + " casillas. ¿Seguir?")) return;
+  for (const i of list) {
+    const x = i % W, y = (i / W) | 0;
+    if (S.layer === "coll") setCell(i, undefined, undefined, erase ? 0 : collBrushValue(x, y));
+    else if (erase) setCell(i, 0, 0, 0);
+    else { const b = S.brush, k = (y % b.h) * b.w + (x % b.w); setCell(i, b.code[k], b.attr[k], b.coll ? b.coll[k] : deriveColl(b.code[k])); }
+  }
+}
+// línea de suelo a mano alzada: una superficie por columna de 16 px a la altura del trazo
+function applyFloorStroke(pts, erase) {
+  if (pts.length < 1) return;
+  const col = new Map();                         // columna -> y del trazo en su centro
+  for (let k = 0; k < pts.length; k++) {
+    const a = pts[k], b = pts[Math.min(k + 1, pts.length - 1)];
+    const x0 = Math.min(a[0], b[0]), x1 = Math.max(a[0], b[0]);
+    for (let cx = Math.floor(x0 / 16); cx <= Math.floor(x1 / 16); cx++) {
+      const xc = clamp(cx * 16 + 8, x0, x1), t = (b[0] === a[0]) ? 0 : (xc - a[0]) / (b[0] - a[0]);
+      col.set(cx, a[1] + (b[1] - a[1]) * t);
+    }
+  }
+  for (const [cx, y] of col) {
+    if (cx < 0 || cx >= W) continue;
+    const yy = clamp(Math.round(y), 0, PX_H - 1), cy = Math.floor(yy / 16);
+    if (erase) { for (let r = Math.max(0, cy - 1); r <= Math.min(H - 1, cy + 1); r++) { const i = r * W + cx; setCell(i, undefined, undefined, S.P.coll[i] & ~0x1F); } continue; }
+    const h = 16 - (yy - cy * 16);                // altura desde abajo dentro de la casilla
+    const i = cy * W + cx; setCell(i, undefined, undefined, (S.P.coll[i] & ~0x1F) | h);
+  }
+}
+// selección y portapapeles
+function normSel(s) { return {x0: Math.min(s.x0, s.x1), y0: Math.min(s.y0, s.y1), x1: Math.max(s.x0, s.x1), y1: Math.max(s.y0, s.y1)}; }
+function grab(s) {
+  s = normSel(s); const w = s.x1 - s.x0 + 1, h = s.y1 - s.y0 + 1, st = {w, h, code: [], attr: [], coll: []};
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (s.y0 + y) * W + s.x0 + x; st.code.push(S.P.code[i]); st.attr.push(S.P.attr[i]); st.coll.push(S.P.coll[i]); }
+  return st;
+}
+function copySel(cut) {
+  if (!S.sel) return toast("Primero marca una zona con la herramienta Seleccionar (V)");
+  S.clip = grab(S.sel); toast(`Copiadas ${S.clip.w}×${S.clip.h} casillas. Ctrl+V para pegar`);
+  if (cut) { begin(); fillRect(normSel(S.sel), true); commit("cortar"); }
+}
+function startPaste() { if (!S.clip) return toast("El portapapeles está vacío"); S.paste = {...S.clip, ax: 0, ay: 0}; toast("Clic para soltar · Esc para terminar"); requestDraw(); }
+function dropPaste() {
+  const p = S.paste, cx = S.mouse.cx - p.ax, cy = S.mouse.cy - p.ay; begin();
+  for (let y = 0; y < p.h; y++) for (let x = 0; x < p.w; x++) {
+    const X = cx + x, Y = cy + y; if (X < 0 || Y < 0 || X >= W || Y >= H) continue;
+    const k = y * p.w + x, i = Y * W + X;
+    if (S.layer === "coll") setCell(i, undefined, undefined, p.coll[k]); else setCell(i, p.code[k], p.attr[k], p.coll[k]);
+  }
+  commit("pegar"); S.sel = {x0: cx, y0: cy, x1: cx + p.w - 1, y1: cy + p.h - 1};
+}
+function flipStamp(st, horiz) {
+  const n = {...st, code: [], attr: [], coll: []};
+  for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) {
+    const sx = horiz ? st.w - 1 - x : x, sy = horiz ? y : st.h - 1 - y, k = sy * st.w + sx;
+    n.code.push(st.code[k]); n.attr.push(st.attr[k] ^ (horiz ? 0x10 : 0x20));
+    if (st.coll) { let c = st.coll[k]; if (horiz && collLad(c)) c ^= 0x40; n.coll.push(c); }
+  }
+  if (!st.coll) delete n.coll; return n;
+}
+function flipSelection(horiz) {
+  const s = normSel(S.sel), st = flipStamp(grab(s), horiz); begin();
+  for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) { const k = y * st.w + x; setCell((s.y0 + y) * W + s.x0 + x, st.code[k], st.attr[k], st.coll[k]); }
+  commit("voltear");
+}
+function forSel(f, label) { if (!S.sel) return; const s = normSel(S.sel); begin(); for (let y = s.y0; y <= s.y1; y++) for (let x = s.x0; x <= s.x1; x++) f(y * W + x, x, y); commit(label); }
+
+// =====================================================================================
+//  RATÓN Y TECLADO
+// =====================================================================================
+let spaceDown = false;
+view.addEventListener("contextmenu", e => e.preventDefault());
+view.addEventListener("pointerdown", e => {
+  if (!S.P) return; view.setPointerCapture(e.pointerId);
+  const [wx, wy] = screenToWorld(e), cx = Math.floor(wx / 16), cy = Math.floor(wy / 16), m = S.mouse;
+  m.down = e.button === 2 ? 2 : e.button === 1 ? 3 : 1; m.sx = wx; m.sy = wy; m.ox = S.ox; m.oy = S.oy; m.scx = cx; m.scy = cy;
+  const erase = m.down === 2;
+  if (m.down === 3 || spaceDown || S.tool === "pan") { m.panning = true; return; }
+  if (S.paste) { if (m.down === 1) dropPaste(); else { S.paste = null; requestDraw(); } m.down = 0; return; }
+  const tool = S.layer === "objs" ? "obj" : S.tool;
+  if (tool === "obj") return objDown(wx, wy, e);
+  if (tool === "select") {
+    if (S.sel && inSel(cx, cy) && !erase) { S.moveSel = {st: grab(S.sel), s: normSel(S.sel), dx: 0, dy: 0}; return; }
+    S.sel = {x0: cx, y0: cy, x1: cx, y1: cy}; S.selecting = true; renderSide(); requestDraw(); return;
+  }
+  begin();
+  if (tool === "pencil" || tool === "erase") paintCell(cx, cy, erase || tool === "erase");
+  else if (tool === "fill") { floodFill(cx, cy, erase); commit("relleno"); m.down = 0; }
+  else if (tool === "rect") S.rectDrag = {x0: cx, y0: cy, x1: cx, y1: cy, erase};
+  else if (tool === "line") { S.stroke = [[wx, wy]]; S.strokeErase = erase; }
+  else if (tool === "pick") { S.pickDrag = {x0: cx, y0: cy, x1: cx, y1: cy}; }
+  requestDraw();
+});
+view.addEventListener("pointermove", e => {
+  if (!S.P) return;
+  const [wx, wy] = screenToWorld(e), cx = clamp(Math.floor(wx / 16), 0, W - 1), cy = clamp(Math.floor(wy / 16), 0, H - 1), m = S.mouse;
+  const inside = wx >= 0 && wy >= 0 && wx < PX_W && wy < PX_H;
+  m.cx = inside ? cx : -1; m.cy = inside ? cy : -1; m.wx = wx; m.wy = wy;
+  updateStatus(wx, wy, cx, cy, inside);
+  if (m.down && m.panning) { S.ox = m.ox - (wx - m.sx) + (S.ox - m.ox); S.oy = m.oy - (wy - m.sy) + (S.oy - m.oy); clampView(); requestDraw(); return; }
+  if (!m.down) { requestDraw(); return; }
+  const tool = S.layer === "objs" ? "obj" : S.tool;
+  if (tool === "obj") return objMove(wx, wy);
+  if (tool === "select") {
+    if (S.moveSel) { S.moveSel.dx = cx - m.scx; S.moveSel.dy = cy - m.scy; const s = S.moveSel.s; S.sel = {x0: s.x0 + S.moveSel.dx, y0: s.y0 + S.moveSel.dy, x1: s.x1 + S.moveSel.dx, y1: s.y1 + S.moveSel.dy}; }
+    else if (S.selecting) { S.sel.x1 = cx; S.sel.y1 = cy; }
+    requestDraw(); return;
+  }
+  if (tool === "pencil" || tool === "erase") { // interpola para trazos continuos
+    const lx = m.lcx ?? m.scx, ly = m.lcy ?? m.scy, n = Math.max(Math.abs(cx - lx), Math.abs(cy - ly));
+    for (let k = 1; k <= n; k++) paintCell(Math.round(lx + (cx - lx) * k / n), Math.round(ly + (cy - ly) * k / n), m.down === 2 || tool === "erase");
+    m.lcx = cx; m.lcy = cy;
+  } else if (tool === "rect") { S.rectDrag.x1 = cx; S.rectDrag.y1 = cy; }
+  else if (tool === "line") { if (e.shiftKey) S.stroke = [S.stroke[0], [wx, wy]]; else S.stroke.push([wx, wy]); }
+  else if (tool === "pick") { S.pickDrag.x1 = cx; S.pickDrag.y1 = cy; S.rectDrag = S.pickDrag; }
+  requestDraw();
+});
+view.addEventListener("pointerup", e => {
+  const m = S.mouse; if (!m.down) return;
+  const tool = S.layer === "objs" ? "obj" : S.tool;
+  if (m.panning) { m.panning = false; m.down = 0; return; }
+  if (tool === "obj") { objUp(); m.down = 0; return; }
+  if (tool === "select") {
+    if (S.moveSel) {
+      const {st, s, dx, dy} = S.moveSel; S.moveSel = null;
+      if (dx || dy) { begin(); for (let y = s.y0; y <= s.y1; y++) for (let x = s.x0; x <= s.x1; x++) setCell(y * W + x, 0, 0, 0);
+        for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) { const X = s.x0 + dx + x, Y = s.y0 + dy + y; if (X < 0 || Y < 0 || X >= W || Y >= H) continue; const k = y * st.w + x; setCell(Y * W + X, st.code[k], st.attr[k], st.coll[k]); }
+        commit("mover"); }
+    }
+    S.selecting = false; renderSide();
+  } else if (tool === "rect" && S.rectDrag) { fillRect(normSel(S.rectDrag), S.rectDrag.erase); S.rectDrag = null; commit("rectángulo"); }
+  else if (tool === "line") { applyFloorStroke(S.stroke, S.strokeErase); S.stroke = null; commit("línea de suelo"); }
+  else if (tool === "pick") {
+    const s = normSel(S.pickDrag); S.pickDrag = null; S.rectDrag = null; S.act = null;
+    if (S.layer === "coll") { const v = S.P.coll[s.y0 * W + s.x0]; setCollBrushFrom(v); }
+    else if (s.x0 === s.x1 && s.y0 === s.y1) { const i = s.y0 * W + s.x0; setBrushTile(S.P.code[i], S.P.attr[i]); }
+    else { S.brush = grab(s); delete S.brush.coll; S.brush.coll = grab(s).coll; toast(`Sello de ${S.brush.w}×${S.brush.h} tiles (con su colisión). Lápiz B para estampar`); setTool("pencil"); }
+    renderSide();
+  } else commit(tool === "erase" ? "borrar" : "pintar");
+  m.down = 0; m.lcx = m.lcy = undefined; requestDraw();
+});
+view.addEventListener("pointerleave", () => { S.mouse.cx = -1; requestDraw(); });
+view.addEventListener("wheel", e => {
+  e.preventDefault(); if (!S.P) return;
+  if (e.ctrlKey || e.metaKey) { const [wx, wy] = screenToWorld(e); setZoom(S.zoom * (e.deltaY < 0 ? 1.25 : 0.8), wx, wy); }
+  else { S.ox += (e.deltaY + e.deltaX) / S.zoom; clampView(); requestDraw(); }
+}, {passive: false});
+function inSel(cx, cy) { const s = normSel(S.sel); return cx >= s.x0 && cx <= s.x1 && cy >= s.y0 && cy <= s.y1; }
+function setZoom(z, wx, wy) {
+  z = clamp(z, 0.5, 8); const r = view.getBoundingClientRect();
+  if (wx === undefined) { wx = S.ox + r.width / 2 / S.zoom; wy = S.oy + r.height / 2 / S.zoom; }
+  const sx = (wx - S.ox) * S.zoom, sy = (wy - S.oy) * S.zoom; S.zoom = z; S.ox = wx - sx / z; S.oy = wy - sy / z;
+  clampView(); $("zoomLbl").textContent = Math.round(z * 100) + "%"; requestDraw();
+}
+function clampView() { const r = view.getBoundingClientRect(); S.ox = clamp(S.ox, -200, PX_W - r.width / S.zoom + 200); S.oy = clamp(S.oy, -200, Math.max(-200, PX_H - r.height / S.zoom + 200)); }
+function fitHeight() {        // encuadra el nivel actual
+  const L = LEVELS[S.level], r = view.getBoundingClientRect(), wpx = (L.c1 - L.c0 + 1) * 256, hpx = (L.r1 - L.r0 + 1) * 256;
+  const z = clamp(Math.min((r.height - 20) / hpx, wpx <= 512 ? (r.width - 20) / wpx : 99), 0.4, 8);
+  S.zoom = z; $("zoomLbl").textContent = Math.round(z * 100) + "%";
+  S.ox = L.c0 * 256 - 10 / z; S.oy = (WR - 1 - L.r1) * 256 - 10 / z;
+  const st = S.P && S.P.objs.find(o => o.lv === S.level && o.k === "start");
+  if (st && wpx * z > r.width) S.ox = clamp(st.x - 120 / z, L.c0 * 256 - 10 / z, (L.c1 + 1) * 256 - r.width / z);
+  requestDraw();
+}
+mini.addEventListener("pointerdown", e => { const go = ev => { const r = mini.getBoundingClientRect(), g = S.miniGeom, vr = view.getBoundingClientRect();
+  const mx = (ev.clientX - r.left) * mini.width / r.width, my = (ev.clientY - r.top) * mini.height / r.height;
+  S.ox = g.x0 + (mx - g.ox) / g.sc - vr.width / S.zoom / 2; S.oy = g.y0 + my / g.sc - vr.height / S.zoom / 2; clampView(); requestDraw(); }; go(e); mini.onpointermove = ev => ev.buttons && go(ev); });
+function updateStatus(wx, wy, cx, cy, inside) {
+  if (!inside) { $("sX").textContent = $("sY").textContent = "-"; return; }
+  const i = cy * W + cx;
+  $("sX").textContent = Math.floor(wx); $("sY").textContent = (Y0 - Math.floor(wy)) + " (arriba)";
+  $("sC").textContent = cx + "," + cy; const ci = chunkOfCell(i); $("sK").textContent = (ci % WC) + "," + ((ci / WC) | 0) + " $" + hex(S.rom.gg5[bank(2) + ci]) + (editable(i) ? "" : " (no editable)");
+  $("sT").textContent = "$" + hex(S.P.code[i], 3) + " color " + (S.P.attr[i] & 7) + (S.P.attr[i] & 0x10 ? " ↔" : "") + (S.P.attr[i] & 0x20 ? " ↕" : "");
+  $("sCo").textContent = collText(S.P.coll[i]);
+}
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
+  const k = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+  if (k === " ") { spaceDown = true; view.style.cursor = "grab"; e.preventDefault(); return; }
+  if (k === "?" ) { $("help").style.display = "flex"; return; }
+  if (!S.P) return;
+  if (ctrl && k === "z") { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if (ctrl && k === "y") { e.preventDefault(); redo(); return; }
+  if (ctrl && k === "c") { e.preventDefault(); copySel(false); return; }
+  if (ctrl && k === "x") { e.preventDefault(); copySel(true); return; }
+  if (ctrl && k === "v") { e.preventDefault(); startPaste(); return; }
+  if (ctrl && k === "s") { e.preventDefault(); saveProject(); return; }
+  if (ctrl && k === "a") { e.preventDefault(); S.sel = {x0: 0, y0: 0, x1: W - 1, y1: H - 1}; setTool("select"); return; }
+  if (ctrl) return;
+  if (k === "escape") { S.paste = null; S.sel = null; S.selObj = -1; renderSide(); requestDraw(); return; }
+  if (k === "delete" || k === "backspace") {
+    if (S.layer === "objs" && S.selObj >= 0) { delObj(S.selObj); return; }
+    if (S.sel) { begin(); fillRect(normSel(S.sel), true); commit("borrar zona"); } return;
+  }
+  const tools = {v: "select", b: "pencil", r: "rect", f: "fill", l: "line", i: "pick", e: "erase", o: "obj"};
+  if (tools[k]) { if (k === "l") setLayer("coll"); if (k === "o") setLayer("objs"); setTool(tools[k]); return; }
+  if (k === "1") setLayer("tiles"); if (k === "2") setLayer("coll"); if (k === "3") setLayer("objs");
+  if (k === "pageup") { e.preventDefault(); setLevel(S.level - 1); } if (k === "pagedown") { e.preventDefault(); setLevel(S.level + 1); }
+  if (k === "h") toggleView("coll");
+  if (k === "x" || k === "y") { if (S.sel && S.tool === "select") flipSelection(k === "x"); else { S.brush = flipStamp(S.brush, k === "x"); renderSide(); requestDraw(); } }
+  if (k === "[" || k === "]") setColor((S.color + (k === "]" ? 1 : 7)) % 8);
+  if (k === "+" || k === "=") setZoom(S.zoom * 1.25); if (k === "-") setZoom(S.zoom * 0.8);
+  if (k === "arrowright") { S.ox += 64 / S.zoom * 4; clampView(); requestDraw(); }
+  if (k === "arrowleft") { S.ox -= 64 / S.zoom * 4; clampView(); requestDraw(); }
+});
+document.addEventListener("keyup", e => { if (e.key === " ") { spaceDown = false; view.style.cursor = "crosshair"; } });
+
+// ------------------------------------------------------------------ objetos
+function hitObj(wx, wy) {
+  for (let i = S.P.objs.length - 1; i >= 0; i--) { if (S.P.objs[i].lv !== S.level) continue; const r = objRect(S.P.objs[i]); if (wx >= r.x && wx < r.x + r.w && wy >= r.y && wy < r.y + r.h) return i; }
+  return -1;
+}
+function objDown(wx, wy, e) {
+  const i = hitObj(wx, wy);
+  if (S.mouse.down === 2) { if (i >= 0) delObj(i); S.mouse.down = 0; return; }
+  begin(); snapObjs();
+  if (i >= 0) { S.selObj = i; const o = S.P.objs[i]; S.drag = {i, dx: wx - o.x, dy: (Y0 - wy) - o.y, resize: OT[o.k] && OT[o.k].zone && wx > o.x + (o.w || 64) - 8}; }
+  else {
+    const t = OT[S.objKind], o = {lv: S.level, k: t.k, list: t.list, type: t.type, sub: t.sub, x: Math.round(wx), y: Math.round(Y0 - wy) + (t.list === "S" || t.zone ? 0 : 16)};
+    if (t.zone) o.w = 256;
+    if (t.list === "S") { const j = S.P.objs.findIndex(q => q.k === t.k && q.lv === S.level); if (j >= 0) S.P.objs.splice(j, 1); }
+    o.y = snapObjY(o); S.P.objs.push(o); S.selObj = S.P.objs.length - 1; S.drag = {i: S.selObj, dx: 0, dy: 0};
+  }
+  renderSide(); requestDraw();
+}
+function snapObjY(o) {          // apoya los objetos sobre el suelo más cercano bajo ellos
+  const t = OT[o.k]; if (!t || t.fly || t.k === "raft") return o.y;
+  const cx = clamp(Math.floor(o.x / 16), 0, W - 1), yd = Y0 - o.y;
+  for (let yy = Math.max(0, yd - 8); yy < Math.min(PX_H, yd + 256); yy++) { const cy = Math.floor(yy / 16), h = collH(S.P.coll[cy * W + cx]); if (h && yy >= cy * 16 + 16 - h) return Y0 - (cy * 16 + 16 - h) + (t.list === "S" || t.zone ? 0 : 0); }
+  return o.y;
+}
+function objMove(wx, wy) {
+  const d = S.drag; if (!d) return; const o = S.P.objs[d.i];
+  if (d.resize) o.w = Math.max(32, Math.round(wx - o.x));
+  else { o.x = Math.round(wx - d.dx); o.y = Math.round((Y0 - wy) - d.dy); }
+  requestDraw();
+}
+function objUp() { const d = S.drag; S.drag = null; if (d) { const o = S.P.objs[d.i]; if (!S.noSnap) o.y = snapObjY(o); } commit("objeto"); }
+function delObj(i) { begin(); snapObjs(); S.P.objs.splice(i, 1); S.selObj = -1; commit("borrar objeto"); renderSide(); }
+
+// =====================================================================================
+//  PANEL LATERAL
+// =====================================================================================
+function setTool(t) { S.tool = t; document.querySelectorAll("#tools button").forEach(b => b.classList.toggle("on", b.dataset.tool === t)); renderSide(); requestDraw(); }
+function setLayer(l) {
+  S.layer = l; document.querySelectorAll("[data-layer]").forEach(b => b.classList.toggle("on", b.dataset.layer === l));
+  if (l === "objs") S.tool = "obj"; else if (S.tool === "obj") S.tool = "pencil";
+  if (l === "tiles" && S.tool === "line") S.tool = "pencil";
+  setTool(S.tool);
+}
+function setLevel(n) {
+  S.level = clamp(n, 0, LEVELS.length - 1); $("levelSel").value = S.level;
+  S.sel = null; S.selObj = -1; chunkCache.clear(); miniDirty = true;
+  S.brush = {...S.brush}; fitHeight(); renderSide(); requestDraw();
+}
+function toggleView(v) { S.view[v] = !S.view[v]; document.querySelectorAll(".tog").forEach(b => b.classList.toggle("on", S.view[b.dataset.v])); requestDraw(); }
+function setColor(c) { S.color = c; S.brush = recolor(S.brush, c); renderSide(); requestDraw(); }
+function recolor(st, c) { return {...st, attr: st.attr.map(a => (a & ~7) | c)}; }
+function setBrushTile(code, attr) {
+  S.color = attr & 7; S.flipX = !!(attr & 0x10); S.flipY = !!(attr & 0x20); S.prio = !!(attr & 8);
+  S.brush = {w: 1, h: 1, code: [code], attr: [attr]}; renderSide();
+}
+function setCollBrushFrom(v) {
+  if (collLad(v)) S.cb = {kind: "ladder", h: collH(v) || 16, side: v & 0x40 ? 1 : 0};
+  else if (collWall(v)) S.cb = {kind: "wall", h: 16};
+  else if (collH(v)) S.cb = {kind: "floor", h: collH(v)};
+  else S.cb = {kind: "none", h: 16};
+  renderSide();
+}
+function brushAttr() { return S.color | (S.prio ? 8 : 0) | (S.flipX ? 0x10 : 0) | (S.flipY ? 0x20 : 0); }
+
+function renderSide() {
+  const sd = $("side"); if (!S.rom) { sd.innerHTML = '<p class="hint">Carga la ROM para empezar.</p>'; return; }
+  let h = "";
+  if (S.sel && S.layer !== "objs") {
+    const s = normSel(S.sel), n = (s.x1 - s.x0 + 1) * (s.y1 - s.y0 + 1);
+    h += `<h3>Selección (${s.x1 - s.x0 + 1}×${s.y1 - s.y0 + 1} = ${n} casillas)</h3>
+    <div class="row"><button data-a="copy">Copiar</button><button data-a="cut">Cortar</button><button data-a="paste">Pegar</button><button data-a="del">Borrar</button></div>
+    <div class="row"><button data-a="fx">Voltear ↔</button><button data-a="fy">Voltear ↕</button><button data-a="fillb">Rellenar con el pincel</button></div>
+    <div class="row">Color: ${[0,1,2,3,4,5,6,7].map(c => `<button data-a="col" data-c="${c}" style="padding:2px 6px">${c}</button>`).join("")}</div>
+    <div class="row"><button data-a="cbrush">Poner colisión del pincel</button><button data-a="cclear">Quitar colisiones</button></div>
+    <div class="row"><button data-a="cderive">Colisión según el arcade</button><button data-a="cfloor">Suelo arriba del todo</button></div>
+    <div class="row"><button data-a="stamp">Usar como sello</button><button data-a="unsel">Quitar selección</button></div>`;
+  }
+  if (S.layer === "tiles") {
+    h += `<h3>Pincel de gráficos</h3>
+    <div class="row"><canvas id="brushPrev" width="64" height="64"></canvas>
+     <div><div>${S.brush.w > 1 || S.brush.h > 1 ? `Sello ${S.brush.w}×${S.brush.h}` : `Tile $${hex(S.brush.code[0], 3)}`}</div>
+     <div class="row"><button data-a="bfx" class="${S.flipX ? "on" : ""}">↔ X</button><button data-a="bfy" class="${S.flipY ? "on" : ""}">↕ Y</button>
+     <button data-a="bprio" class="${S.prio ? "on" : ""}" title="Delante de los sprites">Prior.</button></div></div></div>
+    <div class="row">${[0,1,2,3,4,5,6,7].map(c => `<span class="sw ${c === S.color ? "on" : ""}" data-col="${c}" title="Grupo de color ${c}">${[1,3,5,7].map(p => `<span style="background:rgb(${S.rom.pals[LEVELS[S.level].pal][c * 8 + p]})"></span>`).join("")}</span>`).join("")}</div>
+    <label class="row"><input type="checkbox" id="keepColl" ${S.keepColl ? "checked" : ""}> Al pintar, conservar la colisión que ya hay</label>
+    <h3>Tiles</h3>
+    <div class="row"><select id="pf"><option value="used">Usados en el nivel</option><option value="all">Todos (1024)</option><option value="ladder">Escaleras ($40-$7D)</option><option value="floor">Con suelo en el arcade</option></select>
+     <span class="hint">arrastra para coger varios</span></div>
+    <div id="pickerWrap"><canvas id="picker"></canvas></div>
+    <div class="row"><button data-a="replace" title="Cambia todas las casillas con el tile de la casilla bajo el ratón al guardar por el pincel">Reemplazar en todo el nivel…</button></div>`;
+  } else if (S.layer === "coll") {
+    const k = S.cb.kind;
+    h += `<h3>Pincel de colisión</h3>
+    <div class="objbtns">
+     <button data-cb="floor" class="${k === "floor" ? "on" : ""}">▁ Suelo</button>
+     <button data-cb="ladder" class="${k === "ladder" ? "on" : ""}">☷ Escalera</button>
+     <button data-cb="wall" class="${k === "wall" ? "on" : ""}">▉ Pared</button>
+     <button data-cb="none" class="${k === "none" ? "on" : ""}">○ Nada</button></div>
+    ${k === "floor" ? `<div class="row">Altura del suelo <input type="range" id="cbh" min="1" max="16" value="${S.cb.h}" style="flex:1"> <b id="cbhv">${S.cb.h}</b> px</div>
+      <div class="hint">16 = la superficie está arriba de la casilla; 1 = abajo del todo.</div>` : ""}
+    ${k === "ladder" ? `<div class="row">Lado: <button data-side="2" class="${S.cb.side === 2 ? "on" : ""}">Automático</button><button data-side="0" class="${S.cb.side === 0 ? "on" : ""}">Izq.</button><button data-side="1" class="${S.cb.side === 1 ? "on" : ""}">Der.</button></div>
+      <div class="hint">En el arcade una escalera son dos columnas (izquierda y derecha). Automático alterna según la columna.</div>` : ""}
+    <h3>Herramientas</h3>
+    <div class="hint">• <b>Línea (L)</b>: dibuja a mano alzada la superficie por donde se camina. Cada columna de 16 px recibe un suelo a la altura exacta del trazo, así puedes hacer rampas y cuestas. Mayús = recta. Botón derecho = borrar suelos.<br>
+    • <b>Lápiz / rectángulo / bote</b> con el pincel de arriba. Botón derecho borra.<br>
+    • <b>Cuentagotas</b> copia la colisión de una casilla.</div>
+    <h3>Todo el nivel</h3>
+    <div class="row"><button data-a="allderive">Recalcular colisiones desde los tiles</button></div>
+    <div class="hint">Las colisiones son independientes de los gráficos. Al exportar al arcade se crean variantes de los tiles con la colisión pedida (hay unas 60 libres).</div>`;
+  } else {
+    const LO = S.P.objs.filter(o => o.lv === S.level), nA = LO.filter(o => o.list === "A").length, nB = LO.filter(o => o.list === "B").length;
+    const lvTypes = OBJTYPES.filter(t => !t.levels || t.levels.includes(S.level));
+    h += `<h3>Colocar objeto (O)</h3><div class="objbtns">${lvTypes.map(t => `<button data-ok="${t.k}" class="${t.k === S.objKind ? "on" : ""}">${t.name}</button>`).join("")}</div>
+    <label class="row hint"><input type="checkbox" id="allTypes" ${S.allTypes ? "checked" : ""}> Mostrar tipos de otros niveles</label>`;
+    if (S.allTypes) h += `<div class="objbtns">${OBJTYPES.filter(t => !lvTypes.includes(t)).map(t => `<button data-ok="${t.k}" class="${t.k === S.objKind ? "on" : ""}">${t.name}</button>`).join("")}</div>`;
+    h += `
+    <div class="hint" style="margin-top:4px">Clic: colocar · arrastrar: mover · botón derecho o Supr: borrar. Las zonas de zombis se estiran desde su borde derecho.</div>
+    <div class="row hint">Fijos <b class="${nA > STATIC_MAX ? "warn" : ""}">${nA}/${STATIC_MAX}</b> · Enemigos <b class="${nB > ENEMY_MAX ? "warn" : ""}">${nB}/${ENEMY_MAX}</b></div>`;
+    if (S.selObj >= 0 && S.P.objs[S.selObj]) {
+      const o = S.P.objs[S.selObj], t = OT[o.k];
+      h += `<h3>Objeto seleccionado</h3>
+      <div class="row">Tipo <select id="oType">${OBJTYPES.map(q => `<option value="${q.k}" ${q.k === o.k ? "selected" : ""}>${q.name}</option>`).join("")}${!t ? '<option selected>desconocido</option>' : ""}</select></div>
+      <div class="row">X <input type="number" id="oX" value="${o.x}"> Y <input type="number" id="oY" value="${o.y}" title="Coordenada del arcade: hacia arriba, 62 = suelo del cementerio"></div>
+      ${t && t.zone ? `<div class="row">Ancho <input type="number" id="oW" value="${o.w || 64}"></div>` : ""}
+      ${o.list === "A" || o.list === "B" ? `<div class="row">Arcade: tipo <input type="number" id="oT" value="${o.type}"> sub <input type="number" id="oS" value="${o.sub}"></div>` : ""}
+      <div class="row"><button data-a="odel">Borrar</button><button data-a="odup">Duplicar</button><button data-a="ogo">Ir a él</button></div>
+      <div class="hint">${t && t.zx ? "Se usa en el port de Spectrum." : "De momento sólo en el arcade (el Spectrum lo ignora)."}</div>`;
+    }
+    h += `<h3>Lista del nivel ${S.level + 1}</h3><div class="objlist">${S.P.objs.map((o, i) => o.lv !== S.level ? "" : `<div data-oi="${i}" class="${i === S.selObj ? "sel" : ""}"><span>${(OT[o.k] || {name: (o.list === "B" ? "enemigo " : "objeto ") + hex(o.type) + "/" + hex(o.sub)}).name}</span><span class="hint">${o.x}, ${o.y}</span></div>`).join("")}</div>`;
+  }
+  const L = LEVELS[S.level];
+  h += `<h3>Proyecto</h3><div class="hint">${L.name} · ${L.cells.length} chunks (${(L.c1 - L.c0 + 1) * 256}×${(L.r1 - L.r0 + 1) * 256} px) · paleta ${L.pal}<br><span id="undoN">${S.undo.length}</span> pasos para deshacer. Se guarda solo en este navegador.</div>`;
+  sd.innerHTML = h;
+  bindSide();
+}
+function bindSide() {
+  const sd = $("side");
+  sd.querySelectorAll("[data-a]").forEach(b => b.onclick = () => sideAction(b.dataset.a, b));
+  sd.querySelectorAll("[data-col]").forEach(b => b.onclick = () => setColor(+b.dataset.col));
+  sd.querySelectorAll("[data-cb]").forEach(b => b.onclick = () => { S.cb.kind = b.dataset.cb; if (S.cb.side === undefined) S.cb.side = 2; renderSide(); });
+  sd.querySelectorAll("[data-side]").forEach(b => b.onclick = () => { S.cb.side = +b.dataset.side; renderSide(); });
+  sd.querySelectorAll("[data-ok]").forEach(b => b.onclick = () => { S.objKind = b.dataset.ok; renderSide(); });
+  sd.querySelectorAll("[data-oi]").forEach(b => b.onclick = () => { S.selObj = +b.dataset.oi; renderSide(); requestDraw(); });
+  const cbh = $("cbh"); if (cbh) cbh.oninput = () => { S.cb.h = +cbh.value; $("cbhv").textContent = cbh.value; };
+  const kc = $("keepColl"); if (kc) kc.onchange = () => S.keepColl = kc.checked;
+  const at = $("allTypes"); if (at) at.onchange = () => { S.allTypes = at.checked; renderSide(); };
+  const objField = (id, f) => { const el = $(id); if (el) el.onchange = () => { begin(); snapObjs(); f(S.P.objs[S.selObj], el.value); commit("editar objeto"); renderSide(); }; };
+  objField("oX", (o, v) => o.x = +v); objField("oY", (o, v) => o.y = +v); objField("oW", (o, v) => o.w = +v);
+  objField("oT", (o, v) => o.type = +v); objField("oS", (o, v) => o.sub = +v);
+  objField("oType", (o, v) => { const t = OT[v]; if (!t) return; o.k = t.k; o.list = t.list; o.type = t.type; o.sub = t.sub; if (t.zone && !o.w) o.w = 256; });
+  const bp = $("brushPrev"); if (bp) drawBrushPreview(bp);
+  const pf = $("pf"); if (pf) { pf.value = S.pickerFilter; pf.onchange = () => { S.pickerFilter = pf.value; drawPicker(); }; drawPicker(); }
+}
+function sideAction(a) {
+  const s = S.sel ? normSel(S.sel) : null;
+  switch (a) {
+    case "copy": copySel(false); break; case "cut": copySel(true); break; case "paste": startPaste(); break;
+    case "del": begin(); fillRect(s, true); commit("borrar zona"); break;
+    case "fx": flipSelection(true); break; case "fy": flipSelection(false); break;
+    case "fillb": begin(); { const L = S.layer; S.layer = "tiles"; fillRect(s, false); S.layer = L; } commit("rellenar"); break;
+    case "col": forSel(i => setCell(i, undefined, (S.P.attr[i] & ~7) | +arguments[1].dataset.c), "color"); break;
+    case "cbrush": forSel((i, x, y) => setCell(i, undefined, undefined, collBrushValue(x, y)), "colisión"); break;
+    case "cclear": forSel(i => setCell(i, undefined, undefined, 0), "quitar colisión"); break;
+    case "cderive": forSel(i => setCell(i, undefined, undefined, deriveColl(S.P.code[i])), "colisión arcade"); break;
+    case "cfloor": forSel((i, x, y) => setCell(i, undefined, undefined, y === s.y0 ? 16 : 0), "suelo arriba"); break;
+    case "stamp": S.brush = grab(S.sel); setLayer("tiles"); setTool("pencil"); toast("Sello listo: pinta con B"); break;
+    case "unsel": S.sel = null; renderSide(); requestDraw(); break;
+    case "bfx": S.flipX = !S.flipX; S.brush = flipStamp(S.brush, true); renderSide(); break;
+    case "bfy": S.flipY = !S.flipY; S.brush = flipStamp(S.brush, false); renderSide(); break;
+    case "bprio": S.prio = !S.prio; S.brush = {...S.brush, attr: S.brush.attr.map(x => x ^ 8)}; renderSide(); break;
+    case "replace": {
+      const m = S.mouse; toast("Haz clic en una casilla con el tile a reemplazar"); S.replaceMode = true; break; }
+    case "allderive": begin(); for (let i = 0; i < W * H; i++) setCell(i, undefined, undefined, deriveColl(S.P.code[i])); commit("recalcular colisiones"); break;
+    case "odel": delObj(S.selObj); break;
+    case "odup": { begin(); snapObjs(); const o = {...S.P.objs[S.selObj]}; o.x += 32; S.P.objs.push(o); S.selObj = S.P.objs.length - 1; commit("duplicar objeto"); renderSide(); break; }
+    case "ogo": { const o = S.P.objs[S.selObj], r = view.getBoundingClientRect(); S.ox = o.x - r.width / S.zoom / 2; S.oy = (Y0 - o.y) - r.height / S.zoom / 2; clampView(); requestDraw(); break; }
+  }
+  if (["col", "cbrush", "cclear", "cderive", "cfloor", "fx", "fy", "del", "fillb"].includes(a)) requestDraw();
+}
+// reemplazo global: el siguiente clic indica el tile origen
+view.addEventListener("pointerdown", e => {
+  if (!S.replaceMode || !S.P) return; S.replaceMode = false;
+  const [wx, wy] = screenToWorld(e), i = Math.floor(wy / 16) * W + Math.floor(wx / 16), c0 = S.P.code[i], a0 = S.P.attr[i] & 7;
+  let n = 0; begin();
+  for (let j = 0; j < W * H; j++) if (S.P.code[j] === c0 && (S.P.attr[j] & 7) === a0) { setCell(j, S.brush.code[0], (S.P.attr[j] & 0x38) | (S.brush.attr[0] & 7), deriveColl(S.brush.code[0])); n++; }
+  commit("reemplazar"); S.act = null; S.mouse.down = 0; toast(`Reemplazadas ${n} casillas`);
+  e.stopImmediatePropagation();
+}, true);
+function drawBrushPreview(cv) {
+  const st = S.brush, c = cv.getContext("2d"), n = Math.max(st.w, st.h), sc = 64 / (16 * n);
+  c.imageSmoothingEnabled = false; c.fillStyle = "#000"; c.fillRect(0, 0, 64, 64);
+  for (let y = 0; y < st.h; y++) for (let x = 0; x < st.w; x++) { tmpCtx.putImageData(tileImg(st.code[y * st.w + x], st.attr[y * st.w + x]), 0, 0); c.drawImage(tmpCv, x * 16 * sc, y * 16 * sc, 16 * sc, 16 * sc); }
+}
+let pickerCodes = [];
+function drawPicker() {
+  const cv = $("picker"); if (!cv) return;
+  const f = S.pickerFilter, used = new Set();
+  if (S.P) for (const [cc, r] of LEVELS[S.level].cells) { const y0 = (WR - 1 - r) * 16, x0 = cc * 16; for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) used.add(S.P.code[(y0 + y) * W + x0 + x]); }
+  pickerCodes = [];
+  for (let c = 0; c < 1024; c++) {
+    if (f === "used" && !used.has(c)) continue;
+    if (f === "ladder" && !(c >= LADDER_MIN && c <= LADDER_MAX)) continue;
+    if (f === "floor" && !(c < 256 && S.rom.FT[c])) continue;
+    pickerCodes.push(c);
+  }
+  const cols = 16, rows = Math.ceil(pickerCodes.length / cols);
+  cv.width = cols * 17; cv.height = Math.max(17, rows * 17);
+  const c = cv.getContext("2d"); c.fillStyle = "#000"; c.fillRect(0, 0, cv.width, cv.height);
+  pickerCodes.forEach((code, k) => c.putImageData(tileImg(code, S.color), (k % cols) * 17, Math.floor(k / cols) * 17));
+  const sel = S.brush.w === 1 && S.brush.h === 1 ? pickerCodes.indexOf(S.brush.code[0]) : -1;
+  if (sel >= 0) { c.strokeStyle = "#e8b84a"; c.lineWidth = 2; c.strokeRect((sel % cols) * 17, Math.floor(sel / cols) * 17, 16, 16); }
+  let d0 = null;
+  const cellOf = e => { const r = cv.getBoundingClientRect(), s = cv.width / r.width; return [clamp(Math.floor((e.clientX - r.left) * s / 17), 0, cols - 1), Math.floor((e.clientY - r.top) * s / 17)]; };
+  cv.onpointerdown = e => { d0 = cellOf(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointerup = e => {
+    if (!d0) return; const d1 = cellOf(e), x0 = Math.min(d0[0], d1[0]), x1 = Math.max(d0[0], d1[0]), y0 = Math.min(d0[1], d1[1]), y1 = Math.max(d0[1], d1[1]); d0 = null;
+    const st = {w: x1 - x0 + 1, h: y1 - y0 + 1, code: [], attr: []};
+    for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const k = y * cols + x; st.code.push(pickerCodes[k] ?? 0); st.attr.push(brushAttr()); }
+    S.brush = st; if (S.tool !== "pencil" && S.tool !== "rect" && S.tool !== "fill") setTool("pencil"); renderSide();
+  };
+}
+
+// =====================================================================================
+//  COMPILADOR: proyecto -> ROM del arcade
+// =====================================================================================
+function compileArcade(R, P) {
+  const log = [], err = [];
+  const g5 = R.gg5.slice(), g4 = R.gg4.slice(), g3 = R.files["gg3.bin"].slice(), tiles = R.tileRaw.slice();
+  const FT = g4.subarray(0x02C0, 0x03C0), WT = g4.subarray(0x03C0, 0x04C0);
+  const NC = WC * WR;
+  const regionCells = []; for (let ci = 0; ci < NC; ci++) if (cellOwner[ci] >= 0) regionCells.push(ci);
+  const cellIdx = (ci, x, y) => ((WR - 1 - ((ci / WC) | 0)) * 16 + y) * W + (ci % WC) * 16 + x;
+  // ---- 1. variantes de tile para las colisiones pedidas
+  const projUsed = new Set(); for (const ci of regionCells) for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) projUsed.add(P.code[cellIdx(ci, x, y)]);
+  const freeGen = [], freeLad = [];
+  for (let c = 1; c < 256; c++) if (!R.used0.has(c) && !projUsed.has(c)) (c >= LADDER_MIN && c <= LADDER_MAX ? freeLad : freeGen).push(c);
+  const tileEq = (a, b) => { for (let p = 0; p < 3; p++) for (let k = 0; k < 32; k++) if (tiles[p * 0x8000 + a * 32 + k] !== tiles[p * 0x8000 + b * 32 + k]) return false; return true; };
+  const collOf = c => { let v = 0; if (c < 256) { if (FT[c]) v |= Math.min(16, FT[c] + 1); if (WT[c]) v |= 0x80; } if (c >= LADDER_MIN && c <= LADDER_MAX) v |= 0x20 | (c & 1 ? 0x40 : 0); return v; };
+  const variants = new Map(), finalCode = new Uint16Array(W * H);
+  let nVar = 0;
+  for (const ci of regionCells) for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+    const i = cellIdx(ci, x, y), src = P.code[i], want = P.coll[i];
+    if (collOf(src) === want) { finalCode[i] = src; continue; }
+    const key = src + ":" + want;
+    if (variants.has(key)) { finalCode[i] = variants.get(key); continue; }
+    let v = -1;
+    for (let c = 0; c < 1024 && v < 0; c++) if (collOf(c) === want && (c === src || tileEq(c, src)) && (R.used0.has(c) || projUsed.has(c))) v = c;
+    if (v < 0) {
+      const lad = collLad(want), pool = lad ? freeLad : freeGen;
+      const k = pool.findIndex(c => !lad || ((c & 1) === ((want & 0x40) ? 1 : 0)));
+      if (k < 0) { err.push(`No quedan códigos de tile libres ${lad ? "de escalera" : ""} para "${collText(want)}" (casilla ${i % W},${(i / W) | 0}).`); finalCode[i] = src; variants.set(key, src); continue; }
+      v = pool.splice(k, 1)[0]; nVar++;
+      for (let p = 0; p < 3; p++) for (let q = 0; q < 32; q++) tiles[p * 0x8000 + v * 32 + q] = tiles[p * 0x8000 + src * 32 + q];
+      FT[v] = collH(want) ? collH(want) - 1 : 0;
+      WT[v] = collWall(want) ? (src < 256 && R.WT[src] ? R.WT[src] : 0x0F) : 0;
+    }
+    variants.set(key, v); finalCode[i] = v;
+  }
+  log.push(`Variantes de tile nuevas: ${nVar} (quedan ${freeGen.length} normales y ${freeLad.length} de escalera).`);
+  // ---- 2. celdas del mundo que no son de ningún nivel: alias (repiten un chunk de un nivel) o fijas
+  const world = Array.from(g5.subarray(bank(2), bank(2) + 512));
+  const aliasOf = new Map(), keep = [];
+  for (let ci = 0; ci < 512; ci++) {
+    if (ci < NC && cellOwner[ci] >= 0) continue;
+    const id = world[ci]; if (id >= 128) continue;
+    if (ci >= NC) { keep.push(ci); continue; }       // filas 11-15: no se tocan
+    let src = -1; for (const rc of regionCells) if (world[rc] === id) { if (src < 0 || Math.abs((rc % WC) - (ci % WC)) + Math.abs(((rc / WC) | 0) - ((ci / WC) | 0)) < Math.abs((src % WC) - (ci % WC)) + Math.abs(((src / WC) | 0) - ((ci / WC) | 0))) src = rc; }
+    if (src >= 0) aliasOf.set(ci, src); else keep.push(ci);
+  }
+  // bloques y chunks que no se tocan (los de las celdas fijas, p.ej. el chunk vacío $67)
+  const keptIds = new Set(keep.map(ci => world[ci]));
+  const setMaps = [new Map(), new Map(), new Map(), new Map()], locked = [new Set(), new Set(), new Set(), new Set()];
+  for (const id of keptIds) {
+    const set = (rd16(g5, bank(2) + 0x200 + id * 2) - 0x4000) >> 11;
+    for (let k = 0; k < 64; k++) { const b = g5[bank(0) + id * 64 + k], o = bank(1) + set * 0x800 + b * 8; locked[set].add(b); setMaps[set].set(Array.from(g5.subarray(o, o + 8)).join(","), b); }
+  }
+  const setFree = locked.map(L => { const f = []; for (let b = 0; b < 256; b++) if (!L.has(b)) f.push(b); return f; });
+  // ---- 3. bloques de cada celda de nivel
+  const cellData = new Map();
+  for (const ci of regionCells) {
+    const defs = [];
+    for (let i = 0; i < 64; i++) {
+      const bc = i >> 3, br = 7 - (i & 7);
+      const c = (dx, dy) => finalCode[cellIdx(ci, bc * 2 + dx, br * 2 + dy)], a = (dx, dy) => P.attr[cellIdx(ci, bc * 2 + dx, br * 2 + dy)] & 0x3F;
+      const code = [c(0, 1), c(0, 0), c(1, 1), c(1, 0)];
+      const attr = [a(0, 1), a(0, 0), a(1, 1), a(1, 0)].map((v, j) => v | ((code[j] >> 8) << 6));
+      defs.push([...code.map(v => v & 0xFF), ...attr].join(","));
+    }
+    const uniq = [...new Set(defs)], origSet = (rd16(R.gg5, bank(2) + 0x200 + world[ci] * 2) - 0x4000) >> 11;
+    let chosen = -1;
+    for (const set of [origSet, 0, 3, 1, 2]) {
+      const missing = uniq.filter(d => !setMaps[set].has(d)).length;
+      if (missing <= setFree[set].length) { chosen = set; break; }
+    }
+    if (chosen < 0) { err.push(`El chunk ${ci % WC},${(ci / WC) | 0} necesita demasiados bloques nuevos (${uniq.length} distintos). Simplifica o reutiliza bloques.`); continue; }
+    for (const d of uniq) if (!setMaps[chosen].has(d)) {
+      const b = setFree[chosen].shift(); setMaps[chosen].set(d, b);
+      const o = bank(1) + chosen * 0x800 + b * 8; d.split(",").forEach((v, j) => g5[o + j] = +v);
+    }
+    cellData.set(ci, {set: chosen, blocks: defs.map(d => setMaps[chosen].get(d))});
+  }
+  log.push(`Bloques usados: ${setMaps.map((m, i) => ["$4000", "$4800", "$5000", "$5800"][i] + " " + m.size + "/256").join(" · ")}.`);
+  // ---- 4. ids de chunk
+  const pool = []; for (let id = 0; id < 128; id++) if (!keptIds.has(id)) pool.push(id);
+  const byContent = new Map(); let nChunks = 0;
+  for (const id of keptIds) { const set = (rd16(g5, bank(2) + 0x200 + id * 2) - 0x4000) >> 11; byContent.set(set + ":" + Array.from(g5.subarray(bank(0) + id * 64, bank(0) + id * 64 + 64)).join(","), id); }
+  const newId = new Map();
+  for (const ci of regionCells) {
+    const cd = cellData.get(ci); if (!cd) continue;
+    const key = cd.set + ":" + cd.blocks.join(",");
+    let id = byContent.get(key);
+    if (id === undefined) {
+      const pref = world[ci], j = pool.indexOf(pref);
+      id = j >= 0 ? pool.splice(j, 1)[0] : pool.shift();
+      if (id === undefined) { err.push("No quedan ids de chunk libres (máximo 128 chunks distintos)."); continue; }
+      cd.blocks.forEach((b, k) => g5[bank(0) + id * 64 + k] = b);
+      const ptr = 0x4000 + cd.set * 0x800; g5[bank(2) + 0x200 + id * 2] = ptr >> 8; g5[bank(2) + 0x201 + id * 2] = ptr & 255;
+      byContent.set(key, id); nChunks++;
+    }
+    newId.set(ci, id); g5[bank(2) + ci] = id;
+  }
+  for (const [ci, src] of aliasOf) if (newId.has(src)) g5[bank(2) + ci] = newId.get(src);
+  log.push(`Chunks distintos: ${byContent.size} de 128.`);
+  // ---- 5. listas de objetos de los 7 niveles
+  let area = 0, p = OBJ_AREAS[0][0];
+  const writeList = L => {
+    const need = 1 + 6 * L.length;
+    if (p + need > OBJ_AREAS[area][1]) { area++; if (area >= OBJ_AREAS.length) { err.push("Las listas de objetos no caben (demasiados objetos)."); return 0x4B1C; } p = OBJ_AREAS[area][0]; }
+    const at = p; g5[bank(2) + p - 0x4000] = L.length; p++;
+    for (const o of L) { const q = bank(2) + p - 0x4000; g5[q] = o.type & 255; g5[q + 1] = o.sub & 255; g5[q + 2] = (o.x >> 8) & 255; g5[q + 3] = o.x & 255; g5[q + 4] = (o.y >> 8) & 255; g5[q + 5] = o.y & 255; p += 6; }
+    return at;
+  };
+  let nA = 0, nB = 0;
+  for (let lv = 0; lv < 7; lv++) {
+    const A = P.objs.filter(o => o.lv === lv && o.list === "A").sort((a, b) => a.x - b.x), B = P.objs.filter(o => o.lv === lv && o.list === "B").sort((a, b) => a.x - b.x);
+    if (A.length > STATIC_MAX) err.push(`${LEVELS[lv].name}: ${A.length} objetos fijos (máximo ${STATIC_MAX}).`);
+    if (B.length > ENEMY_MAX) err.push(`${LEVELS[lv].name}: ${B.length} enemigos (máximo recomendado ${ENEMY_MAX}).`);
+    const pB = writeList(B), pA = writeList(A); nA += A.length; nB += B.length;
+    const t = bank(2) + 0xB00 + lv * 4; g5[t] = pB >> 8; g5[t + 1] = pB & 255; g5[t + 2] = pA >> 8; g5[t + 3] = pA & 255;
+    // inicio y punto de control (ROM fija $6CED / $6D09 -> gg4.bin $2CED / $2D09)
+    for (const [k, tab] of [["start", LEVEL_TAB_START], ["chk", LEVEL_TAB_CHECK]]) {
+      const o = P.objs.find(q => q.lv === lv && q.k === k); if (!o) continue;
+      const cx = clamp(o.x >> 8, 0, WC - 1), cy = clamp(o.y >> 8, 0, WR - 1), ptr = 0x4000 + cy * WC + cx, off = tab - 0x4000 + lv * 4;
+      g4[off] = ptr >> 8; g4[off + 1] = ptr & 255; g4[off + 2] = o.x & 255; g4[off + 3] = o.y & 255;
+    }
+  }
+  log.push(`Objetos: ${nA} fijos y ${nB} enemigos en 7 niveles.`);
+  // ---- 6. sumas de control (banco 3 $5FF0: bancos 4,3,2,1,0 y ROM fija $6000, $8000, $C000)
+  const sum = (buf, o, n) => { let s = 0; for (let i = 0; i < n; i++) s = (s + buf[o + i]) & 0xFFFF; return s; };
+  const put = (off, v) => { g5[off] = v >> 8; g5[off + 1] = v & 255; };
+  put(0x7FF0, sum(g4, 0, 0x2000));
+  for (let n = 0; n < 3; n++) put(0x7FF8 - 2 * n, sum(g5, n * 0x2000, 0x2000));
+  put(0x7FFA, sum(g4, 0x2000, 0x2000)); put(0x7FFC, sum(g3, 0, 0x4000)); put(0x7FFE, sum(g3, 0x4000, 0x4000));
+  put(0x7FF2, sum(g5, 0x6000, 0x1FF0));            // el banco 3 contiene la tabla: se calcula al final
+  const files = {"gg3.bin": g3, "gg4.bin": g4, "gg5.bin": g5};
+  TILE_FILES.forEach((n, i) => files[n] = tiles.slice(i * 0x4000, i * 0x4000 + 0x4000));
+  return {files, log, err};
+}
+
+// =====================================================================================
+//  GENERADOR DE NIVELES ALEATORIOS
+//  Se trabaja sobre la fila del mundo donde empieza el nivel, en columnas de 32 px
+//  (una columna de bloques de un chunk). Dos columnas sólo pueden ir juntas si esa
+//  "costura" (borde derecho de una + borde izquierdo de la otra) existe en el nivel
+//  original, así que nunca se ven cortes. Además se exige un camino transitable:
+//  escalones de subida <= 36 px (salto) y huecos de como mucho maxGap columnas.
+//  Se conservan los chunks de inicio, final (jefe/salida), punto de control y los
+//  que conectan con otras filas (torres, subidas).
+// =====================================================================================
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function levelRow(lv) {
+  const L = LEVELS[lv], st = S.P.objs.find(o => o.lv === lv && o.k === "start");
+  const R = st ? (st.y >> 8) : L.r0;
+  return {R, cols: L.cells.filter(([c, r]) => r === R).map(([c]) => c).sort((a, b) => a - b)};
+}
+function genColumn(P, c, R, bc) {      // columna de bloques bc (0..7) del chunk (c,R): 2x16 casillas
+  const y0 = (WR - 1 - R) * 16, x0 = c * 16 + bc * 2, code = [], attr = [], coll = [];
+  for (let k = 0; k < 2; k++) for (let y = 0; y < 16; y++) { const i = (y0 + y) * W + x0 + k; code.push(P.code[i]); attr.push(P.attr[i]); coll.push(P.coll[i]); }
+  const edge = k => code.slice(k * 16, k * 16 + 16).map((v, j) => v * 64 + attr[k * 16 + j]).join(",");
+  const surf = []; for (let k = 0; k < 2; k++) for (let y = 0; y < 16; y++) { const h = collH(coll[k * 16 + y]); if (h) surf.push(y * 16 + 16 - h); }
+  return {code, attr, coll, L: edge(0), Rr: edge(1), key: edge(0) + "|" + edge(1), surf};
+}
+function generateLevel(lv, seed, opts) {
+  const rnd = mulberry(seed), P0 = S.orig, P = S.P, L = LEVELS[lv];
+  const {R, cols} = levelRow(lv);
+  if (cols.length < 4) return {err: "Este nivel es casi todo vertical: el generador trabaja con niveles horizontales."};
+  // columnas originales y costuras observadas
+  const src = []; cols.forEach((c, k) => { for (let bc = 0; bc < 8; bc++) src.push({...genColumn(P0, c, R, bc), c, pos: (k * 8 + bc) / (cols.length * 8)}); });
+  const seams = new Set(); for (let i = 0; i + 1 < src.length; i++) if (src[i + 1].c === src[i].c || src[i + 1].c === src[i].c + 1) seams.add(src[i].Rr + "#" + src[i + 1].L);
+  const vocab = [], vIdx = new Map(); for (const col of src) if (!vIdx.has(col.key)) { vIdx.set(col.key, vocab.length); vocab.push(col); }
+  const nxt = vocab.map(a => { const o = []; vocab.forEach((b, j) => { if (seams.has(a.Rr + "#" + b.L)) o.push(j); }); return o; });
+  // chunks que se conservan
+  const keep = new Set([cols[0], cols[cols.length - 1]]);
+  if (cols.length > 6) keep.add(cols[cols.length - 2]);
+  for (const c of cols) if (L.set.has((R + 1) * WC + c) || L.set.has((R - 1) * WC + c)) keep.add(c);
+  const chk = P.objs.find(o => o.lv === lv && o.k === "chk"); if (chk && (chk.y >> 8) === R) keep.add(chk.x >> 8);
+  // tramos a generar
+  const runs = []; let cur = null;
+  for (const c of cols) { if (keep.has(c)) { cur = null; continue; } if (!cur || c !== cur.c1 + 1) { cur = {c0: c, c1: c}; runs.push(cur); } else cur.c1 = c; }
+  if (!runs.length) return {err: "No hay tramos que generar en este nivel (todo son conexiones o el inicio/fin)."};
+  // límites de transitabilidad: los del jugador (salto ~36 px) o los que ya tenga el original
+  let UP = 36;
+  const groundOf = (col, h) => { let best = null; for (const y of col.surf) if (y >= h - UP && (best === null || Math.abs(y - h) < Math.abs(best - h))) best = y; return best; };
+  { let h = src[0].surf.length ? Math.max(...src[0].surf) : 200, gap = 0, mg = 0;
+    for (const col of src) { let g = groundOf(col, h);
+      if (g === null && col.surf.length) { const up = h - Math.max(...col.surf); UP = Math.max(UP, up); g = groundOf(col, h); }
+      if (g === null) { gap++; mg = Math.max(mg, gap); } else { h = g; gap = 0; } }
+    opts = {...opts, maxGap: Math.max(opts.maxGap, Math.min(mg, opts.maxGap + 3))}; }
+  const out = [];
+  for (const run of runs) {
+    const n = (run.c1 - run.c0 + 1) * 8;
+    const prev = genColumn(P, run.c0 - 1, R, 7), next = keep.has(run.c1 + 1) || !cols.includes(run.c1 + 1) ? genColumn(P, run.c1 + 1, R, 0) : null;
+    // DP hacia atrás: posiciones desde las que se puede llegar al final con costuras válidas
+    const ok = Array.from({length: n}, () => new Uint8Array(vocab.length));
+    for (let j = 0; j < vocab.length; j++) ok[n - 1][j] = next ? (seams.has(vocab[j].Rr + "#" + next.L) ? 1 : 0) : 1;
+    for (let k = n - 2; k >= 0; k--) for (let j = 0; j < vocab.length; j++) ok[k][j] = nxt[j].some(q => ok[k + 1][q]) ? 1 : 0;
+    const startH = prev.surf.length ? Math.max(...prev.surf.filter(y => y < 256)) : 200;
+    let budget = 60000;
+    const dfs = (k, pj, h, gap) => {
+      if (--budget < 0) return null;
+      if (k === n) return [];
+      let cands = (k === 0 ? vocab.map((v, j) => j).filter(j => seams.has(prev.Rr + "#" + vocab[j].L)) : nxt[pj]).filter(j => ok[k][j]);
+      const target = (run.c0 - cols[0]) / cols.length + k / (cols.length * 8);
+      cands = cands.map(j => [j, Math.abs(vocab[j].pos - target) * opts.order + rnd()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      for (const j of cands) {
+        const g = groundOf(vocab[j], h);
+        let r;
+        if (g === null) { if (gap + 1 > opts.maxGap) continue; r = dfs(k + 1, j, h, gap + 1); }
+        else r = dfs(k + 1, j, g, 0);
+        if (r) return [j, ...r];
+      }
+      return null;
+    };
+    const res = dfs(0, -1, startH, 0);
+    if (!res) return {err: "No se encontró una combinación transitable con esta semilla; prueba otra."};
+    out.push({run, cols: res.map(j => vocab[j])});
+  }
+  return {R, runs: out, keep};
+}
+function generateLevelAuto(lv, seed, opts) {   // si no hay camino, permite huecos algo mayores (como el original)
+  let g;
+  for (let extra = 0; extra <= 3; extra++) { g = generateLevel(lv, seed, {...opts, maxGap: opts.maxGap + extra}); if (!g.err) { g.gapUsed = opts.maxGap + extra; return g; } if (!/transitable/.test(g.err)) return g; }
+  return g;
+}
+function applyGenerated(lv, g, opts, seed) {
+  const P = S.P, R = g.R, y0 = (WR - 1 - R) * 16;
+  begin(); snapObjs();
+  let x0s = [];
+  for (const {run, cols} of g.runs) {
+    x0s.push([run.c0 * 256, (run.c1 + 1) * 256]);
+    cols.forEach((col, k) => { const xx = run.c0 * 16 + k * 2;
+      for (let kk = 0; kk < 2; kk++) for (let y = 0; y < 16; y++) setCell((y0 + y) * W + xx + kk, col.code[kk * 16 + y], col.attr[kk * 16 + y], col.coll[kk * 16 + y]); });
+  }
+  if (g.clear && g.clear.length && g.sky) {
+    const yA = (WR - 1 - g.clearRow) * 16;
+    for (const c of g.clear) {
+      for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) { const j = (y & 1) * 2 + (x & 1); setCell((yA + y) * W + c * 16 + x, g.sky.code[j], g.sky.attr[j], 0); }
+      P.objs = P.objs.filter(o => !(o.lv === lv && (o.list === "A" || o.list === "B") && (o.y >> 8) === g.clearRow && (o.x >> 8) === c));
+    }
+  }
+  if (opts.objs) {
+    const inRun = o => o.lv === lv && (o.list === "A" || o.list === "B") && (o.y >> 8) === R && x0s.some(([a, b]) => o.x >= a && o.x < b);
+    const old = P.objs.filter(inRun);
+    P.objs = P.objs.filter(o => !inRun(o));
+    const rnd = mulberry(seed * 7 + 1);
+    const surfAt = (x, yUp) => {   // superficie más cercana por debajo de yUp (coordenada arriba)
+      const cx = clamp(x >> 4, 0, W - 1), yd = Y0 - yUp;
+      for (let yy = Math.max(0, yd - 24); yy < Math.min(PX_H, yd + 200); yy++) { const cy = yy >> 4, h = collH(P.coll[cy * W + cx]); if (h && yy >= cy * 16 + 16 - h) return Y0 - (cy * 16 + 16 - h); }
+      return null;
+    };
+    const surfacesAt = x => { const cx = clamp(x >> 4, 0, W - 1), o = []; for (let y = 0; y < 16; y++) { const cy = y0 + y, h = collH(P.coll[cy * W + cx]); if (h) o.push(Y0 - (cy * 16 + 16 - h)); } return o; };
+    const byKind = new Map(); for (const o of old) { const k = o.k + ":" + o.type + ":" + o.sub; if (!byKind.has(k)) byKind.set(k, []); byKind.get(k).push(o); }
+    const placed = [];
+    for (const [, list] of byKind) {
+      const t = OT[list[0].k], n = Math.max(0, Math.round(list.length * opts.density));
+      if (g.mode === "terrain" && PIT_OBJS.has(list[0].k)) {      // balsas/plataformas/lava: sólo sobre fosos
+        if (list[0].k !== "lava") continue;
+        const pits = g.runs.flatMap(r => r.pits).filter((x, i, a) => i === 0 || x - a[i - 1] > 64);
+        for (let k = 0; k < Math.min(n, pits.length); k++) P.objs.push({...list[k % list.length], x: pits[k]});
+        continue;
+      }
+      const dys = list.map(o => { const s0 = surfAt(o.x, o.y + 8); return s0 === null ? 0 : o.y - s0; });
+      for (let k = 0; k < n; k++) {
+        for (let tries = 0; tries < 40; tries++) {
+          const [a, b] = x0s[Math.floor(rnd() * x0s.length)], x = Math.round(a + 16 + rnd() * (b - a - 32));
+          if (placed.some(p2 => Math.abs(p2 - x) < 40)) continue;
+          const ss = surfacesAt(x); if (!ss.length && !(t && t.fly)) continue;
+          const base = list[k % list.length], dy = dys[k % dys.length];
+          let y = base.y; if (ss.length) { const s0 = ss[Math.floor(rnd() * ss.length)]; y = (t && t.fly) ? s0 + Math.max(dy, 24) : s0 + dy; }
+          P.objs.push({...base, x, y}); placed.push(x); break;
+        }
+      }
+    }
+  }
+  commit("generar nivel"); renderSide(); requestDraw();
+}
+// =====================================================================================
+//  GENERADOR DE TERRENO NUEVO
+//  1) Se inventa el relieve (suelo, fosos, plataformas, escaleras) columna a columna de
+//     bloques (32 px), dentro de los límites del salto de Arthur.
+//  2) Se pinta con los bloques 2x2 del nivel (o de niveles con la misma paleta). Un bloque
+//     puede ir al lado/debajo de otro si cada pareja de tiles del borde aparece junta en
+//     algún sitio del original: así no hay cortes aunque la combinación sea nueva.
+//  3) La colisión de cada bloque tiene que coincidir con el relieve pedido.
+// =====================================================================================
+let EDGE_TOL = 2; 
+const PIT_OBJS = new Set(["raft", "plat0", "plat1", "lava"]);
+function terrainVocab(lvs) {
+  const P0 = S.orig, blocks = [], idx = new Map(), hp = new Set(), vp = new Set(), surfHist = new Map();
+  const tk = i => P0.code[i] * 64 + (P0.attr[i] & 0x3F);
+  for (const lv of lvs) {
+    const L = LEVELS[lv];
+    for (const [c, r] of L.cells) {
+      if (L.palOver && L.palOver[c + "," + r] !== undefined) continue;
+      const ty0 = (WR - 1 - r) * 16, tx0 = c * 16;
+      const inLv = (x, y) => { const cc = x >> 4, rr = WR - 1 - (y >> 4); return L.set.has(rr * WC + cc) && !(L.palOver && L.palOver[cc + "," + rr] !== undefined); };
+      for (let y = ty0; y < ty0 + 16; y++) for (let x = tx0; x < tx0 + 16; x++) {
+        const i = y * W + x;
+        if (x + 1 < W && inLv(x + 1, y)) hp.add(tk(i) * 65536 + tk(i + 1));
+        if (y + 1 < H && inLv(x, y + 1)) vp.add(tk(i) * 65536 + tk(i + W));
+        const h = collH(P0.coll[i]); if (h) { const sy = ((y - ty0) * 16 + 16 - h); surfHist.set(sy, (surfHist.get(sy) || 0) + 1); }
+      }
+      for (let by = 0; by < 8; by++) for (let bx = 0; bx < 8; bx++) {
+        const x = tx0 + bx * 2, y = ty0 + by * 2, ii = [y * W + x, y * W + x + 1, (y + 1) * W + x, (y + 1) * W + x + 1];
+        const t = ii.map(tk), key = t.join(",");
+        let b = idx.get(key);
+        if (b === undefined) {
+          b = blocks.length; idx.set(key, b);
+          const coll = ii.map(i => P0.coll[i]);
+          const surf = [0, 1].map(j => collH(coll[j]) ? 16 - collH(coll[j]) : collH(coll[2 + j]) ? 32 - collH(coll[2 + j]) : -1);
+          const lad = [0, 1].map(j => collLad(coll[j]) || collLad(coll[2 + j]));
+          blocks.push({t, code: ii.map(i => P0.code[i]), attr: ii.map(i => P0.attr[i]), coll, surf, lad,
+            wall: coll.some(collWall), floor2: [0, 1].some(j => collH(coll[j]) && collH(coll[2 + j])), freq: 0, rows: new Set()});
+        }
+        blocks[b].freq++; blocks[b].rows.add(by);
+        if (by === 0 && !L.set.has((r + 1) * WC + c)) blocks[b].topFree = true;      // aparece con nada encima
+        if (by === 7 && !L.set.has((r - 1) * WC + c)) blocks[b].botFree = true;      // aparece con nada debajo
+      }
+    }
+  }
+  // bordes de píxeles de cada tile: dos tiles encajan si la pareja existe en el original o si
+  // los píxeles a ambos lados de la costura son (casi) del mismo color
+  const pi = LEVELS[lvs[0]].pal, edges = new Map();
+  const edgeOf = t => { let e = edges.get(t); if (e) return e;
+    const d = tileImg(t >> 6, t & 63, pi).data, px = (x, y) => { const q = (y * 16 + x) * 4; return [d[q], d[q + 1], d[q + 2]]; };
+    e = {L: [], R: [], T: [], B: []}; for (let k = 0; k < 16; k++) { e.L.push(px(0, k)); e.R.push(px(15, k)); e.T.push(px(k, 0)); e.B.push(px(k, 15)); }
+    edges.set(t, e); return e; };
+  const close = (a, b) => { let n = 0; for (let k = 0; k < 16; k++) if (Math.abs(a[k][0] - b[k][0]) + Math.abs(a[k][1] - b[k][1]) + Math.abs(a[k][2] - b[k][2]) > 90 && ++n > EDGE_TOL) return false; return true; };
+  const memo = new Map();
+  const hOK = (a, b) => { const k = a * 65536 + b; if (hp.has(k)) return true; let v = memo.get("h" + k); if (v === undefined) { v = close(edgeOf(a).R, edgeOf(b).L); memo.set("h" + k, v); } return v; };
+  const vOK = (a, b) => { const k = a * 65536 + b; if (vp.has(k)) return true; let v = memo.get("v" + k); if (v === undefined) { v = close(edgeOf(a).B, edgeOf(b).T); memo.set("v" + k, v); } return v; };
+  const n = blocks.length, hc = [], vc = [];
+  for (let a = 0; a < n; a++) {
+    const A = blocks[a], h = [], v = new Set();
+    for (let b = 0; b < n; b++) {
+      const B = blocks[b];
+      if (hOK(A.t[1], B.t[0]) && hOK(A.t[3], B.t[2])) h.push(b);
+      if (vOK(A.t[2], B.t[0]) && vOK(A.t[3], B.t[1])) v.add(b);
+    }
+    hc.push(h); vc.push(v);
+  }
+  return {blocks, idx, hc, hcSet: hc.map(h => new Set(h)), vc, surfHist};
+}
+// bloques (índices de vocabulario, o -1 si no está) de la columna de bloques bx de la franja R
+function fixedBlockCol(V, P, R, bx) {
+  const ty0 = (WR - 1 - R) * 16, o = [];
+  for (let by = 0; by < 8; by++) {
+    const x = bx * 2, y = ty0 + by * 2, ii = [y * W + x, y * W + x + 1, (y + 1) * W + x, (y + 1) * W + x + 1];
+    const b = V.idx.get(ii.map(i => P.code[i] * 64 + (P.attr[i] & 0x3F)).join(","));
+    o.push(b === undefined ? -1 : b);
+  }
+  return o;
+}
+function colSurfaces(P, R, bx) {   // superficies (px dentro de la franja) de una columna de bloques
+  const ty0 = (WR - 1 - R) * 16, s = [];
+  for (let k = 0; k < 2; k++) for (let y = 0; y < 16; y++) { const h = collH(P.coll[(ty0 + y) * W + bx * 2 + k]); if (h) s.push(y * 16 + 16 - h); }
+  return s;
+}
+// relieve por filas de bloque (0..7 de arriba abajo): por columna {gr: fila del suelo o null si foso,
+// preq: filas con plataforma obligatoria, popt: filas donde se permite plataforma, lad: escalera, pr: fila de la plataforma}
+function makeSkeleton(rnd, n, startR, endR, T, opts) {
+  const pick = a => a[Math.floor(rnd() * a.length)];
+  const GR = T.groundRows, sk = [];
+  let g = startR;
+  const push = s => { if (sk.length < n) sk.push({preq: [], popt: [], ...s}); };
+  while (sk.length < n) {
+    const left = n - sk.length;
+    if (left <= 4) {      // llegar a la fila del tramo siguiente, de una en una
+      while (g !== endR && sk.length < n - 1) { g += Math.sign(endR - g); if (!GR.includes(g)) continue; push({gr: g}); push({gr: g}); }
+      while (sk.length < n) push({gr: endR});
+      break;
+    }
+    const len = Math.min(left - 4, 2 + Math.floor(rnd() * 5));
+    const wPit = opts.maxGap > 0 ? opts.pits * 0.3 : 0, wStep = opts.rough * 0.5, wPlat = opts.plats * 0.5, x = rnd() * (wPit + wStep + wPlat + 0.35);
+    if (x < wPit && sk.length && sk[sk.length - 1].gr !== null && left > 8) {
+      const w = 1 + Math.floor(rnd() * opts.maxGap);
+      for (let k = 0; k < w; k++) push({gr: null});
+      push({gr: g}); push({gr: g});
+    } else if (x < wPit + wStep) {
+      const c = GR.filter(r => Math.abs(r - g) === 1); if (c.length) g = pick(c);
+      for (let k = 0; k < len; k++) push({gr: g});
+    } else if (x < wPit + wStep + wPlat && len >= 3) {
+      const hi = opts.hasLad && rnd() < 0.55;
+      const c = T.platRows.filter(r => hi ? (r <= g - 2 && r >= g - 4) : r === g - 1);
+      if (c.length) {
+        const p = pick(c), ladAt = hi ? 1 + Math.floor(rnd() * (len - 2)) : -1;
+        push({gr: g, popt: [p]});
+        for (let k = 0; k < len - 2; k++) push({gr: g, preq: k === ladAt - 1 ? [] : [p], popt: [p], lad: k === ladAt - 1, pr: p});
+        push({gr: g, popt: [p]});
+      } else for (let k = 0; k < len; k++) push({gr: g});
+    } else for (let k = 0; k < len; k++) push({gr: g});
+  }
+  return sk.slice(0, n);
+}
+function blockFits(B, r, spec) {
+  const gr = spec.gr, above = gr === null || r < gr;
+  const platOK = spec.preq.includes(r) || spec.popt.includes(r);
+  const ladZone = spec.lad && r >= spec.pr && gr !== null && r < gr;
+  for (let j = 0; j < 2; j++) {
+    if (B.surf[j] >= 0 && above && !platOK && !(ladZone && B.lad[j])) return false;
+    if (ladZone && !B.lad[j]) return false;
+    if (!ladZone && B.lad[j] && above && !(spec.lad && r >= spec.pr)) return false;
+  }
+  if (above && (B.wall || B.floor2)) return false;
+  return true;
+}
+// Wave Function Collapse sobre la rejilla de bloques del tramo (n columnas x 8 filas).
+// dom0(k, r) da la máscara inicial de bloques válidos en cada casilla; prev/next son las columnas
+// fijas a los lados. Devuelve la rejilla [k][r] o null si hay contradicción.
+function wfcFill(V, n, prev, next, rnd, dom0, relaxNext, topFix, botFix) {
+  const B = V.blocks, NB = B.length, N = n * 8;
+  if (!V.left) { V.left = B.map(() => []); V.hc.forEach((l, a) => l.forEach(b => V.left[b].push(a)));
+    V.down = V.vc.map(s => [...s]); V.up = B.map(() => []); V.down.forEach((l, a) => l.forEach(b => V.up[b].push(a))); }
+  const right = V.hc, left = V.left, down = V.down, up = V.up;
+  const dom = [], cnt = new Int32Array(N), sup = new Uint8Array(NB), stack = [];
+  for (let k = 0; k < n; k++) for (let r = 0; r < 8; r++) { const d = dom0(k, r).slice(); dom.push(d); cnt[k * 8 + r] = d.reduce((a, x) => a + x, 0); }
+  const restrict = (i, list) => { sup.fill(0); for (const b of list) sup[b] = 1; const d = dom[i]; let ch = false;
+    for (let b = 0; b < NB; b++) if (d[b] && !sup[b]) { d[b] = 0; cnt[i]--; ch = true; } if (ch) stack.push(i); return cnt[i] > 0; };
+  for (let r = 0; r < 8; r++) {
+    if (prev[r] >= 0 && !restrict(r, right[prev[r]])) return null;
+    if (next[r] >= 0 && !(relaxNext && relaxNext(r)) && !restrict((n - 1) * 8 + r, left[next[r]])) return null;
+    if (cnt[r] <= 0 || cnt[(n - 1) * 8 + r] <= 0) return null;
+  }
+  for (let k = 0; k < n; k++) {                 // lo que hay encima / debajo del tramo (torres, edificios...)
+    if (topFix && topFix[k] >= 0 && !restrict(k * 8, down[topFix[k]])) return null;
+    if (botFix && botFix[k] >= 0 && !restrict(k * 8 + 7, up[botFix[k]])) return null;
+  }
+  for (let i = 0; i < N; i++) { if (cnt[i] <= 0) return null; stack.push(i); }
+  const propagate = () => {
+    while (stack.length) {
+      const i = stack.pop(), k = (i / 8) | 0, r = i % 8, d = dom[i];
+      for (const [kk, rr, rel] of [[k + 1, r, right], [k - 1, r, left], [k, r + 1, down], [k, r - 1, up]]) {
+        if (kk < 0 || kk >= n || rr < 0 || rr > 7) continue;
+        const j = kk * 8 + rr, dj = dom[j];
+        sup.fill(0); for (let u = 0; u < NB; u++) if (d[u]) { const l = rel[u]; for (let q = 0; q < l.length; q++) sup[l[q]] = 1; }
+        let ch = false; for (let v = 0; v < NB; v++) if (dj[v] && !sup[v]) { dj[v] = 0; cnt[j]--; ch = true; }
+        if (cnt[j] <= 0) return false;
+        if (ch) stack.push(j);
+      }
+    }
+    return true;
+  };
+  if (!propagate()) return null;
+  for (;;) {
+    let best = -1, bc = 1e9;
+    for (let i = 0; i < N; i++) if (cnt[i] > 1) { const e = cnt[i] + rnd(); if (e < bc) { bc = e; best = i; } }
+    if (best < 0) break;
+    const d = dom[best]; let tot = 0; for (let b = 0; b < NB; b++) if (d[b]) tot += B[b].freq;
+    let x = rnd() * tot, pick = -1; for (let b = 0; b < NB && pick < 0; b++) if (d[b]) { x -= B[b].freq; if (x <= 0) pick = b; }
+    if (pick < 0) pick = d.lastIndexOf(1);
+    d.fill(0); d[pick] = 1; cnt[best] = 1; stack.push(best);
+    if (!propagate()) return null;
+  }
+  const grid = []; for (let k = 0; k < n; k++) { const c = []; for (let r = 0; r < 8; r++) c.push(dom[k * 8 + r].indexOf(1)); grid.push(c); }
+  return grid;
+}
+function generateTerrain(lv, seed, opts) {
+  const rnd = mulberry(seed), P = S.P, L = LEVELS[lv];
+  const {R, cols} = levelRow(lv);
+  if (cols.length < 4) return {err: "Este nivel es casi todo vertical: el generador trabaja con niveles horizontales."};
+  const styleLv = opts.style != null && opts.style !== lv ? [lv, opts.style] : [lv];
+  const V = terrainVocab(styleLv), B = V.blocks, NB = B.length;
+  opts = {...opts, hasLad: B.some(b => b.lad[0] && b.lad[1])};
+  const keep = new Set([cols[0], cols[cols.length - 1]]);
+  if (cols.length > 6) keep.add(cols[cols.length - 2]);
+  // los chunks que conectan con otra fila (torres, edificios, subidas) se regeneran también, pero la
+  // fila de bloques de arriba/abajo tiene que casar con lo que hay al otro lado
+  const vconn = c => (L.set.has((R + 1) * WC + c) ? 1 : 0) | (L.set.has((R - 1) * WC + c) ? 2 : 0);
+  if (!opts.conn) for (const c of cols) if (vconn(c)) keep.add(c);
+  const chk = P.objs.find(o => o.lv === lv && o.k === "chk"); if (chk && (chk.y >> 8) === R) keep.add(chk.x >> 8);
+  const runs = []; let cur = null;
+  for (const c of cols) { if (keep.has(c)) { cur = null; continue; } if (!cur || c !== cur.c1 + 1) { cur = {c0: c, c1: c}; runs.push(cur); } else cur.c1 = c; }
+  if (!runs.length) return {err: "No hay tramos que generar en este nivel."};
+  // filas de bloque donde puede ir el suelo / una plataforma: las que tienen al menos 3 bloques con superficie
+  const supply = r => B.filter(b => b.rows.has(r) && b.surf.some(s => s >= 0)).length;
+  const T = {groundRows: [4, 5, 6, 7].filter(r => supply(r) >= 3), platRows: [1, 2, 3, 4, 5, 6].filter(r => supply(r) >= 3)};
+  if (!T.groundRows.length) return {err: "El estilo elegido no tiene bloques de suelo."};
+  const rowMask = []; for (let r = 0; r < 8; r++) { const m = new Uint8Array(NB); for (let b = 0; b < NB; b++) for (const rr of B[b].rows) if (Math.abs(rr - r) <= (opts.shift || 0)) m[b] = 1; rowMask.push(m); }
+  // en la fila de arriba/abajo de la franja, si no hay nada al otro lado, sólo bloques que en el original
+  // también están en un borde libre (así no quedan torres o árboles cortados)
+  const topFree = B.filter(b => b.topFree).length >= 3, botFree = B.filter(b => b.botFree).length >= 3;
+  const rowMaskAll = rowMask.map(m => m.slice());
+  if (topFree) for (let b = 0; b < NB; b++) if (!B[b].topFree) rowMask[0][b] = 0;
+  if (botFree) for (let b = 0; b < NB; b++) if (!B[b].botFree) rowMask[7][b] = 0;
+  const cache = new Map();
+  const mask = (spec, r) => { const key = JSON.stringify(spec) + r; let m = cache.get(key); if (m) return m;
+    m = new Uint8Array(NB);
+    for (let b = 0; b < NB; b++) {
+      if (!rowMask[r][b] || !blockFits(B[b], r, spec)) continue;
+      const has = B[b].surf.some(s => s >= 0);
+      if (spec.gr === r && !has) continue;                                           // el suelo tiene que estar
+      if (spec.preq.includes(r) && !has && !(spec.lad && B[b].lad[0])) continue;
+      m[b] = 1;
+    }
+    cache.set(key, m); return m; };
+  // columnas bajo/sobre otra fila: se exige el suelo, pero se admiten escaleras, cornisas y paredes
+  const connMask = (gr, r) => { const key = "c" + gr + "," + r; let m = cache.get(key); if (m) return m;
+    m = rowMaskAll[r].slice(); if (gr === r) for (let b = 0; b < NB; b++) if (!B[b].surf.some(x => x >= 0)) m[b] = 0;
+    cache.set(key, m); return m; };
+  const union = (specs, r) => { const m = new Uint8Array(NB); for (const sp of specs) { const a = mask(sp, r); for (let i = 0; i < NB; i++) m[i] |= a[i]; } return m; };
+  // límites de salto que usa el propio original (subida máxima y hueco más largo)
+  const lim = {up: 36, gap: 0};
+  { let h = null, gap = 0;
+    for (const c of cols) for (let bc = 0; bc < 8; bc++) { const sf = colSurfaces(S.orig, R, c * 8 + bc);
+      if (h === null) { if (sf.length) h = Math.max(...sf); continue; }
+      let cand = sf.filter(y => y >= h - lim.up);
+      if (!cand.length && sf.length) { const up = h - Math.max(...sf); if (up <= 64) { lim.up = Math.max(lim.up, up); cand = sf.filter(y => y >= h - lim.up); } }
+      if (!cand.length) { gap++; lim.gap = Math.max(lim.gap, gap); continue; }
+      gap = 0; h = cand.reduce((a, y) => Math.abs(y - h) < Math.abs(a - h) ? y : a, cand[0]); } }
+  lim.gap = Math.min(lim.gap, 5);
+  const out = [];
+  const solveRun = (run, useConn, clearAbove) => {
+    const n = (run.c1 - run.c0 + 1) * 8, bx0 = run.c0 * 8;
+    const prev = fixedBlockCol(V, P, R, bx0 - 1), next = fixedBlockCol(V, P, R, (run.c1 + 1) * 8);
+    const psAll = colSurfaces(P, R, bx0 - 1), nsAll = colSurfaces(P, R, (run.c1 + 1) * 8);
+    const ps = psAll.filter(y => y >= 128), ns = nsAll.filter(y => y >= 128);
+    const nearRow = y => T.groundRows.reduce((a, r) => Math.abs(r - (y >> 5)) < Math.abs(a - (y >> 5)) ? r : a, T.groundRows[0]);
+    const startH = ps.length ? Math.max(...ps) : (Math.max(...T.groundRows) * 32 + 16), endH = ns.length ? Math.max(...ns) : startH;
+    const startR = nearRow(startH), endR = nearRow(endH);
+    const topFix = [], botFix = [], connCol = [];
+    for (let k = 0; k < n; k++) { const c = run.c0 + (k >> 3), bx = bx0 + k, vc2 = vconn(c);
+      topFix.push(vc2 & 1 ? (clearAbove ? sky : fixedBlockCol(V, P, R + 1, bx)[7]) : -1); botFix.push(vc2 & 2 ? fixedBlockCol(V, P, R - 1, bx)[0] : -1);
+      connCol.push(useConn && !!vc2); }
+    let res = null;
+    for (let attempt = 0; attempt < 40 && !res; attempt++) {
+      // si no sale, se va simplificando el relieve (menos escalones, fosos y plataformas)
+      const f = attempt < 15 ? 1 : Math.max(0, 1 - (attempt - 14) / 20);
+      const sk = makeSkeleton(rnd, n, startR, endR, T, {...opts, rough: opts.rough * f, pits: opts.pits * f, plats: opts.plats * f});
+      const edgeL = psAll.filter(y => y < startH - 16).map(y => y >> 5), edgeR = nsAll.filter(y => y < endH - 16).map(y => y >> 5);
+      for (let k = 0; k < Math.min(4, n); k++) sk[k].popt = [...new Set([...sk[k].popt, ...edgeL])];
+      for (let k = Math.max(0, n - 4); k < n; k++) sk[k].popt = [...new Set([...sk[k].popt, ...edgeR])];
+      // en las 2 columnas de cada borde vale cualquier fila de suelo o un foso: así el tramo puede
+      // "cerrar" lo que viene del chunk vecino (una rampa, un lago de lava que empieza ahí...)
+      const edgeSpecs = k => [{gr: null, preq: [], popt: sk[k].popt}, ...T.groundRows.map(gr => ({gr, preq: [], popt: sk[k].popt}))];
+      const EW = attempt < 10 ? 2 : attempt < 22 ? 4 : 8;   // ancho de los bordes libres (crece si no sale)
+      const edgeMask = (k, r) => ((r === 0 && topFix[k] >= 0) || (r === 7 && botFix[k] >= 0)) ? rowMaskAll[r] : rowMask[r];   // en los bordes, libertad total (el recorrido se comprueba después)
+      const eg = (Math.max(...(nsAll.length ? nsAll : [255])) >> 5);
+      const relax = attempt < 12 ? null : attempt < 26 ? (r => r < endR - 1) : (r => r < eg);
+      const grid = wfcFill(V, n, prev, next, rnd, (k, r) => (k < EW || k >= n - EW) ? edgeMask(k, r) : (connCol[k] && (topFix[k] >= 0 || botFix[k] >= 0)) ? connMask(sk[k].gr, r) : mask(sk[k], r), relax, topFix, botFix);
+      if (!grid) continue;
+      const cols2 = grid.map(colB => { const code = [], attr = [], coll = [];
+        for (let kk = 0; kk < 2; kk++) for (let y = 0; y < 16; y++) { const b = B[colB[y >> 1]], j = (y & 1) * 2 + kk; code.push(b.code[j]); attr.push(b.attr[j]); coll.push(b.coll[j]); }
+        const surf = []; for (let kk = 0; kk < 2; kk++) for (let y = 0; y < 16; y++) { const h = collH(coll[kk * 16 + y]); if (h) surf.push(y * 16 + 16 - h); }
+        return {code, attr, coll, surf, lad: coll.some(collLad)}; });
+      // comprobación final: se puede recorrer de punta a punta
+      let h = startH, gap = 0, ok = true;
+      for (const [ci, c] of [...cols2, {surf: ns.length ? ns : nsAll, lad: false}].entries()) {
+        const cand = c.surf.filter(y => y >= h - lim.up || c.lad);
+        const mg = (ci < EW || ci >= n - EW) ? Math.max(opts.maxGap, lim.gap) : opts.maxGap;   // en los bordes, como el original
+        if (!cand.length) { if (++gap > mg) { ok = false; break; } continue; }
+        gap = 0; h = cand.reduce((a, y) => Math.abs(y - h) < Math.abs(a - h) ? y : a, cand[0]);
+      }
+      if (ok) res = {cols: cols2, sk, attempt};
+    }
+    if (!res) return null;
+    return {run, cols: res.cols, pits: res.sk.map((s, i) => s.gr === null ? (bx0 + i) * 32 + 16 : -1).filter(x => x >= 0)};
+  };
+  // bloque de cielo: el más frecuente sin colisión entre los de la fila de arriba
+  let sky = -1; for (let b = 0; b < NB; b++) if (B[b].rows.has(0) && !B[b].coll.some(c => c) && (sky < 0 || B[b].freq > B[sky].freq)) sky = b;
+  const clear = [];
+  const queue = runs.map(r => [r, !!opts.conn, false]);
+  while (queue.length) {
+    const [run, useConn, clr] = queue.shift();
+    const r = solveRun(run, useConn, clr);
+    if (r) { out.push(r); if (clr) for (let c = run.c0; c <= run.c1; c++) if (vconn(c) & 1) clear.push(c); continue; }
+    if (useConn && !clr && sky >= 0 && opts.clearAbove !== false && [...Array(run.c1 - run.c0 + 1)].some((_, i) => vconn(run.c0 + i) === 1)) { queue.push([run, true, true]); continue; }
+    if (useConn) {          // no casa con lo de arriba/abajo: se conservan esos chunks y se regenera el resto
+      let cur2 = null; const sub = [];
+      for (let c = run.c0; c <= run.c1; c++) { if (vconn(c)) { keep.add(c); cur2 = null; continue; } if (!cur2 || c !== cur2.c1 + 1) { cur2 = {c0: c, c1: c}; sub.push(cur2); } else cur2.c1 = c; }
+      for (const r2 of sub) queue.push([r2, false]);
+      continue;
+    }
+    return {err: "No se encontró un terreno transitable con esta semilla; prueba otra o cambia los ajustes."};
+  }
+  if (!out.length) return {err: "No hay tramos que generar en este nivel."};
+  return {R, runs: out, keep, mode: "terrain", clear, clearRow: R + 1, sky: sky >= 0 ? {code: B[sky].code, attr: B[sky].attr} : null};
+}
+function openGenerator() {
+  const L = LEVELS[S.level];
+  if (!L.gen) { toast("El generador trabaja con niveles horizontales (1 a 4). Este nivel es sobre todo vertical."); return; }
+  let d = $("genDlg");
+  if (!d) {
+    d = document.createElement("div"); d.id = "genDlg"; d.style.cssText = "position:fixed;right:320px;top:60px;z-index:70;background:var(--pan);border:1px solid var(--acc);border-radius:8px;padding:14px 16px;width:350px;box-shadow:0 10px 30px #000a";
+    document.body.appendChild(d);
+  }
+  const mates = LEVELS.filter(o => o.gen && o.n !== L.n && o.pal === L.pal);
+  const sl = (id, label, v, hint) => `<div class="row" title="${hint}">${label} <input type="range" id="${id}" min="0" max="10" value="${v}" style="flex:1"></div>`;
+  d.innerHTML = `<h3 style="margin:0 0 8px;color:var(--acc)">🎲 Generar ${L.name}</h3>
+   <div class="row"><label><input type="radio" name="gMode" value="new" checked> Nivel nuevo</label> <label><input type="radio" name="gMode" value="mix"> Remezcla del original</label></div>
+   <div id="gNew">
+    <div class="hint">Inventa el relieve (suelo, fosos, plataformas, escaleras) y lo dibuja bloque a bloque con las piezas del nivel, sin cortes y comprobando que se puede recorrer.</div>
+    ${sl("gRough", "Relieve", 6, "Cuántos escalones sube y baja el suelo")}
+    ${sl("gPits", "Fosos", 5, "Frecuencia de fosos (agua, lava, vacío)")}
+    ${sl("gPlats", "Plataformas", 6, "Plataformas en el aire y escaleras")}
+    <div class="row">Estilo <select id="gStyle"><option value="">Sólo este nivel</option>${mates.map(o => `<option value="${o.n}">Mezclar con ${o.name}</option>`).join("")}</select></div>
+    <label class="row" title="Torres, edificios y subidas que continúan en otra fila del mundo"><input type="checkbox" id="gConn" checked> Regenerar también torres y edificios</label>
+   </div>
+   <div id="gMix" style="display:none">
+    <div class="hint">Recompone el nivel con columnas enteras del original que encajan entre sí (cambia menos).</div>
+    <div class="row">Orden original <input type="range" id="gOrd" min="0" max="8" value="3" style="flex:1"></div>
+   </div>
+   <div class="row">Semilla <input type="number" id="gSeed" value="${Math.floor(Math.random() * 99999)}" style="width:90px"> <button id="gRnd">↻</button></div>
+   <div class="row">Huecos máx. <select id="gGap"><option value="0">ninguno</option><option value="1" selected>1 bloque (32 px)</option><option value="2">2 bloques</option></select></div>
+   <label class="row"><input type="checkbox" id="gObj" checked> Recolocar enemigos y objetos</label>
+   <div class="row">Densidad <input type="range" id="gDen" min="0" max="20" value="10" style="flex:1"> <b id="gDenV">100%</b></div>
+   <div class="row"><button id="gGo" class="on">Generar</button><button id="gAgain">Otra vez</button><button id="gClose">Cerrar</button></div>
+   <div id="gMsg" class="hint"></div>`;
+  const mode = () => d.querySelector('input[name="gMode"]:checked').value;
+  d.querySelectorAll('input[name="gMode"]').forEach(r => r.onchange = () => { $("gNew").style.display = mode() === "new" ? "" : "none"; $("gMix").style.display = mode() === "mix" ? "" : "none"; });
+  $("gDen").oninput = () => $("gDenV").textContent = $("gDen").value * 10 + "%";
+  $("gRnd").onclick = () => $("gSeed").value = Math.floor(Math.random() * 99999);
+  let last = null;
+  const go = () => {
+    const seed = +$("gSeed").value, t0 = performance.now();
+    const opts = {order: +$("gOrd").value, maxGap: +$("gGap").value, objs: $("gObj").checked, density: $("gDen").value / 10,
+      rough: $("gRough").value / 10, pits: $("gPits").value / 10, plats: $("gPlats").value / 10,
+      style: $("gStyle").value === "" ? null : +$("gStyle").value, conn: $("gConn").checked};
+    $("gMsg").textContent = "Generando…";
+    setTimeout(() => {
+      const g = mode() === "new" ? generateTerrain(S.level, seed, opts) : generateLevelAuto(S.level, seed, opts);
+      if (g.err) { $("gMsg").innerHTML = '<span class="warn">' + g.err + "</span>"; last = null; return; }
+      applyGenerated(S.level, g, opts, seed); last = true;
+      if (opts.style != null) redrawLevel();
+      const pits = g.runs.reduce((a, r) => a + (r.pits ? r.pits.length : 0), 0);
+      $("gMsg").innerHTML = `<span class="ok">Hecho (semilla ${seed}, ${Math.round(performance.now() - t0)} ms).</span> Ctrl+Z deshace.<br>Regenerado: ${g.runs.map(r => (r.run.c1 - r.run.c0 + 1) + " chunks").join(" + ")}${g.mode === "terrain" ? ` · fosos: ${pits}` : ""}${g.clear && g.clear.length ? ` · se vació la parte de arriba de ${g.clear.length} chunks (no casaba)` : ""}${g.gapUsed > opts.maxGap ? " · huecos de " + g.gapUsed + " bloques, como en el original" : ""}.`;
+    }, 10);
+  };
+  $("gGo").onclick = go; $("gAgain").onclick = () => { if (last) undo(); $("gSeed").value = Math.floor(Math.random() * 99999); go(); };
+  $("gClose").onclick = () => d.remove();
+}
+
+// =====================================================================================
+//  PROYECTO: guardar / abrir / exportar
+// =====================================================================================
+const b64 = u8 => { let s = ""; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+function projToJSON() {
+  const P = S.P;
+  return {format: "gng-world", version: 2, cols: WC, rows: WR, width: W, height: H, level: S.level,
+    code: b64(new Uint8Array(P.code.buffer.slice(0))), attr: b64(P.attr), coll: b64(P.coll), objs: P.objs,
+    levels: LEVELS.map(L => ({name: L.name, pal: L.pal, cells: L.cells})),
+    note: "Mundo completo 512x176 casillas (fila 0 = arriba = fila 10 del mundo). code uint16 LE; attr b0-2 color, b3 prioridad, b4 flipX, b5 flipY; coll b0-4 altura de suelo, b5 escalera, b6 lado derecho, b7 pared. objs: lv = nivel 0-6, x/y absolutos del arcade (y hacia arriba = " + Y0 + " - y_imagen)."};
+}
+function projFromJSON(j) {
+  if (j.format === "gng-level") {          // proyecto v1 (sólo nivel 1): se mete en el mundo original
+    const P = readOriginalLevel(), code = unb64(j.code), c16 = new Uint16Array(code.buffer, code.byteOffset, 224 * 16), at = unb64(j.attr), co = unb64(j.coll);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 224; x++) { const i = ((WR - 1) * 16 + y) * W + x, k = y * 224 + x; P.code[i] = c16[k]; P.attr[i] = at[k]; P.coll[i] = co[k]; }
+    P.objs = P.objs.filter(o => o.lv !== 0).concat(j.objs.map(o => ({...o, lv: 0, y: o.y})));
+    if (!P.objs.some(o => o.lv === 0 && o.k === "start")) P.objs.push(...readOriginalLevel().objs.filter(o => o.lv === 0 && o.k === "start"));
+    return P;
+  }
+  if (j.format !== "gng-world") throw new Error("no es un proyecto del editor");
+  const code = unb64(j.code);
+  return {code: new Uint16Array(code.buffer, code.byteOffset, W * H).slice(), attr: unb64(j.attr), coll: unb64(j.coll), objs: j.objs};
+}
+function saveProject() { download(new Blob([JSON.stringify(projToJSON())], {type: "application/json"}), "gng_mundo.json"); toast("Proyecto guardado (todos los niveles)"); }
+function exportZX() {
+  const j = projToJSON(); j.target = "zx-spectrum"; j.zx_level = S.level;
+  const name = "gng_nivel" + (S.level + 1) + "_zx.json";
+  download(new Blob([JSON.stringify(j)], {type: "application/json"}), name);
+  toast(`Guardado el nivel ${S.level + 1}. En la carpeta Proyecto: <code>python tools/build_all.py --solo-zx --project ${name}</code><br>El Spectrum usa la franja horizontal del nivel (la fila donde empieza).`, 8000);
+}
+function exportArcade() {
+  const r = compileArcade(S.rom, S.P);
+  const msg = r.log.join("<br>") + (r.err.length ? '<br><span class="warn">' + r.err.join("<br>") + "</span>" : "");
+  if (r.err.length && !confirm("Hay problemas:\n\n" + r.err.join("\n") + "\n\n¿Exportar de todas formas?")) { toast(msg, 9000); return; }
+  download(makeZip({...S.rom.files, ...r.files}), "gngb_homebrew.zip");
+  toast(msg + '<br><span class="ok">ROM exportada.</span>', 9000);
+}
+function exportPng() {
+  const L = LEVELS[S.level], cv = document.createElement("canvas"); cv.width = (L.c1 - L.c0 + 1) * 256; cv.height = (L.r1 - L.r0 + 1) * 256;
+  const c = cv.getContext("2d");
+  for (const [cc, r] of L.cells) c.drawImage(chunkCanvas(r * WC + cc), (cc - L.c0) * 256, (L.r1 - r) * 256);
+  cv.toBlob(b => download(b, "gng_nivel" + (S.level + 1) + ".png"));
+}
+
+// =====================================================================================
+//  ARRANQUE
+// =====================================================================================
+async function openZip(file) {
+  try {
+    const files = await unzip(await file.arrayBuffer());
+    S.rom = loadRom(files);
+    let P = null;
+    try { const s = localStorage.getItem("gng_editor_proj"); if (s && confirm("Hay un proyecto guardado en este navegador. ¿Continuar con él?\n(Cancelar = empezar desde el nivel original)")) P = projFromJSON(JSON.parse(s)); } catch (e) { P = null; }
+    S.orig = readOriginalLevel();
+    S.P = P || readOriginalLevel();
+    S.undo = []; S.redo = [];
+    $("drop").style.display = "none";
+    redrawLevel(); resize(); setLevel(0); setLayer("tiles"); afterEdit();
+    toast("ROM cargada. Pulsa ? para ver los atajos.");
+  } catch (e) { toast('<span class="warn">Error: ' + e.message + "</span>", 6000); console.error(e); }
+}
+$("fZip").onchange = e => e.target.files[0] && openZip(e.target.files[0]);
+$("fProj").onchange = async e => {
+  if (!S.rom) return toast("Carga primero la ROM");
+  try { begin(); const P = projFromJSON(JSON.parse(await e.target.files[0].text())); S.P = P; S.act = null; S.undo = []; S.redo = []; redrawLevel(); afterEdit(); renderSide(); toast("Proyecto abierto"); }
+  catch (err) { toast('<span class="warn">' + err.message + "</span>"); }
+};
+$("center").addEventListener("dragover", e => e.preventDefault());
+$("center").addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (!f) return; if (f.name.endsWith(".json")) { $("fProj").files = e.dataTransfer.files; $("fProj").onchange({target: {files: [f]}}); } else openZip(f); });
+$("bSave").onclick = () => S.P && saveProject();
+$("bRevert").onclick = () => { if (!S.rom || !confirm("¿Descartar todos los cambios y volver al nivel original?")) return; S.P = readOriginalLevel(); S.undo = []; S.redo = []; redrawLevel(); afterEdit(); renderSide(); };
+$("bExpZip").onclick = () => S.P && exportArcade();
+$("bExpZX").onclick = () => S.P && exportZX();
+$("bExpPng").onclick = () => S.P && exportPng();
+$("bUndo").onclick = undo; $("bRedo").onclick = redo;
+LEVELS.forEach((L, n) => $("levelSel").add(new Option(L.name, n)));
+$("levelSel").onchange = e => setLevel(+e.target.value);
+$("bGen").onclick = () => S.P && openGenerator();
+$("bZoomIn").onclick = () => setZoom(S.zoom * 1.25); $("bZoomOut").onclick = () => setZoom(S.zoom * 0.8); $("bFit").onclick = fitHeight;
+$("bHelp").onclick = () => $("help").style.display = "flex";
+document.querySelectorAll("#tools button").forEach(b => b.onclick = () => { if (b.dataset.tool === "obj") setLayer("objs"); else if (b.dataset.tool === "line") setLayer("coll"); else if (S.layer === "objs") setLayer("tiles"); setTool(b.dataset.tool); });
+document.querySelectorAll("[data-layer]").forEach(b => b.onclick = () => setLayer(b.dataset.layer));
+document.querySelectorAll(".tog").forEach(b => b.onclick = () => toggleView(b.dataset.v));
+document.querySelectorAll(".menu>button").forEach(b => b.onclick = e => { e.stopPropagation(); b.parentElement.classList.toggle("open"); });
+document.addEventListener("click", () => document.querySelectorAll(".menu").forEach(m => m.classList.remove("open")));
+(function loop() { if (needDraw) draw(); requestAnimationFrame(loop); })();
+resize(); renderSide(); setTool("pencil");
+</script>
+</body>
+</html>

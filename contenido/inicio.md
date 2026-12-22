@@ -6,7 +6,7 @@ Aquí tienes los parches para probarlos, cómo se hicieron y todo lo aprendido p
 Todo el trabajo técnico (investigar el código del juego, programar al segundo jugador, probar y corregir) lo hizo **Claude** (IA de Anthropic) a partir de un *prompt* que ha ido mejorando con cada juego. El autor jugó las versiones, encontró los fallos y dirigió el proceso.
 
 <video controls preload="metadata" poster="img/hharry/juego_a_dos.png" src="media/hharry_2jugadores.mp4"></video>
-<p class="pie">Hammerin' Harry a dos jugadores (partida automática de prueba, en MAME).</p>
+<p class="pie">Hammerin' Harry a dos jugadores (partida automática de prueba, en MAME). En las páginas de Commando, RoboCop, Shinobi y Golden Axe hay vídeos jugados por el autor.</p>
 
 ## Los juegos
 

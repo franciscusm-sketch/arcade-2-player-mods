@@ -4,6 +4,9 @@
 
 Super Joe ya no va solo: un segundo soldado, de verde, a su lado en todo el recorrido.
 
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/2pboswndY5o" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=2pboswndY5o">Ver en YouTube</a></p>
+
 {{PARCHEADOR}}
 
 | | |

@@ -4,6 +4,9 @@
 
 Un segundo Joe Musashi, de rojo, con el código completo del primero: andar, saltar entre pisos, shuriken, cuerpo a cuerpo, magia ninja y arma potenciada.
 
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/s1DdTJdI3yw" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=s1DdTJdI3yw">Ver en YouTube</a></p>
+
 {{PARCHEADOR}}
 
 | | |

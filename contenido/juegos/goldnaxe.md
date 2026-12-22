@@ -4,6 +4,9 @@
 
 Golden Axe ya era de dos jugadores a la vez. Este parche añade **un tercero**.
 
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/_pLEq495J1U?start=161" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=_pLEq495J1U&t=161s">Ver en YouTube</a></p>
+
 {{PARCHEADOR}}
 
 > **Importante:** la placa original no tiene mando para un tercer jugador, así que **el MAME normal no lo lee**. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres hace falta compilar MAME (o HBMAME) con el driver `goldnaxe3p`, incluido en [`fuente/goldnaxe`]({{REPO}}/tree/main/fuente/goldnaxe).

@@ -12,7 +12,7 @@ El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede
 
 - START 2 en el título o a mitad de partida mete a P2. Si P1 se queda sin vidas y P2 sigue, P1 vuelve con START 1.
 - Un indicador de daño para cada uno.
-- La animación de morir y la pose de fin de fase ("GUTS!") para los dos, cada uno con su color.
+- La animación de morir para los dos, cada uno con su color, y la pose de fin de fase ("GUTS!") para los dos.
 
 | | |
 |---|---|
@@ -31,6 +31,7 @@ El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede
 
 - Los cuchillos y proyectiles enemigos y el jefe solo apuntan al jugador principal.
 - P2 no recoge objetos.
+- En la pose "GUTS!" del fin de fase, el segundo jugador puede salir con el color y el dibujo mal.
 - Con mucho jaleo puede perder algún fotograma suelto.
 
 ## Lo interesante

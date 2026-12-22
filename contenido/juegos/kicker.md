@@ -4,6 +4,9 @@
 
 El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede jugar a dos, pero falta trabajo.
 
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/uFnTsV0i_EY" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=uFnTsV0i_EY">Ver en YouTube</a></p>
+
 {{PARCHEADOR}}
 
 ![Partida a dos](img/kicker/partida2p.png)

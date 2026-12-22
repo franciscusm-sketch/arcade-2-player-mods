@@ -51,3 +51,10 @@ Crea el mismo paquete en la carpeta actual. Necesita Python 3, sin nada más.
 - **"Este zip no tiene las ROM de ningún juego de la lista":** puede que tu romset sea de otra versión del juego. El parcheador te dice qué fichero no coincide.
 - **MAME se queja de que faltan ficheros:** en romsets *split*, añade también el zip del juego padre.
 - **¿Un fallo dentro del juego?** [Avísame]({{ISSUE}}).
+
+## ¿Y en una placa de verdad?
+
+Casi todos los parches están pensados para funcionar también en el hardware original. Solo cambian las ROM de programa, sin tocar nada más de la placa. Quien se atreva a grabarlos en EPROM y ponerlos en su placa JAMMA debería poder jugarlos, pero **no se ha probado en ninguna placa real**.
+
+- El parcheador te da las ROM modificadas dentro de `roms/<juego>.zip`, con los mismos nombres y tamaños que las originales. Puedes grabarlas en EPROM nuevas, o borrar y regrabar las tuyas.
+- Golden Axe a tres jugadores necesita, además, conectar un tercer mando a la entrada libre de la placa (la que usa *Bullet*).

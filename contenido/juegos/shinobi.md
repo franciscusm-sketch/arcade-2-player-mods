@@ -27,6 +27,7 @@ Un segundo Joe Musashi, de rojo, con el código completo del primero: andar, sal
 
 ## Lo interesante
 
+- **Shinobi no necesita tocar MAME,** a diferencia de Golden Axe a tres. El mando de P2 ya existía en la placa System 16A: el original solo lo leía en el mueble de mesa (*cocktail*), en el turno del segundo jugador. El parche lo lee siempre, y MAME ya lo tiene conectado.
 - Fue el primer juego con **intercambio de contexto**: la misma rutina del jugador se ejecuta dos veces, cambiando sus datos entre medias.
 - **La magia congela también al compañero,** igual que congela a los enemigos. Sus efectos siguen al que la lanzó.
 - **Relevo:** si P1 pierde su última vida y P2 sigue, P2 pasa al hueco principal con su mando, su color y su marcador.

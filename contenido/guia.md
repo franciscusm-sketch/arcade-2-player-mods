@@ -134,6 +134,7 @@ Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria
 - **Dos helicópteros:** en Commando, el del principio y el del final usan rutinas distintas.
 - **La protección como aliada:** en RoboCop, el chip de protección decide qué rutinas se ejecutan, con una tabla perfecta para engancharse.
 - **38 rutinas de enemigos** de Golden Axe, cada una eligiendo a quién atacar, parcheadas por un script.
+- **El tercer mando no existe en el MAME normal.** Para Golden Axe a tres hubo que añadir al driver de MAME una entrada que la placa System 16B tiene y el juego no usa (la misma que *Bullet*, el único juego de esa placa para tres). Para dos jugadores casi nunca pasa: el mando de P2 suele estar ya, aunque sea para el turno del segundo jugador o el mueble de mesa.
 - **Inmunidad eterna** en Kicker: el juego solo contaba el tiempo de inmunidad del jugador principal.
 - **Prometer lo que la placa no puede:** el autor pidió un P2 semitransparente en Ghosts'n Goblins; la placa no tiene transparencias.
 - **Nombres prohibidos:** etiquetas como `ST` o `STC` son instrucciones o registros para el ensamblador.

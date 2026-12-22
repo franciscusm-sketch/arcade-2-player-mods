@@ -44,6 +44,7 @@
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
+<li><strong>No basta con cambiar la ROM: hay que "cablear" al tercer jugador en MAME.</strong> El juego solo lee los mandos que existen en su mueble, y Golden Axe tiene dos. La placa System 16B sí tiene una entrada más que Golden Axe deja sin usar (en <code>$C41005</code>): es la que usa <em>Bullet</em>, el único juego de System 16B para tres jugadores. El parche lee ahí el mando de P3, pero el MAME normal no conecta nada a esa entrada. El driver <code>goldnaxe3p</code> es justo eso: le dice a MAME que esa entrada es el mando del jugador 3, y que dos bits libres son su moneda y su START.</li>
 <li>El jugador 3 vive en un hueco de la tabla de objetos que el juego original no usaba.</li>
 <li>Su fuego de montura caía al principio en un hueco que el juego daba a los enemigos: con muchos en pantalla, no salía.</li>
 <li>La paleta del retrato de P3 era la de P1 hasta la primera prueba en MAME.</li>

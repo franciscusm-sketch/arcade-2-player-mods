@@ -27,6 +27,7 @@ Golden Axe ya era de dos jugadores a la vez. Este parche añade **un tercero**.
 
 ## Lo interesante
 
+- **No basta con cambiar la ROM: hay que "cablear" al tercer jugador en MAME.** El juego solo lee los mandos que existen en su mueble, y Golden Axe tiene dos. La placa System 16B sí tiene una entrada más que Golden Axe deja sin usar (en `$C41005`): es la que usa *Bullet*, el único juego de System 16B para tres jugadores. El parche lee ahí el mando de P3, pero el MAME normal no conecta nada a esa entrada. El driver `goldnaxe3p` es justo eso: le dice a MAME que esa entrada es el mando del jugador 3, y que dos bits libres son su moneda y su START.
 - El jugador 3 vive en un hueco de la tabla de objetos que el juego original no usaba.
 - Su fuego de montura caía al principio en un hueco que el juego daba a los enemigos: con muchos en pantalla, no salía.
 - La paleta del retrato de P3 era la de P1 hasta la primera prueba en MAME.

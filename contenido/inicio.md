@@ -37,6 +37,6 @@ MAME avisará de que la suma (CRC) de algunas ROM no coincide: es normal, son la
 
 Me encantaría que estos parches llegaran a [HBMAME](https://hbmame.1emulation.com/), o a cualquier otro sitio donde la gente pueda jugarlos. Intenté crear una cuenta en su foro para compartirlos, pero nunca me llegó el correo de confirmación.
 
-Si formas parte de HBMAME, o sabes cómo ayudarme con la cuenta, [escríbeme aquí]({{ISSUE}}). También puedes llevarlos tú directamente: Shinobi y Golden Axe ya tienen el driver preparado para HBMAME, en su carpeta de [`fuente`]({{REPO}}/tree/main/fuente).
+Si formas parte de HBMAME, o sabes cómo ayudarme con la cuenta, [escríbeme aquí]({{REPO}}/issues/new?template=contacto.yml). También puedes llevarlos tú directamente: Shinobi y Golden Axe ya tienen el driver preparado para HBMAME, en su carpeta de [`fuente`]({{REPO}}/tree/main/fuente).
 
 ¿Has encontrado un fallo? **[Cuéntalo aquí]({{ISSUE}})**: qué juego, en qué fase, qué jugador y, si puedes, una captura (F12 en MAME).

@@ -1,0 +1,11 @@
+name: Contacto (HBMAME, propuestas...)
+description: Para escribir al autor sobre algo que no sea un fallo
+title: "[Contacto] "
+labels: ["contacto"]
+body:
+  - type: textarea
+    id: mensaje
+    attributes:
+      label: Mensaje
+      description: Por ejemplo, si puedes ayudar a llevar los parches a HBMAME.
+    validations: {required: true}

@@ -252,7 +252,7 @@ jugadores pueden bloquear la partida para siempre.</p>
 <li><strong>Cámara sin tocar sus guiones:</strong> si el original persigue la variable de posición del jugador, pon ahí el <strong>foco</strong>, llama a su rutina, mide cuánto la ha movido y
   aplícalo a los dos. Los topes van en las rutinas comunes que limitan el avance.</li>
 <li><strong>Qué foco poner (el punto medio NO sirve):</strong> con el medio, el que va delante arrastra media cámara, hay guiones que no llegan a su tope y no pasan a la vertical, y
-  con alturas distintas oscila. Lo que funciona (<code>focus</code> en <code>HHARRY/fuente/hh2p.asm</code>):</li>
+  con alturas distintas oscila. Lo que funciona (<code>focus</code> en <code>ROMS/HHARRY/fuente/hh2p.asm</code>):</li>
 <li>Horizontal: si el otro no estorba (está dentro de la zona muerta), se sigue al primero como en el original. Si estorba, manda quien <strong>empuja</strong> hacia fuera, a su paso y
     1 px más; si nadie empuja o tiran cada uno para su lado, quieta.</li>
 <li>Vertical: juntos, el de abajo. Separados pero caben, quieta salvo lo que sobresalga. No caben, manda el último que tiró hacia fuera (con memoria), y el que se cae.</li>
@@ -544,6 +544,7 @@ jugadores pueden bloquear la partida para siempre.</p>
 - Las rutinas que reescribas dejan sitio en su segmento: úsalo para los caminos cortos.
 - <code>rep movsw</code> cuesta 8 ciclos por palabra: es la forma barata de cambiar de contexto.</p>
 <h2 id="apendice-b-proyectos-y-que-reutilizar">Apéndice B. Proyectos y qué reutilizar</h2>
+<p>Cada proyecto tiene su carpeta en <code>D:\CLAUDE\ROMS\</code> (desde el 22-12-2026; antes estaban directamente en <code>D:\CLAUDE\</code>). Las rutas de abajo son relativas a <code>D:\CLAUDE\</code>. El código de MAME sigue en <code>D:\CLAUDE\MAME</code>.</p>
 <table>
 <thead>
 <tr>
@@ -560,55 +561,55 @@ jugadores pueden bloquear la partida para siempre.</p>
 <td>System 16B, 68000</td>
 <td>completo, con paquete HBMAME</td>
 <td>tres jugadores, selección de personaje, 38 parches automáticos</td>
-<td><code>GOLDEN AXE/LEEME_3JUGADORES.md</code>, <code>emulador/</code>, <code>hbmame/</code></td>
+<td><code>ROMS/GOLDEN AXE/LEEME_3JUGADORES.md</code>, <code>emulador/</code>, <code>hbmame/</code></td>
 </tr>
 <tr>
 <td><strong>Shinobi</strong> (12 dic)</td>
 <td>System 16A, 68000, paleta en RAM</td>
 <td>completo, con paquete HBMAME</td>
 <td>intercambio de contexto, bonus a dos, magia, música, recoloreado</td>
-<td><code>Shinobi/LEEME_2JUGADORES.md</code>, <code>trabajo/hack2j/asm68k.py</code>, <code>emulador/</code></td>
+<td><code>ROMS/Shinobi/LEEME_2JUGADORES.md</code>, <code>trabajo/hack2j/asm68k.py</code>, <code>emulador/</code></td>
 </tr>
 <tr>
 <td><strong>Ghosts'n Goblins</strong> (20 dic)</td>
 <td>6809, ROM por bancos, 4 paletas de sprites ocupadas</td>
 <td>jugable; fases 3–7 poco probadas</td>
 <td>bancos, sumas, cámara por columnas, presentación, <em>continue</em></td>
-<td><code>GNG/2p/NOTAS_JUEGO.md</code>, <code>bugs/beta-testing.txt</code></td>
+<td><code>ROMS/GNG/2p/NOTAS_JUEGO.md</code>, <code>bugs/beta-testing.txt</code></td>
 </tr>
 <tr>
 <td><strong>Kicker</strong> (20 dic)</td>
 <td>6809, Konami, PROM</td>
 <td><strong>a medias:</strong> P2 invulnerable, sin objetos ni relevo</td>
 <td>huecos con varios bucles, sumas de arranque, puntos por tarea</td>
-<td><code>KICKER/NOTAS_JUEGO.md</code>, <code>tools/asm6809.py</code>, <code>tools/emu/</code></td>
+<td><code>ROMS/KICKER/NOTAS_JUEGO.md</code>, <code>tools/asm6809.py</code>, <code>tools/emu/</code></td>
 </tr>
 <tr>
 <td><strong>RoboCop</strong> (21 dic)</td>
 <td>68000 + HuC6280, paleta en RAM</td>
 <td>jugable de principio a fin; jefes por revisar</td>
 <td>tabla de rutinas, protección, paleta por fotograma, pruebas en Lua</td>
-<td><code>ROBOCOP/NOTAS_JUEGO.md</code>, <code>trabajo/pruebas/lib.lua</code></td>
+<td><code>ROMS/ROBOCOP/NOTAS_JUEGO.md</code>, <code>trabajo/pruebas/lib.lua</code></td>
 </tr>
 <tr>
 <td><strong>Commando</strong> (21 dic)</td>
 <td>Z80 cifrado, PROM, ROM llena</td>
 <td>completo y probado por el usuario; sin paquete HBMAME</td>
 <td>sacar ROM, sprites prestados, cola de tareas, escenas en espejo, <code>.bat</code></td>
-<td><code>COMMANDO/NOTAS_JUEGO.md</code>, <code>trabajo/</code> (emulador, ensamblador, montador, pruebas)</td>
+<td><code>ROMS/COMMANDO/NOTAS_JUEGO.md</code>, <code>trabajo/</code> (emulador, ensamblador, montador, pruebas)</td>
 </tr>
 <tr>
 <td><strong>Hammerin' Harry</strong> (21 dic)</td>
 <td>Irem M81, V30, paleta en RAM</td>
 <td>completo, probado con robots en los 45 tramos; corregido tras jugarlo el usuario (cámara y fin de jefe); sin paquete HBMAME</td>
 <td>contexto simétrico y ligero, cámara por quien empuja, escenas copiadas, prueba de P2 solo, perfil por ciclos</td>
-<td><code>HHARRY/NOTAS_JUEGO.md</code>, <code>fuente/</code> (ensamblador, montador, <code>pruebas/</code>)</td>
+<td><code>ROMS/HHARRY/NOTAS_JUEGO.md</code>, <code>fuente/</code> (ensamblador, montador, <code>pruebas/</code>)</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Por hacer:</strong> Cabal (solo ROM). Terminar Kicker.</p>
-<p><strong>Para empezar rápido:</strong> el banco de pruebas, siempre <code>HHARRY/fuente/pruebas</code> (<code>lib.lua</code>, <code>run.py</code>, <code>reg.py</code>, <code>solo2.py</code>, <code>stress.lua</code>, <code>prof.py</code>): solo hay que cambiar
-direcciones. V30, además <code>v30d.py</code>, <code>rec.py</code> y <code>build.py</code>. Z80, copia <code>COMMANDO/trabajo/tools</code>; 6809, <code>KICKER/tools</code>; 68000 de Sega, <code>Shinobi/emulador</code> y <code>trabajo/hack2j</code>;
+<p><strong>Para empezar rápido:</strong> el banco de pruebas, siempre <code>ROMS/HHARRY/fuente/pruebas</code> (<code>lib.lua</code>, <code>run.py</code>, <code>reg.py</code>, <code>solo2.py</code>, <code>stress.lua</code>, <code>prof.py</code>): solo hay que cambiar
+direcciones. V30, además <code>v30d.py</code>, <code>rec.py</code> y <code>build.py</code>. Z80, copia <code>ROMS/COMMANDO/trabajo/tools</code>; 6809, <code>ROMS/KICKER/tools</code>; 68000 de Sega, <code>ROMS/Shinobi/emulador</code> y <code>trabajo/hack2j</code>;
 otro 68000, el banco Lua de RoboCop. El <code>.bat</code>, el de Hammerin' Harry (probado con Wine).</p>
 <h2 id="historial-de-versiones">Historial de versiones</h2>
 <table>
@@ -625,49 +626,49 @@ otro 68000, el banco Lua de RoboCop. El <code>.bat</code>, el de Hammerin' Harry
 <td>v1</td>
 <td>12-12-2026</td>
 <td>Original: Golden Axe y Shinobi</td>
-<td><code>Shinobi/prompt/PROMPT_HACK_MULTIJUGADOR.md</code> (copias en CABAL, GNG y KICKER)</td>
+<td><code>ROMS/Shinobi/prompt/PROMPT_HACK_MULTIJUGADOR.md</code> (copias en CABAL, GNG y KICKER)</td>
 </tr>
 <tr>
 <td>v2</td>
 <td>20-12-2026, 19:14</td>
 <td>Rama de Ghosts'n Goblins</td>
-<td><code>GNG/2p/PROMPT_HACK_MULTIJUGADOR_v2.md</code></td>
+<td><code>ROMS/GNG/2p/PROMPT_HACK_MULTIJUGADOR_v2.md</code></td>
 </tr>
 <tr>
 <td>v3</td>
 <td>20-12-2026, 21:22</td>
 <td>Kicker, para 2 jugadores (sale de la v1, sin la v2)</td>
-<td><code>KICKER/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
+<td><code>ROMS/KICKER/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
 </tr>
 <tr>
 <td>v4</td>
 <td>21-12-2026, 10:45</td>
 <td>RoboCop</td>
-<td><code>ROBOCOP/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
+<td><code>ROMS/ROBOCOP/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
 </tr>
 <tr>
 <td>v5</td>
 <td>21-12-2026, 12:35</td>
 <td>Commando</td>
-<td><code>COMMANDO/prompt/anteriores/PROMPT_HACK_2JUGADORES_v5.md</code></td>
+<td><code>ROMS/COMMANDO/prompt/anteriores/PROMPT_HACK_2JUGADORES_v5.md</code></td>
 </tr>
 <tr>
 <td>v6</td>
 <td>21-12-2026</td>
 <td>Todas unificadas y reescritas; numeración</td>
-<td><code>HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v6.md</code></td>
+<td><code>ROMS/HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v6.md</code></td>
 </tr>
 <tr>
 <td>v7</td>
 <td>21-12-2026</td>
 <td>Hammerin' Harry: orden de trabajo, contexto simétrico y ligero, prueba de P2 solo, perfil por ciclos, V30</td>
-<td><code>HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v7.md</code></td>
+<td><code>ROMS/HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v7.md</code></td>
 </tr>
 <tr>
 <td><strong>v8</strong></td>
 <td>21-12-2026</td>
 <td>Hammerin' Harry tras jugarlo: cámara por quien empuja, fin de fase a dos, robots en desacuerdo, jefes matados de verdad</td>
-<td><code>HHARRY/prompt/PROMPT_HACK_2JUGADORES_v8.md</code></td>
+<td><code>ROMS/HHARRY/prompt/PROMPT_HACK_2JUGADORES_v8.md</code></td>
 </tr>
 </tbody>
 </table>

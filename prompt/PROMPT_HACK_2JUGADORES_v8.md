@@ -239,7 +239,7 @@ Se combinan: rutina llamada dos veces y un intercambio pequeño para lo que use 
 - **Cámara sin tocar sus guiones:** si el original persigue la variable de posición del jugador, pon ahí el **foco**, llama a su rutina, mide cuánto la ha movido y
   aplícalo a los dos. Los topes van en las rutinas comunes que limitan el avance.
 - **Qué foco poner (el punto medio NO sirve):** con el medio, el que va delante arrastra media cámara, hay guiones que no llegan a su tope y no pasan a la vertical, y
-  con alturas distintas oscila. Lo que funciona (`focus` en `HHARRY/fuente/hh2p.asm`):
+  con alturas distintas oscila. Lo que funciona (`focus` en `ROMS/HHARRY/fuente/hh2p.asm`):
   - Horizontal: si el otro no estorba (está dentro de la zona muerta), se sigue al primero como en el original. Si estorba, manda quien **empuja** hacia fuera, a su paso y
     1 px más; si nadie empuja o tiran cada uno para su lado, quieta.
   - Vertical: juntos, el de abajo. Separados pero caben, quieta salvo lo que sobresalga. No caben, manda el último que tiró hacia fuera (con memoria), y el que se cae.
@@ -525,33 +525,35 @@ Repásala entera antes de cada entrega. Salta lo que el juego no tenga.
 
 ## Apéndice B. Proyectos y qué reutilizar
 
+Cada proyecto tiene su carpeta en `D:\CLAUDE\ROMS\` (desde el 22-12-2026; antes estaban directamente en `D:\CLAUDE\`). Las rutas de abajo son relativas a `D:\CLAUDE\`. El código de MAME sigue en `D:\CLAUDE\MAME`.
+
 | Juego (fecha) | Máquina | Estado | Aporta | Dónde |
 |---|---|---|---|---|
-| **Golden Axe, 3J** (7 dic) | System 16B, 68000 | completo, con paquete HBMAME | tres jugadores, selección de personaje, 38 parches automáticos | `GOLDEN AXE/LEEME_3JUGADORES.md`, `emulador/`, `hbmame/` |
-| **Shinobi** (12 dic) | System 16A, 68000, paleta en RAM | completo, con paquete HBMAME | intercambio de contexto, bonus a dos, magia, música, recoloreado | `Shinobi/LEEME_2JUGADORES.md`, `trabajo/hack2j/asm68k.py`, `emulador/` |
-| **Ghosts'n Goblins** (20 dic) | 6809, ROM por bancos, 4 paletas de sprites ocupadas | jugable; fases 3–7 poco probadas | bancos, sumas, cámara por columnas, presentación, *continue* | `GNG/2p/NOTAS_JUEGO.md`, `bugs/beta-testing.txt` |
-| **Kicker** (20 dic) | 6809, Konami, PROM | **a medias:** P2 invulnerable, sin objetos ni relevo | huecos con varios bucles, sumas de arranque, puntos por tarea | `KICKER/NOTAS_JUEGO.md`, `tools/asm6809.py`, `tools/emu/` |
-| **RoboCop** (21 dic) | 68000 + HuC6280, paleta en RAM | jugable de principio a fin; jefes por revisar | tabla de rutinas, protección, paleta por fotograma, pruebas en Lua | `ROBOCOP/NOTAS_JUEGO.md`, `trabajo/pruebas/lib.lua` |
-| **Commando** (21 dic) | Z80 cifrado, PROM, ROM llena | completo y probado por el usuario; sin paquete HBMAME | sacar ROM, sprites prestados, cola de tareas, escenas en espejo, `.bat` | `COMMANDO/NOTAS_JUEGO.md`, `trabajo/` (emulador, ensamblador, montador, pruebas) |
-| **Hammerin' Harry** (21 dic) | Irem M81, V30, paleta en RAM | completo, probado con robots en los 45 tramos; corregido tras jugarlo el usuario (cámara y fin de jefe); sin paquete HBMAME | contexto simétrico y ligero, cámara por quien empuja, escenas copiadas, prueba de P2 solo, perfil por ciclos | `HHARRY/NOTAS_JUEGO.md`, `fuente/` (ensamblador, montador, `pruebas/`) |
+| **Golden Axe, 3J** (7 dic) | System 16B, 68000 | completo, con paquete HBMAME | tres jugadores, selección de personaje, 38 parches automáticos | `ROMS/GOLDEN AXE/LEEME_3JUGADORES.md`, `emulador/`, `hbmame/` |
+| **Shinobi** (12 dic) | System 16A, 68000, paleta en RAM | completo, con paquete HBMAME | intercambio de contexto, bonus a dos, magia, música, recoloreado | `ROMS/Shinobi/LEEME_2JUGADORES.md`, `trabajo/hack2j/asm68k.py`, `emulador/` |
+| **Ghosts'n Goblins** (20 dic) | 6809, ROM por bancos, 4 paletas de sprites ocupadas | jugable; fases 3–7 poco probadas | bancos, sumas, cámara por columnas, presentación, *continue* | `ROMS/GNG/2p/NOTAS_JUEGO.md`, `bugs/beta-testing.txt` |
+| **Kicker** (20 dic) | 6809, Konami, PROM | **a medias:** P2 invulnerable, sin objetos ni relevo | huecos con varios bucles, sumas de arranque, puntos por tarea | `ROMS/KICKER/NOTAS_JUEGO.md`, `tools/asm6809.py`, `tools/emu/` |
+| **RoboCop** (21 dic) | 68000 + HuC6280, paleta en RAM | jugable de principio a fin; jefes por revisar | tabla de rutinas, protección, paleta por fotograma, pruebas en Lua | `ROMS/ROBOCOP/NOTAS_JUEGO.md`, `trabajo/pruebas/lib.lua` |
+| **Commando** (21 dic) | Z80 cifrado, PROM, ROM llena | completo y probado por el usuario; sin paquete HBMAME | sacar ROM, sprites prestados, cola de tareas, escenas en espejo, `.bat` | `ROMS/COMMANDO/NOTAS_JUEGO.md`, `trabajo/` (emulador, ensamblador, montador, pruebas) |
+| **Hammerin' Harry** (21 dic) | Irem M81, V30, paleta en RAM | completo, probado con robots en los 45 tramos; corregido tras jugarlo el usuario (cámara y fin de jefe); sin paquete HBMAME | contexto simétrico y ligero, cámara por quien empuja, escenas copiadas, prueba de P2 solo, perfil por ciclos | `ROMS/HHARRY/NOTAS_JUEGO.md`, `fuente/` (ensamblador, montador, `pruebas/`) |
 
 **Por hacer:** Cabal (solo ROM). Terminar Kicker.
 
-**Para empezar rápido:** el banco de pruebas, siempre `HHARRY/fuente/pruebas` (`lib.lua`, `run.py`, `reg.py`, `solo2.py`, `stress.lua`, `prof.py`): solo hay que cambiar
-direcciones. V30, además `v30d.py`, `rec.py` y `build.py`. Z80, copia `COMMANDO/trabajo/tools`; 6809, `KICKER/tools`; 68000 de Sega, `Shinobi/emulador` y `trabajo/hack2j`;
+**Para empezar rápido:** el banco de pruebas, siempre `ROMS/HHARRY/fuente/pruebas` (`lib.lua`, `run.py`, `reg.py`, `solo2.py`, `stress.lua`, `prof.py`): solo hay que cambiar
+direcciones. V30, además `v30d.py`, `rec.py` y `build.py`. Z80, copia `ROMS/COMMANDO/trabajo/tools`; 6809, `ROMS/KICKER/tools`; 68000 de Sega, `ROMS/Shinobi/emulador` y `trabajo/hack2j`;
 otro 68000, el banco Lua de RoboCop. El `.bat`, el de Hammerin' Harry (probado con Wine).
 
 ## Historial de versiones
 
 | Versión | Fecha | Qué es | Dónde quedó |
 |---|---|---|---|
-| v1 | 12-12-2026 | Original: Golden Axe y Shinobi | `Shinobi/prompt/PROMPT_HACK_MULTIJUGADOR.md` (copias en CABAL, GNG y KICKER) |
-| v2 | 20-12-2026, 19:14 | Rama de Ghosts'n Goblins | `GNG/2p/PROMPT_HACK_MULTIJUGADOR_v2.md` |
-| v3 | 20-12-2026, 21:22 | Kicker, para 2 jugadores (sale de la v1, sin la v2) | `KICKER/prompt/PROMPT_HACK_2JUGADORES.md` |
-| v4 | 21-12-2026, 10:45 | RoboCop | `ROBOCOP/prompt/PROMPT_HACK_2JUGADORES.md` |
-| v5 | 21-12-2026, 12:35 | Commando | `COMMANDO/prompt/anteriores/PROMPT_HACK_2JUGADORES_v5.md` |
-| v6 | 21-12-2026 | Todas unificadas y reescritas; numeración | `HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v6.md` |
-| v7 | 21-12-2026 | Hammerin' Harry: orden de trabajo, contexto simétrico y ligero, prueba de P2 solo, perfil por ciclos, V30 | `HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v7.md` |
-| **v8** | 21-12-2026 | Hammerin' Harry tras jugarlo: cámara por quien empuja, fin de fase a dos, robots en desacuerdo, jefes matados de verdad | `HHARRY/prompt/PROMPT_HACK_2JUGADORES_v8.md` |
+| v1 | 12-12-2026 | Original: Golden Axe y Shinobi | `ROMS/Shinobi/prompt/PROMPT_HACK_MULTIJUGADOR.md` (copias en CABAL, GNG y KICKER) |
+| v2 | 20-12-2026, 19:14 | Rama de Ghosts'n Goblins | `ROMS/GNG/2p/PROMPT_HACK_MULTIJUGADOR_v2.md` |
+| v3 | 20-12-2026, 21:22 | Kicker, para 2 jugadores (sale de la v1, sin la v2) | `ROMS/KICKER/prompt/PROMPT_HACK_2JUGADORES.md` |
+| v4 | 21-12-2026, 10:45 | RoboCop | `ROMS/ROBOCOP/prompt/PROMPT_HACK_2JUGADORES.md` |
+| v5 | 21-12-2026, 12:35 | Commando | `ROMS/COMMANDO/prompt/anteriores/PROMPT_HACK_2JUGADORES_v5.md` |
+| v6 | 21-12-2026 | Todas unificadas y reescritas; numeración | `ROMS/HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v6.md` |
+| v7 | 21-12-2026 | Hammerin' Harry: orden de trabajo, contexto simétrico y ligero, prueba de P2 solo, perfil por ciclos, V30 | `ROMS/HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v7.md` |
+| **v8** | 21-12-2026 | Hammerin' Harry tras jugarlo: cámara por quien empuja, fin de fase a dos, robots en desacuerdo, jefes matados de verdad | `ROMS/HHARRY/prompt/PROMPT_HACK_2JUGADORES_v8.md` |
 
 **Fin del prompt — versión 8 (21-12-2026)**

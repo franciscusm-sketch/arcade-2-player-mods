@@ -18,8 +18,12 @@
 </thead>
 <tbody>
 <tr>
-<td><img alt="Presentación" src="img/gng/presentacion.png" /></td>
-<td><img alt="Marcadores de los dos" src="img/gng/marcadores.png" /></td>
+<td><img alt="Título con el subtítulo de la edición" src="img/gng/titulo.png" /></td>
+<td><img alt="Presentación con dos Arthur" src="img/gng/presentacion.png" /></td>
+</tr>
+<tr>
+<td>Título, con el subtítulo bajo el logotipo</td>
+<td>Presentación: un Arthur a cada lado de la princesa</td>
 </tr>
 </tbody>
 </table>
@@ -36,10 +40,35 @@
 <li><strong>Solo 4 paletas de sprites, todas ocupadas.</strong> La placa no tiene transparencias ni mezcla de colores, así que P2 tiene que usar una paleta que ya existe. Se eligió la morada, la que más se distingue.</li>
 </ul>
 <p><img alt="Paletas posibles para P2" src="img/gng/paletas_p2.png" /></p>
+<p class="pie">Las paletas que puede usar P2, todas prestadas de otros sprites del juego.</p>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="P2 sin armadura" src="img/gng/paleta_p2_juego.png" /></td>
+<td><img alt="Marcador con armas y vidas" src="img/gng/marcador.png" /></td>
+</tr>
+<tr>
+<td>Paleta de P2 en el juego: sin armadura, el segundo Arthur sale en rojo</td>
+<td>Marcador a dos: abajo, el cuadro del arma de cada uno; arriba, los puntos de cada uno</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Nota del autor:</strong> las opciones de color para P2 son tan pocas y tan feas que quizá sería mejor que usara los mismos colores que P1, aunque fuera un poco más confuso.</p>
+</blockquote>
 <ul>
 <li><strong>El fondo se dibuja por columnas,</strong> una cada 16 píxeles de avance. Cuando moría alguien, la cámara saltaba de golpe hacia el otro y se saltaba columnas (captura de abajo). Ahora la cámara se mueve como mucho 8 píxeles por fotograma.</li>
 </ul>
 <p><img alt="Columnas sin dibujar" src="img/gng/fallo_redibujado.png" /></p>
+<p class="pie">El fallo al generar el escenario: a la derecha faltan columnas del fondo.</p>
+
 <ul>
 <li><strong>Los tesoros puntuaban siempre a P1.</strong> Cada tipo de objeto que da puntos tiene su propia rutina, y había que revisarlas todas.</li>
 <li><strong>Bancos de ROM:</strong> el banco activo no se guarda en ningún sitio, así que llamar a código de otro banco exige saber cuál está puesto en cada situación (la llave del final de fase se recoge con otro banco).</li>
@@ -52,8 +81,8 @@
 <p><img alt="Puntos que se disparan" src="img/gng/puntos_locos.png" /></p>
 <p class="pie">Diez segundos de partida y P1 ya tiene 41.000 puntos, con vidas extra sin parar. Al sumar los puntos de P2, una rutina dejaba cambiado un registro (U) que el reloj usaba como pila, y el reloj escribía encima de los puntos de P1.</p>
 
-<p><img alt="Promiscuous Prin-Prin Edition" src="img/gng/edicion.png" /></p>
-<p class="pie">El subtítulo que pidió el autor, bajo el logotipo, sin quitar los créditos de Capcom.</p>
+<p><img alt="Demo con el subtítulo" src="img/gng/demo.png" /></p>
+<p class="pie">La demo (<i>attract mode</i>) también lleva el subtítulo que pidió el autor, bajo el logotipo y sin quitar los créditos de Capcom.</p>
 
 <h2 id="limites">Límites</h2>
 <ul>

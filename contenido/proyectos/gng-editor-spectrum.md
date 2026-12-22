@@ -17,7 +17,7 @@ Un proyecto aparte del de dos jugadores, sobre el mismo juego (set `gngb`):
 - **Herramientas de editor de dibujo:** lápiz, rectángulo, bote, cuentagotas, sellos de varios tiles, copiar y pegar, deshacer.
 - **Suelo a mano alzada:** se dibuja la línea por la que se camina y el editor calcula la colisión de cada columna. Así se hacen rampas y plataformas.
 - **Exportar una ROM de arcade:** el editor recompila todo al formato del juego (bloques, tablas de colisión, listas de objetos, sumas de comprobación). Recompilar sin cambios da la ROM original byte a byte. Se juega en MAME como `gngb`.
-- **Exportar un nivel para el Spectrum.**
+- **Exportar un nivel para el Spectrum,** que luego se convierte en un juego de verdad ([cómo](#tu-propio-nivel-en-un-spectrum)).
 
 ### Niveles aleatorios
 
@@ -58,4 +58,18 @@ Lo que más costó encajar:
 
 Todo en Python: un emulador del 6809 y de la placa del arcade (para medir la física y probar las ROM generadas), un desensamblador comentado, un ensamblador Z80 propio y un emulador de Spectrum para las pruebas automáticas. Las pruebas comprueban que Arthur arranca, anda, salta, sube escaleras, muere en el agua y llega a la puerta. Además, después de cada scroll, comparan el fondo píxel a píxel con la imagen de referencia.
 
-El juego de Spectrum ya montado no se publica aquí, porque lleva los gráficos del arcade convertidos.
+## Tu propio nivel en un Spectrum
+
+El juego de Spectrum ya montado no se publica, porque lleva los gráficos del arcade convertidos. Lo que sí está son las herramientas para fabricarlo con **tu** `gng.zip`, con el nivel original o con uno tuyo:
+
+1. En el [editor](editor-gng/index.html), diseña o genera un nivel y elige **Archivo → Exportar para Spectrum (.json)**.
+2. Descarga la carpeta [`fuente/gng-spectrum`]({{REPO}}/tree/main/fuente/gng-spectrum) y copia dentro tu `gng.zip`.
+3. Arrastra el `.json` encima de `HACER_SPECTRUM.bat`. Necesita Python 3 con `numpy` y `Pillow` (`pip install numpy pillow`).
+4. Carga el `zx\build\gng48.tap` que se crea en cualquier emulador de Spectrum 48K.
+
+**Controles:** O izquierda · P derecha · Q subir · A bajar · Espacio saltar · M lanzar.
+
+![Nivel generado, en el Spectrum](img/gng-extra/nivel_generado_spectrum.png)
+<p class="pie">Un nivel generado al azar en el editor, convertido y funcionando en un emulador de Spectrum. A veces quedan piezas sueltas, como esa lápida en el aire.</p>
+
+Comprobado desde cero: con el `gng.zip` limpio sale exactamente el mismo `.tap` del nivel 1 que tiene el proyecto, y un nivel generado en el editor de esta web se convierte y arranca. Los niveles muy cambiados son experimentales en el Spectrum: solo funcionan las lápidas, los zombis, el inicio, el punto de control y la meta.

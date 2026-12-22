@@ -2,3 +2,6 @@
 *.ips binary
 *.mp4 binary
 *.png binary
+*.pkl binary
+*.npy binary
+*.bin binary

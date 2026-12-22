@@ -21,7 +21,7 @@
 <li><strong>Herramientas de editor de dibujo:</strong> lápiz, rectángulo, bote, cuentagotas, sellos de varios tiles, copiar y pegar, deshacer.</li>
 <li><strong>Suelo a mano alzada:</strong> se dibuja la línea por la que se camina y el editor calcula la colisión de cada columna. Así se hacen rampas y plataformas.</li>
 <li><strong>Exportar una ROM de arcade:</strong> el editor recompila todo al formato del juego (bloques, tablas de colisión, listas de objetos, sumas de comprobación). Recompilar sin cambios da la ROM original byte a byte. Se juega en MAME como <code>gngb</code>.</li>
-<li><strong>Exportar un nivel para el Spectrum.</strong></li>
+<li><strong>Exportar un nivel para el Spectrum,</strong> que luego se convierte en un juego de verdad (<a href="#tu-propio-nivel-en-un-spectrum">cómo</a>).</li>
 </ul>
 <h3 id="niveles-aleatorios">Niveles aleatorios</h3>
 <p>El botón <strong>Generar</strong> inventa niveles nuevos para los niveles horizontales (1 a 4):</p>
@@ -57,5 +57,17 @@
 </ul>
 <h3 id="las-herramientas-hechas-para-el-proyecto">Las herramientas, hechas para el proyecto</h3>
 <p>Todo en Python: un emulador del 6809 y de la placa del arcade (para medir la física y probar las ROM generadas), un desensamblador comentado, un ensamblador Z80 propio y un emulador de Spectrum para las pruebas automáticas. Las pruebas comprueban que Arthur arranca, anda, salta, sube escaleras, muere en el agua y llega a la puerta. Además, después de cada scroll, comparan el fondo píxel a píxel con la imagen de referencia.</p>
-<p>El juego de Spectrum ya montado no se publica aquí, porque lleva los gráficos del arcade convertidos.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+<h2 id="tu-propio-nivel-en-un-spectrum">Tu propio nivel en un Spectrum</h2>
+<p>El juego de Spectrum ya montado no se publica, porque lleva los gráficos del arcade convertidos. Lo que sí está son las herramientas para fabricarlo con <strong>tu</strong> <code>gng.zip</code>, con el nivel original o con uno tuyo:</p>
+<ol>
+<li>En el <a href="editor-gng/index.html">editor</a>, diseña o genera un nivel y elige <strong>Archivo → Exportar para Spectrum (.json)</strong>.</li>
+<li>Descarga la carpeta <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/gng-spectrum"><code>fuente/gng-spectrum</code></a> y copia dentro tu <code>gng.zip</code>.</li>
+<li>Arrastra el <code>.json</code> encima de <code>HACER_SPECTRUM.bat</code>. Necesita Python 3 con <code>numpy</code> y <code>Pillow</code> (<code>pip install numpy pillow</code>).</li>
+<li>Carga el <code>zx\build\gng48.tap</code> que se crea en cualquier emulador de Spectrum 48K.</li>
+</ol>
+<p><strong>Controles:</strong> O izquierda · P derecha · Q subir · A bajar · Espacio saltar · M lanzar.</p>
+<p><img alt="Nivel generado, en el Spectrum" src="img/gng-extra/nivel_generado_spectrum.png" /></p>
+<p class="pie">Un nivel generado al azar en el editor, convertido y funcionando en un emulador de Spectrum. A veces quedan piezas sueltas, como esa lápida en el aire.</p>
+
+<p>Comprobado desde cero: con el <code>gng.zip</code> limpio sale exactamente el mismo <code>.tap</code> del nivel 1 que tiene el proyecto, y un nivel generado en el editor de esta web se convierte y arranca. Los niveles muy cambiados son experimentales en el Spectrum: solo funcionan las lápidas, los zombis, el inicio, el punto de control y la meta.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

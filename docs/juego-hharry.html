@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hammerin&#x27; Harry · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html" class="act">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="hammerin-harry">Hammerin' Harry</h1>
+<p><strong>Irem, 1990</strong> · set <code>hharry</code> · NEC V30 a 8 MHz (placa Irem M81) · versión del 22-12-2026</p>
+<p>El carpintero Harry y su mazo, ahora con un segundo Harry de verde. El original es de dos jugadores <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<video controls preload="metadata" poster="img/hharry/juego_a_dos.png" src="media/hharry_2jugadores.mp4"></video>
+<p class="pie">Partida automática de prueba: el jugador 2 salta la intro, juegan los dos, mueren y reaparecen, matan al jefe y celebran juntos.</p>
+
+<div class="parcheador" data-juego="hharry"></div>
+
+<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito.</li>
+<li>P1 va de rojo y P2 de verde. Con el poder de velocidad, P2 se vuelve morado.</li>
+<li>Vidas, puntos, casco, velocidad y martillo son de cada uno. Los premios, de quien los coge.</li>
+<li><strong>Si cae uno, el otro sigue:</strong> ni se corta la música ni se repite la fase. Reaparece junto al compañero con 3 segundos de inmunidad. Si caen los dos, se repite el tramo como en el original.</li>
+<li><strong>Cámara:</strong> sigue al que tira hacia delante, o al que sube o baja. Si el otro se queda atrás frenando más de medio segundo, aparece a su lado.</li>
+<li><strong>Fin de fase:</strong> al caer el jefe, los dos andan a su sitio y posan a la vez.</li>
+<li>Cualquiera de los dos salta la intro y las escenas con su botón.</li>
+<li><strong>Marcador:</strong> <code>[1P puntos] [vidas P1 · caras · vidas P2] [2P puntos] [TIME]</code>. El hueco del récord pasa a ser la puntuación de P2.</li>
+<li>P2 sale también en la presentación, entre fases y en el final.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Presentación con los dos" src="img/hharry/presentacion.png" /></td>
+<td><img alt="Entre fases" src="img/hharry/entre_fases.png" /></td>
+</tr>
+<tr>
+<td><img alt="Fase 2 a dos" src="img/hharry/fase2_a_dos.png" /></td>
+<td><img alt="Cada uno con su poder" src="img/hharry/poderes_de_cada_uno.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-hizo">Cómo se hizo</h2>
+<p>El V30 es un x86 de 16 bits. Toda la lógica del juego corre en la interrupción de cada fotograma, y el código original <strong>siempre trabaja con "el jugador" en la misma dirección de memoria</strong> (<code>A000:0BE0</code>).</p>
+<p><strong>La idea: intercambio de contexto.</strong> En vez de reescribir al jugador, se ejecuta su rutina dos veces por fotograma. Antes de cada pasada se guarda el bloque del jugador cargado (posición, estado, poderes, mando, marcador; 144 bytes) y se carga el del otro. Así P2 hace exactamente lo mismo que P1: andar, saltar, golpear, morir, posar, todo con el código original.</p>
+<ul>
+<li><strong>Enemigos:</strong> cada uno mira al jugador más cercano. Para que esto no costara un intercambio completo por enemigo, se hace un <strong>cambio ligero</strong> que solo toca x, y, giro y poderes.</li>
+<li><strong>53 parches</strong> en el código original, más 7,8 KB de código nuevo en un hueco libre de la ROM. El montador (<code>build.py</code>) comprueba los bytes originales de cada parche antes de escribir.</li>
+<li><strong>Rendimiento:</strong> la primera versión perdía el <strong>46 %</strong> de los fotogramas con los dos golpeando. Midiendo los ciclos de cada rutina se bajó al <strong>0–5 %</strong> (ver <a href="guia.html#rendimiento">Cómo se hace</a>).</li>
+</ul>
+<h2 id="los-fallos-que-salieron-al-jugarlo">Los fallos que salieron al jugarlo</h2>
+<p>Los robots de prueba pasaban los 45 tramos del juego sin problemas, pero al jugarlo de verdad aparecieron cuatro fallos. Ninguno lo habían visto los robots, porque <strong>los dos robots avanzaban siempre juntos</strong>.</p>
+<ol>
+<li><strong>El jugador 2 empujaba hacia atrás al 1.</strong> Cada vez que la cámara avanzaba, una rutina auxiliar dejaba un valor en el registro <code>AL</code>, que era justo el que guardaba cuánto había que desplazar al compañero. El que estaba quieto retrocedía 4 píxeles por fotograma.</li>
+<li><strong>Al jugador 1 le costaba avanzar.</strong> La cámara seguía el <strong>punto medio</strong> entre los dos: el que iba delante arrastraba media cámara y el otro quedaba clavado en el borde.</li>
+<li><strong>Cámara loca en las escaleras.</strong> Con uno arriba y otro abajo, el punto medio saltaba de un lado a otro. La nueva cámara sigue al que empuja hacia fuera, deja la vertical quieta si caben los dos y recuerda quién mandaba.</li>
+<li><strong>Al matar al jefe, solo uno celebraba.</strong> Para que no posaran uno encima del otro, se desplazaba la x de cada uno 28 píxeles, pero ese desplazamiento también se usaba para buscar el suelo. El jugador 2 buscaba suelo donde no lo había y se quedaba "cayendo" para siempre (la captura de la izquierda).</li>
+</ol>
+<p><img alt="Fin de fase: antes y después" src="img/hharry/jefe_antes_despues.png" /></p>
+<p class="pie">Izquierda: la captura que mandó el autor (solo posa uno). Derecha: los dos posando tras el arreglo.</p>
+
+<p><img alt="Cambios bruscos de la cámara, antes y después" src="img/hharry/camara.png" /></p>
+<p class="pie">Cambios bruscos de sentido de la cámara en 24 tramos, con los jugadores haciendo cosas distintas.</p>
+
+<p>Después vinieron dos detalles más:</p>
+<ul>
+<li><strong>El jugador 2 no podía saltar la intro.</strong> El juego mira solo el botón del "jugador activo" en tres sitios. Ahora, a dos, mira los dos.</li>
+<li><strong>Posaban uno encima del otro</strong> si uno llegaba chocando con los sacos del centro. Lo encontró Claude al grabar el vídeo de esta página: el que se apartaba lo hacía hacia el lado equivocado.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<p>Todo con MAME 0.264 para Linux y guiones Lua, sin jugar a mano:</p>
+<ul>
+<li><strong>A un jugador, idéntico al original:</strong> las dos ROM con las mismas entradas, comparando la RAM y los sprites en cada vuelta de la lógica, durante 5.000 fotogramas por fase.</li>
+<li><strong>El jugador 2 solo contra el jugador 1 original:</strong> el mejor detector de fallos del intercambio de contexto.</li>
+<li><strong>Robots en los 45 tramos:</strong> sin cuelgues, nadie fuera de pantalla.</li>
+<li><strong>Robots en desacuerdo:</strong> uno avanza y otro quieto, cada uno hacia un lado, uno trepando.</li>
+<li><strong>Jefes matados de verdad</strong> en las 6 fases, con los jugadores en distintas posiciones.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Con muchísimos objetos y los dos golpeando sin parar, hay ratos cortos a media velocidad (el peor, el principio de la fase 2).</li>
+<li>El temblor de golpear el suelo es uno para los dos: hasta que no acaba, no puede haber otro.</li>
+<li>Si uno se queda sin vidas y vuelve, sus puntos anteriores no entran en el récord.</li>
+<li>El mapa entre fases no se puede saltar (tampoco en el original).</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/hharry"><code>fuente/hharry</code></a>: <code>hh2p.asm</code> (todo el código nuevo, ensamblador NASM), <code>build.py</code> (lo monta sobre tus ROM) y <code>pruebas/</code> (el banco de pruebas en Lua y Python). Las notas técnicas completas, con mapa de memoria y rutinas, están en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/hharry/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoboCop · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html" class="act">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="robocop">RoboCop</h1>
+<p><strong>Data East, 1988</strong> · set <code>robocop</code> (World, rev. 4) · 68000 a 10 MHz + HuC6280 · versión del 21-12-2026</p>
+<p>Dos RoboCop a la vez; el segundo, dorado.</p>
+<div class="parcheador" data-juego="robocop"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="RoboCop a dos" src="img/robocop/a_dos.png" /></td>
+<td><img alt="RoboCop a dos" src="img/robocop/a_dos_3.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos: los dos. En partida, el START del que falta le mete por 1 crédito, junto al compañero y con inmunidad.</li>
+<li>Energía, arma, munición, puntos y marcador de cada uno (J1 a la izquierda, J2 a la derecha).</li>
+<li>Si muere uno, el otro sigue sin tocar la música ni la fase. GAME OVER solo cuando caen los dos; cada uno firma su récord.</li>
+<li>Los textos se saltan con el botón de cualquiera. A dos pone READY? sin PLAYER 1.</li>
+<li><strong>Bonus de tiro con dos miras</strong>, aciertos en común y premio para los dos.</li>
+<li>Si alguien se queda fuera por arriba o por abajo 1,6 s (ascensores), se reúne con el otro.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>La "protección" ayudó.</strong> Un segundo procesador (HuC6280) le dice al 68000 qué rutinas ejecutar en cada vuelta, con índices a una tabla. Cambiar punteros de esa tabla es el gancho ideal: una de las entradas era un <code>rts</code> libre.</li>
+<li>El HuC6280 también comprueba las balas enemigas contra el jugador. Para el jugador 2 se repite esa cuenta en el 68000 con las mismas tablas.</li>
+<li><strong>Paleta prestada en cada fotograma:</strong> la paleta de J2 se elige entre las que ningún otro sprite está usando en ese momento y se devuelve al soltarla. La primera opción era la del ED-209, el jefe de la fase 1.</li>
+<li>El bucle principal espera 2 interrupciones por vuelta: sobra procesador.</li>
+</ul>
+<h2 id="limites">Límites</h2>
+<ul>
+<li>Al volver a entrar, el jugador conserva sus puntos.</li>
+<li>La grúa y los jefes de las fases 2, 3, 4, 6 y 7 no los ha vencido el robot de prueba: es lo primero que hay que mirar jugando.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/robocop"><code>fuente/robocop</code></a>: <code>robo2p.s</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/robocop/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

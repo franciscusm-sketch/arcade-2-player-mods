@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cómo se hace · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html" class="act">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="como-se-convierte-un-arcade-a-2-jugadores-simultaneos">Cómo se convierte un arcade a 2 jugadores simultáneos</h1>
+<p>Resumen de lo aprendido en siete juegos, con cinco procesadores distintos. Los juegos cambian, pero <strong>lo que hay que revisar es casi siempre lo mismo</strong>. El detalle completo está en <a href="prompt.html">el prompt</a>; aquí va lo esencial.</p>
+<h2 id="el-metodo">El método</h2>
+<ol>
+<li><strong>Ficha de la máquina (10 minutos).</strong> Procesador y cuántos ciclos tiene por fotograma. Dónde corre la lógica: en la interrupción de cada fotograma o en un bucle. RAM y ROM libres. Paletas. Sumas de comprobación de la ROM. Todo sale del <em>driver</em> de MAME (<code>src/mame/...</code>): no hace falta adivinar nada.</li>
+<li><strong>Investigar con MAME.</strong> El depurador y los guiones Lua de MAME permiten leer y escribir la memoria, poner puntos de parada y pulsar botones fotograma a fotograma. Se leen enteras solo las rutinas clave: jugador, colisiones, cámara, muerte, bucle de partida, marcador, crear y borrar objetos. El resto, por búsqueda.</li>
+<li><strong>Diseñar al jugador 2.</strong> Casi siempre, <strong>intercambio de contexto</strong> (ver abajo).</li>
+<li><strong>Parchear.</strong> Pequeños ganchos en el código original (un salto a código nuevo, en el sitio de una instrucción entera) y el código nuevo en una zona libre de la ROM. El montador comprueba los bytes originales de cada gancho antes de escribir: si la ROM no es la esperada, se para.</li>
+<li><strong>Probar</strong> con guiones automáticos en MAME (ver <a href="#pruebas">Pruebas</a>).</li>
+<li><strong>Entregar</strong> la ROM completa con un <code>.bat</code> que la lanza en el MAME del usuario. MAME avisa de que el CRC no coincide, pero juega.</li>
+</ol>
+<h2 id="intercambio-de-contexto-p2-con-el-codigo-de-p1">Intercambio de contexto: P2 con el código de P1</h2>
+<p>El código original casi siempre trabaja con <strong>un jugador en una dirección fija de memoria</strong>. En lugar de escribir un jugador 2 nuevo:</p>
+<ul>
+<li>se guarda el bloque de datos del jugador cargado (posición, estado, mando, poderes, marcador...),</li>
+<li>se carga el del otro,</li>
+<li>y se vuelve a llamar a la misma rutina del jugador.</li>
+</ul>
+<p>Así P2 anda, salta, muere, celebra y coge objetos <strong>con el código original</strong>, con todos sus detalles. Los enemigos se ejecutan una sola vez, mirando al jugador más cercano. Lo usaron Shinobi, Commando, RoboCop, Ghosts'n Goblins y Hammerin' Harry. En Golden Axe, el tercer jugador es un objeto más, en un hueco libre de la tabla de objetos.</p>
+<p>Ojo con:</p>
+<ul>
+<li><strong>Lo que no está en el bloque:</strong> listas de "quién está montado en qué plataforma" o de cajas sólidas que guardan la dirección del jugador.</li>
+<li><strong>Rutinas que sacan de la pila su dirección de vuelta</strong> para saltarse pasos. Copiar el bucle del juego las rompe; es más seguro cambiar solo la llamada.</li>
+<li><strong>Lo que devuelve una rutina:</strong> si el original devolvía también el indicador Z ("ha muerto") y tu versión solo el acarreo, algo se romperá lejos de allí.</li>
+<li><strong>Rendimiento:</strong> cada intercambio cuesta. Hay que hacer pocos por fotograma.</li>
+</ul>
+<h2 id="la-lista-lo-que-siempre-hay-que-revisar">La lista: lo que siempre hay que revisar</h2>
+<p>Esto es lo que al final hubo que hacer en todos los juegos, casi siempre porque el autor lo encontró jugando.</p>
+<p><strong>Entrar y salir</strong></p>
+<ul>
+<li>Monedas y START de cada uno. START 2 en el título empieza a dos; a mitad de partida, el que falta entra con un crédito.</li>
+<li>El que entra empieza con <strong>sus puntos a 0</strong>, y se pintan su rótulo y su marcador.</li>
+<li>Quien agota las vidas ve GAME OVER en su lado y vuelve con su START. GAME OVER general solo si no queda nadie. Los dos firman el récord, cada uno con su mando.</li>
+<li><strong>Relevo:</strong> si el jugador "principal" muere del todo y el otro sigue, el otro pasa a ser el principal <strong>sin cambiar de color, de mando ni de lado del marcador</strong>.</li>
+<li>P2 no juega en la demo, y al acabar la partida se borra su estado.</li>
+</ul>
+<p><strong>Morir y reaparecer</strong></p>
+<ul>
+<li>Si cae uno, <strong>ni se corta la música ni se repite la fase</strong>. Reaparece junto al compañero con unos 3 segundos de inmunidad (parpadeando).</li>
+<li>La animación de muerte es la del original, también para P2.</li>
+<li>La altura al reaparecer sale de los datos de la fase, no del compañero: podría estar saltando o cayendo a un foso.</li>
+<li>Si caen los dos, todo como en el original.</li>
+</ul>
+<p><strong>Lo de cada uno</strong></p>
+<ul>
+<li>Vidas o energía, puntos, vida extra, arma, munición, poderes, <strong>proyectiles en vuelo</strong> (en Shinobi los 4 shurikens eran para los dos).</li>
+<li><strong>Coger objetos:</strong> P2 tiene que poder cogerlos, y <strong>cada tipo de objeto que da puntos</strong> tiene que sumar a quien lo coge (en Ghosts'n Goblins los tesoros iban a P1).</li>
+<li>Puntos de cada enemigo al que lo derriba: también con proyectiles, explosiones, objetos lanzados y magia.</li>
+<li>Marcador de cada uno en su zona. Si no cabe, se quita lo menos útil (en Hammerin' Harry, el récord) y se dice.</li>
+</ul>
+<p><strong>Enemigos</strong></p>
+<ul>
+<li>Cada enemigo apunta al jugador más cercano (al del mismo piso primero). Balas, golpes, trampas y fosos afectan a los dos.</li>
+<li>Plataformas, ascensores y vehículos llevan a los dos.</li>
+</ul>
+<p><strong>Fases y escenas</strong></p>
+<ul>
+<li><strong>Cualquiera</strong> provoca el fin de fase, y <strong>los dos hacen la animación de completar el nivel</strong>. La fase espera a ambos, con un tiempo máximo por si uno se atasca.</li>
+<li><strong>P2 salta intros, escenas, mapas y textos con su botón, igual que P1.</strong> El juego suele mirar solo el mando del "jugador activo".</li>
+<li>P2 sale en la presentación, las escenas intermedias y el final, con su color.</li>
+<li>El premio de tiempo, para los dos. La pantalla de tiempo agotado mira las vidas de los dos.</li>
+<li>Bonus a dos con recursos propios y un premio claro.</li>
+</ul>
+<p><strong>Cámara y scroll</strong></p>
+<ul>
+<li>Nadie se sale de la pantalla y nadie empuja al otro.</li>
+<li><strong>Si uno se queda atrás o fuera</strong> (bloqueado por un muro, en un ascensor, debajo de la pantalla), a los pocos instantes aparece junto al otro, sin perder vida. Sin esto, dos jugadores pueden bloquear la partida para siempre.</li>
+<li>La cámara no puede saltar más de lo que el juego tarda en dibujar el fondo. Muchos juegos dibujan una columna nueva cada 16 píxeles; si la cámara salta más, faltan trozos de fondo.</li>
+</ul>
+<p><strong>Color y dibujo</strong></p>
+<ul>
+<li>P2 con un color propio en todos los fotogramas: fundidos, poderes, escenas y salidas del bonus. Si no hay paletas libres, se elige una existente (Ghosts'n Goblins) o se toma prestada en cada fotograma la que nadie usa (RoboCop).</li>
+<li>Límite de sprites con la pantalla llena.</li>
+</ul>
+<h2 id="la-camara-lo-mas-dificil">La cámara, lo más difícil</h2>
+<p>Seguir el <strong>punto medio</strong> de los dos parece lo lógico y es lo que peor funciona. El que va delante arrastra media cámara, el otro queda clavado en el borde y, con alturas distintas, la cámara oscila. Lo que funcionó en Hammerin' Harry:</p>
+<ul>
+<li><strong>Horizontal:</strong> si el otro no estorba, se sigue al primero como en el original. Si estorba, manda <strong>quien empuja hacia fuera</strong>, a su paso. Si nadie empuja, o tiran cada uno para su lado, la cámara se queda quieta.</li>
+<li><strong>Vertical:</strong> juntos, el de abajo. Separados pero caben, quieta. Si no caben, manda el último que tiró hacia fuera, y el que se cae.</li>
+<li>Se reutilizan los guiones de cámara del juego: se les da un "foco" falso, se mira cuánto se ha movido la cámara y se aplica lo mismo a los dos jugadores.</li>
+</ul>
+<p><img alt="Cámara antes y después" src="img/hharry/camara.png" /></p>
+<h2 id="memoria-cuando-no-cabe">Memoria: cuando no cabe</h2>
+<ul>
+<li><strong>ROM libre:</strong> zonas llenas de <code>FF</code> o <code>00</code> al final de cada chip, después de confirmar que nadie las lee. Si no hay, <strong>código muerto</strong> (el modo de prueba oculto de Commando, la comprobación de RAM y ROM del arranque y el modo de servicio de Kicker), entradas de tablas a las que nunca se llega, o rutinas del original reescritas más cortas.</li>
+<li><strong>Varios chips:</strong> en el 68000 y el V30 el programa va repartido en dos ROM, una con los bytes pares y otra con los impares. El montador las separa. En juegos con bancos de ROM (Ghosts'n Goblins) hay que saber qué banco está activo en cada llamada.</li>
+<li><strong>Sumas de comprobación:</strong> muchos juegos comprueban su ROM al arrancar. O se recalculan o se quita la comprobación.</li>
+<li><strong>RAM libre:</strong> no vale con verla vacía al principio. Hay que vigilarla durante partidas enteras, con todas las fases. Ojo también con lo que el juego <strong>borra al cargar cada fase</strong> (Hammerin' Harry borra un bloque entero).</li>
+<li>Las instrucciones cifradas (Commando, Kicker) obligan a cifrar también el código nuevo, solo los bytes que se ejecutan.</li>
+</ul>
+<h2 id="rendimiento">Rendimiento</h2>
+<p>Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.</p>
+<table>
+<thead>
+<tr>
+<th>Juego</th>
+<th>Procesador</th>
+<th>Resultado a dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoboCop</td>
+<td>68000, 2 fotogramas por vuelta</td>
+<td>sobra</td>
+</tr>
+<tr>
+<td>Ghosts'n Goblins</td>
+<td>6809, 25.000 ciclos</td>
+<td>2 % de fotogramas perdidos</td>
+</tr>
+<tr>
+<td>Commando</td>
+<td>Z80, el original ya usa el 65–85 %</td>
+<td>98 % de velocidad, peor segundo 82 %</td>
+</tr>
+<tr>
+<td>Shinobi</td>
+<td>68000, justo</td>
+<td>22 % perdidos a lo loco (el original, a uno, 18 %)</td>
+</tr>
+<tr>
+<td>Hammerin' Harry</td>
+<td>V30, el original usa el 30–65 %</td>
+<td>de 46 % perdidos a 0–5 %</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Mide el original en su peor momento</strong> antes de diseñar nada.</li>
+<li><strong>Perfila por rutina</strong> contando ciclos (MAME con Lua lo permite). En Hammerin' Harry, por orden: intercambios de contexto (14 por fotograma → 5), un solo barrido de colisiones con las dos cajas, no comprobar golpes si nadie golpea y un centinela al final del bucle de sólidos.</li>
+<li><strong>Optimizar el código del original da más que recortar el parche:</strong> bucles de colisión, dibujo de objetos y listas de lo que está vivo.</li>
+<li>Pasado el 100 % no se va "un poco más lento": se cae a <strong>media velocidad de golpe</strong>. La media tiene que quedar por debajo del 85 %.</li>
+<li><strong>Cola de tareas:</strong> si la lógica va en la interrupción y la cola se desborda, el juego queda desfasado para siempre. Hay que ceder un fotograma.</li>
+</ul>
+<h2 id="pruebas">Pruebas</h2>
+<p>Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria y hace capturas, mucho más rápido que en tiempo real.</p>
+<ul>
+<li><strong>A un jugador, idéntico al original.</strong> Las dos ROM con las mismas entradas durante miles de fotogramas, comparando RAM y sprites al empezar cada vuelta de la lógica. Es lo que asegura que no se ha roto nada.</li>
+<li><strong>P2 solo contra P1 original:</strong> en la ROM parcheada juega solo P2 y, en la original, solo P1, con las mismas entradas. Tienen que hacer exactamente lo mismo. Encontró en minutos fallos que ningún robot habría visto.</li>
+<li><strong>Robots en todas las fases</strong>, buscando cuelgues, jugadores fuera de pantalla o fases que no avanzan.</li>
+<li><strong>Robots en desacuerdo:</strong> uno avanza y otro quieto, cada uno para un lado, uno trepando. <strong>Dos robots que avanzan juntos no ven nada:</strong> así pasó Hammerin' Harry sus 45 tramos con la cámara rota.</li>
+<li><strong>Jefes matados de verdad:</strong> se baja la vida del jefe a 1 y se deja que el golpe y el fin de fase sean los del juego. Forzar el fin de fase a mano se salta justo lo que falla.</li>
+<li><strong>Mirar las capturas uno mismo,</strong> ampliadas. Fallos de color y restos de sprites solo se ven así.</li>
+<li><strong>Cuando una prueba falla, sospecha también de la prueba:</strong> repítela con la ROM original.</li>
+</ul>
+<h2 id="errores-y-curiosidades">Errores y curiosidades</h2>
+<ul>
+<li><strong>Un registro estropeado y un jugador que retrocede.</strong> En Hammerin' Harry, una rutina auxiliar devolvía un valor en <code>AL</code>, justo el registro que guardaba cuánto mover al compañero. El jugador quieto retrocedía 4 píxeles por fotograma.</li>
+<li><strong>Buscar el suelo en el sitio equivocado.</strong> Para que no posaran encima, se desplazaba al jugador "solo para el código"; pero el código usaba esa posición para buscar el suelo. El jugador 2 se quedaba cayendo para siempre al acabar la fase.</li>
+<li><strong>Un fallo encontrado grabando el vídeo de esta web:</strong> los dos jugadores posando uno encima del otro.</li>
+<li><strong>Dos helicópteros:</strong> en Commando, el del principio y el del final usan rutinas distintas.</li>
+<li><strong>La protección como aliada:</strong> en RoboCop, el chip de protección decide qué rutinas se ejecutan, con una tabla perfecta para engancharse.</li>
+<li><strong>38 rutinas de enemigos</strong> de Golden Axe, cada una eligiendo a quién atacar, parcheadas por un script.</li>
+<li><strong>Inmunidad eterna</strong> en Kicker: el juego solo contaba el tiempo de inmunidad del jugador principal.</li>
+<li><strong>Prometer lo que la placa no puede:</strong> el autor pidió un P2 semitransparente en Ghosts'n Goblins; la placa no tiene transparencias.</li>
+<li><strong>Nombres prohibidos:</strong> etiquetas como <code>ST</code> o <code>STC</code> son instrucciones o registros para el ensamblador.</li>
+<li><strong>Sustituciones de texto masivas en el código fuente</strong> rompen cosas que no se ven: mejor nombrar cada límite con una constante.</li>
+</ul>
+<h2 id="herramientas">Herramientas</h2>
+<ul>
+<li><strong>MAME</strong> (el normal, versión 0.264 en Linux) con <code>-autoboot_script</code> para los guiones Lua y <code>-nothrottle</code> para ir rápido.</li>
+<li>Ensambladores: NASM (V30/x86), vasm o uno propio en Python (68000), y ensambladores propios en Python para 6809 y Z80.</li>
+<li>Desensambladores: capstone, o uno propio con las instrucciones exclusivas del NEC V30.</li>
+<li>Python para montar las ROM, cifrar, recalcular sumas y comparar resultados.</li>
+<li>Los <code>.bat</code> para Windows se probaron con Wine.</li>
+</ul>
+<p>El banco de pruebas completo de Hammerin' Harry está en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/hharry/pruebas"><code>fuente/hharry/pruebas</code></a> y sirve de punto de partida para otro juego cambiando las direcciones.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

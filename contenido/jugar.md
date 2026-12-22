@@ -1,0 +1,53 @@
+# Jugar
+
+## Lo que necesitas
+
+- **MAME** para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores).
+- **El romset original** de cada juego, en `.zip`, con el nombre que usa MAME (por ejemplo `hharry.zip`). Vale tanto un romset *merged* (el padre con sus clones dentro) como *split*.
+
+## Parchear en el navegador
+
+Elige tu `.zip`. El parcheador busca las ROM que hay que cambiar **por su contenido** (CRC), así que da igual cómo se llamen o en qué carpeta del zip estén. Comprueba que son la versión exacta, aplica el parche y te da un paquete listo para jugar. Todo ocurre en tu ordenador: el juego no se sube a ningún sitio.
+
+{{PARCHEADOR}}
+
+El paquete trae:
+
+```
+<Juego>_2J/
+  JUGAR_<JUEGO>_2J.bat      ábrelo para jugar
+  PROBAR_CON_TRUCOS.bat     igual, con trucos (TAB > Cheat dentro del juego)
+  roms/<set>.zip            tu romset con las ROM modificadas
+  cheat/<set>.xml           trucos: vidas, inmunidad, saltar de fase...
+```
+
+Si tu romset es *split* (el clon por un lado y el juego padre por otro), elige **los dos zip** a la vez. Es el caso de Ghosts'n Goblins (`gngb.zip` + `gng.zip`) y Golden Axe (`goldnaxe1d.zip` + `goldnaxe.zip`).
+
+## Controles
+
+| | Jugador 1 | Jugador 2 |
+|---|---|---|
+| Moneda | 5 | 6 |
+| START | 1 | 2 |
+| Mover | flechas | R, F, D, G |
+| Botones | Ctrl, Alt, Espacio | A, S, Q |
+
+Son las teclas por defecto de MAME. Con dos mandos, MAME los asigna solo.
+
+- **START 1:** empieza uno solo (el juego original, tal cual).
+- **START 2 con 2 créditos:** empiezan los dos.
+- **START del otro a mitad de partida:** entra junto a su compañero (1 crédito). Sirve también para volver tras quedarse sin vidas.
+
+## Sin navegador (Python)
+
+```
+python tools/parchear.py hharry ruta/a/hharry.zip
+```
+
+Crea el mismo paquete en la carpeta actual. Necesita Python 3, sin nada más.
+
+## Si algo no va
+
+- **"Este zip no tiene las ROM de ningún juego de la lista":** puede que tu romset sea de otra versión del juego. El parcheador te dice qué fichero no coincide.
+- **MAME se queja de que faltan ficheros:** en romsets *split*, añade también el zip del juego padre.
+- **¿Un fallo dentro del juego?** [Avísame]({{ISSUE}}).

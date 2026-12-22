@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golden Axe · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html" class="act">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="golden-axe-a-3-jugadores">Golden Axe, a 3 jugadores</h1>
+<p><strong>Sega, 1989</strong> · set <code>goldnaxe1d</code> · 68000 (System 16B) · versión del 07-12-2026</p>
+<p>Golden Axe ya era de dos jugadores a la vez. Este parche añade <strong>un tercero</strong>.</p>
+<div class="parcheador" data-juego="goldnaxe"></div>
+
+<blockquote>
+<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres hace falta compilar MAME (o HBMAME) con el driver <code>goldnaxe3p</code>, incluido en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/goldnaxe"><code>fuente/goldnaxe</code></a>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Elegir personaje a tres" src="img/goldnaxe/01_select_player.png" /></td>
+<td><img alt="Presentación" src="img/goldnaxe/02_intro.png" /></td>
+</tr>
+<tr>
+<td><img alt="Tres jugadores" src="img/goldnaxe/03_gameplay.png" /></td>
+<td><img alt="Resultados" src="img/goldnaxe/04_results.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="que-hace">Qué hace</h2>
+<ul>
+<li><strong>P3 con su propio mando, monedas y START,</strong> y su zona en el marcador: los tres marcadores caben abajo en tres zonas iguales.</li>
+<li><strong>Nadie repite personaje:</strong> el carrusel de selección solo ofrece los libres. P3 tiene su propio carrusel en el centro.</li>
+<li>P3 tiene muerte, reaparición y <em>continue</em>, y recoge pociones y comida.</li>
+<li><strong>Los enemigos tienen en cuenta a P3:</strong> lo persiguen, le pegan, le ocupan los huecos de ataque. Las <strong>38 rutinas de enemigos</strong> que eligen a quién atacar se parchean automáticamente con un script.</li>
+<li>P3 monta en las bestias, y su fuego de dragón tiene huecos propios.</li>
+<li>En la presentación, P3 entra corriendo con los demás; al final, sale en la tabla de resultados.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li>El jugador 3 vive en un hueco de la tabla de objetos que el juego original no usaba.</li>
+<li>Su fuego de montura caía al principio en un hueco que el juego daba a los enemigos: con muchos en pantalla, no salía.</li>
+<li>La paleta del retrato de P3 era la de P1 hasta la primera prueba en MAME.</li>
+</ul>
+<h2 id="limites">Límites</h2>
+<ul>
+<li>P3 no entra en la tabla de récords del final.</li>
+<li>Jefes y final del juego con P3, por revisar jugando.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/goldnaxe"><code>fuente/goldnaxe</code></a>: <code>hack3j.s</code>, el parche de enemigos, el driver <code>goldnaxe3p_segas16b.cpp</code> para compilar y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/goldnaxe/LEEME_3JUGADORES.md"><code>LEEME_3JUGADORES.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

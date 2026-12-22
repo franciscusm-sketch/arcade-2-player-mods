@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commando · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html" class="act">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="commando">Commando</h1>
+<p><strong>Capcom, 1985</strong> · set <code>commando</code> · Z80 a 3 MHz con instrucciones cifradas · versión del 21-12-2026</p>
+<p>Super Joe ya no va solo: un segundo soldado, de verde, a su lado en todo el recorrido.</p>
+<div class="parcheador" data-juego="commando"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Commando a dos" src="img/commando/a_dos.png" /></td>
+<td><img alt="Commando a dos" src="img/commando/a_dos_2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos; con 1 crédito, el segundo entra a mitad. El que agota sus vidas vuelve con su START.</li>
+<li>Al reaparecer, 2,5 s de inmunidad junto al compañero; la música no se corta si el otro sigue en pie. Si caen los dos, se repite el tramo.</li>
+<li>La pantalla avanza con el que más empuja y no deja atrás al otro. Si alguien frena 1,5 s, se reúne con el compañero.</li>
+<li>Los enemigos apuntan al más cercano. Puntos, granadas, vidas y vida extra de cada uno. Sin fuego amigo (el original no lo tiene).</li>
+<li>El helicóptero del principio y del final: saltan los dos, uno por cada lado.</li>
+<li>A dos, el sitio de las medallas de zona es el marcador de P2.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>La ROM estaba llena.</strong> El código nuevo (2.815 bytes) va repartido en huecos: el <strong>modo de prueba oculto</strong> (se quitó), código muerto y entradas de tablas a las que nunca se llega.</li>
+<li><strong>Instrucciones cifradas:</strong> el Z80 de Capcom descifra solo los bytes que lee como instrucción. El montador cifra el código nuevo con la misma fórmula, sin tocar los datos.</li>
+<li><strong>Jugador "sombra":</strong> el principal sigue en su sitio de memoria y P2 es una sombra. La rutina del jugador se llama dos veces, y en los fotogramas impares los enemigos "ven" a la sombra.</li>
+<li><strong>Sprites prestados:</strong> ningún hueco de sprite estaba siempre libre. Los de P2 se copian cada fotograma en huecos libres y se devuelven al empezar el siguiente.</li>
+<li><strong>Había dos helicópteros:</strong> el del principio y el del final del juego usan rutinas distintas. Arreglar uno y olvidar el otro es un error típico.</li>
+<li><strong>Cola de tareas:</strong> si la lógica se adelanta al bucle principal, cede un fotograma para que el fondo no se quede atrás para siempre.</li>
+</ul>
+<h2 id="rendimiento">Rendimiento</h2>
+<p>98 % de la velocidad de media con dos robots disparando sin parar; el peor segundo, 82 %. A un jugador, 100 %. El original ya usaba el 65–85 % del procesador.</p>
+<h2 id="limites">Límites</h2>
+<ul>
+<li>El modo de prueba oculto ya no existe: su ROM es ahora la del parche.</li>
+<li>Los textos entre zonas no se pueden saltar (tampoco en el original).</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/commando"><code>fuente/commando</code></a>: <code>commando2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/commando/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

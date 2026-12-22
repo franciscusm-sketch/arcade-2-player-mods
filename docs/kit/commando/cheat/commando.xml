@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- Trucos para probar Commando 2P. Los usa PROBAR_CON_TRUCOS.bat -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas (los dos)">
+    <script state="run">
+      <action>maincpu.pb@EDA0=4</action>
+      <action>maincpu.pb@EB16=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Granadas infinitas (los dos)">
+    <script state="run">
+      <action>maincpu.pb@EDA8=20</action>
+      <action>maincpu.pb@EB12=20</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@E019==0) AND (maincpu.pb@E100==3F)">maincpu.pb@E100=FF</action>
+      <action condition="(maincpu.pb@E019==1) AND (maincpu.pb@EA00==3F)">maincpu.pb@EA00=FF</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@E019==1) AND (maincpu.pb@E100==3F)">maincpu.pb@E100=FF</action>
+      <action condition="(maincpu.pb@E019==0) AND (maincpu.pb@EA00==3F)">maincpu.pb@EA00=FF</action>
+    </script>
+  </cheat>
+  <cheat desc="Puerta de zona: basta con vaciar la pantalla">
+    <script state="run">
+      <action condition="maincpu.pb@E09F==1">maincpu.pb@E0A0=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar a la zona siguiente">
+    <script state="on">
+      <action condition="maincpu.pb@E001==4">maincpu.pb@EF00=(maincpu.pb@E05B BAND 78) BOR 7</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@EF01=0</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@E05B=(maincpu.pb@E05B BAND 78) BOR 7</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@EDA3=(maincpu.pb@EDA3 BAND 78) BOR 7</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@E05C=0</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@EDA2=0</action>
+      <action condition="maincpu.pb@E001==4">maincpu.pb@E0A1=1</action>
+    </script>
+  </cheat>
+  <cheat desc="9 creditos">
+    <script state="on">
+      <action>maincpu.pb@E030=9</action>
+    </script>
+  </cheat>
+</mamecheat>

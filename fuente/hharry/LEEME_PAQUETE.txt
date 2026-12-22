@@ -1,0 +1,62 @@
+HAMMERIN' HARRY - 2 JUGADORES A LA VEZ
+======================================
+
+COMO SE JUEGA
+  JUGAR_HHARRY_2P.bat       La primera vez pregunta donde esta mame.exe: arrastralo a la
+                            ventana (o suelta mame.exe encima del .bat). Lo recuerda.
+  PROBAR_CON_TRUCOS.bat     Igual, con trucos: TAB > Cheat. Hay que meter al menos una
+                            moneda antes de pulsar START, tambien con creditos infinitos.
+
+  MAME avisa de que el CRC de dos ROM no coincide. Es normal: son las modificadas
+  (gen=m81=_a-h0-v.ic59 y gen=m81=_a-l0-v.ic68). Pulsa una tecla y sigue.
+
+  START 1            empieza uno (juego original)
+  START 2            empiezan los dos (2 creditos)
+  START del otro     entra a mitad de partida (1 credito), o vuelve si se quedo sin vidas
+
+REGLAS A DOS
+  - P1 va de rojo y P2 de verde. Con velocidad, P2 pasa a morado (P1, a azul como siempre).
+  - Vidas, puntos, casco, velocidad y martillo son de cada uno. Los premios, de quien los coge.
+  - Si cae uno, el otro sigue: ni se corta la musica ni se repite la fase. A los pocos
+    instantes reaparece junto al companero, con 3 segundos de inmunidad (parpadea).
+  - Si caen los dos, cada uno pierde una vida y se repite el tramo, con su musica.
+  - Sin vidas: GAME OVER en su lado del marcador. Vuelve con su START y un credito.
+  - Sin nadie en pie: firma el record cada uno con su mando, y luego CONTINUE. Sigue el que
+    pulse su START; el otro puede entrar despues.
+  - La camara sigue al que tira hacia delante (o al que sube o baja). Si el otro se queda
+    en el borde y frena medio segundo largo, aparece a su lado.
+  - Al caer el jefe celebran los dos a la vez.
+  - Cualquiera de los dos puede saltar la intro y las escenas con su boton.
+  - El premio de tiempo es para los dos. P2 sale tambien en la presentacion, entre fases
+    y en el final.
+
+MARCADOR A DOS
+  [1P puntos]  [vidas P1  cara cara  vidas P2]  [2P puntos]  [TIME]
+  El sitio del record (HI) lo ocupan los puntos de P2. Con un jugador sale como siempre.
+
+QUE ESTA PROBADO
+  En MAME 0.264 para Linux, con robots y comprobaciones automaticas (no a mano):
+  - Con un jugador la partida es la misma que la original.
+  - P2 jugando solo se comporta igual que el P1 original.
+  - Los 45 tramos de las 6 fases, a dos, sin cuelgues ni bloqueos.
+  - Entrar, morir, reaparecer, volver, continue, record, premios, tiempo agotado y final.
+  - Uno avanzando y el otro quieto, cada uno para un lado y en escaleras: la camara no da
+    tirones y nadie arrastra al otro.
+  - Los jefes de las 6 fases: los dos hacen la pose. En las fases 3 y 5 el final se provoco
+    a mano, porque los robots no llegaron a matar al jefe.
+  Falta: jugarla de verdad en tu MAME de Windows, y oirla.
+
+LIMITES
+  - Con muchisimos objetos y los dos golpeando sin parar, hay ratos cortos a media velocidad
+    (lo peor, el principio de la fase 2). De media, entre el 95 y el 100 % de la velocidad.
+  - El temblor de golpear el suelo es uno para los dos: hasta que no acaba, no hay otro.
+  - Si uno se queda sin vidas y vuelve, los puntos que tenia no entran en el record.
+
+SI ALGO FALLA
+  Fase, que jugador, que pasaba justo antes y una captura con F12 (se guardan en "snap").
+
+CARPETAS
+  roms/       el juego completo, ya modificado
+  cheat/      trucos
+  fuente/     hh2p.asm (codigo nuevo), build.py (montador) y pruebas/
+  NOTAS_JUEGO.md   todo lo averiguado del juego, para seguir otro dia

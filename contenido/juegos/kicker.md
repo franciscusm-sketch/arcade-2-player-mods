@@ -1,0 +1,34 @@
+# Kicker (Shao-lin's Road)
+
+**Konami, 1985** · set `kicker` · 6809 a 1,5 MHz · **versión de prueba** del 20-12-2026
+
+El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede jugar a dos, pero falta trabajo.
+
+{{PARCHEADOR}}
+
+![Partida a dos](img/kicker/partida2p.png)
+
+## Qué funciona
+
+- START 2 en el título o a mitad de partida mete a P2. Si P1 se queda sin vidas y P2 sigue, P1 vuelve con START 1.
+- Un indicador de daño para cada uno.
+- La animación de morir y la pose de fin de fase ("GUTS!") para los dos, cada uno con su color.
+
+| | |
+|---|---|
+| ![Colores probados para P2](img/kicker/p2_colores2.png) | ![Game over antes y después](img/kicker/gameover_antes_despues.png) |
+
+## Lo que falta
+
+- Los cuchillos y proyectiles enemigos y el jefe solo apuntan al jugador principal.
+- P2 no recoge objetos.
+- Con mucho jaleo puede perder algún fotograma suelto.
+
+## Lo interesante
+
+- **No había sitio:** para meter el código de P2 se quitó la comprobación de RAM y ROM del arranque y el modo de servicio. El arranque va directo a la demo.
+- **Inmunidad eterna:** el juego solo cuenta el tiempo del "golpe en curso" para el jugador principal, así que el secundario se quedaba invulnerable para siempre tras el primer golpe.
+
+## Código fuente
+
+[`fuente/kicker`]({{REPO}}/tree/main/fuente/kicker): `kicker2p.asm`, `build.py` y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/kicker/NOTAS_JUEGO.md).

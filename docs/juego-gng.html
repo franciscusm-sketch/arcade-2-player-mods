@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghosts&#x27;n Goblins · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html" class="act">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="ghostsn-goblins">Ghosts'n Goblins</h1>
+<p><strong>Capcom, 1985</strong> · set <code>gngb</code> · 6809 a 1,5 MHz con ROM por bancos · versión del 20-12-2026</p>
+<p><em>"Promiscuous Prin-Prin Edition"</em>: dos Arthur, el segundo con armadura morada, a por la princesa.</p>
+<div class="parcheador" data-juego="gng"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Presentación" src="img/gng/presentacion.png" /></td>
+<td><img alt="Marcadores de los dos" src="img/gng/marcadores.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<ul>
+<li><strong>START 2:</strong> los dos a la vez. El que no juega entra en cualquier momento con su START.</li>
+<li>Cada uno con sus vidas, puntos, arma y vidas extra. Si uno muere, reaparece junto al compañero con 3 s de invulnerabilidad, sin música de muerte.</li>
+<li>Los enemigos van a por el más cercano. Armas y tesoros, para quien los coge.</li>
+<li>Calderos de armadura ocultos: salen siempre, y la armadura es para quien la coja.</li>
+<li>Cámara al punto medio; nadie sale por los lados. Si alguien se queda por encima de la pantalla, reaparece junto al otro sin perder vida.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Solo 4 paletas de sprites, todas ocupadas.</strong> La placa no tiene transparencias ni mezcla de colores, así que P2 tiene que usar una paleta que ya existe. Se eligió la morada, la que más se distingue.</li>
+</ul>
+<p><img alt="Paletas posibles para P2" src="img/gng/paletas_p2.png" /></p>
+<ul>
+<li><strong>El fondo se dibuja por columnas,</strong> una cada 16 píxeles de avance. Cuando moría alguien, la cámara saltaba de golpe hacia el otro y se saltaba columnas (captura de abajo). Ahora la cámara se mueve como mucho 8 píxeles por fotograma.</li>
+</ul>
+<p><img alt="Columnas sin dibujar" src="img/gng/fallo_redibujado.png" /></p>
+<ul>
+<li><strong>Los tesoros puntuaban siempre a P1.</strong> Cada tipo de objeto que da puntos tiene su propia rutina, y había que revisarlas todas.</li>
+<li><strong>Bancos de ROM:</strong> el banco activo no se guarda en ningún sitio, así que llamar a código de otro banco exige saber cuál está puesto en cada situación (la llave del final de fase se recoge con otro banco).</li>
+<li><strong>Sumas de comprobación:</strong> el juego comprueba su ROM al arrancar; el montador las recalcula.</li>
+</ul>
+<h2 id="limites">Límites</h2>
+<ul>
+<li>La llave del final de fase la recoge el jugador del hueco principal.</li>
+<li>Las fases 3 a 7 están poco probadas, sobre todo las plataformas verticales.</li>
+</ul>
+<h2 id="notas">Notas</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/gng"><code>fuente/gng</code></a>: <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/gng/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a> y las pruebas del autor con las respuestas a cada fallo (<a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/gng/beta-testing.txt"><code>beta-testing.txt</code></a>).</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

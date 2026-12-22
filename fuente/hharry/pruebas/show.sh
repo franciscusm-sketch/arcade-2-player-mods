@@ -1,0 +1,2 @@
+# show.sh linA linB  (rango lineal, hex)
+awk -v a=$((16#$1)) -v b=$((16#$2)) 'BEGIN{}/^[0-9a-f]{4}:/{split($1,p,":");x=strtonum("0x" p[1])*16+strtonum("0x" p[2]); s=(x>=a&&x<b); if(s){ if(x!=nx&&nx)print "--data"; if(hold!="")print hold; t=substr($0,27); gsub(/ptr |word ss:/,"&",t); gsub(/word ss:/,"w:",t);gsub(/byte ss:/,"b:",t);gsub(/word \[/,"w[",t);gsub(/byte \[/,"b[",t); printf "%s %s\n",p[2],t} hold="";nx=0;next} /^; <-/{hold=";" substr($0,5,48)}' game.lst

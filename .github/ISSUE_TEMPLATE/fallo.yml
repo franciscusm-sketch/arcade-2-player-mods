@@ -1,0 +1,27 @@
+name: Fallo en un juego
+description: Algo no funciona bien en uno de los juegos parcheados
+title: "[Fallo] "
+labels: ["fallo"]
+body:
+  - type: dropdown
+    id: juego
+    attributes:
+      label: Juego
+      options: ["Hammerin' Harry", "Commando", "RoboCop", "Ghosts'n Goblins", "Shinobi", "Golden Axe (3 jugadores)", "Kicker"]
+    validations: {required: true}
+  - type: textarea
+    id: que
+    attributes:
+      label: ¿Qué pasa?
+      description: Qué jugador, en qué fase o tramo, y qué estaba pasando justo antes.
+    validations: {required: true}
+  - type: textarea
+    id: captura
+    attributes:
+      label: Captura o vídeo
+      description: Arrastra aquí una captura (F12 en MAME) o un vídeo, si puedes.
+  - type: input
+    id: mame
+    attributes:
+      label: Versión de MAME
+      placeholder: "por ejemplo, 0.272"

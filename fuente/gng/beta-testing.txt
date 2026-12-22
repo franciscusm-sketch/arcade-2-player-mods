@@ -1,0 +1,115 @@
+GHOSTS'N GOBLINS - 2 JUGADORES SIMULTANEOS (hack de arcade, set gngb)
+=====================================================================
+beta testing
+
+(Las notas que empiezan por ">>" son de Claude: qué se ha hecho en la versión 2.)
+
+1. color jugador 2 raro, se puede aplicar una mascara de transparencia para que se vea mas claro? o consume recursos innecesarios.  Ej, poner una capa blanca encima con transparencia del 70%
+   >> NO SE PUEDE EN ESTA PLACA.
+      - No hay transparencias ni mezcla de colores: cada píxel de un sprite es un color de una de las 4 paletas de sprites, de 16 colores cada una.
+      - Las 4 paletas ya las usa el juego. Arthur usa la 0.
+      - La única opción es pintar a P2 con otra paleta existente. En paletas_P2.png están las 4 en dos fases.
+      - He dejado la morada (paleta 2), que es la que más se distingue.
+      - Cambiar a otra es un byte (P2COL en src/gng2p.asm). Dime cuál prefieres y la cambio.
+
+2. algoritmo de reubicar bloques de memoria falla? memory leak? Aleatorio, a veces funciona todo bien. Cuando se entra a partida empezada:
+   >> No hay reubicación dinámica de memoria: todo está en direcciones fijas. Lo que fallaba era otra cosa (ver debajo).
+ jugador 2 coge objetos pero puntua jugador 1 o no puede cogerlos
+   >> CORREGIDO:
+      - Los tesoros (bolsas de dinero, estatuas...) sumaban siempre a P1. Ahora suman a quien los coge.
+      - Al entrar a mitad de partida, los puntos de P2 no se ponían a 0 (se quedaban los de una partida anterior). Tampoco se pintaban PLAYER 2 ni sus puntos. Arreglado.
+      - Las armas del suelo ya las cogía el más cercano. No he conseguido que P2 deje de poder cogerlas. Si vuelve a pasar, dime el nivel y el arma.
+jugador no se mueve a la vez que las plataformas
+   >> PROBADO: en el emulador, un P2 que entra a mitad de partida sube a la balsa y la balsa lo lleva bien.
+      Creo que era otro efecto del salto de cámara del punto siguiente, o de un relevo (ya corregido).
+      Si lo vuelves a ver, dime el nivel y qué plataforma.
+el scenario de genera por columnas y la parte de la derecha se genera demasiado tarde
+   >> CORREGIDO (captura "error redibujado"):
+      - El juego solo dibuja una columna nueva cada vez que la cámara avanza 16 píxeles.
+      - Cuando un jugador moría, entraba o se quedaba sin vidas, la cámara saltaba de golpe al otro y se saltaba columnas.
+      - Ahora la cámara se mueve como mucho 8 píxeles por fotograma.
+
+3. Anade skip mapa al pulsar tecla
+   >> HECHO: en el mapa entre fases ("READY !"), cualquier disparo, salto o START de los dos jugadores lo salta.
+
+4. anade PROMISCUOUS PRIN-PRIN EDITION donde major convenga ver imagenes. Tal vez major siempre debajo de GHOSTS N GOBLINS incluso debajo de attract mode?
+   >> HECHO: "PROMISCUOUS PRIN-PRIN EDITION" sale siempre justo debajo del logotipo GHOSTS'N GOBLINS, en la pantalla de título y en la demo.
+      Abajo he dejado el "(C) CAPCOM" original, sin quitarlo.
+
+5. Cuando plataformas verticales sacan de la pantalla a un jugador pasan cosas raras
+   >> CORREGIDO:
+      - La cámara vertical ya no deja al jugador de abajo fuera de la pantalla, porque eso lo mataba como si cayera. Ahora tiene prioridad el de abajo: como mucho queda 32 píxeles más bajo de lo normal.
+      - Si un jugador se queda más de unos 0,75 s por encima de la pantalla (plataforma, escalera...), reaparece junto al otro sin perder vida y con invulnerabilidad.
+
+6. anade trucos elegir / saltar nivel
+   >> HECHO (cheat\gngb.xml):
+      - "Empezar en el nivel..." (1 a 7): actívalo antes de pulsar START o durante la presentación.
+      - "Saltar al nivel siguiente": actívalo durante el juego. Hace lo mismo que coger la llave.
+      Los dos están comprobados en el emulador con 1 y 2 jugadores.
+
+7. texto mapa "PLAYER TWO READY !"  cambiar por simplemente "READY !" centrado
+   >> HECHO: "READY !" centrado. También sale así en partidas de 1 jugador.
+
+8. 3 segundos inmuidad al hacer respawn
+   >> HECHO: 3 segundos (antes 2).
+
+9. Al continuar a veces el jugador 2 pasa a ser el jugador 1, usando controles de jugador 2
+   >> CORREGIDO:
+      - Al continuar juega el jugador que pulsa su START: con START 1, el jugador 1 (rojo, su mando, marcador de la izquierda); con START 2, el jugador 2 (morado, su mando, marcador de la derecha). El otro puede entrar después con su START.
+      - Si por un relevo el jugador 2 ocupa el hueco principal, sigue en morado y con sus puntos a la derecha. Antes se volvía rojo y sus puntos pasaban a la izquierda.
+      - Si P1 se quedaba sin vidas al reiniciar la fase mientras P2 esperaba para reaparecer, la partida acababa aunque P2 tuviera vidas. Ahora sigue P2.
+
+10. Anade 2 sir arthurs en la intro
+   >> HECHO: en la presentación sale un segundo Arthur al otro lado de la princesa, mirándola (captura "intro").
+      Solo en partidas a dos.
+
+11. (mensaje aparte) GAME OVER sin "PLAYER ONE" / "PLAYER TWO"
+   >> HECHO: ahora solo dice "GAME OVER", centrado.
+
+Capturas:
+- "marcadores":
+  >> Al entrar a mitad de partida se pintan PLAYER 2 y sus puntos.
+  >> Cada puntuación va en el lado de su jugador, también tras un relevo.
+  >> Tras una partida a dos, PLAYER 2 se borra del marcador al empezar la demo.
+- "error redibujado": >> ver el punto 2.
+- "intro": >> ver el punto 10.
+- "promiscuous prinprin edition": >> ver el punto 4.
+
+
+=====================================================================
+RONDA 2 (mensajes del 21/12, capturas snap\gngb\0001-0008)
+=====================================================================
+A. Presentación (0001): el segundo Arthur miraba hacia fuera y no tenía armadura al lado.
+   >> CORREGIDO: ahora está al otro lado de la princesa, mirándola, con su armadura en el suelo.
+      Las dos cosas son copias reflejadas de las del jugador 1.
+
+B. Puntos que se vuelven locos y vidas extra sin parar desde el principio (0002, 0003).
+   >> CORREGIDO. Era un fallo grave mío:
+      - Al sumar los puntos de P2, una rutina dejaba cambiado un registro (U) que la tarea siguiente (el reloj TIME) usa como pila.
+      - El reloj escribía entonces encima de los puntos de P1.
+      - Eso hacía saltar los puntos a miles y daba una vida extra tras otra.
+      Comprobado con 3000 fotogramas de juego a dos al azar: puntos normales y ninguna vida extra de más.
+
+C. Cuadro del arma de cada jugador y vidas del jugador 2 (0004-0007).
+   >> HECHO:
+      - A dos, el cuadro del arma del jugador 1 se desplaza a la izquierda y aparece otro a su derecha con el arma del jugador 2.
+      - El icono de P2 tiene sus propios colores (paleta 7, que no usa nadie).
+      - Las vidas del jugador 1 siguen abajo a la izquierda y las del jugador 2 salen abajo a la derecha. A dos se muestran como mucho 5 cabezas para no tapar los cuadros.
+      - Se repinta todo al entrar, al morir, al coger un arma, con las vidas extra y al quedarse alguien sin vidas.
+      - Con 1 jugador el marcador sale exactamente igual que en el original (comparado en el emulador).
+
+D. P2 (y quizá P1) no puede coger objetos.
+   >> PROBADO en el emulador:
+      - Armas del suelo: las cogen P1 y P2, cada uno para sí.
+      - Tesoros: los coge cada uno, y los puntos van al que lo coge.
+      Además había un fallo real con la armadura: si P2 cogía una armadura, se la ponía a P1. Arreglado.
+      Seguramente lo que viste venía del fallo B, que también estropeaba memoria.
+      Si te vuelve a pasar, dime el objeto y el sitio.
+
+E. Caldero de armadura al saltar en la valla rota (0007).
+   >> HECHO:
+      - El caldero sale siempre al saltar en esos sitios, lleves armadura o no.
+      - Lo activa cualquiera de los dos jugadores.
+      - La armadura la puede coger cualquiera y es para quien la coge.
+      Probado en la valla del nivel 1 (X 1440) con los dos jugadores.
+      Vale para todos los sitios ocultos de ese tipo del juego, porque usan la misma rutina.

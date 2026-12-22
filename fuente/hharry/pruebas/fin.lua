@@ -1,0 +1,6 @@
+function main()
+  start(5|(8<<8),true) F(120) snap()
+  if os.getenv('SOLO') then w16(0x3f01,0x100) end
+  w16(0xbe0,0x1dc1) w16(0x3400,0x1dc1) w16(0x3490,0x1dc1) w8(0x362d,1)
+  for i=1,34 do F(110) snap() end print('fin',string.format('%x %x',r16(0xf0),r16(0x996)),r8(0xa46),r8(0xa45),r8(0xa56),r8(0xa55),r8(0xa47),r8(0xa57))
+end

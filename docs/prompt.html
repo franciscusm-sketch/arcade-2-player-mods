@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El prompt · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="el-prompt">El prompt</h1>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v8.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<div class="prompt">
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v8">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v8</h2>
+<blockquote>
+<p><strong>Versión 8, 21-12-2026.</strong> La buena es siempre la de número más alto (historial al final). Reúne lo aprendido en Golden Axe, Shinobi, Ghosts'n Goblins, Kicker,
+RoboCop, Commando y Hammerin' Harry. Sustituye a todas las anteriores (<code>PROMPT_HACK_MULTIJUGADOR.md</code>, su <code>v2</code> de GnG y
+los <code>PROMPT_HACK_2JUGADORES.md</code> de cada carpeta).</p>
+<p><strong>Cómo usarlo:</strong> pégalo al empezar un proyecto, junto con la carpeta del código de MAME, la carpeta de
+trabajo con la ROM y, si se parece la máquina, un proyecto anterior (apéndice B: cuál y qué herramientas
+reutilizar). Casi cada línea fue un fallo real, muchas veces encontrado por el usuario jugando.</p>
+<p><strong>El caso típico</strong> es un juego con 2 jugadores <strong>alternos</strong> que pasa a <strong>simultáneos</strong>. Para 3 o más, sección 5c.
+Lo que depende del procesador está en el apéndice A.</p>
+<p>Los datos concretos de cada juego están en su <code>NOTAS_JUEGO.md</code> o LEEME, no aquí.</p>
+</blockquote>
+<p><strong>Índice:</strong> 0 ficha · 1 entrega y eficiencia · 2 reglas por defecto · 3 herramientas · 4 investigación · 5 diseño ·
+6 lista de comprobación · 7 pruebas · 8 rendimiento · 9 <code>.bat</code> y paquete · 10 errores · 11 mantener este prompt ·
+A procesadores · B proyectos</p>
+<hr />
+<h2 id="0-antes-de-nada-ficha-de-la-maquina-10-minutos">0. Antes de nada: ficha de la máquina (10 minutos)</h2>
+<p>Rellénala en <code>NOTAS_JUEGO.md</code> antes de desensamblar. Sale casi toda del driver de MAME y cambia el plan entero.
+No supongas que el hardware es el del proyecto anterior.</p>
+<ul>
+<li><strong>Carpeta correcta:</strong> comprueba que contiene la ROM del juego pedido (en RoboCop estaba conectada la de Cabal).
+  Si el mensaje del usuario nombra dos juegos, manda la carpeta y lo último que diga.</li>
+<li><strong>Set y ficheros:</strong> set padre y clones. Un ZIP "merged" trae los clones en subcarpetas: identifica por CRC los
+  ficheros del programa del set elegido y no mezcles clones.</li>
+<li><strong>CPU y reloj:</strong> tipo exacto, ciclos por fotograma (reloj / refresco) y si está <strong>cifrada</strong> (Konami-1, FD1094,
+  Capcom...: si el código desde el reset no tiene sentido, lo está).</li>
+<li><strong>¿Dónde corre la lógica?</strong> (y qué variable vale distinto de 0 mientras corre: es el punto seguro de las pruebas y el
+  medidor de carga). En el bucle principal o entera dentro de la IRQ de VBLANK, con el bucle principal
+  solo para tareas encoladas (GnG, Kicker, Commando). ¿Cuántos VBLANK espera cada vuelta? Si espera dos
+  (RoboCop), el presupuesto es el doble.</li>
+<li><strong>Mapa de memoria:</strong> ROM (y huecos que el mapa admite pero el set no llena), <strong>bancos de ROM</strong> y registro que los
+  elige, RAM de trabajo, sprites, vídeo, color, E/S, perro guardián. ¿Se puede ejecutar código en RAM?</li>
+<li><strong>Interrupciones:</strong> VBLANK, otras periódicas (NMI, temporizadores) y qué bit las habilita.</li>
+<li><strong>Otras CPU:</strong> sonido (latch o chips directos) y protección. Averigua si la de protección calcula algo del
+  jugador (en RoboCop, las balas enemigas).</li>
+<li><strong>Entradas:</strong> P1, P2, COIN/START, DIP. ¿Hay ya mando de P2 (el de cocktail)? ¿Se voltea la pantalla en su turno?
+  ¿DIP de "mandos de pie: uno/dos"?</li>
+<li><strong>Color:</strong> paleta en RAM (se recolorea al vuelo) o en PROM (solo se elige entre las paletas que existen).</li>
+<li><strong>Sprites:</strong> cuántos, tamaño, límite por línea, orden de dibujo. ¿La tabla de objetos es la de sprites?</li>
+<li><strong>Comprobación de ROM/RAM al arrancar:</strong> dónde está la tabla de sumas y qué pasa si falla.</li>
+<li><strong>Modo de 2 jugadores original:</strong> ninguno, alterno o simultáneo. <strong>¿Vidas o energía con <em>continue</em>?</strong></li>
+<li><strong>ROM y RAM libres</strong> candidatas (se confirman en la sección 4).</li>
+</ul>
+<h2 id="1-que-hay-que-entregar-y-como-trabajar">1. Qué hay que entregar y cómo trabajar</h2>
+<h3 id="1a-entrega">1a. Entrega</h3>
+<blockquote>
+<p><strong>Mientras se itera, solo lo mínimo para probar:</strong> ROM modificada, <code>.bat</code>, fichero de trucos y una nota de
+cambios. <strong>El paquete de HBMAME</strong> (driver, IPS, ZIP, README, capturas, SUBMISSION) <strong>solo cuando el usuario lo pida.</strong></p>
+</blockquote>
+<ul>
+<li><strong>Tiene que funcionar en el MAME normal, sin recompilar:</strong> mismos nombres y tamaños de ROM en una carpeta
+  <code>roms</code> propia que el <code>.bat</code> pasa con <code>-rompath</code>. El aviso de CRC se acepta. No uses ROM que exija cambiar el
+  driver, salvo permiso del usuario.</li>
+<li>Solo se modifica el programa de la CPU principal (gráficos, PROM y sonido, solo si se acuerda).</li>
+<li>Con <strong>un solo jugador, el juego es idéntico al original</strong>, comprobado (sección 7). Las excepciones pedidas por
+  el usuario (textos, presentación, subtítulo) se dicen expresamente.</li>
+<li>El simultáneo sustituye al alterno, sin voltear la pantalla.</li>
+<li>Todo reproducible desde la carpeta del proyecto: fuente, ensamblador, montador, emulador, pruebas.</li>
+<li>Di siempre qué está probado en el emulador, qué en MAME real y qué falta.</li>
+</ul>
+<h3 id="1b-forma-de-trabajar">1b. Forma de trabajar</h3>
+<ol>
+<li><strong>Por fases, cada una probada:</strong> ficha → mando y créditos → P2 aparece y se mueve → muere, reaparece y continúa →
+   marcador → enemigos y colisiones → puntos → salidas de fase y transiciones → presentación, bonus y pantallas
+   especiales → colores → rendimiento → paquete. Si el juego lo permite, entrega ya jugable de principio a fin:
+   un primer hito con P2 invulnerable (Kicker) obliga a otra ronda.</li>
+<li>Antes de entregar, <strong>repasa la sección 6 entera</strong>.</li>
+<li>Ante un fallo: <strong>reprodúcelo primero con una prueba que falle</strong> (y que falle también con la versión anterior);
+   arregla y deja la prueba en la batería.</li>
+<li>Trabaja en una copia; al terminar, remonta en el equipo del usuario y compara el SHA1.</li>
+</ol>
+<h3 id="1b-bis-el-orden-que-mejor-ha-salido-hammerin-harry-jugable-a-la-primera">1b bis. El orden que mejor ha salido (Hammerin' Harry: jugable a la primera)</h3>
+<ol>
+<li>Ficha y MAME en el entorno (con un guion que mete moneda y START y saca capturas).</li>
+<li>Desensamblado completo con referencias cruzadas <strong>antes de escribir nada</strong>, y lista de quién lee y escribe cada variable del jugador.</li>
+<li>Leer enteras solo estas rutinas: jugador, colisiones, cámara, muerte, bucle de partida, marcador, crear y borrar objeto. El resto, por búsqueda.</li>
+<li>Diseñar el conjunto y escribir <strong>todos los ganchos de una vez</strong>, con salida inmediata al código original si no hay partida a dos.</li>
+<li>Regresión a un jugador → <strong>P2 solo contra P1 original</strong> (sección 7) → funciones → robots → rendimiento → capturas.</li>
+</ol>
+<h3 id="1c-eficiencia">1c. Eficiencia</h3>
+<ul>
+<li><strong>La salida de cada orden, siempre acotada</strong> (<code>| head</code>, <code>| cut -c1-150</code>, <code>grep</code>): un guion que falla en cada fotograma puede imprimir miles de líneas.</li>
+<li>Pide al desensamblador rangos con la dirección y el texto, sin los bytes: ocupa la mitad.</li>
+<li>Ficheros largos (fuente, montador): escríbelos <strong>directamente a disco por trozos</strong>. Meterlos dentro de otro guion hizo perder dos veces 900 líneas.</li>
+<li>
+<p>Las pruebas largas, en segundo plano, mientras se escriben las notas o el paquete.</p>
+</li>
+<li>
+<p><strong><code>NOTAS_JUEGO.md</code> desde el primer día:</strong> ficha, RAM, rutinas, tablas, estados y modos, textos y tareas, ganchos,
+  huecos libres (por banco), rutas de fases, límites conocidos y pendientes. Una sesión nueva lo lee y sigue.</p>
+</li>
+<li>Reutiliza las herramientas del proyecto anterior más parecido (apéndice B).</li>
+<li>Pruebas proporcionadas: lo tocado y la regresión a un jugador; la batería completa, antes de entregar. Una línea
+  por comprobación (OK/FALLO).</li>
+<li><strong>No preguntes lo que puedas decidir:</strong> valor razonable, una línea para decirlo y sigue. Pregunta solo si cambia
+  el diseño: ampliar la ROM, reglas raras de bonus, perder una función del juego que el usuario use.</li>
+<li>Una sola tanda de copia por entrega.</li>
+<li><strong>Comentarios del usuario:</strong> suelen llegar en un mensaje, en un fichero (<code>bugs/beta-testing.txt</code>) o como capturas.</li>
+<li>Si es un fichero, contesta dentro, debajo de cada punto: <code>&gt;&gt; HECHO / CORREGIDO / NO SE PUEDE / NO REPRODUCIDO</code>,
+    con el porqué y la alternativa.</li>
+<li>Las capturas sin texto también son peticiones: di cómo las has entendido.</li>
+<li>Lo que diga a mitad de trabajo entra en la misma entrega.</li>
+<li><strong>Cómo debe informar</strong> (díselo al empezar): fase, qué jugador, qué pasaba justo antes y captura con F12 (el <code>.bat</code>
+  las guarda en la carpeta del proyecto). Mejor varios fallos juntos.</li>
+</ul>
+<h3 id="1d-fichero-de-trucos-cheatsetxml-desde-la-primera-entrega">1d. Fichero de trucos (<code>cheat/&lt;set&gt;.xml</code>), desde la primera entrega</h3>
+<ul>
+<li>Vidas y energía infinitas, invencible (P1 y P2 por separado), munición, tiempo, créditos; <strong>elegir fase al empezar,
+  saltar a la siguiente</strong>, ir al jefe o al bonus.</li>
+<li>Cada salto <strong>imita lo que hace el juego</strong> (las variables que deja la salida, o el índice de fase escrito después de
+  que el juego lo ponga a 0). Compruébalo en todas las fases antes de darlo.</li>
+<li>Ojo con las variables que cambian de sitio en el turno de P2 o tras un relevo: usa condiciones por número de jugador.</li>
+</ul>
+<h2 id="2-reglas-de-juego-por-defecto-no-hace-falta-preguntarlas">2. Reglas de juego por defecto (no hace falta preguntarlas)</h2>
+<p><strong>Entrar y seguir</strong>
+- START1 = uno. START2 en el título = los dos (2 créditos). En partida, el que falta entra con su START y un crédito.
+- El que entra empieza con <strong>sus puntos a 0</strong>, y se pintan su rótulo y su marcador.
+- Quien agota las vidas ve GAME OVER en su lado y puede volver con su START y un crédito. En <em>continue</em> sigue
+  <strong>el que pulsa su START</strong>, con su mando, su color y su lado; el otro entra después.
+- Si no hay vidas sino energía y <em>continue</em>, el caído vuelve igual.</p>
+<p><strong>Morir</strong>
+- Reaparece junto al compañero <strong>sin reiniciar la fase ni la música</strong>, con <strong>unos 3 segundos de inmunidad</strong> (parpadeo).
+- Si caen los dos: cada uno pierde su vida y se repite el tramo como en el original.</p>
+<p><strong>Independiente para cada uno:</strong> vidas o energía, munición, arma, proyectiles en vuelo, puntos, vida extra, récord.
+Los dos cogen objetos, activan mecanismos y plataformas, provocan el fin de fase y saltan textos y mapas.
+Fuego amigo solo si el original lo tiene.</p>
+<p><strong>Pantalla:</strong> la cámara sigue al que empuja hacia fuera (5a); nadie queda fuera. <strong>Rezagado:</strong> si uno frena el avance 0,6 s o queda fuera
+0,75–1,5 s (muros, ascensores, plataformas), se reúne con el otro con inmunidad y sin perder vida. Sin esto, dos
+jugadores pueden bloquear la partida para siempre.</p>
+<p><strong>Letreros:</strong> a dos, <code>READY</code> y <code>GAME OVER</code> a secas y centrados. <code>PLAYER n</code> solo al escribir el nombre del récord.</p>
+<p><strong>Escenas sin control:</strong> P2 sale también en la presentación, las entradas (helicóptero...), los intermedios y el final.
+<strong>Saltar escenas:</strong> todo lo que P1 puede saltar o acelerar con un botón (intro, intermedios, mapas, cuentas atrás, final), P2 también, con su botón.</p>
+<p><strong>Personalización:</strong> si el usuario pide un subtítulo de "edición", va bajo el logotipo, sin quitar los créditos originales.</p>
+<h2 id="3-herramientas">3. Herramientas</h2>
+<p>No depures solo jugando, y no empieces de cero. Por este orden:</p>
+<ol>
+<li><strong>El driver de MAME del usuario</strong> (<code>src/mame/&lt;fabricante&gt;/&lt;juego&gt;.cpp</code> y su vídeo): mapa, E/S, DIP, interrupciones,
+   formato de gráficos. Léelo de su carpeta, no de memoria ni de una web resumida.</li>
+<li><strong>Un MAME real en el entorno.</strong> <code>apt-get install mame</code> lo trae en un minuto: verifica el romset, carga los trucos y
+   juega la ROM con guiones Lua. Si el driver difiere mucho del del usuario, clona su versión y compila solo ese driver
+   (<code>make SUBTARGET=x SOURCES=src/mame/.../x.cpp TOOLS=0 USE_QTDEBUG=0</code>, unos 25 min con 2 núcleos).</li>
+<li><code>-video none -sound none -nothrottle</code> y un guion Lua como corrutina que cede en cada fotograma: 700–2.000 fps.
+     <code>set_value</code> pulsa, <code>install_read_tap</code>/<code>install_write_tap</code> vigilan, <code>video:snapshot()</code> captura.</li>
+<li>Trampa de excepciones: vigila la lectura de los vectores de error e imprime la pila.</li>
+<li><code>-debug -debugger none</code> y <code>dasm</code> desensamblan cualquier CPU, también las secundarias.</li>
+<li><strong>Ciclos exactos por rutina:</strong> <code>trace fichero,maincpu,noloop,{tracelog "~%d\n",totalcycles}</code> durante 60 fotogramas y un guion que reste y sume por
+     etiqueta. Ojo: cuenta las vueltas de lógica por un punto que se ejecute <strong>una vez por vuelta</strong>, no por interrupción.</li>
+<li><strong>Carga:</strong> un <code>write_tap</code> en la variable "lógica en marcha" con <code>machine.time</code> da el tiempo de cada vuelta y los fotogramas perdidos.</li>
+<li>En los <code>tap</code>, guarda la referencia en una variable global o el recolector los borra. El <code>print</code> del depurador no admite <code>=</code> fuera de paréntesis.</li>
+<li><strong>Con MAME y Lua a 1.500–2.000 fps no hizo falta emulador propio.</strong> Escríbelo solo si esto se queda corto.</li>
+<li><strong>Mini emulador propio</strong>, para lo que MAME no da cómodo (millones de fotogramas, etiquetar accesos, perfilar por
+   ciclos): un núcleo ya probado en C (Musashi, <code>superzazu/z80</code>, los de MAME) y el mapa, las interrupciones y el vídeo
+   copiados del driver, con envoltorio en Python. En máquinas sencillas son unas 100 líneas y da 10.000 fps.
+   En Python puro también se puede en 8 bits, pero se queda corto para el estrés.</li>
+<li><strong>Valídalo contra MAME:</strong> mismas entradas, misma RAM y mismas capturas. Un fallo en una bandera (el acarreo de <code>DAA</code> en los puntos)
+   parece un fallo del hack.</li>
+</ol>
+<p><strong>Qué debe tener el emulador</strong>
+- <code>run</code> con puntos de parada, entradas por jugador, lectura y escritura, estados, captura por capas, traza de los
+  últimos PC, vigilancia de accesos (PC, dirección, valor, <strong>banco</strong> y etiqueta del objeto en curso), cobertura, perfil por
+  rutina, registro de órdenes de sonido.
+- <strong>Modo de CPU acelerada</strong> (más ciclos por línea) para la regresión: quita el ruido de tiempos.
+- <strong>Avisos de lo que en la máquina real cuelga:</strong> error de dirección, perro guardián, escritura en ROM, salto a zona vacía.
+- <strong>Estados guardados: restaura RAM y E/S, nunca la ROM.</strong> Si no, se ejecuta código viejo y las pruebas mienten.
+- <strong>Punto seguro:</strong> lee y escribe variables solo al empezar la vuelta del juego (o tras terminar la IRQ en curso), nunca a
+  mitad del intercambio de contexto. Ojo: el bonus puede tener otro bucle.</p>
+<p><strong>Desensamblador, ensamblador y montador</strong>
+- Listado <code>.lst</code> completo separando código y datos, siguiendo saltos, tablas y cobertura.
+- <strong>Referencias cruzadas en el listado</strong> (quién llama a cada rutina) y siembra automática: rutinas puestas en objetos (<code>mov [obj],imm</code>), tablas y huecos que
+  parecen código. Con eso salió casi todo el programa en la primera pasada.
+- Los parches, declarados en el propio fuente (dirección, bytes originales, destino), y el montador que los compruebe y aplique.
+- Ensamblador existente si se puede; si no, genera la tabla de instrucciones a partir del desensamblador. Valídalo
+  reensamblando el programa original: idéntico byte a byte.
+- El montador (<code>build.py</code>) comprueba los <strong>bytes originales de cada gancho</strong>, que el código nuevo cae solo en zonas
+  libres declaradas (por banco), que nada se solapa ni pisa la tabla de sumas, y que los saltos cortos llegan; reparte las
+  rutinas entre huecos, recalcula las sumas de arranque, lista los ganchos y dice cuánto queda libre.</p>
+<h2 id="4-investigacion-antes-de-tocar-nada">4. Investigación antes de tocar nada</h2>
+<ul>
+<li><strong>Localiza:</strong> bucle principal e IRQ, estados y modos (demo, juego, muerte, fin de fase, mapa, récord, <em>continue</em>),
+  tabla de objetos, objeto jugador (a veces varios huecos), bloque de variables por jugador, cámara, colisiones, puntos,
+  marcador, textos, cola de tareas, color.</li>
+<li><strong>El modo alterno es la mejor pista:</strong> la variable de "jugador actual", el bloque que se intercambia al cambiar de
+  turno (es lo que hay que duplicar), el marcador de P2 y el punto donde se elige el mando.</li>
+<li><strong>Tabla de rutinas del bucle principal:</strong> si existe, cambiar sus punteros es el gancho más limpio (RoboCop).</li>
+<li><strong>Mide qué lee y escribe cada rutina</strong> (jugador, enemigos, objetos creados por el jugador, salidas) con vigilancia y
+  etiqueta de objeto. A veces es poquísimo: la IA de Kicker solo lee la X del jugador.</li>
+<li><strong>RAM libre:</strong> juega todas las fases vigilando escrituras <strong>y lecturas</strong>. Una zona vacía al principio puede usarse en fases
+  avanzadas (el fuego del dragón de P3 en Golden Axe). Lejos de la pila. Los almacenes de P2 del modo alterno quedan
+  libres, pero confirma quién los lee.</li>
+<li><strong>Huecos de objeto o de sprite "libres":</strong> además de medir, busca en el código <strong>todos los bucles que los recorren</strong>
+  (en Kicker, el de objetos recogibles trataba a P2 como un premio).</li>
+<li><strong>ROM libre: no te fíes del relleno.</strong> Hay datos dentro de zonas <code>FF</code> y zonas de ceros que sí están libres. Decide con
+  vigilancia de lecturas en todas las fases y la demo, descartando la rutina de suma de control.</li>
+<li><strong>ROM llena: de dónde sacar sitio</strong> (Commando tenía 0 bytes y salieron 2.800):</li>
+<li>modo de prueba o servicio (avisa: se pierde);</li>
+<li>comprobación de RAM/ROM del arranque, dejando una inicialización mínima (unos 450 bytes en Kicker);</li>
+<li>código que ningún salto alcanza;</li>
+<li>entradas de tabla que los mapas nunca usan (tiles, códigos de colisión);</li>
+<li>rutinas repetidas en el original, y las que sustituyas por otras más rápidas.</li>
+<li><strong>Bancos de ROM:</strong> una rutina de la ROM fija puede llamarse con distintos bancos activos. Mide el banco en cada gancho en
+  todas las situaciones. Si son varios, pon una entrada <strong>en la misma dirección en cada banco</strong>.</li>
+<li><strong>El arranque y el autotest corren antes que nada:</strong> un gancho en una rutina común se ejecuta también ahí, con la RAM
+  sin inicializar.</li>
+<li><strong>Recorre las fases por su camino real.</strong> Pueden no ir seguidas (Shinobi). Un salto falso invalida las pruebas que
+  dependan de él: compruébalo con la ROM original.</li>
+</ul>
+<h2 id="5-diseno-de-p2">5. Diseño de P2</h2>
+<h3 id="5a-tecnicas">5a. Técnicas</h3>
+<table>
+<thead>
+<tr>
+<th>Técnica</th>
+<th>Cuándo</th>
+<th>Ejemplos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rutina llamada dos veces</strong> con otro objeto</td>
+<td>las rutinas del jugador son relativas a un registro (IX/IY, X, A0)</td>
+<td>Commando, GnG</td>
+</tr>
+<tr>
+<td><strong>Intercambio de contexto</strong></td>
+<td>usan direcciones fijas; hay modo alterno</td>
+<td>Shinobi, RoboCop, Kicker</td>
+</tr>
+<tr>
+<td><strong>Hueco de objeto nuevo</strong></td>
+<td>el juego ya es simultáneo o sobra ROM</td>
+<td>Golden Axe</td>
+</tr>
+</tbody>
+</table>
+<p>Se combinan: rutina llamada dos veces y un intercambio pequeño para lo que use direcciones fijas (en Commando, 10 bytes).</p>
+<ul>
+<li><strong>Variante simétrica del intercambio (la mejor hasta ahora, Hammerin' Harry):</strong> un bloque por jugador y una rutina <code>setctx(n)</code> que guarda el cargado y carga el
+  otro. No hay principal ni sombra, así que no hace falta relevo: si uno queda fuera, el otro sigue igual. Fuera del intercambio, solo los enlaces de listas.</li>
+<li><strong>Cambio ligero para la IA:</strong> los enemigos solo miran posición, sentido y estado. Cambiar esas 4 palabras en vez del bloque entero quitó la mitad del coste;
+  el bloque entero solo se carga cuando hay golpe o contacto.</li>
+<li><strong>Un byte por objeto</strong> en una tabla aparte: dueño u objetivo, último que le pegó y "ya golpeado" del segundo jugador. Lo que sale lanzado de un golpe <strong>hereda el
+  autor</strong> y se lo pasa a lo que mate.</li>
+<li><strong>Cámara sin tocar sus guiones:</strong> si el original persigue la variable de posición del jugador, pon ahí el <strong>foco</strong>, llama a su rutina, mide cuánto la ha movido y
+  aplícalo a los dos. Los topes van en las rutinas comunes que limitan el avance.</li>
+<li><strong>Qué foco poner (el punto medio NO sirve):</strong> con el medio, el que va delante arrastra media cámara, hay guiones que no llegan a su tope y no pasan a la vertical, y
+  con alturas distintas oscila. Lo que funciona (<code>focus</code> en <code>HHARRY/fuente/hh2p.asm</code>):</li>
+<li>Horizontal: si el otro no estorba (está dentro de la zona muerta), se sigue al primero como en el original. Si estorba, manda quien <strong>empuja</strong> hacia fuera, a su paso y
+    1 px más; si nadie empuja o tiran cada uno para su lado, quieta.</li>
+<li>Vertical: juntos, el de abajo. Separados pero caben, quieta salvo lo que sobresalga. No caben, manda el último que tiró hacia fuera (con memoria), y el que se cae.</li>
+<li>Tras mover, el foco se queda en el <strong>umbral real del guion</strong>, no en lo pedido: si la cámara está bloqueada y se sigue acumulando, luego da un tirón enorme.</li>
+<li>Si alguien pide subir o bajar y el guion no atiende la vertical, llévale la horizontal a él: muchos guiones cambian de eje al llegar a una x.</li>
+<li>Mira a qué altura de pantalla deja trepar el original: el margen de arriba tiene que quedar por debajo, o el que sube se clava en la escalera.</li>
+<li><strong>Fin de fase a dos:</strong> cada uno hace su animación con su suelo real (nada de desplazar su x "solo para el código"), se esperan para posar a la vez, con tiempo máximo.
+  Durante la celebración no actúan ni la reunión del rezagado ni las reapariciones.</li>
+<li><strong>Listas de "montado en" y de cajas sólidas</strong> guardan la dirección del jugador: sácalas y vuelve a meterlas por jugador, o los dos comparten plataforma.</li>
+<li><strong>Principal y sombra:</strong> el código original trabaja con el <em>principal</em>; el otro es la <em>sombra</em>. Mando, color, lado del
+  marcador, balas y puntos salen del <strong>número de jugador</strong>, no del hueco. Así el <strong>relevo</strong> es un intercambio permanente:
+  si el principal se queda sin vidas, la sombra ocupa su sitio y nadie nota nada.</li>
+<li><strong>Mide los campos antes de recortar el intercambio.</strong> En Shinobi se quitaron dos que solo leía la magia, y la de P2 dejó
+  de funcionar.</li>
+<li><strong>Pocos intercambios grandes, no uno por enemigo</strong> (era lo más caro en Shinobi). Opciones:</li>
+<li>la IA de cada enemigo una vez, con intercambio ligero si apunta a P2, y una segunda pasada solo de colisiones (RoboCop);</li>
+<li>objetos y enemigos ven a P1 en fotogramas pares y a P2 en impares (Commando).</li>
+<li><strong>Apuntar al más cercano:</strong> engánchate en la rutina común que calcula la dirección o la distancia. Si no la hay y son muchas
+  rutinas parecidas, genera los parches buscando el patrón de bytes (38 en Golden Axe).</li>
+<li><strong>Banderas que viven en el enemigo, el objeto o la plataforma</strong> ("ya golpeado", "hay alguien encima") son por jugador:
+  una copia por hueco para P2.</li>
+<li><strong>Objetos creados por un jugador</strong> (armas, magia) recuerdan a su dueño: le siguen, le puntúan y usan su color.</li>
+<li><strong>Autor de cada baja:</strong> anótalo en el enemigo al matarlo; los puntos se dan varios fotogramas después.</li>
+<li><strong>Tareas diferidas</strong> (puntos, marcador): marca al encolar de qué jugador son (un bit libre del parámetro).</li>
+<li><strong>Reutiliza la rutina original con los datos cambiados</strong> (sumar puntos, pintar marcador): intercambia, llama y deshaz. Si corre
+  fuera de la IRQ, corta las interrupciones y luego <strong>restaura el estado que hubiera</strong>, no las actives a ciegas.</li>
+<li><strong>CPU de protección que calcula algo del jugador:</strong> replica ese cálculo para P2 con sus mismas tablas.</li>
+<li><strong>Bancos:</strong> rutina de salto lejano en la ROM fija que cambia de banco, llama y vuelve. El código que lee tablas de un banco
+  tiene que correr con ese banco activo.</li>
+<li>Guarda <strong>todo registro</strong> que uses en rutinas que ya existían, y respeta los valores de salida.</li>
+</ul>
+<h3 id="5b-sprites-y-color-de-p2">5b. Sprites y color de P2</h3>
+<ul>
+<li><strong>Si el juego tiene lista de dibujo enlazada:</strong> un nodo propio para el cuerpo de P2, y se le copian posición y fotograma justo antes de dibujar.</li>
+<li><strong>Escenas sin control:</strong> tras montar la lista de sprites, copia los que usan la paleta del protagonista, desplazados y con la paleta de P2. Una sola rutina cubre
+  presentación, intermedios, récord y final; si solo queda P2, se recolorean en vez de copiarse.</li>
+<li><strong>Sprites:</strong> huecos que nadie use; si no los hay, dibuja a P2 en un búfer, cópialo al final del fotograma a los huecos vacíos y
+  devuélvelos ocultos al empezar el siguiente. Primero el cuerpo, después las balas.</li>
+<li><strong>Paleta en RAM:</strong> no reserves una fija por no haberla visto ocupada (en RoboCop era la del jefe). Al copiar los sprites, dale a P2
+  una que nadie use ese fotograma, guarda la original y devuélvela al soltarla. Hazlo <strong>en el VBLANK</strong>, justo antes de copiar los
+  sprites: el juego recarga paletas en fundidos y pausas sin ejecutar los objetos. Vigila la caché de paletas en todos sus caminos.</li>
+<li><strong>Color en PROM:</strong> solo puedes elegir otra paleta. No hay transparencias ni mezclas: no las prometas. Saca una imagen con el
+  personaje en todas, elige la que más se distinga de P1 y de los enemigos, y enséñala. Comprueba que vale en todos los bancos de
+  paleta y en la presentación.</li>
+<li>Recolorea solo el personaje y sus copias, no efectos ni símbolos. Iconos y retratos del marcador, a juego.</li>
+</ul>
+<h3 id="5c-tres-jugadores-golden-axe">5c. Tres jugadores (Golden Axe)</h3>
+<ul>
+<li><strong>Entradas:</strong> busca un puerto sin usar y copia el cableado de otro juego de la misma placa con 3 jugadores (<code>bullet</code> en System 16B).
+  START3 y COIN3 en bits libres; ojo si el original usaba ese bit para otra cosa (reiniciar). Aquí sí hace falta tocar el driver.</li>
+<li><strong>Huecos:</strong> los objetos de P3 y los suyos asociados (montura, fuego), con el mismo esquema que P1/P2, en huecos que el juego deje
+  de repartir mientras P3 esté (14 enemigos en vez de 16).</li>
+<li><strong>Selección de personaje:</strong> nadie repite; al acabarse el tiempo, uno distinto a cada uno; si solo queda uno, se asigna.</li>
+<li><strong>Marcador</strong> en tres zonas iguales. Cámara a la media de los que juegan. Fuego amigo y estadísticas finales, también para P3.</li>
+<li>Avisa de lo que no quepa: columnas de resultados, récord de P3.</li>
+</ul>
+<h2 id="6-lista-de-comprobacion">6. Lista de comprobación</h2>
+<p>Repásala entera antes de cada entrega. Salta lo que el juego no tenga.</p>
+<p><strong>Entrada y partida</strong>
+- [ ] Mando, COIN y START de cada uno; créditos; juego libre; DIP de vidas, cabina y mandos (sin voltear, sin "mando único").
+- [ ] Empezar a dos, entrar a mitad, volver tras agotar vidas, <em>continue</em> con cada START.
+- [ ] Al entrar: puntos a 0, rótulo y marcador pintados.
+- [ ] P2 se crea con la plantilla del juego, no copiando a P1 (podría estar saltando o agarrado).
+- [ ] P2 no actúa en la demo. Al acabar, se borra su estado: la siguiente partida de uno empieza limpia, también el marcador.
+- [ ] <strong>Relevo en todos los caminos de muerte:</strong> normal, por tiempo, por caída, y cuando el último vivo cae mientras el otro espera.
+- [ ] La identidad sigue al jugador, no al hueco: mando, color y lado, tras relevo y tras <em>continue</em>.
+- [ ] GAME OVER solo cuando no queda nadie. Los dos firman su récord, cada uno con su mando.</p>
+<p><strong>Morir y reaparecer</strong>
+- [ ] Junto al compañero, sin reiniciar fase, con inmunidad que acaba bien (sprites visibles).
+- [ ] Altura y estado del suelo sacados de los datos de la fase, no del compañero (puede estar saltando o cayendo). Evita fosos,
+      muros y bordes; si no cuadra, donde está el compañero.
+- [ ] El que espera no bloquea nada que solo pueda hacer el principal (en GnG, coger la llave: reaparece en ese momento).
+- [ ] Al empezar fase, P2 en sitio seguro.
+- [ ] Tiempo agotado y pausas por golpe: decide qué pasa con el otro y dilo.</p>
+<p><strong>Cámara</strong>
+- [ ] Uno avanza y el otro <strong>quieto</strong>: el quieto no se mueve ni 1 px en el mundo (posición + cámara), y el otro avanza a velocidad normal.
+- [ ] Uno arriba y otro abajo, subiendo y bajando escaleras: la cámara no cambia de sentido más que en el original.
+- [ ] Jugadores limitados a los bordes; nadie empuja al otro contra un muro ni fuera.
+- [ ] <strong>Velocidad máxima:</strong> muchos juegos dibujan una columna nueva cada N píxeles. Limita el objetivo a menos de N/2 por fotograma,
+      siempre que alguien muera, entre o reaparezca. Si salta, faltan columnas.
+- [ ] Vertical: si caer se mide contra la cámara, prioridad al de abajo.
+- [ ] Al morir uno, no salta hacia el otro y vuelve. Jefes y transiciones con cámara fija.
+- [ ] Rezagado y fuera de pantalla: se reúne con el otro.</p>
+<p><strong>Enemigos, colisiones y puntos</strong>
+- [ ] Al más cercano (mismo piso o carril primero). Balas, golpes, explosiones, vehículos y agua o fosos contra los dos.
+- [ ] Proyectiles con huecos propios; el límite de uno no frena al otro (tampoco en el bonus).
+- [ ] Puntos al que lo hace: bala, granada, magia, rehén, jefe, y <strong>cada tipo de objeto recogible</strong> (en GnG los tesoros iban a P1).
+- [ ] Vida extra de cada uno, también la que sale como objeto. Objetos y premios para quien los coge.
+- [ ] Premio de tiempo de fin de fase para los dos. Pantalla de tiempo agotado: mira las vidas de los dos, no las de P1.
+- [ ] Objetos "gestor" que hacen de muchos (bloques rompibles): sus marcas propias no caben en un byte por objeto.
+- [ ] Plataformas y vehículos llevan a los dos.
+- [ ] Número de enemigos a la vez: se deja como el original salvo que el usuario pida ajustarlo.</p>
+<p><strong>Fases y pantallas</strong>
+- [ ] Cualquiera provoca la salida; los dos hacen la animación y la fase espera a ambos, con tiempo máximo.
+- [ ] Mapas, textos e intermedios: los salta cualquiera (pulsación nueva). Si el original no deja, dilo.
+- [ ] Bonus para los dos, con recursos propios, contador de cada uno y premio claro (al que más acierta; empate, a los dos).
+- [ ] <strong>P2 en todas las escenas:</strong> presentación, entrada, intermedios, final. Suele bastar una copia en espejo de los sprites con su
+      color. Busca <strong>todas</strong> las rutinas que ponen esa escena (Commando tenía dos helicópteros) y prueba el caso de P2 solo.
+- [ ] <strong>P2 salta escenas igual que P1.</strong> Busca cada lectura del mando "del jugador activo" fuera de la partida (en Hammerin' Harry, <code>[0C0B]</code> en 3 sitios)
+      y haz que mire también el de P2 cuando se juega a dos. Prueba: pulsa el botón de cada uno en cada escena y mide cuánto dura; sin pulsar, igual que el original.
+- [ ] Textos que nombran a un jugador, neutros y centrados. Suelen estar en tablas <code>[posición][color][texto]</code> y se reescriben en su sitio.</p>
+<p><strong>Música, efectos y dibujo</strong>
+- [ ] Al morir uno, ni se corta la música ni suena la de muerte; solo si no queda nadie. Pruébalo con el registro de órdenes.
+- [ ] Más efectos a la vez: no se pierden los importantes.
+- [ ] Lo que congela el juego congela también al otro. Los efectos siguen a su dueño.
+- [ ] Color correcto en cada fotograma, también en fundidos y al salir del bonus. Orden y prioridad de los sprites.
+- [ ] Límite de sprites por línea y total con la pantalla llena.
+- [ ] Marcador de cada uno en su zona, también al entrar, tras relevo y al continuar. Si no hay sitio, quita lo menos útil y dilo.</p>
+<p><strong>Estabilidad</strong>
+- [ ] Pasa el autotest (sumas recalculadas) y llega a la demo. Perro guardián, pila, cola de tareas y escrituras en ROM.</p>
+<h2 id="7-pruebas">7. Pruebas</h2>
+<ul>
+<li><strong>Regresión a un jugador, siempre:</strong> original y hack con las mismas entradas durante miles de fotogramas, con muertes, fin de partida
+  y varias semillas; RAM, vídeo y sprites idénticos salvo lo del hack. Excluye solo lo justificado (pila, tarea en curso).</li>
+<li>Compara al empezar cada vuelta del juego, no a mitad.</li>
+<li>Si el azar depende de los ciclos, fuérzalo igual en las dos o usa el modo de CPU acelerada.</li>
+<li>Echa solo el crédito que gastas, o los rótulos de P2 saldrán como diferencias.</li>
+<li><strong>P2 solo contra P1 original (la prueba más útil con intercambio de contexto):</strong> deja fuera a P1 en el hack, da a P2 las mismas entradas que a P1 en la ROM original y
+  compara, vuelta a vuelta, jugador, cámara, objetos y puntos. Tienen que ser iguales. En minutos y sin jugar sacó tres fallos que ningún robot habría enseñado.</li>
+<li><strong>Muestreo que no miente:</strong> captura la RAM y pon las entradas <strong>al empezar cada vuelta de lógica</strong> (con el <code>tap</code>), no por fotograma. Casa los datos por tramo y contador
+  de lógica, y reinicia el azar del robot en cada carga. Las variables de carga del fondo dependen de los ciclos: exclúyelas.</li>
+<li>Si algo difiere, traza las dos versiones en esa vuelta y busca la primera instrucción distinta.</li>
+<li><strong>Una prueba por función</strong> de la sección 6 y <strong>una por cada comentario del usuario</strong>.</li>
+<li><strong>Estrés a dos</strong> por todas las fases reales, con muertes de verdad: ¿alguien fuera de pantalla? ¿25 s sin avanzar? ¿P2 desaparece? ¿cola
+  desbordada? ¿alguien ajeno escribe en la RAM del hack?</li>
+<li><strong>Robots:</strong> al azar, y otro que avanza hacia la salida, dispara y salta. El segundo es el que llega a los jefes y descubre las paletas
+  y huecos que no estaban libres.</li>
+<li><strong>Robots en desacuerdo, obligatorio:</strong> uno activo y otro quieto (y al revés), cada uno para un lado, uno trepando y otro en el suelo. Dos robots que avanzan juntos no
+  ven nada: así pasó Hammerin' Harry los 45 tramos con la cámara rota. Mide distancia avanzada y cambios de sentido de la cámara, y compáralos con el original (<code>cam.py</code>, <code>esc.lua</code>).</li>
+<li><strong>Los jefes se matan de verdad:</strong> baja su vida a 1 y deja que el golpe y la rutina de fin de fase sean los del juego (<code>boss.py</code>), con varias posiciones de los dos. Forzar el
+  estado a mano se salta justo lo que falla.</li>
+<li><strong>Salidas y escenas:</strong> guarda un estado al empezar, en la puerta y al terminar cada fase, y mira las capturas en secuencia.</li>
+<li><strong>Mira las capturas tú mismo</strong>, ampliadas. Muchos fallos de color, prioridad y restos de sprites solo se ven así.</li>
+<li><strong>En MAME real, al final:</strong> la ROM y el <code>.bat</code> definitivos con entradas automáticas.</li>
+<li><strong>Cuando una prueba falle, sospecha también de la prueba:</strong> repítela con la ROM original y comprueba que imita al juego
+  (los golpes llegan a mitad de fotograma, otro procesador repone la energía, un enemigo te toca sin parar).</li>
+</ul>
+<h2 id="8-rendimiento">8. Rendimiento</h2>
+<table>
+<thead>
+<tr>
+<th>Juego</th>
+<th>Presupuesto</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoboCop</td>
+<td>68000, 2 VBLANK por vuelta</td>
+<td>sobra</td>
+</tr>
+<tr>
+<td>Shinobi</td>
+<td>68000, justo</td>
+<td>22 % de fotogramas perdidos a lo loco (original a uno: 18 %)</td>
+</tr>
+<tr>
+<td>Ghosts'n Goblins</td>
+<td>25.000 ciclos</td>
+<td>2 % de fotogramas perdidos</td>
+</tr>
+<tr>
+<td>Commando</td>
+<td>50.304 ciclos (el original ya usa el 65–85 %)</td>
+<td>98 % de velocidad; peor segundo, 82 %</td>
+</tr>
+<tr>
+<td>Hammerin' Harry</td>
+<td>145.400 ciclos (el original usa el 30–65 %)</td>
+<td>95–100 % con dos robots golpeando sin parar; peor segundo, 50 % (empezó en 46 % perdidos)</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Mide el original en el peor momento <strong>antes de diseñar</strong>. Mide después la <strong>velocidad real</strong> (pasos de lógica por fotograma): media y peor segundo.</li>
+<li><strong>En qué se fue el tiempo la última vez, por orden:</strong> intercambios de contexto (14 por vuelta → 5), dos barridos de colisión por objeto (uno solo con las dos cajas y descarte
+  por distancia), golpes cuando nadie golpea (una marca global), y el bucle de sólidos (un centinela al final ahorra una comparación por elemento).</li>
+<li>Pasado el 100 % se cae a <strong>media velocidad de golpe</strong>: hay que bajar la media del 85 %, no del 100 %.</li>
+<li>Perfila por rutina. Optimizar rutinas del <strong>original</strong> da más que recortar el hack: bucles de colisión, dibujo de objetos de varios
+  sprites, listas compactas de lo que está vivo.</li>
+<li><strong>Cola de tareas:</strong> si la lógica va en la IRQ y se desborda, queda desfasada <strong>para siempre</strong> (fondo tarde, balas que no matan). No escribas si
+  está llena y, si se acumula, cede un fotograma de lógica al bucle principal.</li>
+<li><strong>Fondo:</strong> a dos, cárgalo un tramo antes si el búfer lo permite.</li>
+<li>Reparte trabajo entre fotogramas pares e impares; descarta pronto lo imposible; evita multiplicaciones y divisiones.</li>
+<li>En 8 bits, un bucle con tabla ahorra bytes y cuesta ciclos: decide rutina a rutina.</li>
+<li>La fluidez se comprueba con minutos de juego cargado, no con una prueba corta. Tras cada optimización, regresión y capturas.</li>
+</ul>
+<h2 id="9-bat-y-paquete">9. <code>.bat</code> y paquete</h2>
+<h3 id="el-bat-el-usuario-no-edita-nada">El <code>.bat</code>: el usuario no edita nada</h3>
+<ul>
+<li>Busca MAME por este orden: <code>mame.exe</code> arrastrado encima (<code>%1</code>), ruta guardada (<code>mame_ruta.txt</code>), PATH. Si no, pide arrastrarlo a la
+  ventana (<code>set /p</code>), acepta también la carpeta, comprueba que existe y lo guarda.</li>
+<li>Ejecuta desde la carpeta de MAME (<code>pushd</code>) para usar los filtros y controles del usuario, con rutas propias por <code>%~dp0</code>:
+  <code>-rompath</code>, <code>-snapshot_directory "%~dp0snap"</code> y, en el de trucos, <code>-cheat -cheatpath</code>. Añade <code>-nowriteconfig -noautosave</code>.</li>
+<li>La carpeta <code>roms</code> lleva el set completo, para no depender del romset del usuario.</li>
+<li>Avisa del CRC ("pulsa una tecla") y, si MAME falla, explica cómo volver a elegir la ruta.</li>
+<li>Dos lanzadores: jugar y probar con trucos (el segundo llama al primero).</li>
+<li>Para distinguir fichero de carpeta usa <code>%%~aI</code> (empieza por <code>d</code>), no <code>if exist "ruta\"</code>.</li>
+<li>CRLF, sin acentos y siempre entrecomillado: <code>set "X=%X:"=%"</code>, <code>echo "%X%"</code>. Una ruta con <code>&amp;</code> o paréntesis rompe lo demás.</li>
+<li><strong>Pruébalo con Wine</strong> (<code>env -i ... wine64 cmd /c</code>) y un <code>mame.exe</code> ficticio que escriba sus argumentos: sin ruta, arrastrado, guardada, que ya
+  no existe, y en carpetas con espacios, paréntesis y <code>&amp;</code>.</li>
+</ul>
+<h3 id="paquete-hbmame-solo-cuando-lo-pida">Paquete HBMAME (solo cuando lo pida)</h3>
+<ul>
+<li>Set propio (<code>&lt;juego&gt;2p</code>), clon del original; nombres de ROM propios, CRC y SHA1.</li>
+<li>Driver listo para pegar: <code>INPUT_PORTS</code>, <code>ROM_START</code> y línea <code>GAME</code>, con la misma máquina e <em>init</em>. P2 como <code>PORT_PLAYER(2)</code> en vez de
+  <code>PORT_COCKTAIL</code>. No toques los puertos del original.</li>
+<li>IPS contra el original y un guion que construya el ZIP y compruebe cada CRC.</li>
+<li>README en inglés: qué cambia, controles, DIP, ROM, cómo remontar, notas técnicas, <strong>límites conocidos</strong> y capturas. SUBMISSION.txt breve.</li>
+<li>Fuente completo. Para compilar un MAME reducido en Windows: MSYS2 y copia de seguridad del árbol.</li>
+</ul>
+<h2 id="10-errores-que-no-hay-que-repetir">10. Errores que no hay que repetir</h2>
+<p><strong>Investigación</strong>
+- Dar por probadas fases con un salto que en realidad colgaba el juego.
+- Dar por libre RAM, un hueco o una paleta porque al principio estaba vacía.
+- Trabajar con ficheros de un clon, o suponer el hardware del proyecto anterior.
+- Escribir núcleo y desensamblador desde cero teniendo el código de MAME.</p>
+<p><strong>Código</strong>
+- Estropear un registro que el código original daba por intacto (<code>A0</code> en el mando de RoboCop), o cambiar el valor de salida de una rutina
+  "equivalente" (<code>A</code> tras la colisión en Commando; solo lo vio la regresión, 2.700 fotogramas después).
+- Suponer que tras un <code>jsr</code> hay relleno: comprueba los bytes originales.
+- Llamar a código de un banco sin saber cuál está activo en todas las situaciones (la llave de GnG).
+- Dejar crecer el código sobre la tabla de sumas o fuera de su zona sin que el montador avise.
+- Activar interrupciones a ciegas en una rutina que también corre en el arranque.
+- Sustituciones de texto masivas en el fuente: nombra cada límite con <code>EQU</code>.
+- Copiar un bucle del juego sin ver que alguna rutina <strong>saca de la pila la dirección de vuelta</strong> para saltarse pasos: lo seguro es cambiar solo su <code>call [objeto]</code>.
+- Devolver solo el acarreo cuando el original también devuelve <code>Z</code> ("ha muerto").
+- Nombres de etiqueta que son instrucciones o registros (<code>ST</code>, <code>STC</code>, <code>SPL</code>).</p>
+<p><strong>Juego</strong>
+- Optimizar el intercambio midiendo solo a los enemigos.
+- Copiar la altura del compañero al reaparecer.
+- Recursos compartidos: disparos, huecos de armas, límite del bonus.
+- Puntos de un tipo de objeto que iban siempre a P1; no poner a 0 los del que entra.
+- Acabar la partida por el hueco principal aunque el compañero tenga vidas.
+- Color y marcador ligados al hueco: tras un relevo, P2 "se convertía" en P1.
+- Recolorear solo cuando corre el código del jugador; dejar un modo de color activo al salir del bonus.
+- Cámara que salta más que el paso de dibujado.
+- Una rutina auxiliar (<code>other</code>) que devuelve algo en <code>AL</code> llamada con un dato vivo en <code>AX</code>: el compañero retrocedía 4 px por fotograma. Anota en cada auxiliar qué registros estropea.
+- Dar por buena la cámara con pruebas en las que los dos van juntos.
+- Arreglar una escena y olvidar su gemela al final del juego.
+- Restos de sprites al cortar una escena a medias.
+- Dejar que solo P1 pueda saltar la intro y las escenas (lo vio el usuario jugando).
+- Prometer efectos que la placa no tiene.</p>
+<p><strong>Pruebas</strong>
+- Leer variables a mitad de un intercambio; dar vidas al jugador equivocado; pruebas que pasaban también con la versión rota.
+- Comparar movimientos en coordenadas de pantalla (la cámara desplaza a todos).
+- Inmunidad permanente en las pruebas con el parpadeo activado: el personaje no sale en las capturas.
+- Atribuir al hack un fallo sin repetirlo con la ROM original.</p>
+<h2 id="11-mantener-este-prompt">11. Mantener este prompt</h2>
+<ul>
+<li><strong>Versión en el nombre:</strong> <code>PROMPT_HACK_2JUGADORES_vN.md</code>. Cada vez que el usuario pida actualizarlo, o al cerrar un proyecto:</li>
+<li>parte del número <strong>más alto</strong> que haya entre la carpeta <code>prompt</code> de todos los proyectos y el proyecto de Claude;</li>
+<li>guarda el resultado como <code>vN+1</code>, sin sobrescribir la anterior;</li>
+<li>cambia el número en el título, en la cabecera y en la última línea, y añade una línea al historial;</li>
+<li>deja en la carpeta <code>prompt</code> solo la nueva y mueve las demás a <code>prompt/anteriores/</code>;</li>
+<li>dile al usuario el número nuevo y qué cambia.</li>
+<li><strong>Uno solo.</strong> Si dos copias tienen el mismo número o una no lo lleva, compara por <strong>fecha y contenido</strong>: puede ser una rama con cosas que
+  faltan en la otra. Pasó: lo aprendido en GnG estuvo fuera de esta línea hasta esta versión.</li>
+<li>Al cerrar un proyecto, añade lo aprendido <strong>en su sección</strong>, sin duplicar; si contradice algo, sustitúyelo. Actualiza el apéndice B.</li>
+<li>Lo específico de un juego va a su <code>NOTAS_JUEGO.md</code>.</li>
+</ul>
+<hr />
+<h2 id="apendice-a-particularidades-por-cpu">Apéndice A. Particularidades por CPU</h2>
+<p><strong>68000</strong> (Sega System 16, Data East)
+- <strong>Error de dirección:</strong> palabra o palabra larga en dirección impar cuelga la máquina. En Musashi, <code>M68K_EMULATE_ADDRESS_ERROR</code> viene
+  desactivado: actívalo. Variables de palabra en direcciones pares.
+- Ensamblador: vasm (<code>vasmm68k_mot</code>) o <code>asm68k.py</code> (Shinobi). Programa entrelazado par/impar.
+- <code>movem</code> para bloques; evita <code>divu</code>/<code>mulu</code> en caminos calientes.</p>
+<p><strong>6809</strong> (Konami, Capcom de los 80, Williams)
+- Presupuesto pequeño (unos 25.000 ciclos). ¿Konami-1? Opcodes cifrados.
+- <strong>Página directa:</strong> anota el valor de DP. El acceso directo y el extendido a la misma dirección son la misma variable. Una variable de página
+  directa <strong>no</strong> vale como puntero inmediato: <code>LDU #P2V</code> cargaba <code>$00DA</code> en vez de <code>$2ADA</code>.
+- Interrupciones: <code>PSHS CC / ORCC #$50 / ... / PULS CC</code>; nunca <code>ANDCC</code> a ciegas. Una NMI no se enmascara: sincronízate con ella o usa su bit.
+- Bloques: <code>ldd</code>/<code>std</code> con <code>,x++</code>, <code>pshu</code>/<code>pulu</code>. Puntos con <code>DAA</code>. Big-endian.
+- <code>LDX #dir</code> → <code>LDX dir</code> (3 bytes los dos): hace variable una dirección fija sin gastar ROM.
+- Ensamblador: <code>asm6809.py</code> (Kicker), lwasm o vasm.</p>
+<p><strong>Z80</strong> (Capcom, Konami...)
+- <strong>Opcodes cifrados:</strong> solo los bytes leídos como instrucción (M1), también el segundo tras CB/ED/DD/FD. Operandos, datos y el último byte de
+  <code>DD CB d op</code>, sin cifrar. El mapa <code>AS_OPCODES</code> suele cubrir solo la ROM: la RAM no ejecuta.
+- IM 0: el driver da el <code>rst</code>. Mira si <code>exx</code> y <code>ex af,af'</code> están reservados a las interrupciones.
+- <code>ld ix,nn</code> → <code>ld ix,(nn)</code> ocupa lo mismo: hace variable una dirección fija.
+- <code>ld a,(hl)</code> + <code>inc l</code> (11 ciclos) en vez de <code>ld a,(ix+d)</code> (19). Con interrupciones cerradas, la pila sirve de lista rápida.</p>
+<p><strong>NEC V30 / x86 de 16 bits</strong> (Irem M72–M90, algunos Seta y Data East)
+- Herramientas ya hechas: <code>nasm</code> (<code>cpu 186</code>) y <code>capstone</code> en modo 16 bits, más las instrucciones <code>0F xx</code> propias de NEC (test1, set1, rol4...).
+- El código usa <code>ss:</code> para la RAM y <code>ds</code>/<code>es</code> para tablas de ROM: en los ganchos, <code>ss:</code> siempre explícito.
+- El código nuevo va en otro segmento: gancho <code>call far</code> (5 bytes) y, para llamar a rutinas cercanas del original, apilar vuelta lejana + dirección de un <code>retf</code>
+  suyo y saltar (<code>CALL0</code> en <code>hh2p.asm</code>). Para llamadas cercanas de 3 bytes, un trampolín en un hueco del mismo segmento.
+- Las rutinas que reescribas dejan sitio en su segmento: úsalo para los caminos cortos.
+- <code>rep movsw</code> cuesta 8 ciclos por palabra: es la forma barata de cambiar de contexto.</p>
+<h2 id="apendice-b-proyectos-y-que-reutilizar">Apéndice B. Proyectos y qué reutilizar</h2>
+<table>
+<thead>
+<tr>
+<th>Juego (fecha)</th>
+<th>Máquina</th>
+<th>Estado</th>
+<th>Aporta</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Golden Axe, 3J</strong> (7 dic)</td>
+<td>System 16B, 68000</td>
+<td>completo, con paquete HBMAME</td>
+<td>tres jugadores, selección de personaje, 38 parches automáticos</td>
+<td><code>GOLDEN AXE/LEEME_3JUGADORES.md</code>, <code>emulador/</code>, <code>hbmame/</code></td>
+</tr>
+<tr>
+<td><strong>Shinobi</strong> (12 dic)</td>
+<td>System 16A, 68000, paleta en RAM</td>
+<td>completo, con paquete HBMAME</td>
+<td>intercambio de contexto, bonus a dos, magia, música, recoloreado</td>
+<td><code>Shinobi/LEEME_2JUGADORES.md</code>, <code>trabajo/hack2j/asm68k.py</code>, <code>emulador/</code></td>
+</tr>
+<tr>
+<td><strong>Ghosts'n Goblins</strong> (20 dic)</td>
+<td>6809, ROM por bancos, 4 paletas de sprites ocupadas</td>
+<td>jugable; fases 3–7 poco probadas</td>
+<td>bancos, sumas, cámara por columnas, presentación, <em>continue</em></td>
+<td><code>GNG/2p/NOTAS_JUEGO.md</code>, <code>bugs/beta-testing.txt</code></td>
+</tr>
+<tr>
+<td><strong>Kicker</strong> (20 dic)</td>
+<td>6809, Konami, PROM</td>
+<td><strong>a medias:</strong> P2 invulnerable, sin objetos ni relevo</td>
+<td>huecos con varios bucles, sumas de arranque, puntos por tarea</td>
+<td><code>KICKER/NOTAS_JUEGO.md</code>, <code>tools/asm6809.py</code>, <code>tools/emu/</code></td>
+</tr>
+<tr>
+<td><strong>RoboCop</strong> (21 dic)</td>
+<td>68000 + HuC6280, paleta en RAM</td>
+<td>jugable de principio a fin; jefes por revisar</td>
+<td>tabla de rutinas, protección, paleta por fotograma, pruebas en Lua</td>
+<td><code>ROBOCOP/NOTAS_JUEGO.md</code>, <code>trabajo/pruebas/lib.lua</code></td>
+</tr>
+<tr>
+<td><strong>Commando</strong> (21 dic)</td>
+<td>Z80 cifrado, PROM, ROM llena</td>
+<td>completo y probado por el usuario; sin paquete HBMAME</td>
+<td>sacar ROM, sprites prestados, cola de tareas, escenas en espejo, <code>.bat</code></td>
+<td><code>COMMANDO/NOTAS_JUEGO.md</code>, <code>trabajo/</code> (emulador, ensamblador, montador, pruebas)</td>
+</tr>
+<tr>
+<td><strong>Hammerin' Harry</strong> (21 dic)</td>
+<td>Irem M81, V30, paleta en RAM</td>
+<td>completo, probado con robots en los 45 tramos; corregido tras jugarlo el usuario (cámara y fin de jefe); sin paquete HBMAME</td>
+<td>contexto simétrico y ligero, cámara por quien empuja, escenas copiadas, prueba de P2 solo, perfil por ciclos</td>
+<td><code>HHARRY/NOTAS_JUEGO.md</code>, <code>fuente/</code> (ensamblador, montador, <code>pruebas/</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Por hacer:</strong> Cabal (solo ROM). Terminar Kicker.</p>
+<p><strong>Para empezar rápido:</strong> el banco de pruebas, siempre <code>HHARRY/fuente/pruebas</code> (<code>lib.lua</code>, <code>run.py</code>, <code>reg.py</code>, <code>solo2.py</code>, <code>stress.lua</code>, <code>prof.py</code>): solo hay que cambiar
+direcciones. V30, además <code>v30d.py</code>, <code>rec.py</code> y <code>build.py</code>. Z80, copia <code>COMMANDO/trabajo/tools</code>; 6809, <code>KICKER/tools</code>; 68000 de Sega, <code>Shinobi/emulador</code> y <code>trabajo/hack2j</code>;
+otro 68000, el banco Lua de RoboCop. El <code>.bat</code>, el de Hammerin' Harry (probado con Wine).</p>
+<h2 id="historial-de-versiones">Historial de versiones</h2>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Fecha</th>
+<th>Qué es</th>
+<th>Dónde quedó</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>12-12-2026</td>
+<td>Original: Golden Axe y Shinobi</td>
+<td><code>Shinobi/prompt/PROMPT_HACK_MULTIJUGADOR.md</code> (copias en CABAL, GNG y KICKER)</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>20-12-2026, 19:14</td>
+<td>Rama de Ghosts'n Goblins</td>
+<td><code>GNG/2p/PROMPT_HACK_MULTIJUGADOR_v2.md</code></td>
+</tr>
+<tr>
+<td>v3</td>
+<td>20-12-2026, 21:22</td>
+<td>Kicker, para 2 jugadores (sale de la v1, sin la v2)</td>
+<td><code>KICKER/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
+</tr>
+<tr>
+<td>v4</td>
+<td>21-12-2026, 10:45</td>
+<td>RoboCop</td>
+<td><code>ROBOCOP/prompt/PROMPT_HACK_2JUGADORES.md</code></td>
+</tr>
+<tr>
+<td>v5</td>
+<td>21-12-2026, 12:35</td>
+<td>Commando</td>
+<td><code>COMMANDO/prompt/anteriores/PROMPT_HACK_2JUGADORES_v5.md</code></td>
+</tr>
+<tr>
+<td>v6</td>
+<td>21-12-2026</td>
+<td>Todas unificadas y reescritas; numeración</td>
+<td><code>HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v6.md</code></td>
+</tr>
+<tr>
+<td>v7</td>
+<td>21-12-2026</td>
+<td>Hammerin' Harry: orden de trabajo, contexto simétrico y ligero, prueba de P2 solo, perfil por ciclos, V30</td>
+<td><code>HHARRY/prompt/anteriores/PROMPT_HACK_2JUGADORES_v7.md</code></td>
+</tr>
+<tr>
+<td><strong>v8</strong></td>
+<td>21-12-2026</td>
+<td>Hammerin' Harry tras jugarlo: cámara por quien empuja, fin de fase a dos, robots en desacuerdo, jefes matados de verdad</td>
+<td><code>HHARRY/prompt/PROMPT_HACK_2JUGADORES_v8.md</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fin del prompt — versión 8 (21-12-2026)</strong></p>
+</div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

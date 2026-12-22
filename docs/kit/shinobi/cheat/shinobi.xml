@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="maincpu.pb@FFE921==0">maincpu.pb@FFD750=03</action>
+      <action condition="maincpu.pb@FFE921!=0">maincpu.pb@FFE8D0=03</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="maincpu.pb@FFE921==0">maincpu.pb@FFE8D0=03</action>
+      <action condition="maincpu.pb@FFE921!=0">maincpu.pb@FFD750=03</action>
+    </script>
+  </cheat>
+  <cheat desc="Magia infinita P1">
+    <comment>Una magia por fase, siempre disponible</comment>
+    <script state="run">
+      <action condition="maincpu.pb@FFE921==0">maincpu.pb@FFD778=01</action>
+      <action condition="maincpu.pb@FFE921!=0">maincpu.pb@FFE8F8=01</action>
+    </script>
+  </cheat>
+  <cheat desc="Magia infinita P2">
+    <script state="run">
+      <action condition="maincpu.pb@FFE921==0">maincpu.pb@FFE8F8=01</action>
+      <action condition="maincpu.pb@FFE921!=0">maincpu.pb@FFD778=01</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action>maincpu.pw@FFD79A=0259</action>
+    </script>
+  </cheat>
+  <cheat desc="Terminar la fase (pasa a la siguiente; tras el jefe, al bonus)">
+    <comment>Actívalo una vez durante la fase; sigue la ruta real de puertas de cada misión</comment>
+    <script state="on">
+      <action condition="maincpu.pb@FFD780==0 &amp;&amp; maincpu.pb@FFD781==0">maincpu.pb@FFD763=3</action>
+      <action condition="maincpu.pb@FFD780==0 &amp;&amp; maincpu.pb@FFD781==3">maincpu.pb@FFD763=4</action>
+      <action condition="maincpu.pb@FFD780==1 &amp;&amp; maincpu.pb@FFD781==0">maincpu.pb@FFD763=1</action>
+      <action condition="maincpu.pb@FFD780==1 &amp;&amp; maincpu.pb@FFD781==1">maincpu.pb@FFD763=3</action>
+      <action condition="maincpu.pb@FFD780==1 &amp;&amp; maincpu.pb@FFD781==3">maincpu.pb@FFD763=4</action>
+      <action condition="maincpu.pb@FFD780==2 &amp;&amp; maincpu.pb@FFD781==0">maincpu.pb@FFD763=2</action>
+      <action condition="maincpu.pb@FFD780==2 &amp;&amp; maincpu.pb@FFD781==2">maincpu.pb@FFD763=3</action>
+      <action condition="maincpu.pb@FFD780==2 &amp;&amp; maincpu.pb@FFD781==3">maincpu.pb@FFD763=4</action>
+      <action condition="maincpu.pb@FFD780==3 &amp;&amp; maincpu.pb@FFD781==0">maincpu.pb@FFD763=1</action>
+      <action condition="maincpu.pb@FFD780==3 &amp;&amp; maincpu.pb@FFD781==1">maincpu.pb@FFD763=2</action>
+      <action condition="maincpu.pb@FFD780==3 &amp;&amp; maincpu.pb@FFD781==2">maincpu.pb@FFD763=4</action>
+      <action condition="maincpu.pb@FFD780==4 &amp;&amp; maincpu.pb@FFD781==0">maincpu.pb@FFD763=1</action>
+      <action condition="maincpu.pb@FFD780==4 &amp;&amp; maincpu.pb@FFD781==1">maincpu.pb@FFD763=2</action>
+      <action condition="maincpu.pb@FFD780==4 &amp;&amp; maincpu.pb@FFD781==2">maincpu.pb@FFD763=4</action>
+      <action condition="maincpu.pb@FFD781==4">maincpu.pb@FFD763=5</action>
+      <action condition="maincpu.pb@FFD781!=5">maincpu.pb@FFF026=maincpu.pb@FFF026|20</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir al bonus (y luego a la misión siguiente)">
+    <script state="on">
+      <action condition="maincpu.pb@FFD781!=5">maincpu.pb@FFD763=5</action>
+      <action condition="maincpu.pb@FFD781!=5">maincpu.pb@FFF026=maincpu.pb@FFF026|20</action>
+    </script>
+  </cheat>
+</mamecheat>

@@ -1,0 +1,56 @@
+# Genera la web (docs/*.html) a partir de contenido/*.md y prompt/
+import os,sys,re,json,html,markdown
+sys.path.insert(0,os.path.dirname(__file__)); from info import JUEGOS
+REPO='https://github.com/franciscusm-sketch/arcade-2-player-mods'
+ISSUE=REPO+'/issues/new?template=fallo.yml'
+os.chdir(os.path.join(os.path.dirname(__file__),'..'))
+# juegos.json enriquecido para el parcheador
+J={g['id']:g for g in json.load(open('docs/parches/juegos.json'))}
+for g in JUEGOS:
+    j=J[g['id']]; j['nombre']=g['nombre']; j['alt']=g.get('alt')
+    kd='docs/kit/'+g['id']; kit=[]
+    for r,_,fs in os.walk(kd):
+        for f in fs: kit.append(os.path.relpath(os.path.join(r,f),kd).replace(os.sep,'/'))
+    j['kit']=sorted(kit); j['bat']=[k for k in kit if k.startswith('JUGAR_')][0]
+    j['carpeta']=re.sub(r'[^A-Za-z0-9]+','_',g['nombre'].split('/')[0].strip()).strip('_')+'_%dJ'%g['jug']
+    j['leeme']=(f"{g['nombre']} ({g['fab']}, {g['anio']}) para {g['jug']} jugadores a la vez\n"+'='*60+"\n\n"
+      f"1. Abre {j['bat']}. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n"
+      "2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n"
+      "3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n"
+      "   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\n"
+      f"Mas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-{g['id']}.html\n"
+      f"Si encuentras un fallo:\n  {ISSUE}\n")
+json.dump([J[g['id']] for g in JUEGOS],open('docs/parches/juegos.json','w'),indent=1,ensure_ascii=False)
+def tabla():
+    f=['| Juego | Jugadores | Máquina | Estado |','|---|---|---|---|']
+    for g in JUEGOS: f.append(f"| [{g['nombre']}](juego-{g['id']}.html) ({g['fab']}, {g['anio']}) | {g['jug']} | {g['cpu']} | {g['estado']} |")
+    return '\n'.join(f)
+MENU=[('index.html','Inicio'),('jugar.html','Jugar')]+[('juego-%s.html'%g['id'],g['nombre']) for g in JUEGOS]+[('guia.html','Cómo se hace'),('prompt.html','El prompt')]
+def pagina(nombre,titulo,md,juego=None):
+    md=md.replace('{{TABLA_JUEGOS}}',tabla()).replace('{{REPO}}',REPO).replace('{{ISSUE}}',ISSUE)
+    md=md.replace('{{PARCHEADOR}}','<div class="parcheador"%s></div>'%(f' data-juego="{juego}"' if juego else ''))
+    body=markdown.markdown(md,extensions=['tables','fenced_code','toc','md_in_html'])
+    nav=[]
+    for i,(h,t) in enumerate(MENU):
+        cls=' class="act"' if h==nombre else ''
+        if i==2: nav.append('<div class="sec">Juegos</div>')
+        if h=='guia.html': nav.append('<div class="sec">Para replicarlo</div>')
+        nav.append(f'<a href="{h}"{cls}>{html.escape(t)}</a>')
+    nav.append(f'<div class="sec">Contacto</div><a href="{ISSUE}">Avisar de un fallo</a><a href="{REPO}">Código en GitHub</a>')
+    pj='<script src="jszip.min.js"></script><script src="parcheador.js"></script>' if 'parcheador' in body else ''
+    out=f'''<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(titulo)} · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a>{''.join(nav)}</nav>
+<main>{body}<footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="{REPO}">GitHub</a></footer></main>{pj}</body></html>'''
+    open('docs/'+nombre,'w').write(out)
+pagina('index.html','Inicio',open('contenido/inicio.md').read())
+pagina('jugar.html','Jugar',open('contenido/jugar.md').read())
+for g in JUEGOS: pagina('juego-%s.html'%g['id'],g['nombre'],open('contenido/juegos/%s.md'%g['id']).read(),g['id'])
+pagina('guia.html','Cómo se hace',open('contenido/guia.md').read())
+p=open('prompt/PROMPT_HACK_2JUGADORES_v8.md').read()
+pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/prompt/PROMPT_HACK_2JUGADORES_v8.md) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
+print('ok')

@@ -1,0 +1,39 @@
+# Arcades clásicos a 2 jugadores a la vez
+
+**Web: https://franciscusm-sketch.github.io/arcade-2-player-mods/**
+
+Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente eran por turnos. También explica cómo se hicieron, con la IA Claude y un *prompt* que ha ido mejorando con cada juego.
+
+| Juego | Jugadores | Estado |
+|---|---|---|
+| Hammerin' Harry (Irem, 1990) | 2 | Completo |
+| Commando (Capcom, 1985) | 2 | Completo |
+| RoboCop (Data East, 1988) | 2 | Jugable |
+| Ghosts'n Goblins (Capcom, 1985) | 2 | Jugable |
+| Shinobi (Sega, 1987) | 2 | Completo |
+| Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita un MAME compilado) |
+| Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |
+
+![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
+
+## Jugar
+
+1. Ten **MAME** y **tu propia copia del juego** (el `.zip` del romset). Aquí no hay ningún juego, solo parches.
+2. Entra en la [página Jugar](https://franciscusm-sketch.github.io/arcade-2-player-mods/jugar.html), elige tu zip y descarga el paquete parcheado. Se hace en tu navegador. Sin navegador: `python tools/parchear.py auto tu_juego.zip`.
+3. Descomprímelo y abre el `.bat`.
+
+## Qué hay aquí
+
+- `docs/`: la web, los parches (`docs/parches/<juego>/*.ips`) y los lanzadores (`docs/kit/`).
+- `contenido/`: los textos de la web, en Markdown.
+- `fuente/<juego>/`: el código de cada parche y sus notas técnicas.
+- `prompt/`: el prompt completo para convertir otro juego.
+- `tools/`: el parcheador de línea de órdenes y los guiones que generan la web.
+
+## Fallos
+
+Este repositorio es un escaparate: no se aceptan aportaciones de código. Si encuentras un fallo en un juego, **[cuéntalo aquí](https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml)**.
+
+## Aviso
+
+No se incluye ningún fichero de los juegos originales, que pertenecen a sus autores. Los parches solo contienen las diferencias.

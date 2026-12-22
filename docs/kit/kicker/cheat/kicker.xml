@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas (los dos)">
+    <script state="run">
+      <action>maincpu.pb@2A78=03</action>
+      <action>maincpu.pb@2BC0=03</action>
+    </script>
+  </cheat>
+  <cheat desc="Sin dano (los dos)">
+    <script state="run">
+      <action>maincpu.pb@3101=00</action>
+      <action>maincpu.pb@3381=00</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas solo principal (P1 salvo tras cambio de papeles)">
+    <script state="run">
+      <action>maincpu.pb@2A78=03</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas solo secundario (P2 salvo tras cambio de papeles)">
+    <script state="run">
+      <action>maincpu.pb@2BC0=03</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action>maincpu.pw@2A85=0900</action>
+    </script>
+  </cheat>
+  <cheat desc="Pasar de fase (activar una vez jugando)">
+    <script state="on">
+      <action condition="maincpu.pb@2A08==04">maincpu.pb@2A0B=00</action>
+      <action condition="maincpu.pb@2A08==04">maincpu.pb@2A0E=00</action>
+      <action condition="maincpu.pb@2A08==04">maincpu.pb@2A08=05</action>
+    </script>
+  </cheat>
+</mamecheat>

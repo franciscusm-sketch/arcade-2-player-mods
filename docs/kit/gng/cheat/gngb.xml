@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run"><action>maincpu.pb@0060=03</action></script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2 (modo simultaneo)">
+    <script state="run"><action>maincpu.pb@0440=03</action></script>
+  </cheat>
+  <cheat desc="Invulnerable P1">
+    <script state="run"><action>maincpu.pb@00AD=3C</action></script>
+  </cheat>
+  <cheat desc="Invulnerable P2 (modo simultaneo)">
+    <script state="run"><action>maincpu.pb@1D32=3C</action></script>
+  </cheat>
+  <cheat desc="Empezar en el nivel...">
+    <comment>Activalo antes de pulsar START (o durante la presentacion de la princesa). Solo afecta al principio de la partida.</comment>
+    <parameter>
+      <item value="0">Nivel 1</item>
+      <item value="1">Nivel 2</item>
+      <item value="2">Nivel 3</item>
+      <item value="3">Nivel 4</item>
+      <item value="4">Nivel 5</item>
+      <item value="5">Nivel 6</item>
+      <item value="6">Nivel 7</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@0028==1) &amp;&amp; (maincpu.pb@0071==0) &amp;&amp; (maincpu.pb@0008==0)">maincpu.pb@0072=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar al nivel siguiente (activar durante el juego)">
+    <comment>Hace lo mismo que coger la llave al final de la fase.</comment>
+    <script state="on">
+      <action condition="maincpu.pb@0008==1">maincpu.pb@000E=00</action>
+      <action condition="maincpu.pb@0008==1">maincpu.pb@000B=04</action>
+      <action condition="maincpu.pb@0008==1">maincpu.pb@0008=02</action>
+    </script>
+  </cheat>
+</mamecheat>

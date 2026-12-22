@@ -1,0 +1,252 @@
+[
+ {
+  "id": "hharry",
+  "set": "hharry",
+  "ficheros": [
+   {
+    "rom": "gen=m81=_a-h0-v.ic59",
+    "size": 131072,
+    "crc_original": "c52802a5",
+    "crc_parcheado": "f6f152b0",
+    "ips": "gen=m81=_a-h0-v.ic59.ips"
+   },
+   {
+    "rom": "gen=m81=_a-l0-v.ic68",
+    "size": 131072,
+    "crc_original": "f463074c",
+    "crc_parcheado": "c063ad4e",
+    "ips": "gen=m81=_a-l0-v.ic68.ips"
+   }
+  ],
+  "nombre": "Hammerin' Harry",
+  "alt": null,
+  "kit": [
+   "JUGAR_HAMMERIN_HARRY_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/hharry.xml"
+  ],
+  "bat": "JUGAR_HAMMERIN_HARRY_2J.bat",
+  "carpeta": "Hammerin_Harry_2J",
+  "leeme": "Hammerin' Harry (Irem, 1990) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_HAMMERIN_HARRY_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-hharry.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "commando",
+  "set": "commando",
+  "ficheros": [
+   {
+    "rom": "cm04.9m",
+    "size": 32768,
+    "crc_original": "8438b694",
+    "crc_parcheado": "9be132e5",
+    "ips": "cm04.9m.ips"
+   },
+   {
+    "rom": "cm03.8m",
+    "size": 16384,
+    "crc_original": "35486542",
+    "crc_parcheado": "5aba0d57",
+    "ips": "cm03.8m.ips"
+   }
+  ],
+  "nombre": "Commando",
+  "alt": null,
+  "kit": [
+   "JUGAR_COMMANDO_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/commando.xml"
+  ],
+  "bat": "JUGAR_COMMANDO_2J.bat",
+  "carpeta": "Commando_2J",
+  "leeme": "Commando (Capcom, 1985) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_COMMANDO_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-commando.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "robocop",
+  "set": "robocop",
+  "ficheros": [
+   {
+    "rom": "ep05-4.11c",
+    "size": 65536,
+    "crc_original": "29c35379",
+    "crc_parcheado": "1c7ce598",
+    "ips": "ep05-4.11c.ips"
+   },
+   {
+    "rom": "ep01-4.11b",
+    "size": 65536,
+    "crc_original": "77507c69",
+    "crc_parcheado": "86ffed8e",
+    "ips": "ep01-4.11b.ips"
+   },
+   {
+    "rom": "ep04-3",
+    "size": 65536,
+    "crc_original": "39181778",
+    "crc_parcheado": "e74efd36",
+    "ips": "ep04-3.ips"
+   },
+   {
+    "rom": "ep00-3",
+    "size": 65536,
+    "crc_original": "e128541f",
+    "crc_parcheado": "f543602e",
+    "ips": "ep00-3.ips"
+   }
+  ],
+  "nombre": "RoboCop",
+  "alt": null,
+  "kit": [
+   "JUGAR_ROBOCOP_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/robocop.xml"
+  ],
+  "bat": "JUGAR_ROBOCOP_2J.bat",
+  "carpeta": "RoboCop_2J",
+  "leeme": "RoboCop (Data East, 1988) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_ROBOCOP_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-robocop.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "gng",
+  "set": "gngb",
+  "ficheros": [
+   {
+    "rom": "gg3.bin",
+    "size": 32768,
+    "crc_original": "9e01c65e",
+    "crc_parcheado": "f963e0bf",
+    "ips": "gg3.bin.ips"
+   },
+   {
+    "rom": "gg4.bin",
+    "size": 16384,
+    "crc_original": "66606beb",
+    "crc_parcheado": "b01b6c78",
+    "ips": "gg4.bin.ips"
+   },
+   {
+    "rom": "gg5.bin",
+    "size": 32768,
+    "crc_original": "d6397b2b",
+    "crc_parcheado": "d32d486e",
+    "ips": "gg5.bin.ips"
+   }
+  ],
+  "nombre": "Ghosts'n Goblins",
+  "alt": "gng",
+  "kit": [
+   "JUGAR_GHOSTS_N_GOBLINS_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/gngb.xml"
+  ],
+  "bat": "JUGAR_GHOSTS_N_GOBLINS_2J.bat",
+  "carpeta": "Ghosts_n_Goblins_2J",
+  "leeme": "Ghosts'n Goblins (Capcom, 1985) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_GHOSTS_N_GOBLINS_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-gng.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "shinobi",
+  "set": "shinobi",
+  "ficheros": [
+   {
+    "rom": "epr-12008.26",
+    "size": 65536,
+    "crc_original": "f5ae64cd",
+    "crc_parcheado": "88931292",
+    "ips": "epr-12008.26.ips"
+   },
+   {
+    "rom": "epr-12009.25",
+    "size": 65536,
+    "crc_original": "7961d07e",
+    "crc_parcheado": "70a83d2a",
+    "ips": "epr-12009.25.ips"
+   },
+   {
+    "rom": "epr-12010.43",
+    "size": 65536,
+    "crc_original": "7df7f4a2",
+    "crc_parcheado": "dc306b33",
+    "ips": "epr-12010.43.ips"
+   },
+   {
+    "rom": "epr-12011.42",
+    "size": 65536,
+    "crc_original": "9d46e707",
+    "crc_parcheado": "16f44c9e",
+    "ips": "epr-12011.42.ips"
+   }
+  ],
+  "nombre": "Shinobi",
+  "alt": null,
+  "kit": [
+   "JUGAR_SHINOBI_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/shinobi.xml"
+  ],
+  "bat": "JUGAR_SHINOBI_2J.bat",
+  "carpeta": "Shinobi_2J",
+  "leeme": "Shinobi (Sega, 1987) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_SHINOBI_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-shinobi.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "goldnaxe",
+  "set": "goldnaxe1d",
+  "ficheros": [
+   {
+    "rom": "bootleg_epr-12388.ic1",
+    "size": 262144,
+    "crc_original": "841d70ed",
+    "crc_parcheado": "162b65e9",
+    "ips": "bootleg_epr-12388.ic1.ips"
+   },
+   {
+    "rom": "bootleg_epr-12389.ic2",
+    "size": 262144,
+    "crc_original": "0c443d5e",
+    "crc_parcheado": "4cf0ea0e",
+    "ips": "bootleg_epr-12389.ic2.ips"
+   }
+  ],
+  "nombre": "Golden Axe",
+  "alt": null,
+  "kit": [
+   "JUGAR_GOLDEN_AXE_3J.bat"
+  ],
+  "bat": "JUGAR_GOLDEN_AXE_3J.bat",
+  "carpeta": "Golden_Axe_3J",
+  "leeme": "Golden Axe (Sega, 1989) para 3 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_GOLDEN_AXE_3J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-goldnaxe.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
+  "id": "kicker",
+  "set": "kicker",
+  "ficheros": [
+   {
+    "rom": "477l03.d9",
+    "size": 8192,
+    "crc_original": "2598dfdd",
+    "crc_parcheado": "e88f0ac5",
+    "ips": "477l03.d9.ips"
+   },
+   {
+    "rom": "477l04.d10",
+    "size": 16384,
+    "crc_original": "0cf0351a",
+    "crc_parcheado": "527ed5dc",
+    "ips": "477l04.d10.ips"
+   },
+   {
+    "rom": "477l05.d11",
+    "size": 16384,
+    "crc_original": "654037f8",
+    "crc_parcheado": "68c14f56",
+    "ips": "477l05.d11.ips"
+   }
+  ],
+  "nombre": "Kicker / Shao-lin's Road",
+  "alt": null,
+  "kit": [
+   "JUGAR_KICKER_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/kicker.xml"
+  ],
+  "bat": "JUGAR_KICKER_2J.bat",
+  "carpeta": "Kicker_2J",
+  "leeme": "Kicker / Shao-lin's Road (Konami, 1985) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_KICKER_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-kicker.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ }
+]

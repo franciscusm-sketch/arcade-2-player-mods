@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<mamecheat version="1">
+  <cheat desc="Energia infinita J1">
+    <script state="run">
+      <action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0) and (maincpu.pb@243001 eq 0)">maincpu.pb@FFB242=maincpu.pb@FFB243</action>
+      <action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0) and (maincpu.pb@243000 eq 1) and (maincpu.pb@243002 eq 0)">maincpu.pb@24304C=maincpu.pb@24304D</action>
+    </script>
+  </cheat>
+  <cheat desc="Energia infinita J2">
+    <script state="run">
+      <action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0) and (maincpu.pb@243001 eq 1)">maincpu.pb@FFB242=maincpu.pb@FFB243</action>
+      <action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0) and (maincpu.pb@243000 eq 1) and (maincpu.pb@243002 eq 1)">maincpu.pb@24304C=maincpu.pb@24304D</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pw@FF8FB6 ne 0)">maincpu.pw@FF8FB6=300</action></script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run"><action>maincpu.pw@FF8DC4=9</action></script>
+  </cheat>
+  <cheat desc="Arma especial 1 para los dos (99 disparos)">
+    <script state="on"><action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0)">maincpu.pb@FFB247=1,maincpu.pb@FFB248=99,maincpu.pb@243051=1,maincpu.pb@243052=99</action></script>
+  </cheat>
+  <cheat desc="Arma especial 2 para los dos (99 disparos)">
+    <script state="on"><action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0)">maincpu.pb@FFB247=2,maincpu.pb@FFB248=99,maincpu.pb@243051=2,maincpu.pb@243052=99</action></script>
+  </cheat>
+  <cheat desc="Arma especial 3 para los dos (99 disparos)">
+    <script state="on"><action condition="((maincpu.pb@FF8000 band 2) ne 0) and (maincpu.pb@243003 eq 0)">maincpu.pb@FFB247=3,maincpu.pb@FFB248=99,maincpu.pb@243051=3,maincpu.pb@243052=99</action></script>
+  </cheat>
+  <cheat desc="Ir a la fase">
+    <parameter>
+      <item value="0">Fase 2</item>
+      <item value="1">Bonus 1</item>
+      <item value="2">Fase 3</item>
+      <item value="3">Fase 4</item>
+      <item value="4">Bonus 2</item>
+      <item value="5">Fase 5</item>
+      <item value="6">Fase 6</item>
+      <item value="7">Fase 7 (ultima)</item>
+    </parameter>
+    <script state="change"><action condition="((maincpu.pb@FF8000 band 2) ne 0)">maincpu.pb@FFB21D=param,maincpu.pb@FFB235=7</action></script>
+    <comment>Usa la salida real de la fase. Activalo mientras juegas, no durante un texto.</comment>
+  </cheat>
+</mamecheat>

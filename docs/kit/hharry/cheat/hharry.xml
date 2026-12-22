@@ -1,0 +1,49 @@
+<?xml version="1.0"?>
+<!-- Trucos de prueba para Hammerin' Harry a 2 jugadores (set hharry) -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run"><action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A0A47 GT 0)">maincpu.pb@A0A47=3</action></script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run"><action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A3F02==1)">maincpu.pb@A0A57=3</action></script>
+  </cheat>
+  <cheat desc="Invencible P1">
+    <script state="run">
+      <action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A360F==1)">maincpu.pb@A3614=23</action>
+      <action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A360F==0)">maincpu.pw@A0C08=maincpu.pw@A0C08 BAND FFFE</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P2">
+    <script state="run"><action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A360F==1)">maincpu.pb@A3615=23</action></script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="maincpu.pw@A00F0==4">maincpu.pb@A00FC=0</action></script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run"><action>maincpu.pb@A0029=9</action></script>
+  </cheat>
+  <cheat desc="Empezar en la fase (ponlo antes de pulsar START)">
+    <parameter>
+      <item value="0x0001">Fase 2</item>
+      <item value="0x0002">Fase 3</item>
+      <item value="0x0003">Fase 4</item>
+      <item value="0x0004">Fase 5</item>
+      <item value="0x0005">Fase 6</item>
+      <item value="0x0600">Jefe 1</item>
+      <item value="0x0701">Jefe 2</item>
+      <item value="0x0602">Jefe 3</item>
+      <item value="0x0603">Jefe 4</item>
+      <item value="0x0604">Jefe 5</item>
+      <item value="0x0805">Jefe final</item>
+    </parameter>
+    <script state="run"><action condition="(maincpu.pw@A00F0!=4) AND (maincpu.pw@A0A48==0) AND (maincpu.pb@A0A6B==0) AND (maincpu.pb@A0A47 GT 0)">maincpu.pw@A0A48=param</action></script>
+  </cheat>
+  <cheat desc="Saltar al tramo siguiente">
+    <script state="on">
+      <action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A0A6B==0) AND (maincpu.pb@A0997 LT 6)">maincpu.pw@A099C=maincpu.pw@A099C BOR 10,maincpu.pb@A0997=maincpu.pb@A0997+1</action>
+    </script>
+  </cheat>
+  <cheat desc="Terminar la fase">
+    <script state="on"><action condition="(maincpu.pw@A00F0==4) AND (maincpu.pb@A0A6B==0)">maincpu.pw@A099C=maincpu.pw@A099C BOR 20</action></script>
+  </cheat>
+</mamecheat>

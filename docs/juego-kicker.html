@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kicker / Shao-lin&#x27;s Road · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html" class="act">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="kicker-shao-lins-road">Kicker (Shao-lin's Road)</h1>
+<p><strong>Konami, 1985</strong> · set <code>kicker</code> · 6809 a 1,5 MHz · <strong>versión de prueba</strong> del 20-12-2026</p>
+<p>El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede jugar a dos, pero falta trabajo.</p>
+<div class="parcheador" data-juego="kicker"></div>
+
+<p><img alt="Partida a dos" src="img/kicker/partida2p.png" /></p>
+<h2 id="que-funciona">Qué funciona</h2>
+<ul>
+<li>START 2 en el título o a mitad de partida mete a P2. Si P1 se queda sin vidas y P2 sigue, P1 vuelve con START 1.</li>
+<li>Un indicador de daño para cada uno.</li>
+<li>La animación de morir y la pose de fin de fase ("GUTS!") para los dos, cada uno con su color.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Colores probados para P2" src="img/kicker/p2_colores2.png" /></td>
+<td><img alt="Game over antes y después" src="img/kicker/gameover_antes_despues.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="lo-que-falta">Lo que falta</h2>
+<ul>
+<li>Los cuchillos y proyectiles enemigos y el jefe solo apuntan al jugador principal.</li>
+<li>P2 no recoge objetos.</li>
+<li>Con mucho jaleo puede perder algún fotograma suelto.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>No había sitio:</strong> para meter el código de P2 se quitó la comprobación de RAM y ROM del arranque y el modo de servicio. El arranque va directo a la demo.</li>
+<li><strong>Inmunidad eterna:</strong> el juego solo cuenta el tiempo del "golpe en curso" para el jugador principal, así que el secundario se quedaba invulnerable para siempre tras el primer golpe.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/kicker"><code>fuente/kicker</code></a>: <code>kicker2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/kicker/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

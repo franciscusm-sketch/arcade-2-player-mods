@@ -1,0 +1,20 @@
+Banco de pruebas (Linux: apt-get install mame nasm; pip install capstone numpy pillow)
+Los guiones esperan esta disposicion en /home/claude/hh (cambiala con buscar y reemplazar):
+  roms/hharry   ROM originales      h2/hharry   ROM modificadas
+  src/          hh2p.asm, build.py  work/       esta carpeta
+Orden util:
+  mk.py + rec.py          une la ROM y genera el listado game.lst (ya incluido)
+  show.sh A B             listado compacto entre dos direcciones lineales en hex
+  reg.py 5000 "range(6)"  un jugador: original contra hack
+  solo2.py 2000 "[(0,0)]" "[1,2]"   P2 solo (hack) contra P1 (original): (fase,tramo) y semillas
+  run.py fun.lua ../h2    una comprobacion por funcion (tambien fun2.lua)
+  stress.py ../h2 "range(6)" "[7,8]" 9000 1   dos robots; el ultimo numero, 1 = casi inmunes
+  subs.py                 los 45 tramos, con capturas
+  prof.py fase dos t0     ciclos por rutina durante 60 fotogramas
+  trdiff.py               primera instruccion distinta entre las dos versiones
+Diferencias conocidas que NO son fallos: carga de columnas del fondo (depende de los ciclos),
+marcas de "ya golpeado" que el original deja pegadas, y arranques desfasados una vuelta.
+
+Nuevas (tras jugarlo): cam.py/cam.lua (uno activo y otro quieto, en desacuerdo, trepando;
+distancia y cambios de sentido de la camara contra el original), esc.lua (escaleras),
+boss.py/boss.lua (jefes matados de verdad), w.lua (posicion de mundo de cada uno).

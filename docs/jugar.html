@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jugar · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html" class="act">Jugar</a><div class="sec">Juegos</div><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-commando.html">Commando</a><a href="juego-robocop.html">RoboCop</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a></nav>
+<main><h1 id="jugar">Jugar</h1>
+<h2 id="lo-que-necesitas">Lo que necesitas</h2>
+<ul>
+<li><strong>MAME</strong> para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores).</li>
+<li><strong>El romset original</strong> de cada juego, en <code>.zip</code>, con el nombre que usa MAME (por ejemplo <code>hharry.zip</code>). Vale tanto un romset <em>merged</em> (el padre con sus clones dentro) como <em>split</em>.</li>
+</ul>
+<h2 id="parchear-en-el-navegador">Parchear en el navegador</h2>
+<p>Elige tu <code>.zip</code>. El parcheador busca las ROM que hay que cambiar <strong>por su contenido</strong> (CRC), así que da igual cómo se llamen o en qué carpeta del zip estén. Comprueba que son la versión exacta, aplica el parche y te da un paquete listo para jugar. Todo ocurre en tu ordenador: el juego no se sube a ningún sitio.</p>
+<div class="parcheador"></div>
+
+<p>El paquete trae:</p>
+<pre><code>&lt;Juego&gt;_2J/
+  JUGAR_&lt;JUEGO&gt;_2J.bat      ábrelo para jugar
+  PROBAR_CON_TRUCOS.bat     igual, con trucos (TAB &gt; Cheat dentro del juego)
+  roms/&lt;set&gt;.zip            tu romset con las ROM modificadas
+  cheat/&lt;set&gt;.xml           trucos: vidas, inmunidad, saltar de fase...
+</code></pre>
+<p>Si tu romset es <em>split</em> (el clon por un lado y el juego padre por otro), elige <strong>los dos zip</strong> a la vez. Es el caso de Ghosts'n Goblins (<code>gngb.zip</code> + <code>gng.zip</code>) y Golden Axe (<code>goldnaxe1d.zip</code> + <code>goldnaxe.zip</code>).</p>
+<h2 id="controles">Controles</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Jugador 1</th>
+<th>Jugador 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Moneda</td>
+<td>5</td>
+<td>6</td>
+</tr>
+<tr>
+<td>START</td>
+<td>1</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mover</td>
+<td>flechas</td>
+<td>R, F, D, G</td>
+</tr>
+<tr>
+<td>Botones</td>
+<td>Ctrl, Alt, Espacio</td>
+<td>A, S, Q</td>
+</tr>
+</tbody>
+</table>
+<p>Son las teclas por defecto de MAME. Con dos mandos, MAME los asigna solo.</p>
+<ul>
+<li><strong>START 1:</strong> empieza uno solo (el juego original, tal cual).</li>
+<li><strong>START 2 con 2 créditos:</strong> empiezan los dos.</li>
+<li><strong>START del otro a mitad de partida:</strong> entra junto a su compañero (1 crédito). Sirve también para volver tras quedarse sin vidas.</li>
+</ul>
+<h2 id="sin-navegador-python">Sin navegador (Python)</h2>
+<pre><code>python tools/parchear.py hharry ruta/a/hharry.zip
+</code></pre>
+<p>Crea el mismo paquete en la carpeta actual. Necesita Python 3, sin nada más.</p>
+<h2 id="si-algo-no-va">Si algo no va</h2>
+<ul>
+<li><strong>"Este zip no tiene las ROM de ningún juego de la lista":</strong> puede que tu romset sea de otra versión del juego. El parcheador te dice qué fichero no coincide.</li>
+<li><strong>MAME se queja de que faltan ficheros:</strong> en romsets <em>split</em>, añade también el zip del juego padre.</li>
+<li><strong>¿Un fallo dentro del juego?</strong> <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avísame</a>.</li>
+</ul><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

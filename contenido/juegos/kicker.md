@@ -24,8 +24,8 @@ El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede
 ![Cambio de papeles al morir](img/kicker/muerte_papeles.png)
 <p class="pie">Prueba automática: el juego solo sabe manejar a "un jugador", el principal. Cuando el principal muere con el compañero vivo, se cambian los papeles: el otro pasa a principal y el que murió reaparece a su lado como secundario.</p>
 
-![GUTS! a dos](img/kicker/guts_a_dos.png)
-<p class="pie">Fin de fase: los dos hacen la pose "GUTS!", cada uno con su color.</p>
+![Fallo en la pose GUTS! del segundo jugador](img/kicker/guts_a_dos.png)
+<p class="pie">Fallo en el fin de fase: el color y el dibujo de la pose "GUTS!" del segundo jugador salen mal.</p>
 
 ## Lo que falta
 

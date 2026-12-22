@@ -32,6 +32,11 @@ Un segundo Joe Musashi, de rojo, con el código completo del primero: andar, sal
 - **Relevo:** si P1 pierde su última vida y P2 sigue, P2 pasa al hueco principal con su mando, su color y su marcador.
 - A un jugador, la RAM sale idéntica byte a byte a la del original.
 
+## Anécdotas en capturas
+
+![P2 saliendo de la fase](img/shinobi/salida_p2.png)
+<p class="pie">Prueba automática de la salida de una fase, fotograma a fotograma: el ninja rojo hace la misma animación que el original, y la fase no termina hasta que acaban los dos.</p>
+
 ## Límites
 
 - Jugando a lo loco se pierde un 22 % de los fotogramas (el original, a uno y en las mismas fases, pierde un 18 %).

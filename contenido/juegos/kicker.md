@@ -17,6 +17,15 @@ El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede
 | | |
 |---|---|
 | ![Colores probados para P2](img/kicker/p2_colores2.png) | ![Game over antes y después](img/kicker/gameover_antes_despues.png) |
+| Colores probados para P2 | GAME OVER sin "PLAYER ONE" (antes y después) |
+
+## Anécdotas en capturas
+
+![Cambio de papeles al morir](img/kicker/muerte_papeles.png)
+<p class="pie">Prueba automática: el juego solo sabe manejar a "un jugador", el principal. Cuando el principal muere con el compañero vivo, se cambian los papeles: el otro pasa a principal y el que murió reaparece a su lado como secundario.</p>
+
+![GUTS! a dos](img/kicker/guts_a_dos.png)
+<p class="pie">Fin de fase: los dos hacen la pose "GUTS!", cada uno con su color.</p>
 
 ## Lo que falta
 

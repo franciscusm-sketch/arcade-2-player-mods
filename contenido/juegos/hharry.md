@@ -56,6 +56,9 @@ Después vinieron dos detalles más:
 - **El jugador 2 no podía saltar la intro.** El juego mira solo el botón del "jugador activo" en tres sitios. Ahora, a dos, mira los dos.
 - **Posaban uno encima del otro** si uno llegaba chocando con los sacos del centro. Lo encontró Claude al grabar el vídeo de esta página: el que se apartaba lo hacía hacia el lado equivocado.
 
+![Los dos posando en el mismo sitio](img/hharry/pose_encima.png)
+<p class="pie">Fotograma del vídeo antes del arreglo: los dos Harry, rojo y verde, posando en el mismo sitio.</p>
+
 ## Cómo se probó
 
 Todo con MAME 0.264 para Linux y guiones Lua, sin jugar a mano:

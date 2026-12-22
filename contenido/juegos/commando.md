@@ -31,6 +31,14 @@ Super Joe ya no va solo: un segundo soldado, de verde, a su lado en todo el reco
 - **Había dos helicópteros:** el del principio y el del final del juego usan rutinas distintas. Arreglar uno y olvidar el otro es un error típico.
 - **Cola de tareas:** si la lógica se adelanta al bucle principal, cede un fotograma para que el fondo no se quede atrás para siempre.
 
+## Anécdotas en capturas
+
+![Presentación antes y después](img/commando/presentacion_antes_despues.png)
+<p class="pie">La pantalla de presentación decía "PLAYER" con un solo soldado (izquierda, captura del autor). Ahora pone "PLAYERS" y sale el soldado verde junto al azul.</p>
+
+![Los dos saltan del helicóptero](img/commando/helicoptero.png)
+<p class="pie">Al principio, cada soldado salta del helicóptero por un lado. Como el helicóptero del final usa otra rutina, hubo que arreglarlo dos veces.</p>
+
 ## Rendimiento
 
 98 % de la velocidad de media con dos robots disparando sin parar; el peor segundo, 82 %. A un jugador, 100 %. El original ya usaba el 65–85 % del procesador.

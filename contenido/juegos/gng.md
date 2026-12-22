@@ -32,6 +32,17 @@
 - **Bancos de ROM:** el banco activo no se guarda en ningún sitio, así que llamar a código de otro banco exige saber cuál está puesto en cada situación (la llave del final de fase se recoge con otro banco).
 - **Sumas de comprobación:** el juego comprueba su ROM al arrancar; el montador las recalcula.
 
+## Anécdotas en capturas
+
+![Presentación antes y después](img/gng/intro_antes_despues.png)
+<p class="pie">El autor pidió un segundo Arthur en la escena del principio. En la primera versión miraba hacia fuera y no tenía su armadura al lado (izquierda). Ahora es una copia reflejada del primero: mira a la princesa, con su armadura en el suelo.</p>
+
+![Puntos que se disparan](img/gng/puntos_locos.png)
+<p class="pie">Diez segundos de partida y P1 ya tiene 41.000 puntos, con vidas extra sin parar. Al sumar los puntos de P2, una rutina dejaba cambiado un registro (U) que el reloj usaba como pila, y el reloj escribía encima de los puntos de P1.</p>
+
+![Promiscuous Prin-Prin Edition](img/gng/edicion.png)
+<p class="pie">El subtítulo que pidió el autor, bajo el logotipo, sin quitar los créditos de Capcom.</p>
+
 ## Límites
 
 - La llave del final de fase la recoge el jugador del hueco principal.

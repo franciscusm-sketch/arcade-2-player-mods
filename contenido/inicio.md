@@ -8,6 +8,12 @@ Todo el trabajo técnico (investigar el código del juego, programar al segundo 
 <video controls preload="metadata" poster="img/hharry/juego_a_dos.png" src="media/hharry_2jugadores.mp4"></video>
 <p class="pie">Hammerin' Harry a dos jugadores (partida automática de prueba, en MAME). En las páginas de Commando, RoboCop, Shinobi y Golden Axe hay vídeos jugados por el autor.</p>
 
+## Qué se ha buscado (y qué no)
+
+El objetivo es solo que cada juego **funcione bien a dos jugadores a la vez**. No se ha tocado su dificultad ni su equilibrio, así que a dos suele ser **bastante más fácil**. Tampoco se han duplicado los premios: si sale una vida extra, sale una sola, y se la lleva quien la coge.
+
+Los vídeos son poco representativos de una partida real: los ha jugado una sola persona manejando a los dos, o un robot de pruebas. Ninguno muestra a dos personas jugando de verdad a la vez.
+
 ## Los juegos
 
 {{TABLA_JUEGOS}}

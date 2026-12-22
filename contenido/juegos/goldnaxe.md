@@ -4,8 +4,8 @@
 
 Golden Axe ya era de dos jugadores a la vez. Este parche añade **un tercero**.
 
-<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/_pLEq495J1U?start=161" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=_pLEq495J1U&t=161s">Ver en YouTube</a></p>
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/_pLEq495J1U" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=_pLEq495J1U">Ver en YouTube</a></p>
 
 {{PARCHEADOR}}
 

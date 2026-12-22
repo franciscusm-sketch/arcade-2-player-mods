@@ -4,8 +4,8 @@
 
 Dos RoboCop a la vez; el segundo, dorado.
 
-<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/42g7b3zj9ZU?start=124" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=42g7b3zj9ZU&t=124s">Ver en YouTube</a></p>
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/42g7b3zj9ZU" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=42g7b3zj9ZU">Ver en YouTube</a></p>
 
 {{PARCHEADOR}}
 

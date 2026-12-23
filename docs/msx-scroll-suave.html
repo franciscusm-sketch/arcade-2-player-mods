@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MSX con scroll suave · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html" class="act">MSX con scroll suave</a></nav>
+<main><h1 id="msx-con-scroll-suave">MSX con scroll suave</h1>
+<p>Una versión modificada del emulador <strong>openMSX</strong> que hace que los juegos de MSX se muevan <strong>píxel a píxel</strong> en lugar de a saltos de 8. No es un parche para un juego: es una función del emulador, y se activa y desactiva con una tecla mientras juegas.</p>
+<p><a class="boton" href="descargas/openMSX-scroll-suave-v4-windows.zip">Descargar para Windows (11 MB)</a> &nbsp; <a class="boton" href="descargas/openMSX-scroll-suave-v4-fuente.zip">Código fuente completo (14 MB)</a></p>
+
+<video controls loop muted preload="metadata" poster="img/msx-scroll/comparacion.png" src="media/msx_scroll_comparacion.mp4"></video>
+<p class="pie">El mismo momento de la misma partida, a la izquierda como en un MSX y a la derecha con el scroll suave. R-Type, Gradius y Knightmare, jugados por un robot de pruebas. En una captura no se nota la diferencia: hay que verlo en movimiento.</p>
+
+<h2 id="que-hace">Qué hace</h2>
+<p>Muchos juegos de MSX dibujan el escenario con piezas de 8×8 píxeles (<em>tiles</em>), y para moverlo cambian las piezas de sitio. Por eso avanza a saltos de 8 píxeles.</p>
+<p>El emulador mira cada imagen antes de mostrarla, la compara con la anterior y separa el escenario, los marcadores, los enemigos y los <em>sprites</em>. Cuando algo salta 8 píxeles, reparte ese salto entre los fotogramas que faltan hasta el siguiente.</p>
+<ul>
+<li><strong>No modifica el juego</strong> ni la máquina emulada: la partida es exactamente la misma. Solo cambia lo que se ve.</li>
+<li><strong>Es genérico:</strong> no lleva nada hecho a medida para cada juego.</li>
+<li><strong>No es fiel al MSX original,</strong> y esa es la gracia. Con una tecla vuelves a verlo como era.</li>
+</ul>
+<h2 id="como-se-usa">Cómo se usa</h2>
+<ol>
+<li>Descarga el <code>.zip</code> y descomprime la carpeta entera.</li>
+<li>Arrastra tu juego (un archivo <code>.rom</code>) encima de <strong>Arrastra aqui un juego MSX1</strong> o <strong>Arrastra aqui un juego MSX2</strong>.</li>
+<li>A jugar: cursores para moverse y espacio para disparar.</li>
+</ol>
+<p>Aquí no se reparte ningún juego: necesitas <strong>tus propias ROM</strong>. La BIOS que lleva es <a href="https://cbios.github.io/">C-BIOS</a>, que es libre. Si tu juego viene en un <code>.zip</code> con varias versiones dentro, saca antes el <code>.rom</code>.</p>
+<p>Windows puede avisar de que el programa es de un editor desconocido, porque no está firmado. Si prefieres no fiarte, el código fuente está completo para compilarlo tú.</p>
+<h2 id="las-teclas">Las teclas</h2>
+<p>Cada parte se activa por separado. Así, si una falla en un juego, puedes quitar solo esa. Al pulsarlas sale un aviso arriba con lo que está activo. Al arrancar están puestos <strong>Fondo</strong> y <strong>Tiles</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tecla</th>
+<th>Qué suaviza</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F6</strong></td>
+<td><strong>Todo</strong></td>
+<td>Activa las tres rutinas a la vez. Si ya estaban las tres, las quita: es la forma rápida de comparar con el original.</td>
+</tr>
+<tr>
+<td><strong>F7</strong></td>
+<td><strong>Fondo</strong></td>
+<td>El escenario: suelo, techo, montañas... Es la que más se nota. Funciona en horizontal y en vertical.</td>
+</tr>
+<tr>
+<td><strong>F8</strong></td>
+<td><strong>Tiles</strong></td>
+<td>Lo que está hecho con piezas de 8×8 pero se mueve por su cuenta: muchos enemigos, disparos y premios. Sin ella, el fondo va suave y esos enemigos siguen a saltos.</td>
+</tr>
+<tr>
+<td><strong>F9</strong></td>
+<td><strong>Sprites</strong></td>
+<td>Los objetos que el MSX mueve aparte del fondo, como la nave. Ya suelen ir finos, y la rutina puede retrasarlos uno o dos fotogramas. Es experimental y arranca apagada.</td>
+</tr>
+<tr>
+<td><strong>Ctrl+F7</strong></td>
+<td><strong>Resincronizar</strong></td>
+<td>Olvida todo lo detectado y empieza de cero. Púlsala si algo se queda descolocado.</td>
+</tr>
+<tr>
+<td><strong>Ctrl+F9</strong></td>
+<td><em>Avance rápido</em></td>
+<td>En el openMSX normal está en F9.</td>
+</tr>
+</tbody>
+</table>
+<p>Las teclas se cambian en el fichero <code>scroll_suave.tcl</code>. Solo funcionan si arrancas con los <code>.bat</code>, no abriendo <code>openmsx.exe</code> directamente.</p>
+<h2 id="juegos-probados">Juegos probados</h2>
+<table>
+<thead>
+<tr>
+<th>Juego</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>R-Type</strong></td>
+<td>Fondo y enemigos suaves. Probada la fase 1 entera, jefe incluido. Algún tirón cuando se amontonan enemigos grandes.</td>
+</tr>
+<tr>
+<td><strong>Gradius / Nemesis</strong></td>
+<td>Fondo, enemigos y bonos suaves. Probados unos dos minutos de partida.</td>
+</tr>
+<tr>
+<td><strong>1942</strong></td>
+<td>Scroll vertical suave. El cartel del principio puede dejar restos un momento.</td>
+</tr>
+<tr>
+<td><strong>Knightmare</strong></td>
+<td>Scroll vertical suave.</td>
+</tr>
+<tr>
+<td><strong>Nemesis 3</strong></td>
+<td>Su scroll ya era suave de fábrica, así que casi no se toca.</td>
+</tr>
+<tr>
+<td><strong>The Maze of Galious</strong></td>
+<td>Va por pantallas, sin scroll: se ve igual.</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="R-Type" src="img/msx-scroll/rtype.png" /></td>
+<td><img alt="Gradius" src="img/msx-scroll/gradius.png" /></td>
+</tr>
+<tr>
+<td><img alt="1942" src="img/msx-scroll/1942.png" /></td>
+<td><img alt="Knightmare" src="img/msx-scroll/knightmare.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="lo-que-no-hace-bien">Lo que no hace bien</h2>
+<ul>
+<li><strong>Enemigos amontonados:</strong> cuando dos se pisan, el juego dibuja piezas que mezclan a los dos. Mirando solo la imagen no se puede saber qué es de cada uno, y a veces se deforman un momento.</li>
+<li><strong>Un poco de retraso:</strong> lo suavizado se dibuja hasta unos 8 píxeles por detrás de su posición real. En algún choque o disparo muy justo se puede notar.</li>
+<li><strong>MSX2:</strong> está menos probado. En los modos de 212 líneas, las 4 últimas no se suavizan, y los modos de 512 píxeles de ancho no están soportados.</li>
+</ul>
+<p>Es un experimento. Si encuentras un juego que se ve mal, <strong><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a></strong>: qué juego es, en qué momento pasa, qué teclas tenías activas y, si puedes, una captura.</p>
+<h2 id="como-se-hizo">Cómo se hizo</h2>
+<p>El código lo escribió <strong>Claude</strong> (IA de Anthropic). El autor tuvo la idea, jugó cada versión y encontró los fallos. Para corregirlos se grababan partidas automáticas, y cada versión nueva se medía contra las mismas grabaciones: cuántos píxeles se mueve cada cosa en cada fotograma.</p>
+<p>Algunos ejemplos de lo que apareció por el camino:</p>
+<ul>
+<li><strong>R-Type</strong> cambia el mapa en un fotograma y los gráficos en el siguiente. Hubo que esperar a que la imagen estuviera completa.</li>
+<li>En una <strong>fila de enemigos idénticos</strong>, el emulador confundía a cada uno con su vecino. Ahora recuerda la forma, la animación, la dirección y el ritmo de cada uno.</li>
+<li>Las <strong>estrellas de Gradius</strong> parpadean de una forma que parecía un scroll. Ahora solo deciden las piezas macizas.</li>
+</ul>
+<p>El código:</p>
+<ul>
+<li><strong><a href="descargas/openMSX-scroll-suave-v4-fuente.zip">Descargar el código fuente completo</a>:</strong> openMSX con los cambios ya puestos, el mismo del que sale el ejecutable.</li>
+<li><strong><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/msx-scroll-suave"><code>fuente/msx-scroll-suave</code></a>:</strong> solo los cambios, como parche, y las notas para compilarlo. Lo principal está en <code>ScrollSmoother.cc</code>.</li>
+</ul>
+<h2 id="gracias-openmsx">Gracias, openMSX</h2>
+<p>Nada de esto existiría sin <strong><a href="https://openmsx.org/">openMSX</a></strong>. Su equipo lleva muchos años haciendo un emulador de MSX muy preciso y publicándolo como software libre, y por eso se puede hacer un experimento así. Aquí solo se ha añadido una pieza encima de su trabajo. Muchas gracias a David Heremans, Wouter Vermaelen, Maarten ter Huurne, Manuel Bilderbeek y a <a href="https://github.com/openMSX/openMSX/graphs/contributors">todos los que han colaborado</a>.</p>
+<p>Gracias también al equipo de <strong><a href="https://cbios.github.io/">C-BIOS</a></strong>, la BIOS libre que permite arrancar los juegos sin copiar la de un MSX real.</p>
+<p>Esta <strong>no es una versión oficial</strong> de openMSX ni la respalda su equipo. Si algo falla aquí, avisa en esta web y no a ellos. Para usar un MSX fiel al original, descarga <a href="https://openmsx.org/">el openMSX oficial</a>.</p>
+<p><strong>Licencia:</strong> openMSX y estos cambios se distribuyen bajo la GPL versión 2. Las licencias de todo lo que incluye están en la carpeta <code>licencias</code> de la descarga.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

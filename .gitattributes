@@ -5,3 +5,5 @@
 *.pkl binary
 *.npy binary
 *.bin binary
+*.zip binary
+*.patch -text

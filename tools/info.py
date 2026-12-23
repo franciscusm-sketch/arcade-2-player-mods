@@ -15,3 +15,5 @@ JUEGOS=[
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,
       estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos.',mame='normal',fecha='20-12-2026'),
 ]
+# Orden alfabetico en el menu, la tabla y el parcheador
+JUEGOS.sort(key=lambda g:g['nombre'].lower())

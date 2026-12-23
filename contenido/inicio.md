@@ -32,6 +32,7 @@ MAME avisará de que la suma (CRC) de algunas ROM no coincide: es normal, son la
 - **Una página por juego:** qué cambia, capturas, límites conocidos y el código fuente del parche.
 - **[Cómo se hace](guia.html):** el método, la lista de lo que siempre hay que revisar, memoria, rendimiento, pruebas y los errores que nos encontramos.
 - **[El prompt](prompt.html):** las instrucciones completas que se le dan a la IA para convertir un juego nuevo.
+- **Otros proyectos:** el [editor de niveles de Ghosts'n Goblins y su port a Spectrum](gng-editor-spectrum.html), y un [emulador de MSX con scroll suave](msx-scroll-suave.html).
 
 ## ¿Y HBMAME?
 

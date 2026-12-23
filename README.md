@@ -6,13 +6,13 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 
 | Juego | Jugadores | Estado |
 |---|---|---|
-| Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Commando (Capcom, 1985) | 2 | Completo |
-| RoboCop (Data East, 1988) | 2 | Jugable |
 | Ghosts'n Goblins (Capcom, 1985) | 2 | Jugable |
-| Shinobi (Sega, 1987) | 2 | Completo |
 | Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita un MAME compilado) |
+| Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |
+| RoboCop (Data East, 1988) | 2 | Jugable |
+| Shinobi (Sega, 1987) | 2 | Completo |
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 
@@ -28,6 +28,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 - `contenido/`: los textos de la web, en Markdown.
 - `fuente/<juego>/`: el código de cada parche y sus notas técnicas.
 - `prompt/`: el prompt completo para convertir otro juego.
+- `docs/descargas/` y `fuente/msx-scroll-suave/`: otro proyecto, un [openMSX con scroll suave](https://franciscusm-sketch.github.io/arcade-2-player-mods/msx-scroll-suave.html) (licencia GPL v2).
 - `tools/`: el parcheador de línea de órdenes y los guiones que generan la web.
 
 ## Fallos

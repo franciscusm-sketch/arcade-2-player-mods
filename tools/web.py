@@ -25,7 +25,7 @@ def tabla():
     f=['| Juego | Jugadores | Máquina | Estado |','|---|---|---|---|']
     for g in JUEGOS: f.append(f"| [{g['nombre']}](juego-{g['id']}.html) ({g['fab']}, {g['anio']}) | {g['jug']} | {g['cpu']} | {g['estado']} |")
     return '\n'.join(f)
-OTROS=[('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum")]
+OTROS=[('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum"),('msx-scroll-suave.html','MSX con scroll suave')]
 MENU=[('index.html','Inicio'),('jugar.html','Jugar')]+[('juego-%s.html'%g['id'],g['nombre']) for g in JUEGOS]+[('guia.html','Cómo se hace'),('prompt.html','El prompt')]
 def pagina(nombre,titulo,md,juego=None):
     md=md.replace('{{TABLA_JUEGOS}}',tabla()).replace('{{REPO}}',REPO).replace('{{ISSUE}}',ISSUE)
@@ -54,6 +54,7 @@ pagina('jugar.html','Jugar',open('contenido/jugar.md').read())
 for g in JUEGOS: pagina('juego-%s.html'%g['id'],g['nombre'],open('contenido/juegos/%s.md'%g['id']).read(),g['id'])
 pagina('guia.html','Cómo se hace',open('contenido/guia.md').read())
 pagina('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum",open('contenido/proyectos/gng-editor-spectrum.md').read())
+pagina('msx-scroll-suave.html','MSX con scroll suave',open('contenido/proyectos/msx-scroll-suave.md').read())
 p=open('prompt/PROMPT_HACK_2JUGADORES_v8.md').read()
 pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/prompt/PROMPT_HACK_2JUGADORES_v8.md) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
 print('ok')

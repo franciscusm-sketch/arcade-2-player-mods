@@ -17,6 +17,23 @@ El emulador mira cada imagen antes de mostrarla, la compara con la anterior y se
 - **Es genérico:** no lleva nada hecho a medida para cada juego.
 - **No es fiel al MSX original,** y esa es la gracia. Con una tecla vuelves a verlo como era.
 
+## Vídeos
+
+### R-Type
+
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/q-DqCCPtKHM" title="R-Type de MSX con scroll suave" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">R-Type con el scroll suave. <a href="https://www.youtube.com/watch?v=q-DqCCPtKHM">Ver en YouTube</a></p>
+
+### 1942
+
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/FRhV0tiDOF4" title="1942 de MSX con scroll suave" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">1942 con el scroll suave. <a href="https://www.youtube.com/watch?v=FRhV0tiDOF4">Ver en YouTube</a></p>
+
+### Knightmare
+
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/mWMrnoSCQaU" title="Knightmare de MSX con scroll suave" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Knightmare con el scroll suave. <a href="https://www.youtube.com/watch?v=mWMrnoSCQaU">Ver en YouTube</a></p>
+
 ## Cómo se usa
 
 1. Descarga el `.zip` y descomprime la carpeta entera.

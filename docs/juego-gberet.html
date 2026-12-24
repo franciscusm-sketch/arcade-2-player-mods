@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Green Beret · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html" class="act">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="green-beret">Green Beret</h1>
+<p><strong>Konami, 1985</strong> · set <code>gberet</code> · Z80 a 3 MHz · versión del 23-12-2026</p>
+<p>También conocido como Rush'n Attack. Un segundo soldado, de blanco, con su propio cuchillo.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="gberet"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="P2 se une a la partida" src="img/gberet/union_p2.png" /></td>
+<td><img alt="P2 con arma especial" src="img/gberet/arma6_p2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>Vidas, puntos, armas y munición son de cada uno. Sin fuego amigo.</li>
+<li>Si cae uno, a los 2 segundos cae junto al compañero, en su mismo piso, con 3 segundos de inmunidad. Pierde el arma especial.</li>
+<li>Los enemigos van a por el que esté en su piso y, si no, al más cercano.</li>
+<li>Si el de atrás frena al otro 1,5 segundos, se reúne con él. Los dos firman su récord.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>La ROM estaba llena:</strong> 420 bytes libres para 2.100 de código. Salieron de la comprobación del arranque, de un truco oculto de teclado y de <strong>dos rutinas de dibujo reescritas más cortas</strong>.</li>
+<li><strong>Solo se intercambian 70 bytes:</strong> disparos y cuchillo de cada jugador se eligen con un puntero.</li>
+<li><strong>Treinta vueltas por segundo:</strong> la lógica corre un fotograma sí y otro no, así que hay el doble de tiempo.</li>
+<li><strong>Un fallo que solo vio una prueba:</strong> P2 recibía 40 puntos donde P1 recibía 200, por un registro perdido.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. 98.000 vueltas.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual.</li>
+<li>40 partidas con robots, juntos y en desacuerdo, en las 8 fases. Partida a dos en MAME 0.264.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>El arranque ya no comprueba la RAM ni la ROM.</li>
+<li>La escena entre fases no se puede saltar (tampoco en el original).</li>
+<li>Media del 99–100 % de velocidad; con la pantalla muy llena, el peor segundo baja al 77 %.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/gberet"><code>fuente/gberet</code></a>: <code>gberet2p.asm</code>, <code>build.py</code>, <code>libre.json</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/gberet/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

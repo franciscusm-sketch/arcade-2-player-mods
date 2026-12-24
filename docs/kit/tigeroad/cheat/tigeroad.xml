@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Tiger Road 2 jugadores: trucos. Direcciones: contexto del jugador cargado en $FFC000+; el otro en $FFFA00+ -->
+<mamecheat version="1">
+  <cheat desc="Energia infinita (los dos)">
+    <script state="run">
+      <action condition="maincpu.pw@FFC000==8">maincpu.pb@FFC660=maincpu.pb@FFC0B3</action>
+      <action condition="(maincpu.pw@FFC000==8) AND (maincpu.pb@FFFA02 GT 0) AND (maincpu.pb@FFFA03 GT 0)">maincpu.pb@FFFA84=maincpu.pb@FFFB9F</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pw@FFC000==8) AND (maincpu.pb@FFFA01==0)">maincpu.pb@FFC096=5</action>
+      <action condition="(maincpu.pw@FFC000==8) AND (maincpu.pb@FFFA01==1) AND (maincpu.pb@FFFA02 GT 0)">maincpu.pb@FFFB93=5</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pw@FFC000==8) AND (maincpu.pb@FFFA01==1)">maincpu.pb@FFC096=5</action>
+      <action condition="(maincpu.pw@FFC000==8) AND (maincpu.pb@FFFA01==0) AND (maincpu.pb@FFFA03 GT 0)">maincpu.pb@FFFB93=5</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="maincpu.pw@FFC000==8">maincpu.pw@FFC09C=0x159</action></script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run"><action>maincpu.pb@FFC116=9</action></script>
+  </cheat>
+  <cheat desc="Jefe con un toque">
+    <script state="run"><action condition="(maincpu.pb@FFC0CF GT 0) AND (maincpu.pb@FFC0D0 GT 8) AND (maincpu.pw@FFC00A LT 6)">maincpu.pb@FFC0D0=1</action></script>
+  </cheat>
+  <cheat desc="Empezar en la fase (activar antes de START)">
+    <parameter><item value="0">1</item><item value="1">2</item><item value="2">3</item><item value="3">4</item><item value="4">5</item></parameter>
+    <script state="run"><action condition="(maincpu.pw@FFC000==8) AND (maincpu.pw@FFC002==2) AND (maincpu.pw@FFC006==0)">maincpu.pb@FFC09A=param</action></script>
+  </cheat>
+  <cheat desc="Empezar en el tramo (activar antes de START)">
+    <parameter min="0" max="17" step="1"/>
+    <script state="run"><action condition="(maincpu.pw@FFC000==8) AND (maincpu.pw@FFC002==2) AND (maincpu.pw@FFC006==0)">maincpu.pb@FFC09B=param</action></script>
+  </cheat>
+</mamecheat>

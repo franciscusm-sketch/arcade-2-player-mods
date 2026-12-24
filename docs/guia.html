@@ -3,9 +3,9 @@
 <title>Cómo se hace · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
-<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><div class="sec">Para replicarlo</div><a href="guia.html" class="act">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html" class="act">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="como-se-convierte-un-arcade-a-2-jugadores-simultaneos">Cómo se convierte un arcade a 2 jugadores simultáneos</h1>
-<p>Resumen de lo aprendido en siete juegos, con cinco procesadores distintos. Los juegos cambian, pero <strong>lo que hay que revisar es casi siempre lo mismo</strong>. El detalle completo está en <a href="prompt.html">el prompt</a>; aquí va lo esencial.</p>
+<p>Resumen de lo aprendido en quince juegos, con cinco procesadores distintos. Los juegos cambian, pero <strong>lo que hay que revisar es casi siempre lo mismo</strong>. El detalle completo está en <a href="prompt.html">el prompt</a>; aquí va lo esencial.</p>
 <h2 id="el-metodo">El método</h2>
 <ol>
 <li><strong>Ficha de la máquina (10 minutos).</strong> Procesador y cuántos ciclos tiene por fotograma. Dónde corre la lógica: en la interrupción de cada fotograma o en un bucle. RAM y ROM libres. Paletas. Sumas de comprobación de la ROM. Todo sale del <em>driver</em> de MAME (<code>src/mame/...</code>): no hace falta adivinar nada.</li>
@@ -22,7 +22,35 @@
 <li>se carga el del otro,</li>
 <li>y se vuelve a llamar a la misma rutina del jugador.</li>
 </ul>
-<p>Así P2 anda, salta, muere, celebra y coge objetos <strong>con el código original</strong>, con todos sus detalles. Los enemigos se ejecutan una sola vez, mirando al jugador más cercano. Lo usaron Shinobi, Commando, RoboCop, Ghosts'n Goblins y Hammerin' Harry. En Golden Axe, el tercer jugador es un objeto más, en un hueco libre de la tabla de objetos.</p>
+<p>Así P2 anda, salta, muere, celebra y coge objetos <strong>con el código original</strong>, con todos sus detalles. Los enemigos se ejecutan una sola vez, mirando al jugador más cercano. Lo usan casi todos los juegos de esta web. En Golden Axe, el tercer jugador es un objeto más, en un hueco libre de la tabla de objetos.</p>
+<p><strong>Cómo se reparte el fotograma.</strong> Lo difícil no es mover a P2, sino que los enemigos "vean" al jugador correcto sin cambiar de contexto a cada momento:</p>
+<table>
+<thead>
+<tr>
+<th>Reparto</th>
+<th>Cambios por fotograma</th>
+<th>Juegos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Un jugador con los enemigos que lo persiguen y, después, el otro con los suyos</td>
+<td>2 a 4</td>
+<td>Trojan, Tiger Road, Ghouls'n Ghosts</td>
+</tr>
+<tr>
+<td>Los enemigos leen un bloque pequeño (posición y estado) que se rellena para cada uno</td>
+<td>2</td>
+<td>Green Beret, Rastan, Hammerin' Harry</td>
+</tr>
+<tr>
+<td>Los enemigos ven a cada jugador en fotogramas alternos</td>
+<td>1</td>
+<td>1942</td>
+</tr>
+</tbody>
+</table>
+<p><strong>La alternativa: copiar el código.</strong> Si sobra ROM, un guion copia todas las rutinas del jugador y les cambia las direcciones. No hay que cambiar de contexto nunca. Así se hicieron R-Type (418 instrucciones cambiadas) y el tercer jugador de Cabal.</p>
 <p>Ojo con:</p>
 <ul>
 <li><strong>Lo que no está en el bloque:</strong> listas de "quién está montado en qué plataforma" o de cajas sólidas que guardan la dirección del jugador.</li>
@@ -91,6 +119,8 @@
 <li><strong>ROM libre:</strong> zonas llenas de <code>FF</code> o <code>00</code> al final de cada chip, después de confirmar que nadie las lee. Si no hay, <strong>código muerto</strong> (el modo de prueba oculto de Commando, la comprobación de RAM y ROM del arranque y el modo de servicio de Kicker), entradas de tablas a las que nunca se llega, o rutinas del original reescritas más cortas.</li>
 <li><strong>Varios chips:</strong> en el 68000 y el V30 el programa va repartido en dos ROM, una con los bytes pares y otra con los impares. El montador las separa. En juegos con bancos de ROM (Ghosts'n Goblins) hay que saber qué banco está activo en cada llamada.</li>
 <li><strong>Sumas de comprobación:</strong> muchos juegos comprueban su ROM al arrancar. O se recalculan o se quita la comprobación.</li>
+<li><strong>Código en la RAM:</strong> si la placa puede ejecutarlo (Trojan), se copia ahí al arrancar y se llama desde cualquier banco.</li>
+<li><strong>Relleno que no lo es, y al revés:</strong> en Trojan, unos <code>FF</code> eran el final de un texto; en 1942, 2.800 bytes que parecían datos eran ruido.</li>
 <li><strong>RAM libre:</strong> no vale con verla vacía al principio. Hay que vigilarla durante partidas enteras, con todas las fases. Ojo también con lo que el juego <strong>borra al cargar cada fase</strong> (Hammerin' Harry borra un bloque entero).</li>
 <li>Las instrucciones cifradas (Commando, Kicker) obligan a cifrar también el código nuevo, solo los bytes que se ejecutan.</li>
 </ul>
@@ -129,6 +159,46 @@
 <td>Hammerin' Harry</td>
 <td>V30, el original usa el 30–65 %</td>
 <td>de 46 % perdidos a 0–5 %</td>
+</tr>
+<tr>
+<td>1942</td>
+<td>Z80, el original usa el 52 %</td>
+<td>99 % de velocidad, peor segundo 77 %</td>
+</tr>
+<tr>
+<td>Green Beret</td>
+<td>Z80, 30 vueltas por segundo</td>
+<td>99–100 %, peor segundo 77 %</td>
+</tr>
+<tr>
+<td>Trojan</td>
+<td>Z80, el original usa el 55–85 %</td>
+<td>90–98 %, peor segundo 50 %</td>
+</tr>
+<tr>
+<td>R-Type</td>
+<td>V30</td>
+<td>0,2–7 % perdidos, 12 % en la fase 5</td>
+</tr>
+<tr>
+<td>Rastan</td>
+<td>68000</td>
+<td>97–100 %, 95 % en lo más cargado</td>
+</tr>
+<tr>
+<td>Ghouls'n Ghosts</td>
+<td>68000</td>
+<td>95–99 %</td>
+</tr>
+<tr>
+<td>Tiger Road</td>
+<td>68000</td>
+<td>sin pérdidas, salvo un pico aislado</td>
+</tr>
+<tr>
+<td>Cabal, a tres</td>
+<td>68000</td>
+<td>100 %</td>
 </tr>
 </tbody>
 </table>
@@ -172,5 +242,5 @@
 <li>Python para montar las ROM, cifrar, recalcular sumas y comparar resultados.</li>
 <li>Los <code>.bat</code> para Windows se probaron con Wine.</li>
 </ul>
-<p>El banco de pruebas completo de Hammerin' Harry está en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/hharry/pruebas"><code>fuente/hharry/pruebas</code></a> y sirve de punto de partida para otro juego cambiando las direcciones.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Irem, Capcom, Data East, Sega, Konami).
+<p>El banco de pruebas completo de Hammerin' Harry está en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/hharry/pruebas"><code>fuente/hharry/pruebas</code></a> y sirve de punto de partida para otro juego cambiando las direcciones.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

@@ -1,9 +1,9 @@
 # Arcades clásicos a 2 jugadores a la vez
 
-Juegos de recreativa que se jugaban **por turnos**, modificados para jugar **a la vez** en el MAME de siempre (y Golden Axe, que pasa de dos a tres jugadores).
+Juegos de recreativa que se jugaban **por turnos**, modificados para jugar **a la vez** en el MAME de siempre (y Cabal y Golden Axe, que pasan de dos a tres jugadores).
 Aquí tienes los parches para probarlos, cómo se hicieron y todo lo aprendido por el camino, para que puedas hacer lo mismo con otro juego.
 
-Todo el trabajo técnico (investigar el código del juego, programar al segundo jugador, probar y corregir) lo hizo **Claude** (IA de Anthropic) a partir de un *prompt* que ha ido mejorando con cada juego. El autor jugó las versiones, encontró los fallos y dirigió el proceso.
+Todo el trabajo técnico (investigar el código del juego, programar al segundo jugador, probar y corregir) lo hizo **Claude** (IA de Anthropic) a partir de un *prompt* que ha ido mejorando con cada juego. El autor dirige el proceso, juega las versiones y encuentra los fallos.
 
 <video controls preload="metadata" poster="img/hharry/juego_a_dos.png" src="media/hharry_2jugadores.mp4"></video>
 <p class="pie">Hammerin' Harry a dos jugadores (partida automática de prueba, en MAME). En las páginas de Commando, RoboCop, Shinobi, Golden Axe y Kicker hay vídeos jugados por el autor.</p>
@@ -17,6 +17,8 @@ Los vídeos son poco representativos de una partida real: los ha jugado una sola
 ## Los juegos
 
 {{TABLA_JUEGOS}}
+
+**Sin jugar aún** quiere decir que está probado con robots y comprobaciones automáticas, pero todavía no por una persona. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}).
 
 ## Cómo jugar, en 3 pasos
 

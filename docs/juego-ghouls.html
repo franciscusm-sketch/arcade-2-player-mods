@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghouls&#x27;n Ghosts · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html" class="act">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="ghoulsn-ghosts">Ghouls'n Ghosts</h1>
+<p><strong>Capcom, 1988</strong> · set <code>ghouls</code> (World) · 68000 a 10 MHz (placa CPS-1) · versión del 24-12-2026</p>
+<p>Dos Arthur a la vez en la segunda parte de Ghosts'n Goblins. El segundo lleva la armadura verde.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="ghouls"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Ghouls'n Ghosts a dos" src="img/ghouls/a_dos_1.png" /></td>
+<td><img alt="Ghouls'n Ghosts a dos" src="img/ghouls/a_dos_2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>Vidas, armas, armadura, magia y puntos son de cada uno.</li>
+<li>Si cae uno, reaparece junto al otro con 3 segundos de inmunidad. Si caen los dos, se repite el tramo.</li>
+<li>Si uno se queda atrás y frena la pantalla, se reúne con el otro sin perder vida.</li>
+<li>Cualquiera coge la llave, y el arma final vale la lleve quien la lleve.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Enemigos en dos pasadas:</strong> su código lee al jugador en unos 400 sitios. En vez de tocarlos uno a uno, cada enemigo corre entero con los datos del jugador al que persigue.</li>
+<li><strong>Plataformas para dos sin reescribirlas:</strong> la rutina original se llama dos veces, una por jugador.</li>
+<li><strong>Las lenguas de la fase 4</strong> arrastran a cada uno por su lado, también si están en dos de sentido contrario.</li>
+<li><strong>Un contador que parecía del jugador</strong> era de los esqueletos: al duplicarlo, salían el doble.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual.</li>
+<li>Robots por todas las fases, cambios de fase, llave, final y <em>continue</em>, en MAME 0.264.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li><strong>Los jefes de las fases 4 y 5 y Lucifer no se han llegado a derrotar en las pruebas.</strong> Los robots pelean con ellos sin cuelgues.</li>
+<li>En la partida perdida solo firma el récord quien tiene más puntos.</li>
+<li>La presentación, el mapa y el final salen con un solo Arthur.</li>
+<li>Los puntos de un jefe de varias partes pueden ir al más cercano y no a quien lo remata.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/ghouls"><code>fuente/ghouls</code></a>: <code>gng2p.s</code>, <code>ganchos.py</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/ghouls/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trojan · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html" class="act">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="trojan">Trojan</h1>
+<p><strong>Capcom, 1986</strong> · set <code>trojan</code> (US set 1) · Z80 a 3 MHz con bancos · versión del 24-12-2026</p>
+<p>Dos guerreros con espada y escudo en las calles en ruinas. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="trojan"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Zona 1 a dos" src="img/trojan/zona1_a_dos.png" /></td>
+<td><img alt="Zona 2 a dos" src="img/trojan/zona2_a_dos.png" /></td>
+</tr>
+<tr>
+<td><img alt="Zona 3 a dos" src="img/trojan/zona3_a_dos.png" /></td>
+<td><img alt="Zona 6 a dos" src="img/trojan/zona6_a_dos.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>Cada uno tiene su barra de energía, sus vidas y sus puntos.</li>
+<li>Si cae uno, el otro sigue y el caído reaparece a su lado. Si caen los dos, se repite el tramo.</li>
+<li>Cada enemigo va a por uno de los dos. Los dos firman su récord.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>El código nuevo corre en la RAM:</strong> esta placa lo permite. Se llama desde cualquier banco de ROM y puede cambiar sus propias instrucciones.</li>
+<li><strong>El objetivo es el autor:</strong> al morir un enemigo, el mismo byte que decía a quién perseguía pasa a decir quién lo mató.</li>
+<li><strong>P2 ocupa el sitio de un enemigo ausente</strong> en la lista de sprites. Dibujarlo pasó de 5.000 ciclos a 300.</li>
+<li><strong>Relleno que no lo era:</strong> 6 bytes <code>FF</code> eran el final de un texto y otros 2 se leían como mapa.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. 5 partidas de 25.000 fotogramas.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual. En 15 de 18 partidas; en las otras 3, solo cambia una fracción de píxel de un enemigo.</li>
+<li>Dos robots por las 12 fases, el final y la segunda vuelta. Partida a dos en MAME 0.264.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Los robots solo han vencido peleando a los jefes de las fases 1 a 4; al resto de fases se llegó con saltos.</li>
+<li>P2 no sale en la presentación, en el mapa entre fases ni en el final.</li>
+<li>90–98 % de velocidad de media; con la pantalla llena, el peor segundo baja al 50 %.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/trojan"><code>fuente/trojan</code></a>: <code>trojan2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/trojan/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

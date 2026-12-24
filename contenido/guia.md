@@ -1,6 +1,6 @@
 # Cómo se convierte un arcade a 2 jugadores simultáneos
 
-Resumen de lo aprendido en siete juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
+Resumen de lo aprendido en quince juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
 
 ## El método
 
@@ -19,7 +19,17 @@ El código original casi siempre trabaja con **un jugador en una dirección fija
 - se carga el del otro,
 - y se vuelve a llamar a la misma rutina del jugador.
 
-Así P2 anda, salta, muere, celebra y coge objetos **con el código original**, con todos sus detalles. Los enemigos se ejecutan una sola vez, mirando al jugador más cercano. Lo usaron Shinobi, Commando, RoboCop, Ghosts'n Goblins y Hammerin' Harry. En Golden Axe, el tercer jugador es un objeto más, en un hueco libre de la tabla de objetos.
+Así P2 anda, salta, muere, celebra y coge objetos **con el código original**, con todos sus detalles. Los enemigos se ejecutan una sola vez, mirando al jugador más cercano. Lo usan casi todos los juegos de esta web. En Golden Axe, el tercer jugador es un objeto más, en un hueco libre de la tabla de objetos.
+
+**Cómo se reparte el fotograma.** Lo difícil no es mover a P2, sino que los enemigos "vean" al jugador correcto sin cambiar de contexto a cada momento:
+
+| Reparto | Cambios por fotograma | Juegos |
+|---|---|---|
+| Un jugador con los enemigos que lo persiguen y, después, el otro con los suyos | 2 a 4 | Trojan, Tiger Road, Ghouls'n Ghosts |
+| Los enemigos leen un bloque pequeño (posición y estado) que se rellena para cada uno | 2 | Green Beret, Rastan, Hammerin' Harry |
+| Los enemigos ven a cada jugador en fotogramas alternos | 1 | 1942 |
+
+**La alternativa: copiar el código.** Si sobra ROM, un guion copia todas las rutinas del jugador y les cambia las direcciones. No hay que cambiar de contexto nunca. Así se hicieron R-Type (418 instrucciones cambiadas) y el tercer jugador de Cabal.
 
 Ojo con:
 
@@ -93,6 +103,8 @@ Seguir el **punto medio** de los dos parece lo lógico y es lo que peor funciona
 - **ROM libre:** zonas llenas de `FF` o `00` al final de cada chip, después de confirmar que nadie las lee. Si no hay, **código muerto** (el modo de prueba oculto de Commando, la comprobación de RAM y ROM del arranque y el modo de servicio de Kicker), entradas de tablas a las que nunca se llega, o rutinas del original reescritas más cortas.
 - **Varios chips:** en el 68000 y el V30 el programa va repartido en dos ROM, una con los bytes pares y otra con los impares. El montador las separa. En juegos con bancos de ROM (Ghosts'n Goblins) hay que saber qué banco está activo en cada llamada.
 - **Sumas de comprobación:** muchos juegos comprueban su ROM al arrancar. O se recalculan o se quita la comprobación.
+- **Código en la RAM:** si la placa puede ejecutarlo (Trojan), se copia ahí al arrancar y se llama desde cualquier banco.
+- **Relleno que no lo es, y al revés:** en Trojan, unos `FF` eran el final de un texto; en 1942, 2.800 bytes que parecían datos eran ruido.
 - **RAM libre:** no vale con verla vacía al principio. Hay que vigilarla durante partidas enteras, con todas las fases. Ojo también con lo que el juego **borra al cargar cada fase** (Hammerin' Harry borra un bloque entero).
 - Las instrucciones cifradas (Commando, Kicker) obligan a cifrar también el código nuevo, solo los bytes que se ejecutan.
 
@@ -107,6 +119,14 @@ Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.
 | Commando | Z80, el original ya usa el 65–85 % | 98 % de velocidad, peor segundo 82 % |
 | Shinobi | 68000, justo | 22 % perdidos a lo loco (el original, a uno, 18 %) |
 | Hammerin' Harry | V30, el original usa el 30–65 % | de 46 % perdidos a 0–5 % |
+| 1942 | Z80, el original usa el 52 % | 99 % de velocidad, peor segundo 77 % |
+| Green Beret | Z80, 30 vueltas por segundo | 99–100 %, peor segundo 77 % |
+| Trojan | Z80, el original usa el 55–85 % | 90–98 %, peor segundo 50 % |
+| R-Type | V30 | 0,2–7 % perdidos, 12 % en la fase 5 |
+| Rastan | 68000 | 97–100 %, 95 % en lo más cargado |
+| Ghouls'n Ghosts | 68000 | 95–99 % |
+| Tiger Road | 68000 | sin pérdidas, salvo un pico aislado |
+| Cabal, a tres | 68000 | 100 % |
 
 - **Mide el original en su peor momento** antes de diseñar nada.
 - **Perfila por rutina** contando ciclos (MAME con Lua lo permite). En Hammerin' Harry, por orden: intercambios de contexto (14 por fotograma → 5), un solo barrido de colisiones con las dos cajas, no comprobar golpes si nadie golpea y un centinela al final del bucle de sólidos.

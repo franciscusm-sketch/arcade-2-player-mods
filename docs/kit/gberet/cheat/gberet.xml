@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run"><action condition="(maincpu.pb@db1e==1) AND (maincpu.pb@dbb0 GT 0)">maincpu.pb@dbb0=04</action></script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run"><action condition="(maincpu.pb@d400==1) AND (maincpu.pb@da00 GT 0)">maincpu.pb@da00=04</action></script>
+  </cheat>
+  <cheat desc="Invencible P1 (partida a dos)">
+    <script state="run"><action condition="(maincpu.pb@d400==1) AND (maincpu.pb@d410 GT 0) AND (maincpu.pb@d412 LT 5)">maincpu.pb@d412=09</action></script>
+  </cheat>
+  <cheat desc="Invencible P2 (partida a dos)">
+    <script state="run"><action condition="(maincpu.pb@d400==1) AND (maincpu.pb@d418 GT 0) AND (maincpu.pb@d41a LT 5)">maincpu.pb@d41a=09</action></script>
+  </cheat>
+  <cheat desc="Invencibles todos (uno o dos)">
+    <script state="on"><action>temp0=maincpu.mb@48c1</action><action>temp1=maincpu.mb@494d</action></script>
+    <script state="run"><action>maincpu.mb@48c1=c9</action><action>maincpu.mb@494d=c9</action></script>
+    <script state="off"><action>maincpu.mb@48c1=temp0</action><action>maincpu.mb@494d=temp1</action></script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="(maincpu.pb@db12==4) AND (maincpu.pb@dbcb LT 20)">maincpu.pb@dbcb=35</action></script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run"><action condition="maincpu.pb@db1f LT 9">maincpu.pb@db1f=09</action></script>
+  </cheat>
+  <cheat desc="Arma especial P1">
+    <parameter><item value="0x03">Lanzacohetes</item><item value="0x04">Granadas</item><item value="0x06">Lanzallamas</item></parameter>
+    <script state="run"><action condition="(maincpu.pb@db12==4) AND (maincpu.pb@d400 LT 2) AND (maincpu.pb@d401==0) AND (maincpu.pb@d21e==0) AND (maincpu.pb@d21f==0)">maincpu.pb@d201=param</action><action condition="maincpu.pb@db12==4 AND maincpu.pb@d401==0">maincpu.pb@d229=03</action></script>
+  </cheat>
+  <cheat desc="Arma especial P2">
+    <parameter><item value="0x03">Lanzacohetes</item><item value="0x04">Granadas</item><item value="0x06">Lanzallamas</item></parameter>
+    <script state="run"><action condition="(maincpu.pb@db12==4) AND (maincpu.pb@d400==1) AND (maincpu.pb@d418 GT 0) AND (maincpu.pb@d401==0) AND (maincpu.pb@d51e==0) AND (maincpu.pb@d51f==0)">maincpu.pb@d501=param</action><action condition="(maincpu.pb@db12==4) AND (maincpu.pb@d400==1) AND (maincpu.pb@d401==0)">maincpu.pb@d529=03</action></script>
+  </cheat>
+  <cheat desc="Fase al empezar">
+    <parameter><item value="0x01">2 Puerto</item><item value="0x02">3 Puente</item><item value="0x03">4 Prision</item><item value="0x08">5</item><item value="0x09">6</item><item value="0x0a">7</item><item value="0x0b">8</item></parameter>
+    <script state="run"><action condition="(maincpu.pb@db10==3) AND (maincpu.pb@db1e==1) AND (maincpu.pb@db12==1) AND (maincpu.pb@dbb1==0)">maincpu.pb@dbb1=param</action></script>
+  </cheat>
+  <cheat desc="Saltar a la fase siguiente">
+    <script state="on"><action condition="(maincpu.pb@db12==4) AND (maincpu.pb@db1e==1)">maincpu.pb@dbc7=ff</action></script>
+  </cheat>
+</mamecheat>

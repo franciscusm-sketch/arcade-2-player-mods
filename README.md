@@ -6,13 +6,23 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 
 | Juego | Jugadores | Estado |
 |---|---|---|
+| 1942 (Capcom, 1984) | 2 | Completo, sin jugar aún |
+| Cabal (TAD, 1988) | 3 | Completo, sin jugar aún (el 3.º necesita un MAME compilado) |
 | Commando (Capcom, 1985) | 2 | Completo |
 | Ghosts'n Goblins (Capcom, 1985) | 2 | Jugable |
+| Ghouls'n Ghosts (Capcom, 1988) | 2 | Jugable, sin jugar aún |
 | Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita un MAME compilado) |
+| Green Beret (Konami, 1985) | 2 | Completo, sin jugar aún |
 | Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |
+| R-Type (Irem, 1987) | 2 | Completo, sin jugar aún |
+| Rastan (Taito, 1987) | 2 | Completo, sin jugar aún |
 | RoboCop (Data East, 1988) | 2 | Jugable |
 | Shinobi (Sega, 1987) | 2 | Completo |
+| Tiger Road (Capcom, 1987) | 2 | Completo, sin jugar aún |
+| Trojan (Capcom, 1986) | 2 | Completo, sin jugar aún |
+
+*Sin jugar aún* = probado con robots, pendiente de que lo juegue una persona.
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cabal · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html" class="act">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="cabal-a-3-jugadores">Cabal, a 3 jugadores</h1>
+<p><strong>TAD, 1988</strong> · set <code>cabal</code> · 68000 a 10 MHz · versión del 23-12-2026</p>
+<p>Cabal ya era de dos jugadores a la vez. Este parche añade <strong>un tercero</strong>, de amarillo.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="cabal"></div>
+
+<blockquote>
+<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con él se juega a dos, como el original. Para jugar a tres hay que compilar MAME con el set <code>cabal3p</code>: <code>python cabal3p.py &lt;carpeta de MAME&gt;</code> lo añade al código. Está en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/cabal"><code>fuente/cabal</code></a>. El lanzador detecta solo si tu MAME lo tiene.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Cabal a tres" src="img/cabal/a_tres_1.png" /></td>
+<td><img alt="Cabal a tres" src="img/cabal/a_tres_2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 1</strong> empieza uno; <strong>START 2</strong>, dos (2 créditos). <strong>START 3</strong> empieza P3 solo o entra en cualquier momento, también durante el mapa.</li>
+<li>Los créditos son comunes. P3 va de amarillo, con mira amarilla y su marcador arriba en el centro.</li>
+<li>Teclas de P3 por defecto: I, K, J, L para mover; Ctrl derecho, Mayús derecha e Intro para los botones; 3 = START y 7 = moneda.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>El tercer jugador es una copia automática del segundo.</strong> El juego tiene una copia del código para cada jugador. Un guion copia la de P2 a la ROM libre y cambia las direcciones: 109 referencias y solo 6 retoques a mano.</li>
+<li><strong>El mando se detecta solo:</strong> si MAME no tiene el puerto de P3, la ROM funciona igual, a dos.</li>
+<li><strong>El autor de cada golpe va en 2 bits:</strong> 1 es P1, 2 es P2 y el 3 estaba libre para P3.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A uno y a dos jugadores, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. A dos, las 20 fases, el final y los récords.</li>
+<li>Tres robots por las 20 fases y el final, al 100 % de velocidad, en un MAME 0.289 compilado en Linux.</li>
+<li>Relevos, <em>continue</em> y firma de los tres.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>La dificultad a tres es la que el original usa a dos.</li>
+<li>P3 firma el récord después de P1 y P2, en el panel de "PLAYER 1".</li>
+<li>La moneda de P3 no hace sonido.</li>
+<li>La compilación del driver en Windows está sin comprobar.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/cabal"><code>fuente/cabal</code></a>: <code>cabal3p.s</code>, <code>build.py</code>, <code>cabal3p.py</code> (el parche para el código de MAME) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/cabal/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

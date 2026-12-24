@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<!-- Trucos de prueba para Trojan a 2 jugadores (set trojan) -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@CDA0 GT 0)">maincpu.pb@CDA0=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD3==1)">maincpu.pb@DDD6=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Energia infinita P1">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD1==0) AND (maincpu.pb@C500==FF)">maincpu.pb@C078=0</action>
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1) AND (maincpu.pb@DDD1==1) AND (maincpu.pb@DD00==FF)">maincpu.pb@DD39=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Energia infinita P2">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1) AND (maincpu.pb@DDD1==1) AND (maincpu.pb@C500==FF)">maincpu.pb@C078=0</action>
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1) AND (maincpu.pb@DDD1==0) AND (maincpu.pb@DD48==FF)">maincpu.pb@DD81=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencibles los dos (parpadean; solo a dos)">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1)">maincpu.pb@DDD4=80</action>
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1)">maincpu.pb@DDD5=80</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4)">maincpu.pb@C07A=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@C030=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Jefe casi vencido">
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@C0ED==1) AND (maincpu.pb@C0C8 LT 7)">maincpu.pb@C0C8=7</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar a la fase siguiente (solo a dos; pulsa IZQ/DER para lanzarlo)">
+    <script state="on">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==4) AND (maincpu.pb@DDD0==1)">maincpu.pb@DDF7=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Empezar en la zona (ponlo antes de pulsar START)">
+    <parameter>
+      <item value="0x01">Zona 2</item>
+      <item value="0x02">Zona 3</item>
+      <item value="0x03">Zona 4</item>
+      <item value="0x04">Zona 5</item>
+      <item value="0x05">Zona 6</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@C000==3) AND (maincpu.pb@C001==1)">maincpu.pb@C102=param</action>
+    </script>
+  </cheat>
+</mamecheat>

@@ -1,0 +1,92 @@
+<?xml version="1.0"?>
+<!-- Trucos de prueba para R-Type a 2 jugadores (set rtype) -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pw@40000==10FA) AND (maincpu.pw@42F32 GT 0)">maincpu.pw@42F32=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2 (partida a dos)">
+    <script state="run">
+      <action condition="(maincpu.pw@40000==10FA) AND (maincpu.pb@43700==1) AND (maincpu.pw@42F3A GT 0)">maincpu.pw@42F3A=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P1 (parpadea)">
+    <script state="run">
+      <action condition="(maincpu.pw@40000==10FA) AND (maincpu.pb@43700==1)">maincpu.pw@4370C=20</action>
+      <action condition="(maincpu.pw@40000==10FA) AND (maincpu.pb@43700==0)">maincpu.pb@42FC6=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P2 (parpadea; partida a dos)">
+    <script state="run">
+      <action condition="(maincpu.pw@40000==10FA) AND (maincpu.pb@43700==1)">maincpu.pw@4370E=20</action>
+    </script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action condition="(maincpu.pw@43060==55E8) AND (maincpu.pw@40000 GT 6FF)">maincpu.pb@42F06=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Todo el equipo: force, bits, misiles y velocidad P1">
+    <script state="run">
+      <action condition="(maincpu.pw@40020==2027) AND (maincpu.pb@4003E LT 3)">maincpu.pb@4003E=3</action>
+      <action condition="(maincpu.pw@40020==2027)">maincpu.pb@40033=2</action>
+      <action condition="(maincpu.pw@40020==2027)">maincpu.pb@40035=1</action>
+      <action condition="(maincpu.pw@40020==2027) AND (maincpu.pb@40036 LT 3)">maincpu.pb@40036=3</action>
+      <action condition="(maincpu.pw@40020==2027) AND (maincpu.pb@4003C==0)">maincpu.pb@4003C=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de la force P1">
+    <parameter>
+      <item value="2">Tipo 1</item>
+      <item value="4">Tipo 2</item>
+      <item value="6">Tipo 3</item>
+    </parameter>
+    <script state="run"><action condition="(maincpu.pw@40020==2027)">maincpu.pb@4003C=param</action></script>
+  </cheat>
+  <cheat desc="Todo el equipo: force, bits, misiles y velocidad P2">
+    <script state="run">
+      <action condition="(maincpu.pw@43120==2027) AND (maincpu.pb@4313E LT 3)">maincpu.pb@4313E=3</action>
+      <action condition="(maincpu.pw@43120==2027)">maincpu.pb@43133=2</action>
+      <action condition="(maincpu.pw@43120==2027)">maincpu.pb@43135=1</action>
+      <action condition="(maincpu.pw@43120==2027) AND (maincpu.pb@43136 LT 3)">maincpu.pb@43136=3</action>
+      <action condition="(maincpu.pw@43120==2027) AND (maincpu.pb@4313C==0)">maincpu.pb@4313C=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de la force P2">
+    <parameter>
+      <item value="2">Tipo 1</item>
+      <item value="4">Tipo 2</item>
+      <item value="6">Tipo 3</item>
+    </parameter>
+    <script state="run"><action condition="(maincpu.pw@43120==2027)">maincpu.pb@4313C=param</action></script>
+  </cheat>
+  <cheat desc="Empezar en (ponlo antes de START y quitalo ya en la partida)">
+    <parameter>
+      <item value="0x06C0">Fase 1</item>
+      <item value="0x0FC0">Fase 1, antes del jefe</item>
+      <item value="0x1500">Fase 2</item>
+      <item value="0x1A40">Fase 2, mitad</item>
+      <item value="0x1F80">Fase 3</item>
+      <item value="0x2A00">Fase 4</item>
+      <item value="0x2F40">Fase 4, mitad</item>
+      <item value="0x3480">Fase 5</item>
+      <item value="0x3AC0">Fase 5, mitad</item>
+      <item value="0x3F00">Fase 6</item>
+      <item value="0x4540">Fase 6, mitad</item>
+      <item value="0x4980">Fase 7</item>
+      <item value="0x4F00">Fase 7, mitad</item>
+      <item value="0x5400">Fase 8</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pw@40000==F03) OR (maincpu.pw@40000==FA1) OR (maincpu.pw@40000==FB0)">maincpu.pw@42F38=param</action>
+      <action condition="(maincpu.pw@40000==F03)">maincpu.pb@42F44=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar al siguiente tramo">
+    <script state="on"><action condition="(maincpu.pw@40000==10FA)">maincpu.pw@40000=105C</action></script>
+  </cheat>
+  <cheat desc="Volver al tramo anterior">
+    <script state="on"><action condition="(maincpu.pw@40000==10FA)">maincpu.pw@40000=10AB</action></script>
+  </cheat>
+</mamecheat>

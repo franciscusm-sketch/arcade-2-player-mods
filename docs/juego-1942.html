@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1942 · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html" class="act">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="1942">1942</h1>
+<p><strong>Capcom, 1984</strong> · set <code>1942</code> (Revision B) · Z80 a 3 MHz con bancos · versión del 24-12-2026</p>
+<p>Un segundo Super Ace, de verde, volando al lado del primero. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="1942"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="1942 a dos" src="img/1942/a_dos_1.png" /></td>
+<td><img alt="1942 a dos" src="img/1942/a_dos_2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>Vidas, rizos, disparo doble, escoltas, puntos y vida extra son de cada uno. Sin fuego amigo.</li>
+<li>Si cae uno, el otro sigue; reaparece a su lado con 3 segundos de inmunidad. Si caen los dos, se repite el tramo.</li>
+<li>Los enemigos van a por el que tienen más cerca en horizontal.</li>
+<li>Despegan y aterrizan en formación. Los dos firman su récord, cada uno con su mando.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Un solo cambio de contexto por fotograma:</strong> los enemigos "ven" a un jugador en los fotogramas pares y al otro en los impares. Balas, choques y disparos se comprueban siempre para los dos.</li>
+<li><strong>P2 se dibuja en la interrupción,</strong> en los huecos de sprite que hayan quedado libres en ese fotograma.</li>
+<li><strong>El verde no existía:</strong> se usaron dos filas vacías de la PROM de color. Es el único juego de la web en que se cambia algo más que el programa.</li>
+<li><strong>2.800 bytes de ruido:</strong> el final de una ROM no estaba lleno de <code>FF</code>, sino de datos al azar que nadie lee. Ahí va el código nuevo.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. Partidas de 150.000 a 200.000 fotogramas, 26 fases.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual.</li>
+<li>Robots por las 32 fases y el final. Partida a dos en MAME 0.264.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Hay enemigos del mismo verde que P2.</li>
+<li>Quien vuelve con otro crédito empieza a 0 y no firma los puntos de antes.</li>
+<li>Con una sola escolta viva al acabar la fase, a dos vuelven las dos.</li>
+<li>Con los dos disparando sin parar, los enemigos van al 99 % de velocidad de media; el peor segundo, al 77 %.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/1942"><code>fuente/1942</code></a>: <code>1942_2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/1942/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

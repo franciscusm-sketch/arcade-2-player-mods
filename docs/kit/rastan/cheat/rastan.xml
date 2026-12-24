@@ -1,0 +1,85 @@
+<?xml version="1.0"?>
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pw@10C012=9</action>
+    </script>
+  </cheat>
+  <cheat desc="J1: vidas infinitas">
+    <script state="run">
+      <action condition="maincpu.pw@10C192==0">maincpu.pw@10C100=3</action>
+      <action condition="maincpu.pw@10C192==0">maincpu.pw@10C102=2</action>
+      <action condition="maincpu.pw@10C192!=0 AND maincpu.pw@10C190==1">maincpu.pw@10FE00=3</action>
+      <action condition="maincpu.pw@10C192!=0 AND maincpu.pw@10C190==1">maincpu.pw@10FE02=2</action>
+    </script>
+  </cheat>
+  <cheat desc="J1: energia infinita">
+    <script state="run">
+      <action condition="maincpu.pw@10C192==0">maincpu.pw@10C13A=3000</action>
+      <action condition="maincpu.pw@10C192!=0 AND maincpu.pw@10C190==1">maincpu.pw@10FE0C=3000</action>
+    </script>
+  </cheat>
+  <cheat desc="J1: invencible (las caidas siguen matando)">
+    <script state="off">
+      <action>maincpu.pw@10C040=0</action>
+    </script>
+    <script state="run">
+      <action condition="maincpu.pw@10C190==1">maincpu.pw@10C19C=3</action>
+      <action>maincpu.pw@10C040=(maincpu.pw@10C190==0)</action>
+    </script>
+  </cheat>
+  <cheat desc="J2: vidas infinitas">
+    <script state="run">
+      <action condition="maincpu.pw@10C192==1 AND maincpu.pw@10C190==1">maincpu.pw@10C100=3</action>
+      <action condition="maincpu.pw@10C192==1 AND maincpu.pw@10C190==1">maincpu.pw@10C102=2</action>
+      <action condition="maincpu.pw@10C192!=1 AND maincpu.pw@10C190==1">maincpu.pw@10DA00=3</action>
+      <action condition="maincpu.pw@10C192!=1 AND maincpu.pw@10C190==1">maincpu.pw@10DA02=2</action>
+    </script>
+  </cheat>
+  <cheat desc="J2: energia infinita">
+    <script state="run">
+      <action condition="maincpu.pw@10C192==1 AND maincpu.pw@10C190==1">maincpu.pw@10C13A=3000</action>
+      <action condition="maincpu.pw@10C192!=1 AND maincpu.pw@10C190==1">maincpu.pw@10DA0C=3000</action>
+    </script>
+  </cheat>
+  <cheat desc="J2: invencible (las caidas siguen matando)">
+    <script state="run">
+      <action condition="maincpu.pw@10C190==1">maincpu.pw@10C19E=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Elegir ronda (antes de pulsar START)" tempvariables="1">
+    <parameter>
+      <item value="1">Ronda 1</item>
+      <item value="2">Ronda 2</item>
+      <item value="3">Ronda 3</item>
+      <item value="4">Ronda 4</item>
+      <item value="5">Ronda 5</item>
+      <item value="6">Ronda 6</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pw@10C000==2) AND (maincpu.pw@10C002==2) AND (maincpu.pw@10C004==1) AND (maincpu.pb@10C104==0)">maincpu.pb@10C117=param</action>
+      <action condition="(maincpu.pw@10C000==2) AND (maincpu.pw@10C002==2) AND (maincpu.pw@10C004==1) AND (maincpu.pb@10C104==0)">maincpu.pb@10C118=param</action>
+      <action condition="(maincpu.pw@10C000==2) AND (maincpu.pw@10C002==2) AND (maincpu.pw@10C004==1) AND (maincpu.pb@10C104==0)">temp0=1</action>
+      <action condition="temp0==1">maincpu.pb@10C104=1</action>
+      <action condition="(temp0==1) AND (maincpu.pw@10C002==2) AND (maincpu.pw@10C004==6)">maincpu.pw@10D242=(param-1)*17</action>
+      <action condition="(temp0==1) AND (maincpu.pw@10C002==2) AND (maincpu.pw@10C004==6)">temp0=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar al tramo siguiente ahora" tempvariables="2">
+    <script state="on">
+      <action>temp1=(maincpu.pw@10C002==3) AND (maincpu.pw@10C004==0) AND (maincpu.pw@10C2A2!=2)</action>
+      <action condition="temp1==1">temp0=(maincpu.pb@10C118-1)*17</action>
+      <action condition="temp1==1">maincpu.pw@10D242=temp0+10+6*((maincpu.pw@10C13E-1-temp0) ge 10)</action>
+      <action condition="temp1==1">maincpu.pw@10C046=1</action>
+      <action condition="temp1==1">maincpu.pb@10C104=1</action>
+      <action condition="temp1==1">maincpu.pw@10C004=2</action>
+      <action condition="temp1==1">maincpu.pw@10C002=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Jefe: cae de un golpe">
+    <script state="run">
+      <action condition="maincpu.pw@10C2A2==2">maincpu.pb@10C742=1</action>
+      <action condition="(maincpu.pw@10C2A2==2) AND (maincpu.pb@10C118==6)">maincpu.pb@10C684=0B</action>
+    </script>
+  </cheat>
+</mamecheat>

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pb@FF06CE==1)">maincpu.pb@FF07AD=05</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pb@FFE003!=0)">maincpu.pb@FF080D=05</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P1">
+    <script state="run">
+      <action condition="(maincpu.pb@FFE000==0) or (maincpu.pb@FFE001==0)">maincpu.pb@FF0931=FF</action>
+      <action condition="(maincpu.pb@FFE000==1) and (maincpu.pb@FFE001==1)">maincpu.pb@FFE121=FF</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@FF0931=0</action>
+      <action>maincpu.pb@FFE121=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P2">
+    <script state="run">
+      <action condition="(maincpu.pb@FFE000==1) and (maincpu.pb@FFE001==0)">maincpu.pb@FFE421=FF</action>
+      <action condition="(maincpu.pb@FFE000==1) and (maincpu.pb@FFE001==1)">maincpu.pb@FF0931=FF</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@FFE421=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action condition="(maincpu.pb@FF06CE==1)">maincpu.pw@FF06D2=0230</action>
+    </script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pw@FF0646=0009</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de P1">
+    <parameter>
+      <item value="0x0">Arma 0 (lanza)</item>
+      <item value="0x1">Arma 1</item>
+      <item value="0x2">Arma 2</item>
+      <item value="0x3">Arma 3</item>
+      <item value="0x4">Arma 4</item>
+      <item value="0x5">Arma 5</item>
+      <item value="0x6">Arma 6 (la que abre a Lucifer)</item>
+    </parameter>
+    <script state="run">
+      <action>maincpu.pb@FF07C6=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de P2">
+    <parameter>
+      <item value="0x0">Arma 0 (lanza)</item>
+      <item value="0x1">Arma 1</item>
+      <item value="0x2">Arma 2</item>
+      <item value="0x3">Arma 3</item>
+      <item value="0x4">Arma 4</item>
+      <item value="0x5">Arma 5</item>
+      <item value="0x6">Arma 6 (la que abre a Lucifer)</item>
+    </parameter>
+    <script state="run">
+      <action>maincpu.pb@FF0826=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Elegir fase (activar antes de pulsar START)">
+    <parameter>
+      <item value="0x0">Fase 1</item>
+      <item value="0x1">Fase 1, segunda mitad</item>
+      <item value="0x100">Fase 2</item>
+      <item value="0x101">Fase 2, segunda mitad</item>
+      <item value="0x300">Fase 3</item>
+      <item value="0x301">Fase 3, segunda mitad</item>
+      <item value="0x500">Fase 4</item>
+      <item value="0x501">Fase 4, segunda mitad</item>
+      <item value="0x700">Fase 5</item>
+      <item value="0x900">Lucifer</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==0)">maincpu.pw@FF07C8=0</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==0)">maincpu.pw@FF079A=C0</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==0)">maincpu.pw@FF079E=48</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==1)">maincpu.pw@FF07C8=1</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==1)">maincpu.pw@FF079A=B80</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==1)">maincpu.pw@FF079E=58</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==100)">maincpu.pw@FF07C8=100</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==100)">maincpu.pw@FF079A=C0</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==100)">maincpu.pw@FF079E=58</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==101)">maincpu.pw@FF07C8=101</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==101)">maincpu.pw@FF079A=F80</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==101)">maincpu.pw@FF079E=158</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==300)">maincpu.pw@FF07C8=300</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==300)">maincpu.pw@FF079A=C0</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==300)">maincpu.pw@FF079E=58</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==301)">maincpu.pw@FF07C8=301</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==301)">maincpu.pw@FF079A=840</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==301)">maincpu.pw@FF079E=658</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==500)">maincpu.pw@FF07C8=500</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==500)">maincpu.pw@FF079A=C0</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==500)">maincpu.pw@FF079E=758</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==501)">maincpu.pw@FF07C8=501</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==501)">maincpu.pw@FF079A=B00</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==501)">maincpu.pw@FF079E=758</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==700)">maincpu.pw@FF07C8=700</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==700)">maincpu.pw@FF079A=60</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==700)">maincpu.pw@FF079E=58</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==900)">maincpu.pw@FF07C8=900</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==900)">maincpu.pw@FF079A=30</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A) and (param==900)">maincpu.pw@FF079E=58</action>
+      <action condition="(maincpu.pb@FF07D2==FF) and (maincpu.pb@FF06CE==1) and (maincpu.pd@FF0868==FF079A)">maincpu.pb@FF07D2=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Terminar la fase ahora">
+    <script state="on">
+      <action>maincpu.pb@FFE00C=0</action>
+      <action>maincpu.pb@FF092C=FF</action>
+    </script>
+  </cheat>
+</mamecheat>

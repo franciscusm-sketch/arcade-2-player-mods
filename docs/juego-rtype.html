@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>R-Type · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html" class="act">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="r-type">R-Type</h1>
+<p><strong>Irem, 1987</strong> · set <code>rtype</code> (World) · NEC V30 a 8 MHz (placa Irem M72) · versión del 23-12-2026</p>
+<p>Dos R-9 contra el imperio Bydo, cada una con su force, sus bits y su rayo. El original es <strong>por turnos</strong>.</p>
+<blockquote>
+<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="rtype"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Las dos naves" src="img/rtype/dos_con_force.png" /></td>
+<td><img alt="Cada una con su arma" src="img/rtype/armas.png" /></td>
+</tr>
+<tr>
+<td><img alt="Fase 2 a dos" src="img/rtype/fase2.png" /></td>
+<td><img alt="Fase superada" src="img/rtype/fase_superada.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>P1 es la nave blanca y azul; P2, la verde y naranja. Velocidad, misiles, bits, force, láser y rayo son de cada una.</li>
+<li>Si cae una, la otra sigue: ni se para la música ni se vuelve atrás. Al segundo y medio reaparece a su lado, sin armas, con 3 segundos de inmunidad.</li>
+<li>Si caen las dos, se vuelve al punto de control.</li>
+<li>Los enemigos apuntan a la más cercana. Cada force solo se engancha a su nave.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Sin intercambio de contexto:</strong> P2 tiene su propia copia de todo el código del jugador. El montador la genera desde tu ROM y cambia 418 instrucciones.</li>
+<li><strong>75 sitios</strong> donde un enemigo mira al jugador leen ahora al objetivo más cercano, que solo se calcula cuando alguien pregunta.</li>
+<li><strong>Una rejilla de 16 × 16 casillas</strong> descarta los choques imposibles.</li>
+<li><strong>El código nuevo caía detrás del programa de sonido,</strong> que el juego copia entero al arrancar: hubo que limitar esa copia.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. Desde los 16 puntos de control.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual. En las 8 fases.</li>
+<li>Dos robots por las 8 fases, el final y parte de la segunda vuelta, con los jefes matados de verdad, en MAME 0.264.</li>
+<li>Unas 390 muertes, entrando y saliendo, sin ningún bloqueo.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Con los dos armados al máximo y disparando sin parar se pierde entre el 0,2 y el 7 % de los fotogramas; en la fase 5, el 12 %.</li>
+<li>Si hay muchos colores en pantalla, la force de P2 puede salir naranja.</li>
+<li>Los puntos de quien vuelve con otro crédito empiezan de cero.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/rtype"><code>fuente/rtype</code></a>: <code>rt2p.asm</code>, <code>build.py</code>, <code>paleta.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/rtype/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

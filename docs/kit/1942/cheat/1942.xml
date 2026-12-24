@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<!-- Trucos para probar 1942 2P. Los usa PROBAR_CON_TRUCOS.bat -->
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@E011=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: vidas infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E101=4</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E742=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: vidas infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E101=4</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E742=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: invencible">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E0A5=(maincpu.pb@E0A5 BOR 4)</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E732=(maincpu.pb@E732 BOR 4)</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: invencible">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E0A5=(maincpu.pb@E0A5 BOR 4)</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E732=(maincpu.pb@E732 BOR 4)</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: rizos infinitos">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E09B=3</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E728=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: rizos infinitos">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E09B=3</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E728=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: disparo doble">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E164=80</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E74B=80</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: disparo doble">
+    <script state="run">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E100 BAND 1)==1)">maincpu.pb@E164=80</action>
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND (maincpu.pb@E0C8==8) AND ((maincpu.pb@E100 BAND 1)==0)">maincpu.pb@E74B=80</action>
+    </script>
+  </cheat>
+  <cheat desc="Acabar esta fase (no vale en las del jefe: 7, 15, 23 y 31)">
+    <script state="on">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E103 BAND 7) != 6) AND (maincpu.pb@E102 LT 3E) AND (maincpu.pb@E102 GT 1) AND (maincpu.pb@E099==0)">maincpu.pb@E102=3E</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir a una fase (elegir en vuelo; no vale desde las del jefe)">
+    <parameter>
+      <item value="2">Fase 2</item>
+      <item value="3">Fase 3</item>
+      <item value="4">Fase 4</item>
+      <item value="5">Fase 5</item>
+      <item value="6">Fase 6</item>
+      <item value="7">Fase 7 (jefe)</item>
+      <item value="8">Fase 8</item>
+      <item value="9">Fase 9</item>
+      <item value="10">Fase 10</item>
+      <item value="11">Fase 11</item>
+      <item value="12">Fase 12</item>
+      <item value="13">Fase 13</item>
+      <item value="14">Fase 14</item>
+      <item value="15">Fase 15 (jefe)</item>
+      <item value="16">Fase 16</item>
+      <item value="17">Fase 17</item>
+      <item value="18">Fase 18</item>
+      <item value="19">Fase 19</item>
+      <item value="20">Fase 20</item>
+      <item value="21">Fase 21</item>
+      <item value="22">Fase 22</item>
+      <item value="23">Fase 23 (jefe)</item>
+      <item value="24">Fase 24</item>
+      <item value="25">Fase 25</item>
+      <item value="26">Fase 26</item>
+      <item value="27">Fase 27</item>
+      <item value="28">Fase 28</item>
+      <item value="29">Fase 29</item>
+      <item value="30">Fase 30</item>
+      <item value="31">Fase 31 (jefe)</item>
+      <item value="32">Fase 32</item>
+    </parameter>
+    <script state="change">
+      <action condition="((maincpu.pb@E000 BAND 80) != 0) AND ((maincpu.pb@E103 BAND 7) != 6) AND (maincpu.pb@E102 LT 3E) AND (maincpu.pb@E102 GT 1) AND (maincpu.pb@E099==0)">maincpu.pb@E103=param-2,maincpu.pb@E102=3E</action>
+    </script>
+  </cheat>
+</mamecheat>

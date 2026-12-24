@@ -3,7 +3,8 @@
 
     python tools/parchear.py <juego> <tu.zip> [otro.zip ...]
 
-<juego>: hharry, commando, robocop, gng, shinobi, goldnaxe, kicker  (o "auto")
+<juego>: 1942, cabal, commando, gberet, ghouls, gng, goldnaxe, hharry, kicker,
+         rastan, robocop, rtype, shinobi, tigeroad, trojan  (o "auto")
 Crea <Juego>_2J.zip en la carpeta actual. Solo usa Python 3, sin nada más.
 """
 import sys,os,json,zipfile,zlib,io

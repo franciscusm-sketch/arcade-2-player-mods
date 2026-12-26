@@ -106,7 +106,7 @@ def build(org,snd,src,verbose=True):
     return bytes(rom),bytes(snd),L
 crc=lambda b:'%08x'%zlib.crc32(b)
 if __name__=='__main__':
-    o,d=sys.argv[1:3];rd=lambda n:open(os.path.join(o,n),'rb').read()
+    o,d=sys.argv[1:3];rd=lambda n:open(next(q for q in(os.path.join(o,'slapfigh',n),os.path.join(o,n)) if os.path.exists(q)),'rb').read()   # vale alcon.zip descomprimido
     a,b,c=rd('a77_00.8p'),rd('a77_02.12d'),rd('a77_01.8n')
     assert (crc(a),crc(b),crc(c))==('674c0e0f','87f4705a','3c42e4a7'),'la ROM original no es slapfigh (A77)'
     n,s,L=build(a+c,b,open(H+'/slap2p.asm',encoding='utf-8').read())

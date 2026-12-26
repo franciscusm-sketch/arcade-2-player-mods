@@ -5,7 +5,7 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details open><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html" class="act">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
 <main><h1 id="slap-fight">Slap Fight</h1>
-<p><strong>Toaplan / Taito, 1986</strong> · set <code>slapfigh</code> (A77, clon de <code>alcon</code>) · Z80 a 6 MHz · versión del 25-12-2026</p>
+<p><strong>Toaplan / Taito, 1986</strong> · set <code>slapfigh</code> (A77, clon de <code>alcon</code>) · Z80 a 6 MHz · versión del 26-12-2026</p>
 <p>Dos naves, la segunda celeste, en el matamarcianos de armas acoplables de Toaplan. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
@@ -26,25 +26,109 @@
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<p>Las reglas son las del original; solo se añade un compañero.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al morir</td>
+<td>Se corta la música y se repite el tramo</td>
+<td>Reapareces <strong>junto al compañero</strong>, con 3 segundos de inmunidad (parpadeas). La partida y la música siguen</td>
+</tr>
+<tr>
+<td>Al reaparecer</td>
+<td>Pierdes las armas</td>
+<td>Igual: conservas solo el cursor en SPEED si tenías estrellas</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>Cada uno pierde una vida y se repite el tramo</td>
+</tr>
+<tr>
+<td>Estrellas</td>
+<td>Mueven tu cursor de armas</td>
+<td>Mueven el de <strong>quien la toca</strong></td>
+</tr>
+<tr>
+<td>Armas y alas</td>
+<td>Tuyas</td>
+<td>Cada uno elige las suyas; podéis llevar naves distintas</td>
+</tr>
+<tr>
+<td>Puntos y vidas extra</td>
+<td>Tuyos</td>
+<td>De <strong>quien da el golpe</strong></td>
+</tr>
+<tr>
+<td>A quién apuntan</td>
+<td>A la única nave</td>
+<td><strong>A la más cercana</strong></td>
+</tr>
+<tr>
+<td>Fuego amigo</td>
+<td>No hay</td>
+<td>Tampoco</td>
+</tr>
+<tr>
+<td>Sin vidas</td>
+<td>Fin de tu partida</td>
+<td>GAME OVER en tu fila; vuelves con tu START y un crédito, con 0 puntos</td>
+</tr>
+<tr>
+<td>Mini-nave secreta</td>
+<td>Ayuda a quien la saca</td>
+<td>Ayuda a los dos y sus puntos se reparten</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Las estrellas no se comparten</strong> a propósito: repartirlas es la parte cooperativa. Quien coge todas se queda con todas las armas y deja al otro desnudo.</li>
+<li>Con un solo jugador nada de esto se aplica: es el juego original.</li>
+</ul>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
-<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
-<li>Vidas, armas, estrellas y puntos son de cada uno. Abajo hay dos filas de armas: la última es de P1 y la de encima, de P2.</li>
-<li>Al caer uno, vuelve junto al otro con 3 segundos de inmunidad. Si caen los dos a la vez, se repite el tramo.</li>
-<li>Las balas y los kamikazes van a por el más cercano. La estrella es de quien la coge.</li>
-<li>Al final firman los dos.</li>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito.</li>
+<li>P1 es la nave blanca; P2, la celeste, cada uno con su mando.</li>
+<li>Abajo hay dos filas de vidas y armas: la última es de P1 y la de encima, de P2.</li>
+<li>Al final firman los dos, y arriba sale 1UP o 2UP según a quién le toque.</li>
 </ul>
+<p><img alt="Las dos firmas" src="img/slapfigh/firmas.png" /></p>
+<p class="pie">Primero firma el último en caer y después el otro. Las puntuaciones están puestas a mano para la foto.</p>
+
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>Código escondido en la ROM de sonido:</strong> la principal estaba llena. El procesador de sonido copia el parche a la memoria compartida al arrancar.</li>
 <li><strong>Un juego que se vigila:</strong> relee unos 40 bytes de su propio código por todas partes y se cuelga si cambian. El montador se niega a tocarlos.</li>
-<li><strong>La otra mitad de los sprites:</strong> la placa dibuja 512 y el juego usaba 256. P2 usa los demás.</li>
+<li>
+<p><strong>La otra mitad de los sprites:</strong> la placa dibuja 512 y el juego usaba 256. P2 usa los demás.</p>
+</li>
+<li>
+<p><strong>Un segundo mando que ya existía:</strong> la mini-nave que aparece al coger 25 estrellas se puede manejar, según el código, con el mando de P2 en los muebles de mesa. Es un ayudante, no un segundo jugador, así que no sirvió de base.</p>
+</li>
+</ul>
+<h2 id="fallos-por-el-camino">Fallos por el camino</h2>
+<p><img alt="Los puntos antes y después" src="img/slapfigh/puntos_antes_despues.png" /></p>
+<p class="pie">La misma partida automática antes y después del arreglo. P1 (blanca) <b>no dispara ni una vez</b>, y aun así llevaba 18.250 puntos: eran de los misiles de P2. Ahora tiene 220, los de las estrellas que ha tocado.</p>
+
+<ul>
+<li><strong>Puntos al otro (26-12):</strong> los misiles teledirigidos apuntan el golpe por su cuenta, sin pasar por la rutina de choques, y algunos enemigos grandes pagan varios fotogramas después. Los robots y 60 comprobaciones lo daban todo por bueno; salió al hacer que disparara solo uno.</li>
+<li><strong>Nadie podía entrar tras batir el récord:</strong> el juego marca el récord en el mismo dato que dice «se está jugando», y el parche esperaba un valor exacto.</li>
+<li><strong>Una prueba que mentía:</strong> las primeras comparaciones con el original decían «idéntico»… con la nave congelada en una explosión. Desde entonces cada prueba imprime también muertes, áreas y puntos.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
 <li><strong>A un jugador y con P2 solo, idéntico al original:</strong> 7 partidas de 44.000 vueltas de cada tipo.</li>
 <li>60 comprobaciones de funciones y robots a dos por las 40 áreas.</li>
-<li>En MAME 0.264: 9.000 fotogramas a dos al 99,9 % de velocidad.</li>
+<li><strong>De quién es cada baja:</strong> 3.616 enemigos derribados con un solo jugador disparando, y ninguno puntuó al otro.</li>
+<li>En MAME 0.264: 9.000 fotogramas a dos al 99,9 % de velocidad. Después, <strong>probado por el autor</strong> en su MAME (la versión del día 25).</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
@@ -55,5 +139,6 @@
 <li>El juego está dentro del zip de <code>alcon</code>. Si tu romset es <em>split</em>, elige <code>slapfigh.zip</code> y <code>alcon.zip</code>.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/slapfigh"><code>fuente/slapfigh</code></a>: <code>slap2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/slapfigh/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/slapfigh"><code>fuente/slapfigh</code></a>: <code>slap2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/slapfigh/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p>
+<p>Para montarlo basta Python 3: descomprime tu <code>alcon.zip</code> en una carpeta y ejecuta <code>python3 build.py &lt;esa carpeta&gt; &lt;salida&gt;</code>. Comprueba que la ROM es la A77.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

@@ -1,4 +1,4 @@
-# Slap Fight a 2 jugadores — notas técnicas (25-12-2026)
+# Slap Fight a 2 jugadores — notas técnicas (26-12-2026)
 
 ## Ficha
 - Set `slapfigh` (A77, 8606M), clon de `alcon`. Driver `toaplan/slapfght.cpp`. Z80 a 6 MHz, 57,27 Hz: 104.760 ciclos por fotograma. Sin cifrar.
@@ -22,6 +22,7 @@
 ## El hack (`fuente/hack/slap2p.asm`)
 - **Contexto simétrico alterno:** el cargado está en las variables originales, el otro en `ALTP/ALTT/ALTS` y C194. Pasada, `SWAP`, pasada, y queda cargado el segundo: un cambio por fotograma. Los disparos solo se copian si alguno de los dos está vivo. Cada 64 fotogramas hay un cambio de más, para que ningún ritmo par vea siempre al mismo.
 - **`LSW`, cambio ligero** (vidas, arma, puntos pendientes, C1A8, C1AC): cuando la estrella o el enemigo golpeado son del otro. `AUT` guarda el autor; lo apunta `HIT`.
+- **`PTS`** (26-12): la rutina común de puntos (064A) suma a quien golpeó a IX. Hace falta porque varios enemigos (3CBC, 46B0, 4868) pagan fotogramas después del golpe, sin el cambio ligero puesto. **`HMIS`:** el misil teledirigido marca el golpe en 3022, fuera de los choques. `MARK` apunta el autor desde cualquier sitio.
 - **`IRQC`:** los choques, una vez por jugador, con los punteros `PS`/`PW`.
 - **`NEAR`:** quien apunta con 00B8 ve al más cercano.
 - **Sprites de P2:** los mismos índices con otra base (`SPB` = E200). Balas a E300 para que queden encima. Paleta 1 -> 11.
@@ -35,12 +36,14 @@
 - ROM fija: modo de servicio y sumas continuas (15AE, 1A92-1CF9, 205E) y relevo del modo alterno (0E9B). Banco 0: B797-B8D2, textos del modo de servicio.
 
 ## Probado
-- En el emulador propio, al 100 % de las comprobaciones: un jugador idéntico al original (RAM, vídeo y sprites) y P2 solo idéntico a P1, 7 semillas de 44.000 vueltas cada uno; 60 comprobaciones de funciones (`fun.py`); robots a dos por las 40 áreas (`estres.py`).
+- En el emulador propio, al 100 % de las comprobaciones: un jugador idéntico al original (RAM, vídeo y sprites) y P2 solo idéntico a P1, 7 semillas de 44.000 vueltas cada uno (3 más tras el cambio del 26-12); 60 comprobaciones de funciones (`fun.py`); robots a dos por las 40 áreas (`estres.py`).
 - En MAME 0.264 (Linux): 9.000 fotogramas a dos al 99,9 % de velocidad, y todos los trucos desde su menú. Los `.bat`, con Wine y un MAME ficticio.
-- **Sin probar:** GroovyMAME 0.287 en Windows y una partida humana. No se ha escuchado el sonido.
+- Repaso del 26-12 (`repaso.py`): disparando solo uno, 3.616 bajas y ninguna al otro (antes, 116); pila a dos no más baja que en el original; entrar a mitad en 24 momentos; quedarse fuera con cada arma sin dejar sprites; firmas con empate, solo uno y ninguno.
+- Probado por el usuario en su MAME, por encima, sobre la versión del 25-12. La del 26-12, sin rejugar.
 
 ## Límites
 - Se pierden el modo de servicio, la prueba de pantalla y el modo alterno.
 - El secreto de morir sin puntuar (arsenal completo y salto de área) solo funciona jugando uno solo.
 - La mini-nave aliada no se maneja con el segundo mando en partidas a dos.
+- Los puntos de los disparos de la mini-nave aliada se reparten entre los dos.
 - Mientras un enemigo decide sin apuntar, mira a cada jugador en fotogramas alternos.

@@ -84,6 +84,10 @@ COL2    equ $14         ; de paleta 1 a paleta 11
         xor a           ; el original trataba distinto el turno de P2
 @patch 171E | ld a,01eh / call 0097dh
         call SGT
+@patch 064A | ld hl,0c192h
+        call PTS
+@patch 3022 | set 6,(iy+6)
+        call HMIS
 ; choques: 68AA-6916 con punteros
 @patch 68B1 | ld a,(0c1c5h) / and 0c0h / cp 080h / ret nz / ld ix,0c1bfh
         ld ix,(PS)
@@ -374,22 +378,29 @@ COL2    equ $14         ; de paleta 1 a paleta 11
         set 6,(ix+6)
         set 6,(iy+6)
         exx
+@res MARK               ; autor de lo que le pase a IY (o a IX, si es un objeto que toca un jugador). Conserva todo
+        push af
         ld a,(DUAL)
         or a
-        ret z
+        jr z,.f
         push hl
         push de
         push iy
         pop hl
         call AIDX
+        jr c,.m
+        push ix
+        pop hl
+        call AIDX
         jr nc,.x
-        ld a,(PSEL)
+.m:     ld a,(PSEL)
         ld d,a
         ld a,(CUR)
         xor d
         ld (hl),a
 .x:     pop de
         pop hl
+.f:     pop af
         ret
 @res AIDX               ; HL = ficha de enemigo o estrella -> HL = su byte en AUT; acarreo = si
         ld de,-$C363
@@ -917,3 +928,24 @@ ROWC: ;              ; borra la fila E
 .a:     ld de,$F320
         ld a,4
         jp $0992
+@sec PTS                ; HL = puntos pendientes de quien golpeo a IX (hay enemigos que pagan fotogramas despues)
+        ld hl,$C192
+        ld a,(DUAL)
+        or a
+        ret z
+        push de
+        push ix
+        pop hl
+        call AIDX
+        ld d,(hl)
+        ld hl,$C192
+        jr nc,.x
+        ld a,(PLR)
+        cp d
+        jr z,.x
+        ld l,$A4        ; C1A4
+.x:     pop de
+        ret
+@sec HMIS               ; el misil teledirigido marca el golpe por su cuenta
+        set 6,(iy+6)
+        jp MARK

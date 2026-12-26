@@ -731,7 +731,7 @@
     "rom": "a77_00.8p",
     "size": 32768,
     "crc_original": "674c0e0f",
-    "crc_parcheado": "db110c40",
+    "crc_parcheado": "fe4483cc",
     "ips": "a77_00.8p.ips"
    },
    {
@@ -745,7 +745,7 @@
     "rom": "a77_02.12d",
     "size": 8192,
     "crc_original": "87f4705a",
-    "crc_parcheado": "d834be25",
+    "crc_parcheado": "7c2d4760",
     "ips": "a77_02.12d.ips"
    }
   ],

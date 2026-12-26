@@ -1,6 +1,6 @@
 # Arcades clásicos a 2 o 3 jugadores a la vez
 
-Juegos de recreativa que se jugaban **por turnos**, modificados para jugar **a la vez** en el MAME de siempre (y Cabal, Golden Axe y Super Pang, que pasan de dos a tres jugadores).
+Juegos de recreativa que se jugaban **por turnos**, modificados para jugar **a la vez** en el MAME de siempre (y Cabal, Golden Axe, Pang y Super Pang, que pasan de dos a tres jugadores).
 Aquí tienes los parches para probarlos, cómo se hicieron y todo lo aprendido por el camino, para que puedas hacer lo mismo con otro juego.
 
 Todo el trabajo técnico (investigar el código del juego, programar al segundo jugador, probar y corregir) lo hizo **Claude** (IA de Anthropic) a partir de un *prompt* que ha ido mejorando con cada juego. El autor dirige el proceso, juega las versiones y encuentra los fallos.

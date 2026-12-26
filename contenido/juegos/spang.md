@@ -55,13 +55,13 @@ De paso apareció una sorpresa: **el juego guardaba en la propia pantalla las le
 
 ## MAME para tres jugadores
 
-**[Descargar `mamehacks` 0.289 (Windows 10 o posterior, 64 bits, 17 MB)](descargas/mamehacks_0289b.zip)**. Sirve para Cabal, Golden Axe y Super Pang.
-**Si lo bajaste antes del 26 de diciembre por la noche, bájalo otra vez:** el anterior no conoce Super Pang.
+**[Descargar `mamehacks` 0.289 (Windows 10 o posterior, 64 bits, 17 MB)](descargas/mamehacks_0289c.zip)**. Sirve para Cabal, Golden Axe, Pang y Super Pang.
+**Si tu zip es anterior a `mamehacks_0289b`, bájalo otra vez:** no conoce Super Pang. El actual añade [Pang](juego-pang.html).
 
 1. Copia `mamehacks.exe` en la carpeta de un MAME normal completo, donde está `mame.exe` con todas sus subcarpetas. No sustituye a nada: se llama distinto.
 2. Arrástralo encima del lanzador del juego. Lo recuerda para la próxima vez.
 
-Es una versión modificada y no oficial de MAME, solo con esos tres juegos: para los demás, usa el MAME normal. No lleva ninguna ROM. Windows puede avisar de que no conoce el programa, porque no está firmado.
+Es una versión modificada y no oficial de MAME, solo con esos cuatro juegos: para los demás, usa el MAME normal. No lleva ninguna ROM. Windows puede avisar de que no conoce el programa, porque no está firmado.
 Dentro del zip van la licencia (GPL v2) y los cambios sobre el [código de MAME 0.289](https://github.com/mamedev/mame/tree/mame0289), para quien prefiera compilarlo.
 
 **El sonido.** MAME 0.289 pide además `ym2413.zip`, la tabla de instrumentos del chip de música. Si lo tienes en la carpeta `roms` de tu MAME, se usa ese. Si no, el paquete trae una tabla equivalente hecha con el código libre de MAME: avisa de que la suma no coincide y arranca igual.

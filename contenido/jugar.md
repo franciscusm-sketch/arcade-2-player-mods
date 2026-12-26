@@ -2,7 +2,7 @@
 
 ## Lo que necesitas
 
-- **MAME** para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores). Para jugar **a tres** en Cabal, Golden Axe y Super Pang hace falta además [este MAME ya preparado](juego-cabal.html#mame-para-tres-jugadores).
+- **MAME** para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores). Para jugar **a tres** en Cabal, Golden Axe, Pang y Super Pang hace falta además [este MAME ya preparado](juego-cabal.html#mame-para-tres-jugadores).
 - **El romset original** de cada juego, en `.zip`, con el nombre que usa MAME (por ejemplo `hharry.zip`). Vale tanto un romset *merged* (el padre con sus clones dentro) como *split*.
 
 ## Parchear en el navegador
@@ -58,5 +58,5 @@ Casi todos los parches están pensados para funcionar también en el hardware or
 
 - El parcheador te da las ROM modificadas dentro de `roms/<juego>.zip`, con los mismos nombres y tamaños que las originales. Puedes grabarlas en EPROM nuevas, o borrar y regrabar las tuyas.
 - En 1942 cambia también una PROM de color.
-- Cabal y Super Pang a tres necesitarían un circuito para el tercer mando, que la placa no tiene.
+- Cabal, Pang y Super Pang a tres necesitarían un circuito para el tercer mando, que la placa no tiene.
 - Golden Axe a tres jugadores necesita, además, conectar un tercer mando a la entrada libre de la placa (la misma que usa *Bullet*, otro juego de Sega de esa placa para tres jugadores).

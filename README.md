@@ -20,6 +20,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Green Beret (Konami, 1985) | 2 | Completo |
 | Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | Jugable |
+| Pang (Mitchell, 1989) | 3 | Completo, sin jugar aún (el 3.º necesita [este MAME](https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-pang.html#mame-para-tres-jugadores)) |
 | R-Type (Irem, 1987) | 2 | Completo |
 | Rastan (Taito, 1987) | 2 | Completo |
 | RoboCop (Data East, 1988) | 2 | Completo |

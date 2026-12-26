@@ -1,0 +1,134 @@
+<?xml version="1.0"?>
+<!-- Pang a 3 jugadores: trucos de prueba. Todos con condicion para no tocar la prueba de RAM del arranque -->
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action condition="(maincpu.pb@e000 &lt; f) AND (maincpu.pb@f902 &lt; 2) AND (maincpu.pb@faa5 != 0) AND (maincpu.pb@faa5 &lt; 6)">maincpu.pb@faa2=09</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e200!=0)">maincpu.pb@e230=05</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND ((maincpu.pb@e200==1) OR (maincpu.pb@e200==3) OR (maincpu.pb@e200==4)) AND (maincpu.pb@e243==0) AND (maincpu.pb@e01c!=0)">maincpu.pb@e200=04,maincpu.pb@e221=70</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="1">Doble</item>
+      <item value="2">Pistola</item>
+      <item value="3">Gancho fijo</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e200!=0)">maincpu.pb@e229=(param==1),maincpu.pb@e22c=(param==2),maincpu.pb@e244=(param==3)</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e280!=0)">maincpu.pb@e2b0=05</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND ((maincpu.pb@e280==1) OR (maincpu.pb@e280==3) OR (maincpu.pb@e280==4)) AND (maincpu.pb@e2c3==0) AND (maincpu.pb@e01c!=0)">maincpu.pb@e280=04,maincpu.pb@e2a1=70</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="1">Doble</item>
+      <item value="2">Pistola</item>
+      <item value="3">Gancho fijo</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e280!=0)">maincpu.pb@e2a9=(param==1),maincpu.pb@e2ac=(param==2),maincpu.pb@e2c4=(param==3)</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e300!=0)">maincpu.pb@e330=05</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND ((maincpu.pb@e300==1) OR (maincpu.pb@e300==3) OR (maincpu.pb@e300==4)) AND (maincpu.pb@e343==0) AND (maincpu.pb@e01c!=0)">maincpu.pb@e300=04,maincpu.pb@e321=70</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="1">Doble</item>
+      <item value="2">Pistola</item>
+      <item value="3">Gancho fijo</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4) AND (maincpu.pb@e300!=0)">maincpu.pb@e329=(param==1),maincpu.pb@e32c=(param==2),maincpu.pb@e344=(param==3)</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4)">maincpu.pb@e01a=99</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir a la fase (elige y pulsa Enter, jugando)">
+    <parameter>
+      <item value="0">Fase 1</item>
+      <item value="1">Fase 2</item>
+      <item value="2">Fase 3</item>
+      <item value="3">Fase 4</item>
+      <item value="4">Fase 5</item>
+      <item value="5">Fase 6</item>
+      <item value="6">Fase 7</item>
+      <item value="7">Fase 8</item>
+      <item value="8">Fase 9</item>
+      <item value="9">Fase 10</item>
+      <item value="10">Fase 11</item>
+      <item value="11">Fase 12</item>
+      <item value="12">Fase 13</item>
+      <item value="13">Fase 14</item>
+      <item value="14">Fase 15</item>
+      <item value="15">Fase 16</item>
+      <item value="16">Fase 17</item>
+      <item value="17">Fase 18</item>
+      <item value="18">Fase 19</item>
+      <item value="19">Fase 20</item>
+      <item value="20">Fase 21</item>
+      <item value="21">Fase 22</item>
+      <item value="22">Fase 23</item>
+      <item value="23">Fase 24</item>
+      <item value="24">Fase 25</item>
+      <item value="25">Fase 26</item>
+      <item value="26">Fase 27</item>
+      <item value="27">Fase 28</item>
+      <item value="28">Fase 29</item>
+      <item value="29">Fase 30</item>
+      <item value="30">Fase 31</item>
+      <item value="31">Fase 32</item>
+      <item value="32">Fase 33</item>
+      <item value="33">Fase 34</item>
+      <item value="34">Fase 35</item>
+      <item value="35">Fase 36</item>
+      <item value="36">Fase 37</item>
+      <item value="37">Fase 38</item>
+      <item value="38">Fase 39</item>
+      <item value="39">Fase 40</item>
+      <item value="40">Fase 41</item>
+      <item value="41">Fase 42</item>
+      <item value="42">Fase 43</item>
+      <item value="43">Fase 44</item>
+      <item value="44">Fase 45</item>
+      <item value="45">Fase 46</item>
+      <item value="46">Fase 47</item>
+      <item value="47">Fase 48</item>
+      <item value="48">Fase 49</item>
+      <item value="49">Fase 50</item>
+    </parameter>
+    <script state="change">
+      <action condition="(maincpu.pb@e00a==1) AND (maincpu.pb@e000==4)">maincpu.pb@e019=param,maincpu.pb@e018=param/3,maincpu.pb@e002=0,maincpu.pb@e000=2</action>
+    </script>
+  </cheat>
+</mamecheat>

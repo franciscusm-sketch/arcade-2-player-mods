@@ -9,6 +9,7 @@ R=os.path.abspath(sys.argv[1]); os.chdir(os.path.join(AQUI,'..'))
 D={
  '1942':('1942/1942.zip','1942/1942_2P/roms/1942','1942/1942_2P/cheat/1942.xml',['srb-03.m3','srb-04.m4','srb-05.m5','sb-8.k3']),
  'cabal':('CABAL/cabal.zip','CABAL/roms/cabal3p.zip','CABAL/cheat/cabal3p.xml',{'13.7h':'3p-13.7h','11.6h':'3p-11.6h','12.7j':'3p-12.7j','10.6j':'3p-10.6j'}),
+ 'pang':('PANG/pang.zip','PANG/roms/pang3p.zip','PANG/cheat/pang3p.xml',{'pwe_06.11h':'pw3p_06.11h','pwe_07.13h':'pw3p_07.13h'}),
  'spang':('SUPER PANG/spang.zip','SUPER PANG/roms/spang3p.zip','SUPER PANG/cheat/spang3p.xml',{'spe_06.11h':'3p_06.11h','spe_07.13h':'3p_07.13h','spe_08.14h':'3p_08.14h'}),
  'ghouls':('GHOULS N GHOSTS/ghouls.zip','GHOULS N GHOSTS/roms/ghouls','GHOULS N GHOSTS/cheat/ghouls.xml',['dme_27.9h','dme_28.9j','dme_29.10h','dme_30.10j']),
  'gberet':('GREEN BERET/gberet.zip','GREEN BERET/GREEN_BERET_2P/roms/gberet.zip','GREEN BERET/GREEN_BERET_2P/cheat/gberet.xml',['577l01.7c','577l02.8c','577l03.10c']),
@@ -32,6 +33,7 @@ OTROS={'b02_18-1.p8':['b02_18-1.m8'],'b02_17-1.m8':['b02_17-1.p8']}
 # ROM interna del 68705: MAME la pide aparte, pero está dentro del volcado del propio chip
 _B=[dict(destino='m68705p5/bootstrap.bin',crc='f70a8620',tam=2048,desde=0x785,largo=115)]
 EXTRA={'arkanoid':_B,'slapfigh':_B}
+SON=('pang','spang')   # placa de Mitchell: P3 con un boton y tabla del chip de musica
 def lee(ruta,n):
     p=os.path.join(R,ruta)
     if p.endswith('.zip'):
@@ -55,11 +57,11 @@ for id in sys.argv[2:] or D:
     if g.get('set_mame'): ini=f'set "JUEGO={g["set_mame"]}"\n"%MAME%" -listfull {g["set_mame"]} >nul 2>&1\nif errorlevel 1 set "JUEGO={g["set"]}"\n'
     assert 'set "JUEGO=hharry"\n' in t; t=t.replace('set "JUEGO=hharry"\n',ini)
     if g.get('set_mame'): t=t.replace('echo  5 = moneda','echo  Para el tercer jugador hace falta mamehacks.exe (se descarga en la web).\necho  Con el MAME normal se juega a dos, como el original.\necho  P3: 3 = START, 7 = moneda, I K J L = mover, Ctrl der, Mayus der e Intro = botones.\necho  5 = moneda')
-    if id=='spang': t=t.replace(', Mayus der e Intro = botones',' = disparar').replace('-rompath "%AQUI%roms"','-rompath "%AQUI%roms;%DIRM%roms;%AQUI%roms_sonido"')
+    if id in SON: t=t.replace(', Mayus der e Intro = botones',' = disparar').replace('-rompath "%AQUI%roms"','-rompath "%AQUI%roms;%DIRM%roms;%AQUI%roms_sonido"')
     d='docs/kit/'+id; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/cheat')
     open(f'{d}/{bat}','w',newline='\r\n',encoding='latin-1').write(t)
     for s in {g['set'],g.get('set_mame') or g['set']}: shutil.copyfile(os.path.join(R,tru),f'{d}/cheat/{s}.xml')
-    if id=='spang':  # MAME 0.289 pide la tabla del YM2413: primero la del usuario; si no, esta, hecha con el codigo libre de MAME (ymfm, BSD)
-        os.makedirs(d+'/roms_sonido/ym2413'); open(d+'/roms_sonido/ym2413/ym2413_instruments.bin','wb').write(lee('SUPER PANG/roms_sonido/ym2413.zip','ym2413_instruments.bin'))
+    if id in SON:  # MAME 0.289 pide la tabla del YM2413: primero la del usuario; si no, esta, hecha con el codigo libre de MAME (ymfm, BSD)
+        os.makedirs(d+'/roms_sonido/ym2413'); open(d+'/roms_sonido/ym2413/ym2413_instruments.bin','wb').write(lee(D[id][0].split('/')[0]+'/roms_sonido/ym2413.zip','ym2413_instruments.bin'))
     open(d+'/PROBAR_CON_TRUCOS.bat','w',newline='\r\n').write(f'@echo off\ncall "%~dp0{bat}" trucos %1\n')
 json.dump([J[g['id']] for g in JUEGOS if g['id'] in J],open('docs/parches/juegos.json','w',encoding='utf-8'),indent=1,ensure_ascii=False)

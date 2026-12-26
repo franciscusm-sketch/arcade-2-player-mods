@@ -2,6 +2,7 @@
 setlocal DisableDelayedExpansion
 title Ghosts'n Goblins - 2 jugadores
 set "AQUI=%~dp0"
+if not defined CARPETA_ROMS set "CARPETA_ROMS=roms"
 set "RUTA=%AQUI%mame_ruta.txt"
 set "MAME="
 set "EXTRA="
@@ -52,12 +53,12 @@ pushd "%DIRM%"
 set "JUEGO=gngb"
 "%MAME%" -listfull gngb >nul 2>&1 || set "JUEGO=gng"
 if defined EXTRA goto contrucos
-"%MAME%" %JUEGO% -rompath "%AQUI%roms" -snapshot_directory "%AQUI%snap" -nowriteconfig -noautosave
+"%MAME%" %JUEGO% -rompath "%AQUI%%CARPETA_ROMS%" -snapshot_directory "%AQUI%snap" -nowriteconfig -noautosave
 goto fin
 :contrucos
 echo  Trucos: pulsa TAB dentro del juego y entra en "Cheat" (Trucos).
 echo.
-"%MAME%" %JUEGO% -rompath "%AQUI%roms" -snapshot_directory "%AQUI%snap" -nowriteconfig -noautosave -cheat -cheatpath "%AQUI%cheat"
+"%MAME%" %JUEGO% -rompath "%AQUI%%CARPETA_ROMS%" -snapshot_directory "%AQUI%snap" -nowriteconfig -noautosave -cheat -cheatpath "%AQUI%cheat"
 :fin
 set "ERR=%ERRORLEVEL%"
 popd

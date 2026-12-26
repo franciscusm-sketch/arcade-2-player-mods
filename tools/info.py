@@ -7,7 +7,7 @@ JUEGOS=[
  dict(id='robocop',nombre='RoboCop',anio=1988,fab='Data East',set='robocop',cpu='68000 + HuC6280',jug=2,
       estado='Completo',nota='Robots por las 7 fases, final y récords; los jefes 2, 3, 4, 6 y 7 no los han vencido. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='21-12-2026'),
  dict(id='gng',nombre="Ghosts'n Goblins",anio=1985,fab='Capcom',set='gngb',alt='gng',cpu='6809 con bancos',jug=2,
-      estado='Jugable',nota='"Promiscuous Prin-Prin Edition". Fases 3 a 7 poco probadas. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='20-12-2026'),
+      estado='Jugable',nota='"Promiscuous Prin-Prin Edition". Dos versiones de color para P2: morado o igual que P1. Fases 3 a 7 poco probadas. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='26-12-2026'),
  dict(id='shinobi',nombre='Shinobi',anio=1987,fab='Sega',set='shinobi',cpu='68000 (System 16A)',jug=2,
       estado='Completo',nota='Robots en las 19 fases y el bonus a dos. Jugado por el autor: cámara, cuerpo a cuerpo de P2, premios y PERFECT del bonus corregidos tras jugarlo; probado otra vez por encima.',mame='normal',fecha='15-12-2026'),
  dict(id='goldnaxe',nombre='Golden Axe',anio=1989,fab='Sega',set='goldnaxe1d',cpu='68000 (System 16B)',jug=3,

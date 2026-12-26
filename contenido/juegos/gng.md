@@ -1,8 +1,8 @@
 # Ghosts'n Goblins
 
-**Capcom, 1985** · set `gngb` · 6809 a 1,5 MHz con ROM por bancos · versión del 20-12-2026
+**Capcom, 1985** · set `gngb` · 6809 a 1,5 MHz con ROM por bancos · versión del 26-12-2026
 
-*"Promiscuous Prin-Prin Edition"*: dos Arthur, el segundo con armadura morada, a por la princesa.
+*"Promiscuous Prin-Prin Edition"*: dos Arthur a por la princesa. El segundo, con armadura morada o, si lo prefieres, con los mismos colores que el primero: el paquete trae las dos versiones.
 
 {{PARCHEADOR}}
 
@@ -33,6 +33,27 @@
 
 > **Nota del autor:** las opciones de color para P2 son tan pocas y tan feas que quizá sería mejor que usara los mismos colores que P1, aunque fuera un poco más confuso.
 
+**Por eso hay dos versiones.** El paquete que genera el parcheador trae dos carpetas de ROM:
+
+- `roms`, con P2 morado. Se abre con `JUGAR_GHOSTS_N_GOBLINS_2J.bat`.
+- `roms_mismo_color`, con P2 igual que P1. Se abre con `MISMO_COLOR_QUE_P1.bat`.
+
+Solo cambia un byte del programa (más la suma de comprobación).
+
+![Las dos versiones](img/gng/dos_versiones.png)
+<p class="pie">El mismo momento en las dos versiones: a la izquierda, P2 morado; a la derecha, los dos Arthur iguales.</p>
+
+Se buscó una tercera opción, sin éxito por ahora. Las paletas de sprites están en RAM, así que en teoría se podría dar a P2 una armadura dorada usando en cada fotograma una paleta que no use nadie. Lo medido a dos en las 7 fases:
+
+| Paleta | Libre en los fotogramas |
+|---|---|
+| 0 | la usa P1 |
+| 1 | 69 % |
+| 2 | 0 %: la morada, siempre la usa algún enemigo |
+| 3 | 16 % |
+
+En el resto de los fotogramas P2 cambiaría de color de golpe. Además harían falta unos 100 bytes de ROM, y ya no quedan.
+
 - **El fondo se dibuja por columnas,** una cada 16 píxeles de avance. Cuando moría alguien, la cámara saltaba de golpe hacia el otro y se saltaba columnas (captura de abajo). Ahora la cámara se mueve como mucho 8 píxeles por fotograma.
 
 ![Columnas sin dibujar](img/gng/fallo_redibujado.png)
@@ -62,6 +83,17 @@
 
 Un editor de niveles en el navegador que genera ROM con tus propios niveles (incluso aleatorios), y el nivel 1 portado al ZX Spectrum: **[Ghosts'n Goblins: editor y Spectrum](gng-editor-spectrum.html)**.
 
-## Notas
+## Código fuente
 
-[`fuente/gng`]({{REPO}}/tree/main/fuente/gng): [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/gng/NOTAS_JUEGO.md) y las pruebas del autor con las respuestas a cada fallo ([`beta-testing.txt`]({{REPO}}/blob/main/fuente/gng/beta-testing.txt)).
+[`fuente/gng`]({{REPO}}/tree/main/fuente/gng):
+
+- `src/gng2p.asm`: todo el hack en ensamblador 6809.
+- `tools/`:
+  - `build.py`: el montador. Necesita tu `gng.zip`; las tablas del juego que reutiliza las copia de ahí.
+  - `asm6809.py`: el ensamblador.
+  - `gngmachine.py` + `m6809.py`: un emulador mínimo de la placa.
+  - `t_*.py`: las pruebas.
+- [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/gng/NOTAS_JUEGO.md): mapa de RAM, ganchos y huecos de ROM.
+- [`beta-testing.txt`]({{REPO}}/blob/main/fuente/gng/beta-testing.txt): las pruebas del autor, con la respuesta a cada fallo.
+
+Para montarlo, pon tu `gng.zip` en la raíz del repositorio (o en `GNG_ZIP`) y ejecuta `python fuente/gng/tools/build.py --out fuente/gng/build`. Para la versión del mismo color, cambia `P2COL` a `$00`.

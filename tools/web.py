@@ -18,7 +18,8 @@ for g in JUEGOS:
       "2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n"
       "3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n"
       +("   P3: 7 = moneda, 3 = START. Necesita mamehacks.exe, que se descarga en la pagina del juego:\n   copialo en la carpeta de tu MAME y arrastralo encima de "+j['bat']+".\n" if g['jug']==3 else "")+
-      "   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\n"
+      "   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n"
+      +''.join(f"   {v['bat']}: otra version, {v['nombre']} (ROM en la carpeta {v['carpeta']}).\n" for v in j.get('variantes',[]))+"\n"
       f"Mas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-{g['id']}.html\n"
       f"Si encuentras un fallo:\n  {ISSUE}\n")
 json.dump([J[g['id']] for g in JUEGOS],open('docs/parches/juegos.json','w'),indent=1,ensure_ascii=False)

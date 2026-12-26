@@ -87,6 +87,12 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 - El código publicado debe montarse solo, con la ROM del que lo baja. Pruébalo desde `fuente/<id>`.
 - **Los lanzadores de `docs/kit/` no llevan la ruta por defecto** (`DEFECTO`, la del MAME del usuario): es de su PC. Los de la carpeta de cada juego, sí.
 - El parcheador ya resuelve: ROM con dos nombres (`OTROS`), pieza interna de un chip que va dentro del zip (`EXTRA`) y set que vive en el zip del padre (`alt` en `info.py`).
+- **Varias versiones de un juego** (Ghosts'n Goblins: P2 morado o con los colores de P1):
+  - **En `juegos.json`:** la entrada del juego lleva `variantes`, una lista de `{nombre, carpeta, bat, ficheros}`. `ficheros` solo trae las ROM que cambian respecto a la versión principal, con `crc_original`, `crc_parcheado` e `ips` (los IPS van en `docs/parches/<id>/<carpeta>/`).
+  - **El parcheador:** mete cada versión en su carpeta de ROM dentro del paquete.
+  - **El lanzador:** el principal lee la carpeta de `CARPETA_ROMS`. Cada versión lleva en `docs/kit/<id>/` un `.bat` que la cambia y llama al principal; su nombre no puede empezar por `JUGAR_`, porque el principal es el primero que empieza así.
+  - **El LEEME:** `web.py` añade una línea por versión.
+  - **Cuidado:** `nuevos_juegos.py` no conoce las versiones. Si lo ejecutas para ese juego, vuelve a poner `variantes`.
 
 ## Pendiente
 

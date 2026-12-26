@@ -156,8 +156,27 @@ Con 2 jugadores la IRQ se pasa del fotograma en uno de cada tres. Se ejecutan to
   - Comprueba que cada tramo no se pasa de su hueco (B1FIN, B2NFIN...).
   - El ensamblador rechaza etiquetas repetidas: antes cogía la última sin avisar.
 
+## Versión 4 (26-12-2026): color de P2 y código en la carpeta
+- **Dos versiones de la ROM:**
+  - `roms\gngb.zip`: P2 morado (paleta 2).
+  - `roms_mismo_color\gngb.zip`: P2 con los colores de P1 (`P2COL EQU $00`).
+  - Solo cambian `gg4` (un byte, `ORA #P2COL` en DRAWA) y la suma de `gg5`.
+  - Se lanzan con `jugar_2p.bat` y `jugar_2p_mismo_color.bat`. La variable `CARPETA_ROMS` del `.bat` elige la carpeta.
+- **Paletas de sprites (medido a dos en las 7 fases, 4.668 fotogramas):**
+  - P1 usa la 0.
+  - La 2 la usan siempre otros sprites (zombis, etc.).
+  - La 1 está libre en el 69 % de los fotogramas y la 3 en el 16 %.
+  - Las paletas de sprites están en RAM (copia en `$16B2` RG / `$16F2` B, se suben a `$3840`/`$3940` en `$6693`).
+  - **Idea no hecha:** cambiar en cada fotograma a una paleta libre con la armadura dorada, comprobando el fotograma actual y el anterior porque los sprites van con un fotograma de retraso.
+    - Haría falta unos 100 bytes de ROM que ya no quedan.
+    - Cuando no hubiera paleta libre, P2 cambiaría de color de golpe.
+- **El código ya está en el disco:** `2p\fuente` (`src\gng2p.asm`, `tools\` y, en la raíz de `fuente`, los `st_*.pkl` que usan algunas pruebas; esos no se publican porque llevan RAM del juego). Antes solo estaba en el entorno de Claude.
+  - Montar: `python fuente\tools\build.py --zip ..\gng.zip --out build`.
+  - Versión con el mismo color: cambiar `P2COL` a `$00` en una copia del fuente.
+- **Tablas del juego en el hack:** FRTAB, ICTAB y WPTAB son `RMB` y las rellena `build.py` desde la ROM original (`COPIAS`). El fuente no lleva datos sacados de la ROM.
+
 ## Pendiente
-- Fases 3-7: solo probadas por encima a dos.
+- Fases 3-7: solo probadas por encima a dos (el usuario las ha probado por encima el 26-12).
 - Optimizar la IRQ con 2 jugadores.
 - P2 no se dibuja durante la secuencia de la llave.
 - Si P2 muere mientras P1 espera a reaparecer, suena la música de muerte; queda por comprobar que la música vuelve.

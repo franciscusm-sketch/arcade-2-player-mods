@@ -511,17 +511,27 @@ GFE:
 .t:
   or $80
 .k:
-  push af                ; no usar el hueco de la tarea de P2 que esta corriendo
-  ld a,(SLOT)
-  ld l,a
-  ld a,($c04e)
-  xor l
-  and $3f
-  jr nz,.m
+  ld d,a                 ; busca hueco como 0496, pero sin usar nunca el de la tarea que esta corriendo:
+.l:                      ; al cerrarse queda libre un momento y POST lo marcaria como de P2
   ld hl,$c04e
+  ld a,$3f
+  and (hl)
   inc (hl)
-.m:
-  pop af
+  ld hl,SLOT
+  cp (hl)
+  jr z,.l
+  ld l,a
+  ld h,$c0
+  ld a,(hl)
+  or a
+  jr nz,.l
+  ld (hl),d
+  ex de,hl               ; mismas salidas que el original: A = tarea, DE = hueco, HL = C04E
+  ld a,h
+  ld hl,$c04e
+  inc sp
+  inc sp
+  ret
 .n:
   ld hl,$c04e
   ret
@@ -1906,6 +1916,19 @@ P2PAL:                   ; tunica morada y capa amarilla
   ld a,(TWOP)
   or a
   jr z,.n
+  ld ix,QF               ; tampoco encima de la bola de fuego del otro (49C4 solo mira la propia)
+  ld a,iyh
+  cp hi(QD)
+  jr nz,.f
+  ld ix,$c4ce
+.f:
+  bit 7,(ix+0)
+  jr z,.d
+  call $4b20
+  jr nc,.d
+  pop hl
+  jp $4a1d
+.d:
   ld ix,QD
   ld a,iyh
   cp hi(QD)

@@ -51,7 +51,7 @@ JUEGOS+=[
  dict(id='slapfigh',nombre='Slap Fight',anio=1986,fab='Toaplan',set='slapfigh',alt='alcon',cpu='Z80 + 68705',jug=2,
       estado='Completo',nota='Robots por las 40 áreas. '+_P,mame='normal',fecha='25-12-2026'),
  dict(id='solomon',nombre="Solomon's Key",anio=1986,fab='Tecmo',set='solomon',cpu='Z80',jug=2,
-      estado='Completo',nota='Robots por las 52 salas y el final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 52 salas y el final. '+_P,mame='normal',fecha='26-12-2026'),
 ]
 # Orden alfabetico en el menu, la tabla y el parcheador
 JUEGOS.sort(key=lambda g:g['nombre'].lower())

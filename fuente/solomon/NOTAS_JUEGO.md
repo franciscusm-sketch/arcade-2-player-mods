@@ -1,6 +1,12 @@
 # Solomon's Key (Tecmo, 1986) a 2 jugadores simultáneos: notas
 
 Set `solomon` (US). MAME sin modificar, mismos nombres y tamaños. Cambian `6.3f`, `7.3h` y `8.3jk` (programa). Gráficos y sonido, intactos.
+Versión del **26-12-2026**: `6.3f` be705aaa, `7.3h` da11671c, `8.3jk` 7a6535d3 (la del 24-12: 4728c100, 191e2ae7, 3cf74a89).
+
+## Cambios del 26-12-2026
+- La orden de P1 (hechizo, llave...) podía quedar marcada como de P2 si entraba justo al cerrarse una tarea de P2 (`TAG`).
+- Se podía crear un bloque encima de la bola de fuego del compañero (`OTHERD`). El original lo impide con la propia: la estrella rebota.
+- Los encontró un repaso, no el usuario. Los dos solo pasaban a dos.
 
 ## Uso
 - `SOLOMON_2P/JUGAR_SOLOMON_2P.bat`: arrastra `mame.exe` una vez; luego basta con abrirlo. `PROBAR_CON_TRUCOS.bat`: igual, con trucos (Tab > Cheat).
@@ -25,7 +31,7 @@ Abajo, P1 a la izquierda y P2 a la derecha: vidas de reserva, hadas y pergamino 
 - Hay 8 paletas de sprites. P2 usa la 4 o la 1, la que esté libre. Si ese fotograma no lo está ninguna (sala 50), sale en rosa y celeste.
 - P2 no aparece en las escenas sin control (estrellas de entrada y salida, final).
 - Quien vuelve con otro crédito empieza a 0 puntos y pierde la firma de los anteriores.
-- Sin probar: el MAME del usuario (las pruebas son con MAME 0.264) y una partida humana.
+- El usuario ha probado por encima la versión del 24-12 en su GroovyMAME 0.287. La del 26-12 solo la han jugado robots (emulador propio y MAME 0.264).
 
 ## Máquina
 Z80 a 4 MHz (66.667 ciclos/fotograma), sin cifrar ni bancos. ROM 0000-BFFF y F000-FFFF; RAM C000-CFFF. NMI en VBLANK (`E600` la habilita).
@@ -49,11 +55,9 @@ No hay suma de comprobación de ROM.
 - `reg.py`, `reg_salas.py`: a un jugador, RAM, vídeo y sprites idénticos al original: 5 partidas de 20.000-40.000 fotogramas con fin de partida y 52 salas con salida. La NMI se da tras el mismo número de vueltas del bucle, para quitar el ruido de tiempos.
 - `solo2.py`: P2 solo contra P1 en la ROM original. En la mayoría de salas, 900 fotogramas iguales; el resto se separa al morir (un fotograma) o por el orden de tareas.
 - `func.py`: una comprobación por función. `estres.py`: robots al azar en las 52 salas con muertes, relevos y salidas. `final.py`: sala 50 y final. `carga.py`: ciclos.
+- `carrera.py`: mete la NMI justo al cerrarse una tarea de P2 (la ROM del 24-12 falla 16 de 32; la del 26-12, ninguna). `fuego.py`: hechizo sobre la bola del compañero (8 de 8 mal antes, 0 ahora). Los dos admiten otra ROM: `carrera.py <carpeta> <simbolos.json>`.
+- El núcleo Z80 tenía el fallo de `BIT n,(HL)` (escribía en memoria). Corregido el 26-12 y repetidas las pruebas.
 - `mreal.lua` y `trucos.lua`: en MAME 0.264. Los `.bat`, con Wine y un MAME ficticio.
 - Carga: la NMI pasa de 27.000-47.000 ciclos (original, uno) a 34.000-51.000 (dos). Fotogramas perdidos: menos del 0,1 %.
 
-## Lo aprendido (por si se actualiza el prompt)
-- Bucle principal con cola + NMI: punteros por jugador salen mucho más baratos que intercambiar objetos.
-- El puntero que comparte la NMI hay que recargarlo siempre al entrar: el bucle principal puede estar a mitad del cambio.
-- Al reemplazar una rutina, respeta también los registros que deja (03D1 contaba con D = 0 tras 05B3; 3EFF con A).
-- En el emulador, una NMI por línea ya activada no se repite. Si se repite, parece un cuelgue del hack.
+Lo aprendido y los fallos pendientes: `prompt/PROMPT_SOLOMONS_KEY_2J.md`.

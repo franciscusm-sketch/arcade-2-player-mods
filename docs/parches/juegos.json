@@ -777,21 +777,21 @@
     "rom": "6.3f",
     "size": 16384,
     "crc_original": "645eb0f3",
-    "crc_parcheado": "4728c100",
+    "crc_parcheado": "be705aaa",
     "ips": "6.3f.ips"
    },
    {
     "rom": "7.3h",
     "size": 32768,
     "crc_original": "1bf5c482",
-    "crc_parcheado": "191e2ae7",
+    "crc_parcheado": "da11671c",
     "ips": "7.3h.ips"
    },
    {
     "rom": "8.3jk",
     "size": 32768,
     "crc_original": "0a6cdefc",
-    "crc_parcheado": "3cf74a89",
+    "crc_parcheado": "7a6535d3",
     "ips": "8.3jk.ips"
    }
   ],

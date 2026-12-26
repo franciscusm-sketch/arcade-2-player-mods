@@ -42,7 +42,8 @@ son copias de las dos primeras con el nombre que usaba MAME 0.264.
 - P2 solo contra P1 original: 18 partidas en las 6 zonas (unas 94.000 vueltas); iguales, salvo una fracción de píxel de un enemigo en la zona 2.
 - 32 comprobaciones de funciones; 24 partidas de robots de 22.000 fotogramas por las 12 fases, el final y la segunda vuelta, sin escrituras fuera de sitio.
 - Jefes de las fases 1 a 4 vencidos por robots a dos con la energía rellenada. Los demás, solo vistos.
-- MAME 0.264 real: partida a dos. **En 0.289 no se ha probado.** Los `.bat`, con Wine.
+- MAME 0.264 real: partida a dos. Jugado por encima por el usuario en GroovyMAME 0.287 de Windows. En 0.289 no se ha probado.
 
 ## Pendiente
+- Al último en caer no le sale GAME OVER en su lado en la pantalla de continuar (solo falta el rótulo).
 - P2 en la presentación, el mapa entre fases y el final. Jugar entera la segunda mitad con dos personas. Paquete HBMAME, si se pide.

@@ -5,8 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html" class="act">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="commando">Commando</h1>
-<p><strong>Capcom, 1985</strong> · set <code>commando</code> · Z80 a 3 MHz con instrucciones cifradas · versión del 21-12-2026</p>
-<p>Super Joe ya no va solo: un segundo soldado, de verde, a su lado en todo el recorrido.</p>
+<p><strong>Capcom, 1985</strong> · set <code>commando</code> (World) · Z80 a 3 MHz con instrucciones cifradas · versión del 21-12-2026</p>
+<p>Super Joe ya no va solo: un segundo soldado, de verde, a su lado en todo el recorrido. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Jugado por el autor.</strong> Va bien, aunque puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/2pboswndY5o" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 <p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=2pboswndY5o">Ver en YouTube</a></p>
 
@@ -26,38 +29,97 @@
 </tr>
 </tbody>
 </table>
-<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<p>Las reglas son las del original; solo se añade un compañero. Lo que hubo que decidir:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al morir</td>
+<td>Se repite el tramo y se corta la música</td>
+<td>Reapareces <strong>junto al compañero</strong>, con 2,5 s de inmunidad (parpadeas). Ni se repite el tramo ni se corta la música</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>Cada uno pierde su vida y se repite el tramo, como en el original</td>
+</tr>
+<tr>
+<td>A quién disparan los enemigos</td>
+<td>Al único soldado</td>
+<td><strong>Al más cercano</strong> de los que siguen vivos</td>
+</tr>
+<tr>
+<td>Puntos, granadas, vidas, vida extra</td>
+<td>Tuyos</td>
+<td><strong>De cada uno</strong>: lo que coges es para ti</td>
+</tr>
+<tr>
+<td>Fuego amigo</td>
+<td>No hay</td>
+<td>Tampoco</td>
+</tr>
+<tr>
+<td>La pantalla</td>
+<td>Avanza contigo</td>
+<td>Avanza con el que más empuja, sin dejar atrás al otro. Si alguien la frena 1,5 s, se reúne con el compañero sin perder vida</td>
+</tr>
+<tr>
+<td>Salida de zona</td>
+<td>La cruzas tú</td>
+<td>La puede abrir cualquiera; salen los dos</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>START 2</strong> con 2 créditos empieza a dos; con 1 crédito, el segundo entra a mitad. El que agota sus vidas vuelve con su START.</li>
-<li>Al reaparecer, 2,5 s de inmunidad junto al compañero; la música no se corta si el otro sigue en pie. Si caen los dos, se repite el tramo.</li>
-<li>La pantalla avanza con el que más empuja y no deja atrás al otro. Si alguien frena 1,5 s, se reúne con el compañero.</li>
-<li>Los enemigos apuntan al más cercano. Puntos, granadas, vidas y vida extra de cada uno. Sin fuego amigo (el original no lo tiene).</li>
-<li>El helicóptero del principio y del final: saltan los dos, uno por cada lado.</li>
+<li><strong>Por qué así:</strong> repetir el tramo cada vez que cae uno castigaría al que sigue vivo, y con dos soldados se cae mucho más.</li>
+<li><strong>Sin la regla del rezagado</strong> dos jugadores podrían bloquear la partida para siempre, uno empujando hacia arriba y el otro atascado detrás de un muro.</li>
+<li>Con un solo jugador, nada de esto se aplica: es el juego original.</li>
+</ul>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos; con 1 crédito, el segundo entra a mitad de partida con su START. El que agota sus vidas vuelve igual.</li>
+<li>P1 es el soldado azul; P2, el verde, cada uno con su mando.</li>
+<li>El helicóptero del principio y del final: saltan los dos, uno por cada lado. En la presentación también sale el verde.</li>
 <li>A dos, el sitio de las medallas de zona es el marcador de P2.</li>
+<li><code>READY</code> y <code>GAME OVER</code> sin «PLAYER n». Los dos entran en la tabla de récords.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>La ROM estaba llena.</strong> El código nuevo (2.815 bytes) va repartido en huecos: el <strong>modo de prueba oculto</strong> (se quitó), código muerto y entradas de tablas a las que nunca se llega.</li>
 <li><strong>Instrucciones cifradas:</strong> el Z80 de Capcom descifra solo los bytes que lee como instrucción. El montador cifra el código nuevo con la misma fórmula, sin tocar los datos.</li>
-<li><strong>Jugador "sombra":</strong> el principal sigue en su sitio de memoria y P2 es una sombra. La rutina del jugador se llama dos veces, y en los fotogramas impares los enemigos "ven" a la sombra.</li>
+<li><strong>Jugador "sombra":</strong> el principal sigue en su sitio de memoria y P2 es una sombra. La rutina del jugador se llama dos veces, y en los fotogramas impares los enemigos "ven" a la sombra. Si el principal se queda sin vidas, la sombra pasa a ser principal y nadie lo nota.</li>
 <li><strong>Sprites prestados:</strong> ningún hueco de sprite estaba siempre libre. Los de P2 se copian cada fotograma en huecos libres y se devuelven al empezar el siguiente.</li>
 <li><strong>Había dos helicópteros:</strong> el del principio y el del final del juego usan rutinas distintas. Arreglar uno y olvidar el otro es un error típico.</li>
 <li><strong>Cola de tareas:</strong> si la lógica se adelanta al bucle principal, cede un fotograma para que el fondo no se quede atrás para siempre.</li>
 </ul>
-<h2 id="anecdotas-en-capturas">Anécdotas en capturas</h2>
 <p><img alt="Presentación antes y después" src="img/commando/presentacion_antes_despues.png" /></p>
 <p class="pie">La pantalla de presentación decía "PLAYER" con un solo soldado (izquierda, captura del autor). Ahora pone "PLAYERS" y sale el soldado verde junto al azul.</p>
 
 <p><img alt="Los dos saltan del helicóptero" src="img/commando/helicoptero.png" /></p>
 <p class="pie">Al principio, cada soldado salta del helicóptero por un lado. Como el helicóptero del final usa otra rutina, hubo que arreglarlo dos veces.</p>
 
-<h2 id="rendimiento">Rendimiento</h2>
-<p>98 % de la velocidad de media con dos robots disparando sin parar; el peor segundo, 82 %. A un jugador, 100 %. El original ya usaba el 65–85 % del procesador.</p>
-<h2 id="limites">Límites</h2>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original:</strong> 4 partidas de 25.000 fotogramas con las mismas entradas dan la misma memoria y el mismo dibujo (salvo la presentación, que cambia a propósito).</li>
+<li>36 comprobaciones de funciones y una prueba de resistencia de 150.000 vueltas con 591 muertes.</li>
+<li><strong>Velocidad:</strong> 98 % de media con dos robots disparando sin parar; el peor segundo, 82 %. A un jugador, 100 %. El original ya usaba el 65–85 % del procesador.</li>
+<li>En MAME 0.264 sin modificar, partida y salto inicial. Después, <strong>jugado por el autor</strong> en su MAME.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
 <li>El modo de prueba oculto ya no existe: su ROM es ahora la del parche.</li>
+<li>Ya no hay partida por turnos: START 2 es siempre a la vez.</li>
 <li>Los textos entre zonas no se pueden saltar (tampoco en el original).</li>
+<li>Con la pantalla muy llena puede ir algo más lento (ver arriba).</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/commando"><code>fuente/commando</code></a>: <code>commando2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/commando/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/commando"><code>fuente/commando</code></a>: <code>commando2p.asm</code>, <code>build.py</code> (con su ensamblador <code>asm.py</code>, <code>z80dis.py</code> y la lista de huecos <code>libre.json</code>; se monta con tu propia ROM) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/commando/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p>
+<p>Para montarlo: descomprime tu <code>commando.zip</code> en una carpeta y ejecuta <code>python build.py &lt;esa carpeta&gt; &lt;salida&gt;</code>. Comprueba que la ROM es la World y escribe <code>cm04.9m</code> y <code>cm03.8m</code>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

@@ -51,3 +51,9 @@ interrupción y el bucle principal (8000) solo consume tareas. Color de sprites 
 - Regresión a uno: 4 partidas de 25.000 fotogramas, RAM, vídeo y sprites idénticos.
 - `funciones.py`: 36 comprobaciones. `estres.py`: 150.000 vueltas y 591 muertes sin cuelgues con la ROM final (420.000 más con versiones previas).
 - Zonas 1-8 y final recorridas a dos. MAME 0.264 real: partida a dos, relevo y fin de partida. Los `.bat`, con Wine.
+
+## Repaso del 26-12-2026
+- Núcleo Z80 del emulador corregido (`BIT n,(HL)` ya no escribe en memoria; igual que en Rygar). Repetidas regresión a uno (4 × 25.000, OK), `funciones.py` (36 OK) y estrés: resultados idénticos a los del núcleo antiguo. La ROM no cambia.
+- `funciones.py` avisa de **una escritura en ROM en 9BFE**: es del original. Si se agota el tiempo de la entrada de nombre, salta a 9BF5 sin cargar IY y hace `ld (iy+2),0` con el IY que quedara (en el original, E064, a RAM; a dos, en ese camino, 0000, a ROM). La placa ignora la escritura: inofensivo, no se toca.
+- `estres.py 150000 1 2 3` (445.000 vueltas, 1.882 muertes) da 8 avisos de "25 s sin avanzar": el robot al azar no encuentra el paso entre los búnkeres de la zona 6 (avance C050). Guiado al hueco de la derecha avanza, a uno y a dos. No es fallo del juego.
+- Publicado en `fuente/commando` del repositorio con `asm.py`, `z80dis.py` y `libre.json`: se monta solo y da el mismo CRC.

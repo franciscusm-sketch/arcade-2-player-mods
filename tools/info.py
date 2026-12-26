@@ -47,7 +47,7 @@ JUEGOS+=[
  dict(id='fshark',nombre='Flying Shark',anio=1987,fab='Toaplan',set='fshark',cpu='68000 + DSP',jug=2,
       estado='Completo',nota='Robots por todas las zonas. '+_P,mame='normal',fecha='25-12-2026'),
  dict(id='rygar',nombre='Rygar',anio=1986,fab='Tecmo',set='rygar',cpu='Z80 con bancos',jug=2,
-      estado='Completo',nota='Robots por las 27 rondas y el final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 27 rondas y el final. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='slapfigh',nombre='Slap Fight',anio=1986,fab='Toaplan',set='slapfigh',alt='alcon',cpu='Z80 + 68705',jug=2,
       estado='Completo',nota='Robots por las 40 áreas. '+_P,mame='normal',fecha='25-12-2026'),
  dict(id='solomon',nombre="Solomon's Key",anio=1986,fab='Tecmo',set='solomon',cpu='Z80',jug=2,

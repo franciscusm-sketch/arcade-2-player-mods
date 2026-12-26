@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v23.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v24.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v23">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v23</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v24">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v24</h2>
 <blockquote>
-<p><strong>Versión 23, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 24, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -249,7 +249,8 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 </li>
 <li>
 <p><strong>Si la placa se parece a la de un proyecto anterior, adapta su emulador:</strong> el de Commando pasó a 1942 y a Green Beret cambiando mapa, bancos, interrupciones y vídeo.
-   <strong>Ojo al núcleo Z80 de Rygar y anteriores:</strong> <code>BIT n,(HL)</code> volvía a escribir el valor en memoria. Con registros de E/S es grave. Corregido en <code>ARKANOID 1/fuente/tools/z80/z80.c</code>: parte de ese.</p>
+   <strong>Ojo al núcleo Z80 de Rygar y anteriores:</strong> <code>BIT n,(HL)</code> volvía a escribir el valor en memoria. Con registros de E/S es grave. Corregido en <code>ARKANOID 1/fuente/tools/z80/z80.c</code> y en <code>RYGAR/fuente/tools/z80/z80.c</code>: parte de uno de esos. En Rygar se repitieron las pruebas y no cambió nada.
+   Al corregirlo, quita solo la <strong>escritura</strong> del final: los ciclos y las banderas de <code>BIT</code> ya estaban bien.</p>
 </li>
 <li><strong>Mapa de accesos:</strong> qué direcciones se han leído o escrito y desde dónde. De una pasada da la RAM libre, la ROM que nadie lee y el código muerto.</li>
 <li>
@@ -333,6 +334,9 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li><strong>Protección de Capcom con 8751 (Black Tiger):</strong> el chip solo devolvía una tabla de 16 bytes, pero el programa suma además tres trozos de su propio código (33 bytes cada uno) y se cuelga si cambian. Que el montador se niegue a tocarlos.</li>
 <li><strong>Fallos dormidos del original:</strong> a dos hay más objetos y más bajas a la vez, y salen fallos que a uno casi no se ven. En Black Tiger, una rutina cambiaba el guion de un objeto cuyo hueco ya era de otro. Si el cuelgue está en código
   original, mira si el hueco sigue siendo del mismo objeto, y protégelo <strong>solo a dos</strong> para no perder la regresión.</li>
+<li><strong>Colas entre el programa y la interrupción (sonido, textos, vídeo):</strong> búscalas en todos los juegos. Si uno mete y la otra saca sin protección, el original se salva porque la lógica acaba antes del vblank; a dos no siempre acaba.
+  En Rygar la rutina que mete sonidos leía la cuenta, la interrupción sacaba el último y el número de sonido caía encima del puntero de la cola: el juego se quedaba <strong>mudo</strong>, sin colgarse. Arreglo: cortar las interrupciones
+  mientras se mete y restaurar el estado que hubiera. En Z80, <code>ld a,i</code> da el estado en P/V, pero en un NMOS puede decir "cortadas" si la interrupción entra justo ahí: si lo dice, léelo otra vez.</li>
 <li><strong>La ROM de sonido como almacén:</strong> si las dos CPU comparten RAM y esa RAM ejecuta código, el Z80 de sonido puede copiar el hack al arrancar. En Slap Fight sobraban 941 bytes ahí con la ROM principal llena.</li>
 <li><strong>¿Quién lee los mandos y cuándo entra la interrupción?</strong> Si solo se habilita dentro de la espera del fotograma, no hacen falta <code>di</code>/<code>ei</code>, y los choques de los dos caben en el tiempo del VBLANK.</li>
 <li><strong>Recorre las fases por su camino real.</strong> Pueden no ir seguidas (Shinobi). Un salto falso invalida las pruebas que
@@ -721,6 +725,9 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li><strong>Un estado por fase con un robot invencible</strong> (Rygar, <code>tour.py</code>): recorre todo el juego original en minutos. Con esos estados se prueba cualquier fase a dos, y los datos de mapa
   que contienen sirven para el truco de elegir fase.</li>
 <li><strong>La música tras una muerte se mide:</strong> MAME con <code>-wavwrite</code>, matar a uno sin nada más en pantalla y comparar la energía de los últimos segundos. Prueba los demás efectos igual para elegir uno que no la corte.</li>
+<li><strong>Carreras, a la fuerza:</strong> los robots casi nunca caen en la ventana (en Rygar, 1 de más de 200 partidas). Para en la entrada de la rutina, avanza k instrucciones, mete la interrupción y comprueba el resultado; repite para cada k, en la ROM
+  original y en la tuya (<code>RYGAR/fuente/pruebas/carrera.py</code>: 39 fallos de 114 en la original, 0 de 162 en el hack).</li>
+<li><strong>Los robots vigilan también lo que no se ve:</strong> escrituras en ROM y punteros de cola fuera de su zona. Una escritura en ROM suelta fue la única pista del sonido perdido: no la des por ruido.</li>
 <li><strong>Con el original terminado, llega hasta el título:</strong> el final a dos puede quedarse colgado después de los créditos. Prueba el final con cada uno de principal.</li>
 <li>El Lua de MAME 0.264 no da acceso a los trucos: pruébalos con <code>Xvfb</code> + <code>xdotool</code> y teclado x11.</li>
 </ul>
@@ -1170,7 +1177,7 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 | <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; probado por el usuario por encima; escaleras, agarre del gigante y fin de fase corregidos el 26, sin rejugar | pasadas por objetivo, reagrupar, barra por copia de fila, robots de escaleras, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Rastan</strong> (24 dic) | Taito, 68000, paleta en RAM | completo con robots, 6 jefes y final; probado por el usuario por encima | contexto generado desde una lista, cámara por umbrales, sprites sin uso real, segunda figura con fichas en el final, montaje de sprites más rápido | <code>ROMS/RASTAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Ghouls'n Ghosts</strong> (24 dic) | CPS-1, 68000 | jugado por el usuario, bien lo probado (colores, iconos, magia y mapa corregidos después); jefes 4, 5 y Lucifer sin derrotar en pruebas | pasadas por objetivo, P2 en escenas desde el dibujante, plataformas y corrientes para dos, sumas compensadas | <code>ROMS/GHOULS N GHOSTS/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Rygar</strong> (24 dic) | Tecmo, Z80 con ventana de banco, paleta en RAM | completo con robots en las 27 rondas, jefe y final; probado por el usuario por encima | punteros a ficha y cuerpo, gancho en la espera, cuerdas en pareja, código en la ventana, estados por ronda | <code>ROMS/RYGAR/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Rygar</strong> (24 dic) | Tecmo, Z80 con ventana de banco, paleta en RAM | completo con robots en las 27 rondas, jefe y final; probado por el usuario por encima | punteros a ficha y cuerpo, gancho en la espera, cuerdas en pareja, código en la ventana, estados por ronda, cola de sonidos protegida (26 dic) | <code>ROMS/RYGAR/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Bionic Commando</strong> (24 dic) | Capcom, 68000 + MCU, paleta en RAM | completo con robots en las 5 fases, salidas y final; probado por el usuario por encima | despertar un modo simultáneo oculto, presentar al más cercano, paracaídas como reunión, regresión idéntica también en texto | <code>ROMS/BIONIC COMMANDO/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Arkanoid</strong> (25 dic) | Taito, Z80 + 68705, PROM, 16 sprites | completo con robots en las 33 rondas, Doh y final; probado por el usuario por encima | bucle entero dos veces, plantilla, dos diales por un microcontrolador, lista de sprites con prioridades, protecciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 1/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Black Tiger</strong> (24 dic) | Capcom, Z80 con bancos + 8751, paleta en RAM | completo con robots en las 8 fases, 8 jefes y final; probado por el usuario por encima | cámara virtual por jugador, tienda por turnos, segundo juego de sprites y color con jefes | <code>ROMS/BLACK TIGER/prompt/</code>, <code>NOTAS_JUEGO.md</code>, <code>fuente/</code> |
@@ -1385,13 +1392,19 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v22.md</code></td>
 </tr>
 <tr>
-<td><strong>v23</strong></td>
+<td>v23</td>
 <td>26-12-2026</td>
 <td>Repaso de Tiger Road tras probarlo: listas que gasta el jugador, agarres con cerrojo y vigilante, victoria intocable, medir la duración de cada estado</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v23.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v23.md</code></td>
+</tr>
+<tr>
+<td><strong>v24</strong></td>
+<td>26-12-2026</td>
+<td>Repaso de Rygar tras probarlo: carreras entre el programa y la interrupción en las colas, cómo forzarlas en las pruebas, núcleo Z80 corregido también allí</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v24.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 23 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 24 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

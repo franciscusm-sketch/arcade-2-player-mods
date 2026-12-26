@@ -549,6 +549,33 @@ XCH3: ld a,(de)
  inc de
  djnz XCH3
  ret
+; ---------------------------------------------------------------- cola de sonidos
+; Fallo del original: si la interrupcion saca el ultimo sonido mientras el programa esta metiendo otro, 0284
+; escribe encima de su propio puntero (C002) y el juego se queda sin sonido. A dos pasa mas: la logica llega
+; mas veces al vblank. Se cortan las interrupciones mientras se mete. "ld a,i" se lee dos veces: en un Z80 NMOS
+; da "cortadas" si la interrupcion entra justo ahi. A y HL salen como en el original
+@patch 0284 | push hl / push de / push bc
+ jp SNDQ
+@sec SNDQ
+ push hl
+ ld l,a
+ ld a,i
+ jp pe,.on
+ ld a,i
+.on: di
+ push af
+ ld a,l
+ call .q
+ pop hl
+ bit 2,l
+ pop hl
+ ret z
+ ei
+ ret
+.q: push hl
+ push de
+ push bc
+ jp $0287
 ; ---------------------------------------------------------------- bucle principal
 @patch 2851 | call 02875h
  jp LOOPH

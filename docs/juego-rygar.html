@@ -5,7 +5,7 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html" class="act">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="rygar">Rygar</h1>
-<p><strong>Tecmo, 1986</strong> · set <code>rygar</code> (US set 1) · Z80 a 6 MHz · versión del 24-12-2026</p>
+<p><strong>Tecmo, 1986</strong> · set <code>rygar</code> (US set 1) · Z80 a 6 MHz · versión del 26-12-2026</p>
 <p>Dos guerreros con el <em>diskarmor</em>, el segundo de azul. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
@@ -39,17 +39,23 @@
 <ul>
 <li><strong>El jugador no se mueve:</strong> está clavado en la pantalla y se mueve el mapa. Los enemigos dan por hecho la velocidad, así que la cámara va a esa velocidad o parada.</li>
 <li><strong>Las escenas, de una vez:</strong> todas esperan en la misma rutina. Con un solo gancho, P2 sale en todas.</li>
+<li><strong>Un fallo dormido del original:</strong> si la interrupción sacaba un sonido justo cuando el juego metía otro, la cola se estropeaba y se perdía el sonido. A uno casi no pasa; a dos, algo más. Está corregido.</li>
 <li><strong>Código en la ventana de datos:</strong> el Z80 ejecuta parte del parche desde una zona pensada para leer mapas.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
-<li><strong>A un jugador, idéntico al original</strong> en 11 tramos de 20.000 fotogramas.</li>
-<li><strong>P2 solo contra el P1 original:</strong> idéntico en 10 rondas.</li>
+<li><strong>A un jugador, idéntico al original</strong> en 11 tramos de 12.000 fotogramas.</li>
+<li><strong>P2 solo contra el P1 original:</strong> idéntico en 8 rondas.</li>
 <li>Robots a dos en las 27 rondas, jefe final y final completo. En MAME 0.264, partida a dos.</li>
+</ul>
+<h2 id="cambios">Cambios</h2>
+<ul>
+<li><strong>26-12-2026:</strong> corregido el fallo que podía dejar el juego sin sonido. Si tienes la versión anterior, vuelve a aplicar el parche a la ROM original. Esta versión todavía solo la han jugado robots.</li>
+<li><strong>24-12-2026:</strong> primera versión.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
-<li>En las rondas 1, 6 y 25 hay algún segundo suelto al 80–90 % de velocidad.</li>
+<li>En las rondas 1, 6 y 25 hay algún segundo suelto al 80–90 % de velocidad (el peor, 73 % en la 25).</li>
 <li>En la ronda 27, P2 lleva otro color, porque el jefe usa el suyo.</li>
 <li>Si los dos lleváis la invencibilidad, la cuenta atrás comparte sitio.</li>
 <li>Desaparece el modo por turnos.</li>

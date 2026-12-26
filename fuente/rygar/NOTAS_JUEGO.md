@@ -1,4 +1,4 @@
-# Rygar a 2 jugadores — notas técnicas (24-12-2026)
+# Rygar a 2 jugadores — notas técnicas (26-12-2026)
 
 ## Ficha
 - Set `rygar` (US set 1), driver `tecmo/tecmo.cpp`. Z80 a 6 MHz, 59,18 Hz: 101.376 ciclos por fotograma. Sonido en otro Z80 (sin tocar).
@@ -16,6 +16,7 @@
 - El jugador va clavado en x=60h y se mueve el mapa. Muchos enemigos compensan el avance con 1,5 px fijos si C028 bit 1.
 - 45D8: golpe mortal. 3CFA: foso. 4CE8: sala de premios. 24D6: continuar. 5CE5: firma. 2C1D: final.
 - El azar sale del registro R.
+- Cola de sonidos: cuenta en C000, puntero en C001-C002, datos desde C003. 0284 mete (desde el programa) y 025E saca (desde la interrupción).
 
 ## El hack (`fuente/hack/rygar2p.asm`)
 - **Principal y sombra.** El principal está en C0CE; el otro, guardado en C1F0 (cuerpo 39 bytes, escudo 24, invencibilidad 10). `SWAP` los cambia. `MAINB`/`SHBK` dicen de quién es cada ficha.
@@ -26,6 +27,7 @@
 - **UNIT** (cuerdas): la sombra copia al principal 28h px más arriba; mandos sumados.
 - **SCRIPT / JUNTA:** toda escena bloqueante pasa por 0F67; allí la sombra se dibuja copiando al principal. Al volver al juego se coloca a su lado.
 - **Interrupción:** `INH` lee los dos mandos, `SCH` pinta los dos marcadores, `IRQS` copia los sprites preparados por `DBUPD` (DB1, DB2).
+- **Cola de sonidos (`SNDQ`, 26-12):** el original tiene una carrera. Si la interrupción saca el último sonido mientras 0284 mete otro, 0284 escribe el número de sonido en C002, su propio puntero, y lo que se encole después se pierde: el juego se queda mudo. Solo pasa si la lógica llega al vblank, y a dos llega más. Ahora se cortan las interrupciones mientras se mete y luego se restaura el estado que hubiera (`ld a,i` leído dos veces).
 - Sprites de P2: E140-E15D, estela E0D0-E0DF, invencibilidad E1D0. Paleta 6 (en la ronda 27, la 15) y paleta 15 de textos.
 
 ## Memoria usada
@@ -35,10 +37,15 @@
 - Banco 0Ch, 6000-62FF y 6464-6563: imagen del residente.
 
 ## Probado
-- En el emulador propio: un jugador idéntico al original (20.000 fotogramas por tramo, 11 tramos); P2 solo idéntico a P1 (12.000 fotogramas, 10 rondas); 36 comprobaciones de funciones; robots a dos en las 27 rondas con varias semillas; jefe final y final completo.
-- En MAME 0.264 (Linux): partida a dos, sonido y todos los trucos. No está probado en el MAME de Windows del usuario ni jugado por personas.
+- 26-12, ROM actual (CRC `5.5p` 0d9fcb3c, `cpu_5m.bin` f2583262, `cpu_5j.bin` 775dce8b), en el emulador propio: un jugador idéntico al original (12.000 fotogramas por tramo, 11 tramos); P2 solo idéntico a P1 (8.000 fotogramas, 8 rondas); 36 comprobaciones de funciones; robots a dos en las 27 rondas con 4 semillas (108 partidas); jefe final y final completo.
+- `pruebas/carrera.py` mete la interrupción en cada instrucción de la rutina de sonidos: la ROM original falla en 39 de 114 casos; la del hack, en 0 de 162.
+- 24-12, versión anterior: lo mismo con tramos más largos (20.000 y 12.000 fotogramas).
+- En MAME 0.264 (Linux): partida a dos con la ROM actual. Sonido y todos los trucos, con la del 24-12 (los trucos no han cambiado).
+- El usuario ha jugado por encima la versión del 24-12 en Windows. La del 26-12 está sin jugar.
+- El núcleo Z80 de las pruebas reescribía la memoria en `BIT n,(HL)`. Corregido el 26-12 y repetidas las pruebas: mismos resultados.
 - El efecto 08 (muerte) corta la música: para una muerte suelta se usa el 11h.
 
 ## Pendiente
-- Que lo juegue el usuario. Rondas 6 y 25: algún segundo al 80-90 %.
+- Fallos concretos que cuente el usuario (el 26-12 dijo que «puede haber algunos fallitos», sin detallar).
+- Rondas 1, 6 y 25: algún segundo al 80-90 %; el peor visto, 73 % en la 25.
 - Con los dos invencibles, la cuenta atrás comparte sitio.

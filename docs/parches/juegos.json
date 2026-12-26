@@ -650,21 +650,21 @@
     "rom": "5.5p",
     "size": 32768,
     "crc_original": "062cd55d",
-    "crc_parcheado": "68306ec6",
+    "crc_parcheado": "0d9fcb3c",
     "ips": "5.5p.ips"
    },
    {
     "rom": "cpu_5m.bin",
     "size": 16384,
     "crc_original": "7ac5191b",
-    "crc_parcheado": "32a3ea45",
+    "crc_parcheado": "f2583262",
     "ips": "cpu_5m.bin.ips"
    },
    {
     "rom": "cpu_5j.bin",
     "size": 32768,
     "crc_original": "ed76d606",
-    "crc_parcheado": "c204ff05",
+    "crc_parcheado": "775dce8b",
     "ips": "cpu_5j.bin.ips"
    }
   ],

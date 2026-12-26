@@ -1,4 +1,4 @@
-# Arcades clásicos a 2 jugadores a la vez
+# Arcades clásicos a 2 o 3 jugadores a la vez
 
 Juegos de recreativa que se jugaban **por turnos**, modificados para jugar **a la vez** en el MAME de siempre (y Cabal y Golden Axe, que pasan de dos a tres jugadores).
 Aquí tienes los parches para probarlos, cómo se hicieron y todo lo aprendido por el camino, para que puedas hacer lo mismo con otro juego.

@@ -1,4 +1,4 @@
-# Arcades clásicos a 2 jugadores a la vez
+# Arcades clásicos a 2 o 3 jugadores a la vez
 
 **Web: https://franciscusm-sketch.github.io/arcade-2-player-mods/**
 

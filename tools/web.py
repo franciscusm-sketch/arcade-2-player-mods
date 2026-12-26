@@ -35,18 +35,21 @@ def pagina(nombre,titulo,md,juego=None):
     nav=[]
     for i,(h,t) in enumerate(MENU):
         cls=' class="act"' if h==nombre else ''
-        if i==2: nav.append('<div class="sec">Juegos</div>')
-        if h=='guia.html': nav.append('<div class="sec">Para replicarlo</div>')
+        # Los juegos van en un desplegable; sale abierto en la pagina de un juego
+        if i==2: nav.append(f'<details{" open" if juego else ""}><summary class="sec">Juegos ({len(JUEGOS)})</summary>')
+        if h=='guia.html': nav.append('</details><div class="sec">Para replicarlo</div>')
         nav.append(f'<a href="{h}"{cls}>{html.escape(t)}</a>')
     nav.append(f'<div class="sec">Contacto</div><a href="{ISSUE}">Avisar de un fallo</a><a href="{REPO}">Código en GitHub</a>')
     nav.append('<div class="sec">Otros proyectos</div>'+''.join(f'<a href="{h}"'+(' class="act"' if h==nombre else '')+f'>{html.escape(t)}</a>' for h,t in OTROS))
     pj='<script src="jszip.min.js"></script><script src="parcheador.js"></script>' if 'parcheador' in body else ''
+    # Con el desplegable abierto, que el juego actual quede a la vista
+    ver='<script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>' if juego else ''
     out=f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{html.escape(titulo)} · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<title>{html.escape(titulo)} · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
-<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a>{''.join(nav)}</nav>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a>{''.join(nav)}</nav>{ver}
 <main>{body}<footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="{REPO}">GitHub</a></footer></main>{pj}</body></html>'''
     open('docs/'+nombre,'w').write(out)

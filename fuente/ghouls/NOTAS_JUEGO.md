@@ -32,16 +32,20 @@ Variables sueltas del jugador: `[085a-0877]`, `[0930-095b]` (`[0931]` inmune, `[
 - Enemigos: 5 tablas seguidas desde `$FF1A72`, $80 bytes cada uno (266). Disparos `[0a08]` 18×$60, efectos `[c05e]` 9×$60, magia `[c434]` 6×$60.
 - Los bucles cuentan los vivos en D7. **Los objetos con partes descuentan ellos las suyas** (las partes tienen estado 0): si se salta al padre hay que parar en el fin de la tabla.
 
-## Diseño del hack (`fuente/gng2p.s`, 64 ganchos en `ganchos.py`)
+## Diseño del hack (`fuente/gng2p.s`, 68 ganchos en `ganchos.py`)
 - **Contexto simétrico:** `SETCTX(n)` guarda y carga el bloque del jugador. Unos 4 cambios por vuelta.
 - **Dos pasadas de enemigos:** cada enemigo se ejecuta entero con el contexto de su objetivo (tabla `TGT`, el más cercano, revisado cada 16 fotogramas). El contacto (`$509c`) se comprueba además con el otro, con cambio ligero.
 - **Autor de la baja:** tabla `HIT`, anotada al dar el disparo; `$5e08` suma a quien toca.
 - **Plataformas y muros (`TWICE`):** la rutina original se llama otra vez con los datos del otro, con el estado "montado" guardado aparte (`DUOF`).
 - **Lenguas de la fase 4** (objeto con rutina `$493a0`, gancho `$493d4`): cada jugador tiene su estado en cada lengua (bytes $41, $0f, $1f; los del otro en `DUOF/DUOG/DUOH`),
   su empuje `[094a]`, qué lengua lo lleva `[d6ea]` y si está agarrado `[d6eb]`. Mientras alguien use la lengua o esté agarrado (`[0966]=$b5e4`), el objeto no cambia de objetivo.
+- **Trozos de armadura y doble de la daga** (efectos con rutina `$c8c6` y con cuadros `$20228`): `H_OBJ` en `$ed0c` los pinta con la paleta de su dueño (`OEFF`).
+- **Escenas y mapa:** `H_ENT` en `$68252` (dibujante de figuras; a6 = figura, a4 = sprites) repite a Arthur 32 píxeles detrás (9 en el mapa) con la paleta $1A.
+  Tipos en `$1f(a6)`: 0 caballo, 2 y 3 caballero, 5 mapa (solo a dos); $0d rey y $0f jinete de la presentación (siempre).
+- **Saltar escenas:** `SKIP1` (`$8760`, escena inicial) y `SKIP2` (`$4326`, mapa) miran también los botones de P2. A dos hace falta pulsación nueva. `START` borra `+$38` de P2 (escena inicial pendiente).
 - **Cámara:** jugador ficticio `FAKE` al que apunta `[0868]` solo durante `$39de`.
-- **RAM propia:** $FFE000-$FFED5F. **ROM propia:** $71A00-$73E2F (quedan 41.400 bytes hasta $7DFF0) y trampolines en $A0-$F0.
-- **Paletas de P2:** sprites $1A, $1B y $1C, que ninguna fase usa; toman el brillo de la de P1 (fundidos).
+- **RAM propia:** $FFE000-$FFED5F. **ROM propia:** $71A00-$74001 (quedan 40.900 bytes hasta $7DFF0) y trampolines en $A0-$F0.
+- **Paletas de P2:** sprites $1A (armadura) y $1B (oro), que nadie más usa; la $1C es del doble de la daga; toman el brillo de la de P1 (fundidos).
 - Con un jugador (`SIM=0`) todos los ganchos siguen el camino original.
 
 ## Pruebas (`fuente/pruebas`, MAME 0.264 con Lua)
@@ -53,7 +57,7 @@ Variables sueltas del jugador: `[085a-0877]`, `[0930-095b]` (`[0931]` inmune, `[
 
 ## Límites conocidos
 - En la partida perdida solo firma el récord quien tiene más puntos.
-- Presentación, mapa y final salen con un solo Arthur. El mapa dice READY.
+- El final sale con un solo Arthur: son partidas grabadas y un dibujo de fondo. El mapa dice READY.
 - Los puntos de un jefe hecho de varias partes pueden ir al más cercano y no al que da el último golpe.
 - Jefes de las fases 4 y 5 y Lucifer: probados con robots sin cuelgues, pero ninguno llegó a matarlos.
 - Sin paquete HBMAME.

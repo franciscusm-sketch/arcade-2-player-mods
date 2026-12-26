@@ -1,0 +1,72 @@
+<?xml version="1.0"?>
+<!-- Trucos de prueba para Arkanoid a 2 jugadores (set arkanoid). Direcciones en NOTAS_JUEGO.md -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@EF62==0) AND (maincpu.pb@C2A1==0) AND (maincpu.pb@ED71 GT 0) AND (maincpu.pb@ED71 LT 3) AND ((maincpu.pb@ED72 LT 20) OR (maincpu.pb@ECFD GT 0))">maincpu.pb@ED71=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pb@C2A0==1) AND (maincpu.pb@C2A1==0) AND (maincpu.pb@C225 GT 0) AND (maincpu.pb@C225 LT 3)">maincpu.pb@C225=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@C432=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Inmune a los disparos de Doh P1 (solo a dos)">
+    <script state="run">
+      <action condition="maincpu.pb@C2A0==1">maincpu.pb@C2A6=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Inmune a los disparos de Doh P2 (solo a dos)">
+    <script state="run">
+      <action condition="maincpu.pb@C2A0==1">maincpu.pb@C2A7=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Empezar en la ronda (elegir antes de pulsar START)">
+    <parameter min="1" max="33" step="1"/>
+    <script state="run">
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@EF75==0)">maincpu.pb@ED77=param-1</action>
+    </script>
+  </cheat>
+  <cheat desc="Ronda siguiente ahora">
+    <script state="on">
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@C4C4 GT 0) AND (maincpu.pb@ED72 LT 20)">maincpu.pb@ED83=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir a Doh (ronda 33) ahora">
+    <script state="on">
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@C4C4 GT 0) AND (maincpu.pb@ED72 LT 20)">maincpu.pb@ED72=1F</action>
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@C4C4 GT 0) AND (maincpu.pb@ED72 LT 20)">maincpu.pb@ED83=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Vencer a Doh ahora">
+    <script state="on">
+      <action condition="maincpu.pb@ED72==20">maincpu.pb@ECFD=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Abrir la puerta de salida">
+    <script state="on">
+      <action condition="(maincpu.pb@ED6F BAND 4) AND (maincpu.pb@C4C4 GT 0)">maincpu.pb@C4CE=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Soltar capsula (solo a dos)">
+    <parameter>
+      <item value="1">L laser</item>
+      <item value="2">E ancho</item>
+      <item value="3">C atrapa</item>
+      <item value="4">S lento</item>
+      <item value="5">B puerta</item>
+      <item value="6">D tres bolas</item>
+      <item value="7">P vida</item>
+    </parameter>
+    <script state="change">
+      <action condition="(maincpu.pb@C2A0==1) AND ((maincpu.pb@C658 BAND 80)==0)">maincpu.pb@C65A=5A</action>
+      <action condition="(maincpu.pb@C2A0==1) AND ((maincpu.pb@C658 BAND 80)==0)">maincpu.pb@C2B2=1</action>
+      <action condition="(maincpu.pb@C2A0==1) AND ((maincpu.pb@C658 BAND 80)==0)">maincpu.pb@C658=param</action>
+    </script>
+  </cheat>
+</mamecheat>

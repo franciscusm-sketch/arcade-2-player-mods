@@ -18,7 +18,7 @@ Los vídeos son poco representativos de una partida real: los ha jugado una sola
 
 {{TABLA_JUEGOS}}
 
-**Sin jugar aún** quiere decir que está probado con robots y comprobaciones automáticas, pero todavía no por una persona. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}).
+**Sin jugar aún** quiere decir que está probado con robots y comprobaciones automáticas, pero todavía no por una persona. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}). Los demás los ha probado el autor, varios de ellos por encima: van bastante bien, pero puede quedar algún detalle por pulir.
 
 ## Cómo jugar, en 3 pasos
 

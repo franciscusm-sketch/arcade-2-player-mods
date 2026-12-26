@@ -1,0 +1,231 @@
+<?xml version="1.0"?>
+<!-- Trucos para probar Black Tiger 2P. Los usa PROBAR_CON_TRUCOS.bat. Sirven tambien a un jugador. -->
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@E1FF=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas (los dos)">
+    <script state="run">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F220==0)">maincpu.pb@F3A0=3</action>
+      <action condition="(maincpu.pb@F220==1) AND (maincpu.pb@F224>0)">maincpu.pb@F224=3</action>
+      <action condition="(maincpu.pb@F220==1) AND (maincpu.pb@F225>0)">maincpu.pb@F225=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1 no pierde vitalidad">
+    <script state="run">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F221==0)">maincpu.pb@F40E=8</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F0AA=8</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2 no pierde vitalidad">
+    <script state="run">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F221==1)">maincpu.pb@F40E=8</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F13E=8</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3B2=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Los dos: 9999 zenny">
+    <script state="on">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A2=0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A3=9</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A4=9</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A5=9</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A6=9</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A7=0F</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A8=27</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F110=0</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F111=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F112=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F113=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F114=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F115=0F</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F116=27</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A4=0</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A5=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A6=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A7=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A8=9</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1A9=0F</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1AA=27</action>
+    </script>
+  </cheat>
+  <cheat desc="Los dos: mejor arma y armadura">
+    <script state="on">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3AC=4</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3AD=8</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F11A=4</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F11B=8</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1AE=4</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F1AF=8</action>
+    </script>
+  </cheat>
+  <cheat desc="Fase superada (pasar a la siguiente)">
+    <script state="on">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@E90E=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar a la fase">
+    <parameter>
+      <item value="0">Fase 2</item>
+      <item value="1">Fase 3</item>
+      <item value="2">Fase 4</item>
+      <item value="3">Fase 5</item>
+      <item value="4">Fase 6</item>
+      <item value="5">Fase 7</item>
+      <item value="6">Fase 8</item>
+    </parameter>
+    <script state="change">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@F3A1=param</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80)">maincpu.pb@E90E=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir al jefe de la fase">
+    <script state="on">
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@E030=07</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@E031=10</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@E032=01</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@E033=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22D=07</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22E=10</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22F=01</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F230=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F231=07</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F232=10</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F233=01</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F234=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F229=07</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22A=10</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22B=01</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==0)">maincpu.pb@F22C=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@E030=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@E031=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@E032=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@E033=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22D=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22E=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22F=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F230=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F231=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F232=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F233=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F234=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F229=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22A=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22B=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==1)">maincpu.pb@F22C=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@E030=02</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@E031=A8</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@E032=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@E033=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22D=02</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22E=A8</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22F=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F230=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F231=02</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F232=A8</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F233=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F234=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F229=02</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22A=A8</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22B=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==2)">maincpu.pb@F22C=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@E030=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@E031=80</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@E032=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@E033=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22D=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22E=80</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22F=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F230=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F231=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F232=80</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F233=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F234=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F229=03</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22A=80</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22B=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==3)">maincpu.pb@F22C=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@E030=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@E031=20</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@E032=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@E033=F0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22D=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22E=20</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22F=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F230=F0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F231=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F232=20</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F233=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F234=F0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F229=05</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22A=20</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22B=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==4)">maincpu.pb@F22C=F0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@E030=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@E031=99</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@E032=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@E033=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22D=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22E=99</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22F=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F230=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F231=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F232=99</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F233=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F234=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F229=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22A=99</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22B=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==5)">maincpu.pb@F22C=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@E030=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@E031=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@E032=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@E033=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22D=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22E=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22F=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F230=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F231=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F232=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F233=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F234=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F229=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22A=30</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22B=FF</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==6)">maincpu.pb@F22C=D0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@E030=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@E031=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@E032=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@E033=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22D=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22E=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22F=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F230=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F231=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F232=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F233=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F234=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F229=06</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22A=60</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22B=00</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F3A1==7)">maincpu.pb@F22C=50</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F235=0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F236=90</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F237=0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F238=90</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0) AND (maincpu.pb@F220==0)">maincpu.pb@F404=90</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F412=0</action>
+      <action condition="(maincpu.pb@E010!=0) AND (maincpu.pb@F400==80) AND (maincpu.pb@F228==0)">maincpu.pb@F418=1</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F0AE=0</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F0B4=1</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F142=0</action>
+      <action condition="maincpu.pb@F220==1">maincpu.pb@F148=1</action>
+    </script>
+  </cheat>
+</mamecheat>

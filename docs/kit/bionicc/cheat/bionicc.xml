@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!-- Bionic Commando 2 jugadores: trucos. P1 en $FFC640, P2 en $FFC690; variables del hack en $FFFB00 -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFC57E GT 0)">maincpu.pb@FFC57E=4</action></script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFFB06 GT 0)">maincpu.pb@FFFB06=4</action></script>
+  </cheat>
+  <cheat desc="Invencible P1 (trampas y fosos matan)">
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFC640==1) AND (maincpu.pb@FFC642 LT 4)">maincpu.pb@FFC67B=3</action></script>
+  </cheat>
+  <cheat desc="Invencible P2 (trampas y fosos matan)">
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFC690==1) AND (maincpu.pb@FFC692 LT 4)">maincpu.pb@FFC6CB=3</action></script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="maincpu.pw@FFC532==4">maincpu.pw@FFC5A0=0x199</action></script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run"><action>maincpu.pw@FFC550=9</action></script>
+  </cheat>
+  <cheat desc="Arma P1">
+    <parameter min="1" max="4" step="1"/>
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFC640==1)">maincpu.pb@FFC675=param</action></script>
+  </cheat>
+  <cheat desc="Arma P2">
+    <parameter min="1" max="4" step="1"/>
+    <script state="run"><action condition="(maincpu.pw@FFC532==4) AND (maincpu.pb@FFC690==1)">maincpu.pb@FFC6C5=param</action></script>
+  </cheat>
+  <cheat desc="Empezar en la fase (activar antes de START)">
+    <parameter><item value="0">1</item><item value="1">2</item><item value="2">3</item><item value="3">4</item><item value="4">5</item></parameter>
+    <script state="run"><action condition="(maincpu.pb@FFC56A==1) AND (maincpu.pw@FFC532==2) AND (maincpu.pb@FFC595==0xFF)">maincpu.pb@FFC588=param</action></script>
+  </cheat>
+  <cheat desc="Empezar junto al final de la fase (activar antes de START)">
+    <parameter><item value="0">1</item><item value="1">2</item><item value="2">3</item><item value="3">4</item><item value="4">5</item></parameter>
+    <script state="run">
+      <action>temp0=(maincpu.pb@FFC56A==1) AND (maincpu.pw@FFC532==2) AND (maincpu.pb@FFC595==0xFF)</action>
+      <action condition="temp0">maincpu.pb@FFC588=param</action>
+      <action condition="temp0">maincpu.pb@FFC595=param</action>
+      <action condition="temp0 AND (param==0)">maincpu.pd@FFC596=0x047004A0</action>
+      <action condition="temp0 AND (param==1)">maincpu.pd@FFC596=0x04800600</action>
+      <action condition="temp0 AND (param==2)">maincpu.pd@FFC596=0x06B20687</action>
+      <action condition="temp0 AND (param==3)">maincpu.pd@FFC596=0x06B2065C</action>
+      <action condition="temp0 AND (param==4)">maincpu.pd@FFC596=0x0680063A</action>
+    </script>
+  </cheat>
+</mamecheat>

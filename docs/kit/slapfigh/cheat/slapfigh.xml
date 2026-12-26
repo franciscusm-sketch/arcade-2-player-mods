@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@C803=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 0)">maincpu.pb@C189=3</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 0)">maincpu.pb@C19B=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 1)">maincpu.pb@C189=3</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 1)">maincpu.pb@C19B=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P1">
+    <comment>Las balas no hacen nada</comment>
+    <script state="off">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 0)">maincpu.pb@C1A8=maincpu.pb@C1A8 BAND DF</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 0)">maincpu.pb@CFF3=maincpu.pb@CFF3 BAND DF</action>
+    </script>
+    <script state="run">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 0)">maincpu.pb@C1A8=maincpu.pb@C1A8 BOR 20</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 0)">maincpu.pb@CFF3=maincpu.pb@CFF3 BOR 20</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P2">
+    <comment>Las balas no hacen nada</comment>
+    <script state="off">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 1)">maincpu.pb@C1A8=maincpu.pb@C1A8 BAND DF</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 1)">maincpu.pb@CFF3=maincpu.pb@CFF3 BAND DF</action>
+    </script>
+    <script state="run">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 1)">maincpu.pb@C1A8=maincpu.pb@C1A8 BOR 20</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 1)">maincpu.pb@CFF3=maincpu.pb@CFF3 BOR 20</action>
+    </script>
+  </cheat>
+  <cheat desc="Cursor de arma P1">
+    <comment>Elige con las flechas y pulsa Intro. La barra no se ilumina: vuelve al juego y pulsa el boton 2</comment>
+    <parameter>
+      <item value="1">SPEED</item>
+      <item value="2">SHOT</item>
+      <item value="3">SIDE</item>
+      <item value="4">WING</item>
+      <item value="5">BOMB</item>
+      <item value="6">LASER</item>
+      <item value="7">H.MISSILE</item>
+      <item value="8">SHIELD</item>
+    </parameter>
+    <script state="change">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 0)">maincpu.pb@C18F=param</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 0)">maincpu.pb@C1A1=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Cursor de arma P2">
+    <comment>Elige con las flechas y pulsa Intro. La barra no se ilumina: vuelve al juego y pulsa el boton 2</comment>
+    <parameter>
+      <item value="1">SPEED</item>
+      <item value="2">SHOT</item>
+      <item value="3">SIDE</item>
+      <item value="4">WING</item>
+      <item value="5">BOMB</item>
+      <item value="6">LASER</item>
+      <item value="7">H.MISSILE</item>
+      <item value="8">SHIELD</item>
+    </parameter>
+    <script state="change">
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFEA == 1)">maincpu.pb@C18F=param</action>
+      <action condition="((maincpu.pb@C17F BAND EF) == 4) AND (maincpu.pb@CFE8 == 1) AND (maincpu.pb@CFEA != 1)">maincpu.pb@C1A1=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Empezar en el area">
+    <comment>Activar antes de pulsar START</comment>
+    <parameter min="1" max="40" step="1"></parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@C17F == 2) AND (maincpu.pb@C18B == 0)">maincpu.pb@C18B=param</action>
+    </script>
+  </cheat>
+</mamecheat>

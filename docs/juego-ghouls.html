@@ -3,12 +3,12 @@
 <title>Ghouls&#x27;n Ghosts · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
-<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html" class="act">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html" class="act">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="ghoulsn-ghosts">Ghouls'n Ghosts</h1>
 <p><strong>Capcom, 1988</strong> · set <code>ghouls</code> (World) · 68000 a 10 MHz (placa CPS-1) · versión del 24-12-2026</p>
 <p>Dos Arthur a la vez en la segunda parte de Ghosts'n Goblins. El segundo lleva la armadura verde.</p>
 <blockquote>
-<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
 </blockquote>
 <div class="parcheador" data-juego="ghouls"></div>
 
@@ -23,6 +23,10 @@
 <tr>
 <td><img alt="Ghouls'n Ghosts a dos" src="img/ghouls/a_dos_1.png" /></td>
 <td><img alt="Ghouls'n Ghosts a dos" src="img/ghouls/a_dos_2.png" /></td>
+</tr>
+<tr>
+<td><img alt="Los dos en la escena inicial" src="img/ghouls/escena.png" /></td>
+<td><img alt="Los dos en la presentación" src="img/ghouls/presentacion.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -39,7 +43,14 @@
 <li><strong>Enemigos en dos pasadas:</strong> su código lee al jugador en unos 400 sitios. En vez de tocarlos uno a uno, cada enemigo corre entero con los datos del jugador al que persigue.</li>
 <li><strong>Plataformas para dos sin reescribirlas:</strong> la rutina original se llama dos veces, una por jugador.</li>
 <li><strong>Las lenguas de la fase 4</strong> arrastran a cada uno por su lado, también si están en dos de sentido contrario.</li>
+<li><strong>P2 también en las escenas:</strong> la presentación, la escena inicial y el mapa usan un mismo dibujante. Con un solo gancho ahí, el segundo caballero sale en todas.</li>
 <li><strong>Un contador que parecía del jugador</strong> era de los esqueletos: al duplicarlo, salían el doble.</li>
+</ul>
+<h2 id="corregido-tras-jugarlo">Corregido tras jugarlo</h2>
+<ul>
+<li>Los iconos de vidas salían con dos trozos cambiados de sitio.</li>
+<li>Los pedazos de la armadura de P2 y su doble de la magia de la daga salían con los colores de P1.</li>
+<li>Cuando P1 se quedaba sin vidas, salía otra vez la escena inicial en vez del mapa.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
@@ -51,9 +62,9 @@
 <ul>
 <li><strong>Los jefes de las fases 4 y 5 y Lucifer no se han llegado a derrotar en las pruebas.</strong> Los robots pelean con ellos sin cuelgues.</li>
 <li>En la partida perdida solo firma el récord quien tiene más puntos.</li>
-<li>La presentación, el mapa y el final salen con un solo Arthur.</li>
+<li>El final sale con un solo Arthur: son partidas grabadas y un dibujo de fondo.</li>
 <li>Los puntos de un jefe de varias partes pueden ir al más cercano y no a quien lo remata.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/ghouls"><code>fuente/ghouls</code></a>: <code>gng2p.s</code>, <code>ganchos.py</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/ghouls/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/ghouls"><code>fuente/ghouls</code></a>: <code>gng2p.s</code>, <code>ganchos.py</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/ghouls/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

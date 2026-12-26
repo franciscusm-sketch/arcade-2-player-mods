@@ -15,25 +15,43 @@ JUEGOS=[
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,
       estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos.',mame='normal',fecha='20-12-2026'),
 ]
-# Hechos el 23 y 24-12-2026: probados con robots, pendientes de jugar por el autor
-_P='Pendiente de que lo juegue el autor.'
+# Hechos del 23 al 25-12-2026: probados con robots y jugados por encima por el autor el 25 y 26
+_P='Jugado por encima por el autor, no a fondo.'
 JUEGOS+=[
  dict(id='1942',nombre='1942',anio=1984,fab='Capcom',set='1942',cpu='Z80 con bancos',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por las 32 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 32 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='cabal',nombre='Cabal',anio=1988,fab='TAD',set='cabal',set_mame='cabal3p',cpu='68000',jug=3,
-      estado='Completo (3 jugadores), sin jugar aún',nota='El tercer jugador necesita un MAME compilado con el set cabal3p. '+_P,mame='compilar',fecha='23-12-2026'),
+      estado='Completo (3 jugadores)',nota='El tercer jugador necesita un MAME compilado con el set cabal3p. '+_P,mame='compilar',fecha='23-12-2026'),
  dict(id='ghouls',nombre="Ghouls'n Ghosts",anio=1988,fab='Capcom',set='ghouls',cpu='68000 (CPS-1)',jug=2,
-      estado='Jugable, sin jugar aún',nota='Los jefes 4, 5 y Lucifer no se han derrotado en las pruebas. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Jugable',nota='Los jefes 4, 5 y Lucifer no se han derrotado en las pruebas. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='gberet',nombre='Green Beret',anio=1985,fab='Konami',set='gberet',cpu='Z80 (Konami GX577)',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por las 8 fases. '+_P,mame='normal',fecha='23-12-2026'),
+      estado='Completo',nota='Robots por las 8 fases. '+_P,mame='normal',fecha='23-12-2026'),
  dict(id='rtype',nombre='R-Type',anio=1987,fab='Irem',set='rtype',cpu='NEC V30 (Irem M72)',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por las 8 fases y el final. '+_P,mame='normal',fecha='23-12-2026'),
+      estado='Completo',nota='Robots por las 8 fases y el final. '+_P,mame='normal',fecha='23-12-2026'),
  dict(id='rastan',nombre='Rastan',anio=1987,fab='Taito',set='rastan',cpu='68000',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por las 6 rondas, jefes y final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 6 rondas, jefes y final. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='tigeroad',nombre='Tiger Road',anio=1987,fab='Capcom',set='tigeroad',cpu='68000',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por todos los tramos, jefes y final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por todos los tramos, jefes y final. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='trojan',nombre='Trojan',anio=1986,fab='Capcom',set='trojan',cpu='Z80 con bancos',jug=2,
-      estado='Completo, sin jugar aún',nota='Robots por las 12 fases; jefes 1 a 4 vencidos. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 12 fases; jefes 1 a 4 vencidos. '+_P,mame='normal',fecha='24-12-2026'),
+]
+JUEGOS+=[
+ dict(id='arkanoid',nombre='Arkanoid',anio=1986,fab='Taito',set='arkanoid',cpu='Z80 + 68705',jug=2,
+      estado='Completo',nota='Robots por las 33 rondas, Doh y el final. '+_P,mame='normal',fecha='25-12-2026'),
+ dict(id='arknoid2',nombre='Arkanoid II',anio=1987,fab='Taito',set='arknoid2',cpu='2 × Z80',jug=2,
+      estado='Completo, sin jugar aún',nota='Robots por las 34 rondas, los dos jefes y el final. Pendiente de que lo juegue el autor.',mame='normal',fecha='26-12-2026'),
+ dict(id='bionicc',nombre='Bionic Commando',anio=1987,fab='Capcom',set='bionicc',cpu='68000',jug=2,
+      estado='Completo',nota='Robots por las 5 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
+ dict(id='blktiger',nombre='Black Tiger',anio=1987,fab='Capcom',set='blktiger',cpu='Z80 con bancos',jug=2,
+      estado='Completo',nota='Robots por las 8 fases; los 8 jefes vencidos. '+_P,mame='normal',fecha='24-12-2026'),
+ dict(id='fshark',nombre='Flying Shark',anio=1987,fab='Toaplan',set='fshark',cpu='68000 + DSP',jug=2,
+      estado='Completo',nota='Robots por todas las zonas. '+_P,mame='normal',fecha='25-12-2026'),
+ dict(id='rygar',nombre='Rygar',anio=1986,fab='Tecmo',set='rygar',cpu='Z80 con bancos',jug=2,
+      estado='Completo',nota='Robots por las 27 rondas y el final. '+_P,mame='normal',fecha='24-12-2026'),
+ dict(id='slapfigh',nombre='Slap Fight',anio=1986,fab='Toaplan',set='slapfigh',alt='alcon',cpu='Z80 + 68705',jug=2,
+      estado='Completo',nota='Robots por las 40 áreas. '+_P,mame='normal',fecha='25-12-2026'),
+ dict(id='solomon',nombre="Solomon's Key",anio=1986,fab='Tecmo',set='solomon',cpu='Z80',jug=2,
+      estado='Completo',nota='Robots por las 52 salas y el final. '+_P,mame='normal',fecha='24-12-2026'),
 ]
 # Orden alfabetico en el menu, la tabla y el parcheador
 JUEGOS.sort(key=lambda g:g['nombre'].lower())

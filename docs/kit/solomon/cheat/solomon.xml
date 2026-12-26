@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!-- Trucos para probar Solomon's Key 2P. Los usa PROBAR_CON_TRUCOS.bat -->
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pb@C04C=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: vidas infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==0)">maincpu.pb@C237=4</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==1) AND (maincpu.pb@CB00==1)">maincpu.pb@CB50=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: vidas infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==1) AND (maincpu.pb@CB00==1)">maincpu.pb@C237=4</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==0) AND (maincpu.pb@CB00==1)">maincpu.pb@CB50=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: invencible">
+    <script state="run">
+      <action>maincpu.pb@CB06=2</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@CB06=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: invencible">
+    <script state="run">
+      <action>maincpu.pb@CB07=2</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@CB07=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 1: bolas de fuego infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==0)">maincpu.pb@C25D=55</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==1) AND (maincpu.pb@CB00==1)">maincpu.pb@CB5D=55</action>
+    </script>
+  </cheat>
+  <cheat desc="Jugador 2: bolas de fuego infinitas">
+    <script state="run">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==1) AND (maincpu.pb@CB00==1)">maincpu.pb@C25D=55</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB01==0) AND (maincpu.pb@CB00==1)">maincpu.pb@CB5D=55</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0)">maincpu.pb@C095=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Abrir la puerta (coge la llave por ti)">
+    <comment>Solo en partida. La puerta se puede cruzar aunque se siga viendo cerrada.</comment>
+    <script state="on">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1)">maincpu.pb@(C0BD+maincpu.pb@C247)=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Pasar a la sala siguiente">
+    <script state="on">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1) AND (maincpu.pb@C19D==0)">maincpu.pb@C010=1C</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir a la sala">
+    <comment>Elige el numero y pulsa. Sale por la puerta y la siguiente es la elegida. Solo en partida.</comment>
+    <parameter min="0" max="50" step="1"/>
+    <script state="change">
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1) AND (maincpu.pb@C19D==0)">maincpu.pb@C24B=param</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1) AND (maincpu.pb@C19D==0)">maincpu.pb@C24C=param</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1) AND (maincpu.pb@C19D==0)">maincpu.pb@C24D=param</action>
+      <action condition="((maincpu.pb@C044 BAND 1) != 0) AND (maincpu.pb@CB02==1) AND (maincpu.pb@C19D==0)">maincpu.pb@C010=1C</action>
+    </script>
+  </cheat>
+</mamecheat>

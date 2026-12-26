@@ -3,13 +3,13 @@
 <title>El prompt · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
-<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v10.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v18.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v10">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v10</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v18">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v18</h2>
 <blockquote>
-<p><strong>Versión 10, 24-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 15 juegos (apéndice B).
+<p><strong>Versión 18, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -23,6 +23,10 @@ Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez 
 <tr>
 <td>Código fuente de MAME</td>
 <td><code>D:\CLAUDE\MAME</code> (en <code>SRC</code>)</td>
+</tr>
+<tr>
+<td>MAME con el que juega el usuario (ruta por defecto de los <code>.bat</code>)</td>
+<td><code>D:\EMULADORES\groovymame_0287.222c_win-7-8-10\mame.exe</code></td>
 </tr>
 <tr>
 <td>Este prompt, siempre el de número más alto</td>
@@ -39,6 +43,8 @@ Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez 
 </tbody>
 </table>
 <p><strong>Al terminar cada juego se hacen dos cosas, en este orden: su prompt individual, que dice de qué versión del global parte, y la versión nueva del global</strong> (sección 11).</p>
+<p><strong>Cómo trabaja el usuario:</strong> un solo proyecto común, «modificar juegos a 2 jugadores», con <strong>un chat por juego</strong>. Cada chat lee este prompt y el individual de su juego. Puede haber varios trabajando a la vez:
+este prompt y la web son de todos, así que mira siempre cómo están justo antes de escribir (sección 11).</p>
 <p><strong>Cómo usarlo en un juego nuevo:</strong> basta con decir el juego. Lee este prompt, la ficha del driver en el código de MAME y, si se parece la máquina, un proyecto
 anterior (apéndice B). Casi cada línea fue un fallo real, muchas veces encontrado por el usuario jugando.</p>
 <p><strong>El caso típico</strong> es un juego con 2 jugadores <strong>alternos</strong> que pasa a <strong>simultáneos</strong>. Para 3 o más, sección 5c.
@@ -79,6 +85,13 @@ No supongas que el hardware es el del proyecto anterior.</p>
 <li><strong>Sprites:</strong> cuántos, tamaño, límite por línea, orden de dibujo. ¿La tabla de objetos es la de sprites?</li>
 <li><strong>Ejes:</strong> hacia dónde crece la Y y si la pantalla está girada.</li>
 <li><strong>Comprobación de ROM/RAM al arrancar:</strong> si llega a ejecutarse, dónde está la tabla de sumas y qué pasa si falla. Si suma por chip o por XOR, basta con compensar en bytes libres.</li>
+<li><strong>Diales y ratones:</strong> ¿quién los lee? Si es un microcontrolador con una línea que elige mando, haz una segunda lectura en la misma interrupción cambiando esa línea. Guarda el dial en variables propias y pásalo al
+  contexto una vez por vuelta. Los botones, con flanco por jugador: el original suele comparar el puerto entero y uno dispararía al soltar el otro.</li>
+<li><strong>¿El driver pide ROM internas de un chip?</strong> (<code>m68705p5/bootstrap.bin</code>). Como el <code>.bat</code> usa su propio <code>-rompath</code>, tienen que ir en <code>roms</code>. Muchas veces están dentro del volcado del propio chip: compruébalo por CRC.</li>
+<li><strong>Los nombres de ROM cambian entre versiones de MAME</strong> (Flying Shark: <code>b02_18-1.p8</code> y <code>.m8</code>). Con la suma cambiada, MAME ya no la encuentra por CRC y solo mira el nombre: pon la misma ROM con todos sus nombres.</li>
+<li><strong>¿Qué se mueve, el jugador o el fondo?</strong> En Black Tiger y Rygar el avance mueve el mapa y el jugador casi no cambia de sitio: decide el diseño de la cámara a dos (5a).</li>
+<li><strong>¿Hay un modo simultáneo a medias, sin usar?</strong> Búscalo antes de diseñar: enemigos que comprueban un segundo bloque igual al del jugador (<code>tst.b</code> a dos direcciones separadas por el
+  tamaño de la ficha), choques repetidos para otra dirección, cámara con dos ramas, firma de récord para dos. Bionic Commando (alterno de cara al público) lo tenía casi entero.</li>
 <li><strong>Modo de 2 jugadores original:</strong> ninguno, alterno o simultáneo. <strong>¿Vidas o energía con <em>continue</em>?</strong></li>
 <li><strong>ROM y RAM libres</strong> candidatas (se confirman en la sección 4).</li>
 </ul>
@@ -216,7 +229,8 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
    parece un fallo del hack.</p>
 </li>
 <li>
-<p><strong>Si la placa se parece a la de un proyecto anterior, adapta su emulador:</strong> el de Commando pasó a 1942 y a Green Beret cambiando mapa, bancos, interrupciones y vídeo.</p>
+<p><strong>Si la placa se parece a la de un proyecto anterior, adapta su emulador:</strong> el de Commando pasó a 1942 y a Green Beret cambiando mapa, bancos, interrupciones y vídeo.
+   <strong>Ojo al núcleo Z80 de Rygar y anteriores:</strong> <code>BIT n,(HL)</code> volvía a escribir el valor en memoria. Con registros de E/S es grave. Corregido en <code>ARKANOID 1/fuente/tools/z80/z80.c</code>: parte de ese.</p>
 </li>
 <li><strong>Mapa de accesos:</strong> qué direcciones se han leído o escrito y desde dónde. De una pasada da la RAM libre, la ROM que nadie lee y el código muerto.</li>
 <li><strong>Robot invencible por todas las fases antes de diseñar</strong> (un <code>ret</code> en los choques de una ROM de prueba, o el DIP de invulnerabilidad si lo hay): recorre el juego solo y completa el desensamblado.
@@ -226,6 +240,7 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
   rutina, registro de órdenes de sonido.</li>
 <li><strong>Modo de CPU acelerada</strong> (más ciclos por línea) para la regresión: quita el ruido de tiempos.</li>
 <li><strong>Avisos de lo que en la máquina real cuelga:</strong> error de dirección, perro guardián, escritura en ROM, salto a zona vacía.</li>
+<li><strong>Una NMI por línea ya activada no se repite.</strong> Si tu emulador la repite, parece un cuelgue del hack (Solomon's Key).</li>
 <li><strong>Estados guardados: restaura RAM y E/S, nunca la ROM.</strong> Si no, se ejecuta código viejo y las pruebas mienten.</li>
 <li><strong>Punto seguro:</strong> lee y escribe variables solo al empezar la vuelta del juego (o tras terminar la IRQ en curso), nunca a
   mitad del intercambio de contexto. Ojo: el bonus puede tener otro bucle.</li>
@@ -260,7 +275,8 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li><strong>Variables "del jugador" que no lo son:</strong> si solo las toca la rutina de un enemigo, son suyas. En Ghouls'n Ghosts, un contador de esqueletos metido en el contexto duplicaba enemigos.</li>
 <li><strong>¿Una sola rutina de colisiones?</strong> Basta con llamarla una vez por jugador. Lista también los enemigos que <strong>escriben</strong> en el jugador (agarres, arrastres): son los que se rompen a dos.</li>
 <li><strong>Tipo de entrada de cada tramo</strong> (andar, volar, caer, trepar): suele haber una tabla, y P2 tiene que crearse en ese modo.</li>
-<li><strong>Paleta libre:</strong> mídela en <strong>todas</strong> las fases y busca en todas las tablas de color del programa. La $B de Rastan parecía libre y se usaba en tres rondas.</li>
+<li><strong>Paleta libre:</strong> mídela en <strong>todas</strong> las fases y busca en todas las tablas de color del programa. La $B de Rastan parecía libre y se usaba en tres rondas.
+  Mídela también con <strong>cada arma, magia y transformación</strong>: en Ghouls'n Ghosts, la $1C solo la usaba una magia y P2 se la pisaba.</li>
 <li><strong>ROM libre: no te fíes del relleno.</strong> Hay datos dentro de zonas <code>FF</code> y zonas de ceros que sí están libres. Decide con
   vigilancia de lecturas en todas las fases y la demo, descartando la rutina de suma de control. En Trojan, 6 bytes <code>FF</code> eran el final de un texto y 2 se
   leían como mapa: los encontró la regresión a un jugador, no la vigilancia.</li>
@@ -279,6 +295,17 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
   todas las situaciones. Si son varios, pon una entrada <strong>en la misma dirección en cada banco</strong>. Antes de llamar a otro banco, busca sitio en el que está puesto casi siempre.</li>
 <li><strong>El arranque y el autotest corren antes que nada:</strong> un gancho en una rutina común se ejecuta también ahí, con la RAM
   sin inicializar.</li>
+<li><strong>Protección repartida (Taito, Arkanoid):</strong> sumas por páginas de 4 KB en medio de la partida, trozos de código comparados con una copia y un microcontrolador que recibe toda la ROM y mira la suma <strong>y cuántos bytes
+  valen FF</strong>. Busca los bucles <code>add a,(hl)</code> y los <code>cpi</code>. El montador recalcula las sumas, compensa lo del chip en bytes libres y se niega a tocar los trozos comparados. Los fallos no salen al arrancar, sino rondas después.</li>
+<li><strong>Los mapas de fase pueden estar entre el código</strong> y parecer relleno (<code>00</code>, <code>FF</code>): solo la vigilancia de lecturas en todas las fases lo dice, descartando antes las rutinas de suma.</li>
+<li><strong>Tareas que nadie arranca</strong> (editor de fases, modos de desarrollo): busca quién llama a cada entrada de la tabla de tareas. En Arkanoid dieron 1.600 bytes.</li>
+<li><strong>Condiciones pensadas para uno solo:</strong> busca los <code>cp 1</code> sobre cosas que a dos se duplican. En Arkanoid II la cápsula que multiplica las bolas solo salía con una bola en juego: a dos no habría salido casi nunca, y ninguna prueba lo avisa.</li>
+<li><strong>Pila por tarea:</strong> mide hasta dónde baja la pila de cada una en el original antes de colgar ganchos. En Arkanoid II son 32 bytes y ya se salían; la solución es dar pila propia a la partida a dos y a las tareas justas.</li>
+<li><strong>Protección repartida (Toaplan, Slap Fight):</strong> el programa relee unos 40 bytes de su propio código por todas partes y salta a basura si cambian. Lístalos (<code>ld a,(dir de ROM)</code>) y que el montador se niegue a tocarlos.</li>
+<li><strong>Núcleo de tareas que solo ceden:</strong> si la tarea de la partida no cede nunca porque va cargada, las demás (textos, puntos, tiempo) no corren. Cede uno de cada 8 fotogramas (Black Tiger).</li>
+<li><strong>Tras ceder, el banco puede ser otro:</strong> duerme solo desde ROM fija, y al copiar plantillas de objetos pon antes el banco del objeto (Black Tiger).</li>
+<li><strong>La ROM de sonido como almacén:</strong> si las dos CPU comparten RAM y esa RAM ejecuta código, el Z80 de sonido puede copiar el hack al arrancar. En Slap Fight sobraban 941 bytes ahí con la ROM principal llena.</li>
+<li><strong>¿Quién lee los mandos y cuándo entra la interrupción?</strong> Si solo se habilita dentro de la espera del fotograma, no hacen falta <code>di</code>/<code>ei</code>, y los choques de los dos caben en el tiempo del VBLANK.</li>
 <li><strong>Recorre las fases por su camino real.</strong> Pueden no ir seguidas (Shinobi). Un salto falso invalida las pruebas que
   dependan de él: compruébalo con la ROM original.</li>
 </ul>
@@ -304,6 +331,11 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <td>Shinobi, RoboCop, Kicker</td>
 </tr>
 <tr>
+<td><strong>Despertar el modo nativo</strong></td>
+<td>quedan restos de un segundo jugador simultáneo</td>
+<td>Bionic Commando</td>
+</tr>
+<tr>
 <td><strong>Hueco de objeto nuevo</strong></td>
 <td>el juego ya es simultáneo o sobra ROM</td>
 <td>Golden Axe</td>
@@ -316,6 +348,12 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 </tbody>
 </table>
 <p>Se combinan: rutina llamada dos veces y un intercambio pequeño para lo que use direcciones fijas (en Commando, 10 bytes).</p>
+<p><strong>Despertar el modo nativo (Bionic Commando: jugable en la primera ROM, 98–100 % de velocidad):</strong> llama a la rutina del jugador con la segunda ficha y haz un <strong>censo de cada lectura fija de P1</strong>
+que no tenga su pareja de P2. Lo que falte se rellena por tipos:
+- objetos que miran a P1: cambia su puntero en la tabla de tipos por uno que, solo durante esa rutina, ponga al más cercano en el sitio de P1;
+- trampas, puertas y plataformas: la rutina dos veces, una por jugador, con sus marcas de contacto aparte;
+- quien elige objetivo al nacer, que vuelva a elegir. Corrige también las erratas del original en la rama de P2, que nadie probó (dos saltos al revés).
+- <strong>Si el juego ya tiene una forma vistosa de volver (paracaídas), úsala para todo:</strong> muerte, entrada a mitad y reunión del rezagado (sin perder vida ni arma). Evita buscar suelo o sitio libre.</p>
 <p><strong>Con intercambio, cómo repartir el fotograma.</strong> Elige por la CPU que sobre y por cuánto miran los enemigos al jugador:</p>
 <table>
 <thead>
@@ -361,6 +399,9 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
   disparos) se comprueba contra los dos siempre; si dan al otro, deja una marca y resuélvela cuando esté cargado, comprobando de quién es.</li>
 <li><strong>Con uno solo vivo, corre la rutina original completa</strong> con su contexto: P2 solo sale idéntico por construcción (Rastan).</li>
 <li><strong>Turnar el orden</strong> de los jugadores cada 8 vueltas, para que ninguno se lleve siempre el golpe.</li>
+<li><strong>Alterna + cambio ligero al golpear (Slap Fight):</strong> un cambio completo por fotograma, y solo cuando un enemigo tocado es del otro se cambian vidas, arma y puntos pendientes mientras corre su rutina. No hace falta un gancho por enemigo.
+  Un cambio de más cada 64 fotogramas evita que los ritmos pares (cada 32) vean siempre al mismo jugador.</li>
+<li><strong>Copia solo lo vivo:</strong> en listas de disparos, salta las casillas vacías en los dos lados. Una variable con bits de la fase y del jugador se cambia con máscara.</li>
 <li><strong>Tablas grandes por jugador (disparos): no las copies.</strong> Haz variable su dirección y mete solo el puntero en el contexto. En Z80, pon los bloques de P2 con el mismo byte bajo: solo cambia el alto.</li>
 <li><strong>Al contexto van también</strong> la lista de huecos libres de sus proyectiles, la pila de "quién me agarra", el mando actual y el anterior, y el lado del marcador.</li>
 <li><strong>Quien provoca un cambio de estado (salida, fin de fase, victoria) queda cargado.</strong> El código de después solo mira al cargado; si no, se cuelga esperando.</li>
@@ -423,22 +464,53 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li><strong>Bancos:</strong> rutina de salto lejano en la ROM fija que cambia de banco, llama y vuelve. El código que lee tablas de un banco
   tiene que correr con ese banco activo.</li>
 <li>Guarda <strong>todo registro</strong> que uses en rutinas que ya existían, y respeta los valores de salida.</li>
+<li><strong>Alterno con punteros a ficha y cuerpo (Rygar):</strong> es el caso más barato. Se cambia el puntero de la ficha y se copian solo los bytes personales del cuerpo.
+  Mira byte a byte: el estado del mundo (topes de la fase, cuerda, posición del mapa) puede vivir <strong>dentro</strong> del cuerpo del jugador y se queda fuera.</li>
+<li><strong>Gancho en la espera del fotograma:</strong> si las escenas bloqueantes llaman todas a la misma rutina de espera, ahí se dibuja a P2 copiando a P1, y una marca avisa al bucle a dos para reunirlos al volver.</li>
+<li><strong>Cámara de velocidad fija:</strong> si los enemigos compensan el avance con una constante cuando hay una marca de "se ha movido el mapa", la cámara va a esa velocidad o parada.</li>
+<li><strong>Cámara virtual por jugador (Black Tiger):</strong> si el código mueve el scroll en vez del jugador, cada uno guarda el suyo y su código corre sin cambios; la cámara de verdad es el punto medio. Mientras tanto la interrupción usa una copia.</li>
+<li><strong>Cámara proporcional a la X del avión (Flying Shark):</strong> aquí el punto medio <strong>sí</strong> vale. Limita los píxeles por fotograma.</li>
+<li><strong>Hacer variable una dirección fija sin gastar sitio:</strong> en Z80, <code>ld ix,nn</code> y <code>ld ix,(nn)</code> ocupan lo mismo, y <code>ld a,(nn)</code> lo que un <code>call</code>; en 68000, <code>lea objeto,An</code>, <code>movea.l (var),An</code> y <code>jsr</code> ocupan 6 bytes.
+  Con lo rápido en la NMI y el resto en una cola de tareas (Solomon's Key), punteros por jugador salen mucho más baratos que intercambiar objetos. La NMI recarga siempre su puntero al entrar: el bucle principal puede estar a mitad del cambio.</li>
+<li><strong>Escenas con guion (despegue, aterrizaje):</strong> manda uno con el código original y el otro le acompaña desplazado (Flying Shark).</li>
+<li><strong>Tienda:</strong> por turnos, cada uno con su mando y su dinero, y un rótulo que diga de quién es el turno (Black Tiger).</li>
+<li><strong>Al que se queda dentro de un muro</strong> (bloques que se crean a dos), reúnelo con el otro sin quitarle vida (Solomon's Key).</li>
+<li><strong>Cuerdas y tramos guiados:</strong> los dos como una unidad, uno desplazado, con los mandos sumados. Si cae uno, el otro sigue en el mismo punto.</li>
+<li><strong>Dos cambios de contexto por vuelta:</strong> paso de A, cambio, paso de B, cámara y enemigos de B con B cargado, cambio, enemigos de A. En Rygar subió la ronda más cargada del 94 al 99 %.</li>
+<li><strong>Juego de una sola pantalla con un bucle de partida de variables fijas (Arkanoid):</strong> corre el <strong>bucle entero dos veces por vuelta</strong>, una por jugador, con todo lo suyo en el contexto (nave, bolas, disparos,
+  velocidad, premio activo, botón, dial, vidas). Lo común (enemigos, muro, premio que cae) se queda fuera. En Arkanoid fueron 102 bytes, 35 parches, y los dos jugando en la primera ROM.</li>
+<li><strong>Plantilla del recién nacido:</strong> guarda el contexto justo al acabar la preparación de la ronda. Renacer y entrar a mitad son copiarla y desplazar la x. También sirve si la partida empezó con uno solo.</li>
+<li><strong>Juegos de bola o pala:</strong> una bola por jugador, y muere quien pierde las suyas. Las bolas botan en las dos palas (prueba la otra pala cargando solo sus 5 variables). Las palas se cruzan sin chocar.</li>
+<li><strong>Proyectiles compartidos (Arkanoid II):</strong> si las bolas son de los dos, el bucle corre una sola vez. Contexto solo para la nave (92 bytes) y un byte de dueño por bola; los puntos, el color y quién pierde la vida salen de ese byte.
+  Reglas del usuario que gustan: la bola es del último que la toca, nadie muere mientras quede una y al multiplicarse alternan de color.</li>
+<li><strong>Animaciones con esperas (aparecer, explotar):</strong> no las repitas para P2. Mientras duran, la interrupción copia los sprites de P1 desplazados y con el otro color.</li>
+<li><strong>Rutinas que solo miran el objeto 0 (jefe contra bola):</strong> un envoltorio que pone cada objeto en el sitio del 0, llama y lo devuelve.</li>
+<li><strong>Lo que solo puede atender uno (premio que cae):</strong> hazlo una vez por vuelta, en la pasada de quien lo tenga encima.</li>
 </ul>
 <h3 id="5b-sprites-y-color-de-p2">5b. Sprites y color de P2</h3>
 <ul>
 <li><strong>Si el juego tiene lista de dibujo enlazada:</strong> un nodo propio para el cuerpo de P2, y se le copian posición y fotograma justo antes de dibujar.</li>
 <li><strong>Escenas sin control:</strong> tras montar la lista de sprites, copia los que usan la paleta del protagonista, desplazados y con la paleta de P2. Una sola rutina cubre
   presentación, intermedios, récord y final; si solo queda P2, se recolorean en vez de copiarse.</li>
+<li>Si las escenas tienen su propio dibujante de figuras (Ghouls'n Ghosts), engánchate ahí: por cada figura del protagonista, dibújala otra vez detrás según hacia dónde mira y cambia la paleta de lo recién
+    escrito. Lista antes los tipos de figura de cada escena con una captura de lecturas; el caballo o vehículo se copia también.</li>
+<li>La paleta de P2 puede no estar cargada fuera de la partida: escríbela con el brillo de la de P1, y en escenas en sepia usa el mismo sepia más oscuro.</li>
+<li>Lo desplazado puede salirse por un borde y asomar por el otro: ocúltalo.</li>
+<li><strong>Lo que suelta el jugador</strong> (trozos de armadura, casco, arma) son objetos aparte con la paleta de P1: apunta quién los creó y recoloréalos al dibujar (Ghouls'n Ghosts, visto por el usuario).</li>
 <li><strong>Sprites:</strong> huecos que nadie use; si no los hay, dibuja a P2 en un búfer, cópialo al final del fotograma a los huecos vacíos y
   devuélvelos ocultos al empezar el siguiente. Primero el cuerpo, después las balas. Mejor aún:</li>
 <li>si cada enemigo tiene su bloque de sprites, dibuja a P2 en el de uno que no esté (Trojan: de 5.000 ciclos a 300);</li>
 <li>o colócalo en la interrupción, en los huecos vacíos <strong>de ese fotograma</strong> (1942), con pila propia;</li>
 <li>si la lista es dinámica (Green Beret), no necesita huecos. Para parpadear, llama a la rutina de dibujo y devuelve el puntero y el contador.</li>
+<li>si el hardware dibuja más sprites de los que el juego usa (Slap Fight: 512 y usa 256), haz variable la base de la tabla: P2 usa los mismos índices en la otra mitad. Las balas, a una base aún mayor, para que nunca queden tapadas.</li>
+<li>si hay poquísimos (16 en Arkanoid), haz tu propia lista: primero lo que no puede parpadear, luego enemigos y disparos por turnos, y las sombras con lo que sobre. La interrupción copia esa lista solo mientras
+    el bucle la renueva (un contador que baja); en las demás escenas sale la original.</li>
 <li>Busca huecos con dueño que en partida no pintan nada: rótulos de la demo, máscaras fuera de pantalla (Rastan). Mira en el driver si hay huecos que solo salen en media pantalla (1942).</li>
 <li><strong>Paleta en RAM:</strong> no reserves una fija por no haberla visto ocupada (en RoboCop era la del jefe). Al copiar los sprites, dale a P2
   una que nadie use ese fotograma, guarda la original y devuélvela al soltarla. Hazlo <strong>en el VBLANK</strong>, justo antes de copiar los
   sprites: el juego recarga paletas en fundidos y pausas sin ejecutar los objetos. Vigila la caché de paletas en todos sus caminos.
   Si el juego vuelca su paleta entera en cada VBLANK, escribe la de P2 justo después: no hay nada que guardar. Cambia también los tonos de otros modos (la capa de vuelo de Tiger Road).</li>
+<li><strong>Los jefes grandes usan sprites y paletas que en las fases parecen libres</strong> (Black Tiger): mide también con cada jefe en pantalla y ten un segundo juego de huecos y color para ellos.</li>
 <li><strong>Color en PROM:</strong> solo puedes elegir otra paleta. No hay transparencias ni mezclas: no las prometas. Saca una imagen con el
   personaje en todas, elige la que más se distinga de P1 y de los enemigos, y enséñala. Comprueba que vale en todos los bancos de
   paleta y en la presentación. Si todas las útiles dejan a P2 igual, <strong>pregunta si se puede tocar la PROM de sprites</strong>: suele tener filas sin usar y el MAME normal la acepta (1942).</li>
@@ -480,6 +552,7 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 - [ ] Mando, COIN y START de cada uno; créditos; juego libre; DIP de vidas, cabina y mandos (sin voltear, sin "mando único").
 - [ ] Empezar a dos, entrar a mitad, volver tras agotar vidas, <em>continue</em> con cada START.
 - [ ] Al entrar: puntos a 0, rótulo y marcador pintados.
+- [ ] Al entrar a mitad: qué pasa con las balas que ya volaban y con las marcas de la partida anterior (los dos únicos fallos graves de Flying Shark).
 - [ ] P2 se crea con la plantilla del juego, no copiando a P1 (podría estar saltando o agarrado).
 - [ ] P2 no actúa en la demo. Al acabar, se borra su estado: la siguiente partida de uno empieza limpia, también el marcador.
 - [ ] <strong>Relevo en todos los caminos de muerte:</strong> normal, por tiempo, por caída, y cuando el último vivo cae mientras el otro espera.
@@ -525,6 +598,9 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
       color. Busca <strong>todas</strong> las rutinas que ponen esa escena (Commando tenía dos helicópteros) y prueba el caso de P2 solo.
 - [ ] <strong>P2 salta escenas igual que P1.</strong> Busca cada lectura del mando "del jugador activo" fuera de la partida (en Hammerin' Harry, <code>[0C0B]</code> en 3 sitios)
       y haz que mire también el de P2 cuando se juega a dos. Prueba: pulsa el botón de cada uno en cada escena y mide cuánto dura; sin pulsar, igual que el original.
+      A dos, exige <strong>pulsación nueva</strong>: si vale el botón mantenido, quien sigue machacando el ataque corta la escena sin querer (Ghouls'n Ghosts).
+- [ ] <strong>Avisos de «una sola vez» en la ficha del jugador</strong> (escena inicial, tutorial): bórralos también en la de P2. Si no, con P1 fuera vuelve a salir la intro en vez del mapa.
+      Prueba empezar vida con P1 fuera, con P2 fuera y con los dos, y que mapa y escenas muestren solo a quien juega.
 - [ ] Textos que nombran a un jugador, neutros y centrados. Suelen estar en tablas <code>[posición][color][texto]</code> y se reescriben en su sitio.</p>
 <p><strong>Música, efectos y dibujo</strong>
 - [ ] Al morir uno, ni se corta la música ni suena la de muerte; solo si no queda nadie. Pruébalo con el registro de órdenes, y mira el programa de sonido: un efecto puede encadenar la música él solo.
@@ -551,10 +627,20 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
   y ha vuelto a encontrar fallos únicos en casi todos los juegos posteriores.</li>
 <li>Repón la energía igual en las dos versiones, para pasar por varias fases. Compara también la hora de la muerte y la <strong>cantidad exacta</strong> de puntos (en Green Beret, 40 en vez de 200).</li>
 <li>Si la cámara del hack no es idéntica, hazla sin pasar del umbral de cámara: sigue cubriendo casi todo.</li>
+<li>Si P1 y P2 tienen fichas separadas, empieza la partida de uno igual en las dos ROM y, en una vuelta fija, pasa la ficha de P1 a P2 en el hack: así el azar coincide desde el principio. Corta la
+    comparación en la primera muerte. En Bionic Commando sacó dos enemigos y una plataforma que seguían mirando a P1.</li>
+<li><strong>Para saltar de fase o al jefe, usa el arranque por posición del propio juego</strong> (el que emplea al repetir tramo): teletransportar deja el fondo y el suelo sin cargar y mata o cuelga también al original.</li>
 <li><strong>Prueba unitaria de cada rutina del original que sustituyas:</strong> miles de entradas al azar, original y nueva, comparando memoria y salidas. Da los ciclos de las dos y permite optimizar sin miedo.</li>
 <li><strong>Una prueba que no entra en partida también da OK.</strong> Que imprima fases, muertes y vueltas; desconfía de los ceros.</li>
-<li><strong>Muestreo que no miente:</strong> captura la RAM y pon las entradas <strong>al empezar cada vuelta de lógica</strong> (con el <code>tap</code>), no por fotograma. Casa los datos por tramo y contador
+<li><strong>Muestreo que no miente:</strong> captura la RAM y pon las entradas <strong>al empezar cada vuelta de lógica</strong> (con el <code>tap</code>), no por fotograma. Casa los datos por tramo y contador</li>
+<li><strong>Mandos leídos por otra CPU:</strong> el muestreo cae en ciclos distintos y la regresión difiere sin haber fallo. Para esa CPU, escribe tú los mandos ya leídos y atiende su perro guardián.</li>
+<li><strong>Mira qué hace el robot de la regresión</strong> (muertes, áreas, posición): en Slap Fight las primeras decían IGUAL con la nave congelada en una explosión.</li>
+<li><strong>Dos CPU con RAM compartida:</strong> para comparar byte a byte, un azar por CPU, la secundaria primero en cada fotograma y el doble de reloj. En Arkanoid II pasó de miles de diferencias a 0 en 180.000 fotogramas.</li>
+<li><strong>La regresión, también a velocidad real:</strong> la acelerada decía IGUAL y a velocidad normal salió un cuelgue, porque las partidas son otras y cogieron otra cápsula.</li>
+<li><strong>La ROM con sumas malas saca un aviso en MAME que espera una tecla:</strong> sin <code>xdotool key space</code> el guion Lua no llega a arrancar.
   de lógica, y reinicia el azar del robot en cada carga. Las variables de carga del fondo dependen de los ciclos: exclúyelas.</li>
+<li><strong>Vigilante en el estrés:</strong> que avise si nada avanza en 2.500 fotogramas (Flying Shark).</li>
+<li><strong>Prueba el paquete como lo recibe otro:</strong> parchea el ZIP original en una carpeta vacía, arranca ese paquete en MAME y comprueba que los CRC que da por malos son justo los de las ROM cambiadas.</li>
 <li>Si algo difiere, traza las dos versiones en esa vuelta y busca la primera instrucción distinta.</li>
 <li><strong>Una prueba por función</strong> de la sección 6 y <strong>una por cada comentario del usuario</strong>.</li>
 <li><strong>Estrés a dos</strong> por todas las fases reales, con muertes de verdad: ¿alguien fuera de pantalla? ¿25 s sin avanzar? ¿P2 desaparece? ¿cola
@@ -571,6 +657,11 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li><strong>En MAME real, al final:</strong> la ROM y el <code>.bat</code> definitivos con entradas automáticas.</li>
 <li><strong>Cuando una prueba falle, sospecha también de la prueba:</strong> repítela con la ROM original y comprueba que imita al juego
   (los golpes llegan a mitad de fotograma, otro procesador repone la energía, un enemigo te toca sin parar).</li>
+<li><strong>Un estado por fase con un robot invencible</strong> (Rygar, <code>tour.py</code>): recorre todo el juego original en minutos. Con esos estados se prueba cualquier fase a dos, y los datos de mapa
+  que contienen sirven para el truco de elegir fase.</li>
+<li><strong>La música tras una muerte se mide:</strong> MAME con <code>-wavwrite</code>, matar a uno sin nada más en pantalla y comparar la energía de los últimos segundos. Prueba los demás efectos igual para elegir uno que no la corte.</li>
+<li><strong>Con el original terminado, llega hasta el título:</strong> el final a dos puede quedarse colgado después de los créditos. Prueba el final con cada uno de principal.</li>
+<li>El Lua de MAME 0.264 no da acceso a los trucos: pruébalos con <code>Xvfb</code> + <code>xdotool</code> y teclado x11.</li>
 </ul>
 <h2 id="8-rendimiento">8. Rendimiento</h2>
 <table>
@@ -643,6 +734,41 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <td>100 %</td>
 </tr>
 <tr>
+<td>Bionic Commando</td>
+<td>68000, 199.700 ciclos</td>
+<td>98–100 %; peor segundo, 58 %</td>
+</tr>
+<tr>
+<td>Arkanoid</td>
+<td>Z80, 101.376 ciclos (el original usa el 34–45 %)</td>
+<td>99,7–100 %; peor segundo, 97 %</td>
+</tr>
+<tr>
+<td>Arkanoid II</td>
+<td>Z80 a 6 MHz, 100.000 ciclos</td>
+<td>100 % hasta 8 bolas; con 20, 50 % (el original 80 %); con 32, 50 % (igual que el original)</td>
+</tr>
+<tr>
+<td>Slap Fight</td>
+<td>Z80, 104.760 ciclos (el original usa el 43 % de media)</td>
+<td>99,5–100 %</td>
+</tr>
+<tr>
+<td>Flying Shark</td>
+<td>68000, 127.700 ciclos (el original usa el 40–58 % de media)</td>
+<td>98–100 %; en lo más cargado, 96–97 %</td>
+</tr>
+<tr>
+<td>Black Tiger</td>
+<td>Z80, 100.608 ciclos</td>
+<td>92–98 %; con la pantalla muy cargada, a ratos el 60 %</td>
+</tr>
+<tr>
+<td>Solomon's Key</td>
+<td>Z80, 66.667 ciclos</td>
+<td>pierde menos del 0,1 % de los fotogramas</td>
+</tr>
+<tr>
 <td>Hammerin' Harry</td>
 <td>145.400 ciclos (el original usa el 30–65 %)</td>
 <td>95–100 % con dos robots golpeando sin parar; peor segundo, 50 % (empezó en 46 % perdidos)</td>
@@ -656,6 +782,8 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li>Pasado el 100 % se cae a <strong>media velocidad de golpe</strong>: hay que bajar la media del 85 %, no del 100 %.</li>
 <li><strong>Quita ese escalón (1942):</strong> cuenta los fotogramas en la interrupción; si la vuelta se ha pasado por poco, la siguiente empieza sin esperar otro entero. De 96 % a 99,8 %. Mide por separado
   la vuelta del jugador y la de los enemigos.</li>
+<li><strong>El mismo escalón con tareas en la IRQ (Arkanoid):</strong> la interrupción anidada levanta una marca; al acabar la vuelta, si está puesta, se da otra sin esperar. Son 15 bytes.</li>
+<li><strong>Si la IRQ va cerrada mientras corre la lógica (Flying Shark):</strong> déjala abierta, que solo apunte, y haz su trabajo al llegar tarde. De perder el 25 % en los picos al 2–4 %.</li>
 <li><strong>Lo que más ha dado después:</strong> descartar choques por distancia horizontal antes de llamar a la rutina (Green Beret); una rejilla de 16 × 16 casillas con lo de los jugadores (R-Type); rehacer el
   montaje y el borrado de sprites y la búsqueda del objeto n (Rastan); decidir objetivo a un enemigo por fotograma, y sumas de mapa que valen para todo el fotograma (Trojan).</li>
 <li><strong>Busca trabajo inútil del original:</strong> borrar una ficha cada fotograma sin crear a nadie, recorrer listas vacías, fundidos de paleta que no cambian nada.</li>
@@ -672,8 +800,10 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <h2 id="9-bat-y-paquete">9. <code>.bat</code> y paquete</h2>
 <h3 id="el-bat-el-usuario-no-edita-nada">El <code>.bat</code>: el usuario no edita nada</h3>
 <ul>
-<li>Busca MAME por este orden: <code>mame.exe</code> arrastrado encima (<code>%1</code>), ruta guardada (<code>mame_ruta.txt</code>), PATH. Si no, pide arrastrarlo a la
+<li>Busca MAME por este orden: <code>mame.exe</code> arrastrado encima (<code>%1</code>), ruta guardada (<code>mame_ruta.txt</code>), <strong>ruta por defecto</strong>, PATH. Si no, pide arrastrarlo a la
   ventana (<code>set /p</code>), acepta también la carpeta, comprueba que existe y lo guarda.</li>
+<li><strong>Ruta por defecto, en todos los juegos:</strong> <code>set "DEFECTO=D:\EMULADORES\groovymame_0287.222c_win-7-8-10\mame.exe"</code> y, si no hay ruta guardada,
+  <code>if exist "%DEFECTO%" set "EXE=%DEFECTO%"</code>. Si no existe no avisa: sigue con PATH y, si hace falta, pregunta. No vale para los juegos que necesitan <code>mamehacks.exe</code>.</li>
 <li>Ejecuta desde la carpeta de MAME (<code>pushd</code>) para usar los filtros y controles del usuario, con rutas propias por <code>%~dp0</code>:
   <code>-rompath</code>, <code>-snapshot_directory "%~dp0snap"</code> y, en el de trucos, <code>-cheat -cheatpath</code>. Añade <code>-nowriteconfig -noautosave</code>.</li>
 <li>La carpeta <code>roms</code> lleva el set completo, para no depender del romset del usuario.</li>
@@ -683,7 +813,7 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <li>La ruta se guarda <strong>entre comillas</strong> (<code>echo "%EXE%"</code>) y se le quitan al leerla: sin ellas, una carpeta con <code>&amp;</code> queda cortada.</li>
 <li>CRLF, sin acentos y siempre entrecomillado: <code>set "X=%X:"=%"</code>, <code>echo "%X%"</code>. Una ruta con <code>&amp;</code> o paréntesis rompe lo demás.</li>
 <li><strong>Pruébalo con Wine</strong> (<code>env -i ... wine64 cmd /c</code>) y un <code>mame.exe</code> ficticio que escriba sus argumentos: sin ruta, arrastrado, guardada, que ya
-  no existe, y en carpetas con espacios, paréntesis y <code>&amp;</code>.</li>
+  no existe, y en carpetas con espacios, paréntesis y <code>&amp;</code>. Prueba también con la ruta por defecto presente y ausente.</li>
 </ul>
 <h3 id="si-hace-falta-compilar-mame-tres-jugadores-uno-solo-para-todos">Si hace falta compilar MAME (tres jugadores): uno solo para todos</h3>
 <ul>
@@ -737,10 +867,14 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 - Arreglar una escena y olvidar su gemela al final del juego.
 - Restos de sprites al cortar una escena a medias.
 - Dejar que solo P1 pueda saltar la intro y las escenas (lo vio el usuario jugando).
+- Rehacer un icono del marcador con los trozos en el orden equivocado (fila por columna): en una captura entera no se nota. Amplía el marcador y compáralo con el original.
 - Prometer efectos que la placa no tiene.
 - Leer el mando solo antes del primer cambio de contexto: P2 aparecía y no se movía.
 - Cargar el contexto de "quien lo mató" sin comprobar que sigue vivo.
 - Colocar un sprite alto con la regla de los normales (el logotipo de 1942 salía cortado).</p>
+<ul>
+<li>Suponer el orden de los bits del mando: compruébalo pulsando. Con los bits cambiados, la reunión del rezagado no saltaba nunca y nada más fallaba.</li>
+</ul>
 <p><strong>Pruebas</strong>
 - Leer variables a mitad de un intercambio; dar vidas al jugador equivocado; pruebas que pasaban también con la versión rota.
 - Comparar movimientos en coordenadas de pantalla (la cámara desplaza a todos).
@@ -750,7 +884,21 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 - Teletransportar al jugador sin mover la cámara ni soltar los agarres. Saltar de fase durante la presentación.
 - Robots que pulsan izquierda y derecha a la vez: cuelgan también algunos originales.
 - Tomar por cuelgue un texto largo que no se puede saltar (45 segundos en Ghouls'n Ghosts) o una carga dentro de la interrupción: mira la captura.
-- Seguir probando una ROM vieja porque el montaje se cortó (<code>| head</code>). Regalar puntos en una prueba y dar así una vida extra. Dejar inmunidad forzada y tapar el golpe que se quería probar.</p>
+- Seguir probando una ROM vieja porque el montaje se cortó (<code>| head</code>). Regalar puntos en una prueba y dar así una vida extra. Dejar inmunidad forzada y tapar el golpe que se quería probar.
+- Regalar puntos en una prueba de fin de partida: caen varias vidas extra y el jugador no se muere. Deja pasar unos fotogramas y pon las vidas después.
+- Comparar un byte de estado entero para saber si se está jugando: en Slap Fight, tras batir el récord cambia un bit y ya no podía entrar nadie.
+- <code>LDI</code> y <code>LDIR</code> cambian BC: un gancho dentro de un bucle <code>djnz</code> lo rompe. Guarda BC siempre (Arkanoid II: un cuelgue y una cápsula que no se borraba).
+- Reemplazar una rutina sin respetar los registros que dejaba: alguien contaba con <code>D = 0</code> al volver (Solomon's Key).
+- Valor absoluto con el acarreo en vez del signo: el límite de separación fallaba con coordenadas negativas (Black Tiger).
+- Un montador que usa <code>set</code> de Python o empata por tamaño da una ROM distinta cada vez: ordena también por nombre (Flying Shark).
+- En los trucos de MAME, los valores de <code>&lt;item&gt;</code> son decimales si no llevan <code>0x</code>; los de <code>&lt;action&gt;</code>, hexadecimales.
+- <code>cp a/* b/* destino/</code>: no pisa los repetidos y deja la ROM original. Prueba el guion de montaje desde una carpeta vacía.
+- Empezar la partida a dos sin poner antes los límites de vida extra de P2: ganaba una vida con 0 puntos.
+- Cambiar por un <code>ret</code> una escena del original (la explosión) sin repetir lo demás que hacía: también paraba la tarea de enemigos.
+- Cortar la salida del montador con <code>| head</code>: el proceso muere al escribir y deja la ROM a medias. Guarda la salida en un fichero y muéstrala después.
+- Fin de partida compartido que vuelve a P1: si al otro le queda una vida apuntada, el original se queda esperando para siempre. Pon a 0 las vidas de los dos.
+- Rutina del original que guarda en la pila la ficha del jugador mientras se elige quién continúa: vuelve a leerla después.
+- Crear a P2 copiando a P1 en el primer fotograma, antes de que el juego haya puesto la plantilla: P2 sale invisible y no anda.</p>
 <h2 id="11-prompts-individuales-y-prompt-global">11. Prompts individuales y prompt global</h2>
 <table>
 <thead>
@@ -798,7 +946,19 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
 </ol>
 <p>Si no puedes escribir en esa carpeta, deja "pendiente" en el individual y dilo. <strong>Si el usuario pide poner el global al día:</strong> busca los individuales con "pendiente" y los juegos sin individual
 (lo suyo sale de <code>NOTAS_JUEGO.md</code>) y únelos en una sola versión.</p>
-<p><strong>3. Di al usuario</strong> el número nuevo y qué cambia. La web (<code>github.com/franciscusm-sketch/arcade-2-player-mods</code>) se actualiza cuando lo pida: juegos por orden alfabético y el global nuevo en <code>prompt/</code>.</p>
+<p><strong>3. Di al usuario</strong> el número nuevo y qué cambia.</p>
+<h3 id="la-web-cuando-la-pida">La web, cuando la pida</h3>
+<p>Repositorio <code>github.com/franciscusm-sketch/arcade-2-player-mods</code> (público); la página sale de <code>docs/</code>. Todo se genera, no edites los <code>.html</code>:</p>
+<ol>
+<li>Clona y mira si <code>main</code> ha cambiado: otro chat puede haber subido algo. Vuelve a mirarlo justo antes de subir.</li>
+<li><strong>Juego nuevo:</strong> su línea en <code>tools/info.py</code> (nombre, set, estado, fecha) y en <code>tools/nuevos_juegos.py</code> (zip original, ROM modificada, trucos, ficheros que cambian); su página <code>contenido/juegos/&lt;id&gt;.md</code>,
+   <code>fuente/&lt;id&gt;/</code> (notas, código y montador) y dos capturas en <code>docs/img/&lt;id&gt;/</code>. <strong>Juego cambiado:</strong> basta con volver a generar sus parches y poner al día página, notas y fecha.</li>
+<li><code>python tools/nuevos_juegos.py &lt;carpeta ROMS&gt; &lt;id...&gt;</code> crea los IPS, el lanzador y los trucos. Después <code>python tools/web.py</code>.</li>
+<li>El global nuevo, en <code>prompt/</code>; el anterior, a <code>prompt/anteriores/</code>. La web enseña sola el de número más alto. Pon al día la tabla del <code>README.md</code>.</li>
+<li><strong>Nunca subas ROM ni nada sacado de ellas:</strong> ni <code>.lst</code>, ni volcados, ni <code>.pkl</code>, ni la carpeta <code>roms</code>. Solo IPS y código propio.</li>
+<li>Casos que ya resuelve el parcheador: ROM con dos nombres (<code>OTROS</code>), pieza interna de un chip que está dentro del zip (<code>EXTRA</code>), set que vive dentro del zip del padre (<code>alt</code>).</li>
+<li>Estados: «sin jugar aún» si solo lo han jugado robots; sin eso cuando el usuario diga que lo ha probado.</li>
+</ol>
 <hr />
 <h2 id="apendice-a-particularidades-por-cpu">Apéndice A. Particularidades por CPU</h2>
 <p><strong>68000</strong> (Sega System 16, Data East, Capcom, Taito, TAD)
@@ -832,7 +992,9 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
   Con la pila, solo con interrupciones cerradas o dentro de una NMI con su máscara apagada.
 - <code>ld</code> no toca las banderas: permite preparar registros entre la comparación y el salto.
 - Un contador de cola que da la vuelta con <code>and 1Fh</code> se puede mudar cambiando la máscara (<code>and 5Fh</code> para xx40–xx5F).
-- <code>ld a,(hl)</code> + <code>inc l</code> (11 ciclos) en vez de <code>ld a,(ix+d)</code> (19). Con interrupciones cerradas, la pila sirve de lista rápida.</p>
+- <code>ld a,(hl)</code> + <code>inc l</code> (11 ciclos) en vez de <code>ld a,(ix+d)</code> (19). Con interrupciones cerradas, la pila sirve de lista rápida.
+- <strong>Código poco frecuente en la ventana del banco:</strong> un banco vacío se ejecuta desde la propia ventana (Rygar, 2 KB). Hace falta una rutina de salto que apunte el banco en la variable que repone la
+  interrupción, y no llamar desde ahí a nada que cambie de banco. Lo que se ejecuta siempre, a RAM.</p>
 <p><strong>NEC V30 / x86 de 16 bits</strong> (Irem M72–M90, algunos Seta y Data East)
 - Herramientas ya hechas: <code>nasm</code> (<code>cpu 186</code>) y <code>capstone</code> en modo 16 bits, más las instrucciones <code>0F xx</code> propias de NEC (test1, set1, rol4...).
 - El código usa <code>ss:</code> para la RAM y <code>ds</code>/<code>es</code> para tablas de ROM: en los ganchos, <code>ss:</code> siempre explícito.
@@ -904,16 +1066,25 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
 </tr>
 </tbody>
 </table>
-<p>| <strong>R-Type</strong> (23 dic) | Irem M72, V30, paleta en RAM | completo con robots en las 8 fases y el final; <em>sin jugar</em> | copia automática del código del jugador, rejilla de choques, objetivo bajo demanda | <code>ROMS/R-TYPE/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Green Beret</strong> (23 dic) | Konami GX577, Z80, PROM, ROM llena | completo con robots en las 8 fases; <em>sin jugar</em> | contexto con punteros, bloque de objetivo para la IA, compactar rutinas, mapa de accesos | <code>ROMS/GREEN BERET/NOTAS_JUEGO.md</code>, <code>trabajo/</code> |
-| <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots; <code>mamehacks.exe</code> sin compilar en Windows; <em>sin jugar</em> | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>1942</strong> (24 dic) | Z80 con bancos, PROM, planificador | completo con robots en las 32 fases; <em>sin jugar</em> | contexto alterno, sprites en la interrupción, formación, PROM de color, sin escalón | <code>ROMS/1942/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Trojan</strong> (24 dic) | Z80 con bancos, paleta en RAM | completo con robots en las 12 fases, jefes 1–4 vencidos; <em>sin jugar</em> | código en RAM, pasadas por objetivo, objetivo = autor, pruebas unitarias | <code>ROMS/TROJAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; <em>sin jugar</em> | pasadas por objetivo, reagrupar, barra por copia de fila, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Rastan</strong> (24 dic) | Taito, 68000, paleta en RAM | completo con robots, 6 jefes y final; <em>sin jugar</em> | contexto generado desde una lista, cámara por umbrales, sprites sin uso real | <code>ROMS/RASTAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Ghouls'n Ghosts</strong> (24 dic) | CPS-1, 68000 | jugable con robots; jefes 4, 5 y Lucifer sin derrotar; <em>sin jugar</em> | pasadas por objetivo, plataformas y corrientes para dos, sumas compensadas | <code>ROMS/GHOULS N GHOSTS/NOTAS_JUEGO.md</code>, <code>fuente/</code> |</p>
-<p><em>Sin jugar</em> = pendiente de que lo pruebe el usuario. Ninguno de estos ocho tiene paquete HBMAME.
-<strong>Por hacer:</strong> que el usuario juegue los ocho últimos. Terminar Kicker.</p>
+<p>| <strong>R-Type</strong> (23 dic) | Irem M72, V30, paleta en RAM | completo con robots en las 8 fases y el final; probado por el usuario por encima | copia automática del código del jugador, rejilla de choques, objetivo bajo demanda | <code>ROMS/R-TYPE/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Green Beret</strong> (23 dic) | Konami GX577, Z80, PROM, ROM llena | completo con robots en las 8 fases; probado por el usuario por encima | contexto con punteros, bloque de objetivo para la IA, compactar rutinas, mapa de accesos | <code>ROMS/GREEN BERET/NOTAS_JUEGO.md</code>, <code>trabajo/</code> |
+| <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots; <code>mamehacks.exe</code> sin compilar en Windows; probado por el usuario por encima | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>1942</strong> (24 dic) | Z80 con bancos, PROM, planificador | completo con robots en las 32 fases; probado por el usuario por encima | contexto alterno, sprites en la interrupción, formación, PROM de color, sin escalón | <code>ROMS/1942/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Trojan</strong> (24 dic) | Z80 con bancos, paleta en RAM | completo con robots en las 12 fases, jefes 1–4 vencidos; probado por el usuario por encima | código en RAM, pasadas por objetivo, objetivo = autor, pruebas unitarias | <code>ROMS/TROJAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; probado por el usuario por encima | pasadas por objetivo, reagrupar, barra por copia de fila, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Rastan</strong> (24 dic) | Taito, 68000, paleta en RAM | completo con robots, 6 jefes y final; probado por el usuario por encima | contexto generado desde una lista, cámara por umbrales, sprites sin uso real | <code>ROMS/RASTAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Ghouls'n Ghosts</strong> (24 dic) | CPS-1, 68000 | jugado por el usuario, bien lo probado (colores, iconos, magia y mapa corregidos después); jefes 4, 5 y Lucifer sin derrotar en pruebas | pasadas por objetivo, P2 en escenas desde el dibujante, plataformas y corrientes para dos, sumas compensadas | <code>ROMS/GHOULS N GHOSTS/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Rygar</strong> (24 dic) | Tecmo, Z80 con ventana de banco, paleta en RAM | completo con robots en las 27 rondas, jefe y final; probado por el usuario por encima | punteros a ficha y cuerpo, gancho en la espera, cuerdas en pareja, código en la ventana, estados por ronda | <code>ROMS/RYGAR/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Bionic Commando</strong> (24 dic) | Capcom, 68000 + MCU, paleta en RAM | completo con robots en las 5 fases, salidas y final; probado por el usuario por encima | despertar un modo simultáneo oculto, presentar al más cercano, paracaídas como reunión, regresión idéntica también en texto | <code>ROMS/BIONIC COMMANDO/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Arkanoid</strong> (25 dic) | Taito, Z80 + 68705, PROM, 16 sprites | completo con robots en las 33 rondas, Doh y final; probado por el usuario por encima | bucle entero dos veces, plantilla, dos diales por un microcontrolador, lista de sprites con prioridades, protecciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 1/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Black Tiger</strong> (24 dic) | Capcom, Z80 con bancos + 8751, paleta en RAM | completo con robots en las 8 fases, 8 jefes y final; probado por el usuario por encima | cámara virtual por jugador, tienda por turnos, segundo juego de sprites y color con jefes | <code>ROMS/BLACK TIGER/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Solomon's Key</strong> (24 dic) | Tecmo, Z80 a 4 MHz, NMI + cola de tareas | completo con robots en las 52 salas y final; probado por el usuario por encima | punteros por jugador que ocupan lo mismo, bit de dueño en la cola, rutinas del original más rápidas | <code>ROMS/SOLOMON'S KEY/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Flying Shark</strong> (25 dic) | Toaplan (Twin Cobra), 68000 + DSP, paleta en RAM, ROM llena | completo con robots en las 50 zonas; probado por el usuario por encima | punteros por jugador, autor por hueco, pareja en escenas, IRQ sin escalón | <code>ROMS/FLYING SHARKS/FLYING_SHARKS_2J/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Arkanoid II</strong> (26 dic) | Taito, 2 Z80 con RAM compartida, PROM, 512 sprites | completo con robots en las 34 rondas, dos jefes y final; <em>sin jugar</em> | bolas compartidas con dueño, contexto pequeño de la nave, sprites de P2 desde la interrupción, copia desplazada en animaciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 2/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Slap Fight</strong> (25 dic) | Toaplan, Z80 + 68705, PROM, ROM llena | completo con robots en las 40 áreas y firmas; probado por el usuario por encima | contexto alterno con cambio ligero, base de sprites variable, código guardado en la ROM de sonido, bytes vigilados | <code>ROMS/SLAP FIGHT/NOTAS_JUEGO.md</code>, <code>fuente/</code> |</p>
+<p><em>Sin jugar</em> = pendiente de que lo pruebe el usuario. Ninguno de los de esta tanda tiene paquete HBMAME.
+<strong>Balance del usuario (26-12-2026):</strong> los ha probado todos, sin jugarlos a fondo; «en general están bastante bien, a falta de pulir algunos fallitos». Los fallos concretos se miran en el chat de cada juego.
+<strong>Por hacer:</strong> pulir lo que encuentre el usuario. Que juegue Arkanoid II. Terminar Kicker. Black Tiger y Solomon's Key no tienen prompt individual: hazlo la próxima vez que se toquen.</p>
 <p><strong>Para empezar rápido</strong> (copia y cambia direcciones y rutas):</p>
 <table>
 <thead>
@@ -925,11 +1096,27 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
 <tbody>
 <tr>
 <td>Z80 sin cifrar</td>
-<td><code>ROMS/GREEN BERET/trabajo</code>; con bancos, <code>ROMS/1942/fuente</code>; con código en RAM, <code>ROMS/TROJAN/fuente</code> (<code>solo2.py</code>, <code>unit.py</code>, <code>stress.py</code>)</td>
+<td><code>ROMS/GREEN BERET/trabajo</code>; matamarcianos vertical, <code>ROMS/SLAP FIGHT/fuente</code> (dos Z80 y 68705 simulado); de una pantalla, con dial o con 68705 (núcleo propio en <code>emu.c</code>), <code>ROMS/ARKANOID 1 y 2/ARKANOID 1/fuente</code>; con dos Z80 y RAM compartida, <code>ROMS/ARKANOID 1 y 2/ARKANOID 2/fuente</code>; con bancos, <code>ROMS/1942/fuente</code>; con código en RAM, <code>ROMS/TROJAN/fuente</code> (<code>solo2.py</code>, <code>unit.py</code>, <code>stress.py</code>); con punteros a la ficha del jugador, <code>ROMS/RYGAR/fuente</code> (<code>tour.py</code>, <code>lib2.py</code>)</td>
 </tr>
 <tr>
 <td>Z80 cifrado</td>
 <td><code>ROMS/COMMANDO/trabajo</code></td>
+</tr>
+<tr>
+<td>68000 de Toaplan (Twin Cobra y parecidos)</td>
+<td><code>ROMS/FLYING SHARKS/FLYING_SHARKS_2J/fuente</code></td>
+</tr>
+<tr>
+<td>Z80 de Capcom con bancos y tareas</td>
+<td><code>ROMS/BLACK TIGER/fuente</code></td>
+</tr>
+<tr>
+<td>Z80 con NMI y cola de tareas</td>
+<td><code>ROMS/SOLOMON'S KEY/fuente</code></td>
+</tr>
+<tr>
+<td>68000 con dos fichas de jugador</td>
+<td><code>ROMS/BIONIC COMMANDO/fuente</code> (<code>xr.py</code>, <code>solo.py</code>)</td>
 </tr>
 <tr>
 <td>68000</td>
@@ -953,7 +1140,7 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
 </tr>
 <tr>
 <td><code>.bat</code></td>
-<td>el de Ghouls'n Ghosts (probado con Wine, también con <code>&amp;</code>)</td>
+<td>el de Ghouls'n Ghosts (con ruta por defecto; probado con Wine, también con <code>&amp;</code>)</td>
 </tr>
 </tbody>
 </table>
@@ -1023,13 +1210,61 @@ según el fallo · <strong>"Aprendido aquí"</strong>: cada punto con la secció
 <td>nada que buscar: todo está en la v10</td>
 </tr>
 <tr>
-<td><strong>v10</strong></td>
+<td>v10</td>
 <td>24-12-2026</td>
 <td>Une R-Type, Green Beret, Cabal, 1942, Trojan, Tiger Road, Rastan y Ghouls'n Ghosts. Reparto del fotograma, copia de código, código en RAM, prompts individuales</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v10.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v10.md</code></td>
+</tr>
+<tr>
+<td>v11</td>
+<td>24-12-2026</td>
+<td>Rygar: punteros a ficha, gancho en la espera, cámara de velocidad fija, código en la ventana del banco, prueba de música</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v11.md</code></td>
+</tr>
+<tr>
+<td>v12</td>
+<td>24-12-2026</td>
+<td>Ruta de MAME por defecto en los <code>.bat</code>; Ghouls'n Ghosts tras jugarlo: trozos de armadura, P2 en escenas y mapa, iconos del marcador</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v12.md</code></td>
+</tr>
+<tr>
+<td>v13</td>
+<td>24-12-2026</td>
+<td>Bionic Commando: buscar y despertar un modo simultáneo oculto, censo de lecturas de P1, arranque por posición en las pruebas</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v13.md</code></td>
+</tr>
+<tr>
+<td>v14</td>
+<td>24-12-2026</td>
+<td>Ghouls'n Ghosts, segunda ronda del usuario: paletas que solo usa una magia, avisos de una sola vez por jugador, saltar escenas con pulsación nueva</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v14.md</code></td>
+</tr>
+<tr>
+<td>v15</td>
+<td>25-12-2026</td>
+<td>Arkanoid: bucle entero dos veces por vuelta, plantilla, dos diales, protecciones de ROM, lista de 16 sprites, fallo de <code>BIT n,(HL)</code> en el núcleo Z80</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v15.md</code></td>
+</tr>
+<tr>
+<td>v16</td>
+<td>25-12-2026</td>
+<td>Slap Fight: contexto alterno con cambio ligero, base de sprites variable, ROM de sonido como almacén, protección de Toaplan, regresión con mandos de otra CPU</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v16.md</code></td>
+</tr>
+<tr>
+<td>v17</td>
+<td>26-12-2026</td>
+<td>Arkanoid II: proyectiles compartidos con dueño, copia desplazada en animaciones, condiciones pensadas para uno, pila por tarea, regresión con dos CPU</td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v17.md</code></td>
+</tr>
+<tr>
+<td><strong>v18</strong></td>
+<td>26-12-2026</td>
+<td>Unidos Flying Shark, Black Tiger y Solomon's Key, que faltaban; todos los juegos probados por el usuario; proyecto común con un chat por juego; cómo actualizar la web</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v18.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 10 (24-12-2026)</strong></p>
-</div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
-Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>
+<p><strong>Fin del prompt — versión 18 (26-12-2026)</strong></p>
+</div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

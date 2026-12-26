@@ -23,11 +23,12 @@ async function montar(div){
  btn.onclick=async()=>{log.innerHTML='';btn.disabled=true;try{await hacer()}catch(e){say('Error: '+e.message,'mal')}btn.disabled=false};
  async function hacer(){
   const zips=[];for(const f of inp.files){say('Leyendo '+f.name+'...');zips.push({nombre:f.name,z:await JSZip.loadAsync(f)})}
-  const tam=new Set();js.forEach(g=>g.ficheros.forEach(f=>tam.add(f.size)));
+  const tam=new Set();js.forEach(g=>{g.ficheros.forEach(f=>tam.add(f.size));(g.extra||[]).forEach(x=>tam.add(x.tam))});
   const hall={}; // crc -> {zip, entrada, datos}
   for(const Z of zips){for(const [n,e] of Object.entries(Z.z.files)){if(e.dir)continue;
     const s=e._data&&e._data.uncompressedSize;if(s!==undefined&&!tam.has(s))continue;
     const d=await e.async('uint8array');if(!tam.has(d.length))continue;hall[crc32(d)]={Z,n,d}}}
+  const todas=Object.values(hall);
   let cand=sel.value?js.filter(g=>g.id===sel.value):js;
   let g=cand.find(g=>g.ficheros.every(f=>hall[f.crc_original]||hall[f.crc_parcheado]));
   if(!g){const g0=cand.reduce((a,b)=>b.ficheros.filter(f=>hall[f.crc_original]).length>a.ficheros.filter(f=>hall[f.crc_original]).length?b:a,cand[0]);
@@ -39,11 +40,16 @@ async function montar(div){
   for(const f of g.ficheros){const h=hall[f.crc_original];if(!h)continue;
     const p=new Uint8Array(await (await fetch(base+'parches/'+g.id+'/'+f.ips)).arrayBuffer());const nd=ips(h.d,p);
     const c=crc32(nd);if(c!==f.crc_parcheado)throw new Error(f.rom+': el resultado no es el esperado ('+c+')');
-    h.Z.z.file(h.n,nd);say('  ✔ '+f.rom+' parcheado');}
+    h.Z.z.file(h.n,nd);
+    // algunas versiones de MAME llaman de otra forma a la misma ROM
+    for(const o of f.otros_nombres||[])h.Z.z.file(h.n.replace(/[^/]*$/,'')+o,nd);say('  ✔ '+f.rom+' parcheado');}
   const raiz=g.carpeta+'/';const out=new JSZip();
   for(const Z of zips){say('Comprimiendo '+Z.nombre+'...');const d=await Z.z.generateAsync({type:'uint8array',compression:'DEFLATE'});
     let n=Z.nombre.toLowerCase();out.file(raiz+'roms/'+n,d);
     if(g.alt&&(n===g.set+'.zip'||n===g.alt+'.zip'))out.file(raiz+'roms/'+(n===g.set+'.zip'?g.alt:g.set)+'.zip',d)}
+  // piezas que MAME pide aparte y que están dentro de otra ROM del propio zip
+  for(const x of g.extra||[]){let t=null;for(const h of todas)if(h.d.length===x.tam){const c=h.d.slice(x.desde,x.desde+x.largo);if(crc32(c)===x.crc){t=c;break}}
+    if(t)out.file(raiz+'roms/'+x.destino,t);else say('Aviso: no encuentro '+x.destino+' en tu zip. Si MAME lo pide, añade también el zip del juego padre.','mal')}
   for(const k of g.kit){const r=await fetch(base+'kit/'+g.id+'/'+k);out.file(raiz+k,new Uint8Array(await r.arrayBuffer()))}
   out.file(raiz+'LEEME.txt',g.leeme.replace(/\n/g,'\r\n'));
   const blob=await out.generateAsync({type:'blob',compression:'DEFLATE'});

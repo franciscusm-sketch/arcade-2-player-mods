@@ -14,11 +14,25 @@ D={
  'rtype':('R-TYPE/rtype.zip','R-TYPE/roms/rtype','R-TYPE/cheat/rtype.xml',['rt_r-h0-b.1b','rt_r-h1-b.1c','rt_r-l0-b.3b','rt_r-l1-b.3c']),
  'rastan':('RASTAN/rastan.zip','RASTAN/roms/rastan.zip','RASTAN/cheat/rastan.xml',['b04-39.8','b04-40.20','b04-42.21','b04-43-1.9']),
  'tigeroad':('TIGER ROAD/tigeroad.zip','TIGER ROAD/roms/tigeroad.zip','TIGER ROAD/cheat/tigeroad.xml',['tre_02.6j','tre_04.6k']),
+ 'arkanoid':('ARKANOID 1 y 2/arkanoid.zip','ARKANOID 1 y 2/ARKANOID 1/roms/arkanoid','ARKANOID 1 y 2/ARKANOID 1/cheat/arkanoid.xml',['a75__01-1.ic17','a75__11.ic16']),
+ 'arknoid2':('ARKANOID 1 y 2/arknoid2.zip','ARKANOID 1 y 2/ARKANOID 2/roms/arknoid2','ARKANOID 1 y 2/ARKANOID 2/cheat/arknoid2.xml',['b08__05.11c']),
+ 'bionicc':('BIONIC COMMANDO/bionicc.zip','BIONIC COMMANDO/roms/bionicc.zip','BIONIC COMMANDO/cheat/bionicc.xml',['tse_02.1a','tse_04.1b','tse_03.2a','tse_05.2b']),
+ 'blktiger':('BLACK TIGER/blktiger.zip','BLACK TIGER/roms/blktiger.zip','BLACK TIGER/cheat/blktiger.xml',['bdu-01a.5e','bdu-02a.6e','bdu-03a.8e']),
+ 'fshark':('FLYING SHARKS/fshark.zip','FLYING SHARKS/FLYING_SHARKS_2J/roms/fshark','FLYING SHARKS/FLYING_SHARKS_2J/cheat/fshark.xml',['b02_18-1.p8','b02_17-1.m8']),
+ 'rygar':('RYGAR/rygar.zip','RYGAR/roms/rygar','RYGAR/cheat/rygar.xml',['5.5p','cpu_5m.bin','cpu_5j.bin']),
+ 'slapfigh':('SLAP FIGHT/alcon.zip','SLAP FIGHT/roms/slapfigh','SLAP FIGHT/cheat/slapfigh.xml',['a77_00.8p','a77_01.8n','a77_02.12d']),
+ 'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),
  'trojan':('TROJAN/trojan.zip','TROJAN/roms/trojan','TROJAN/cheat/trojan.xml',['tb_04.10n','tb_05.12n','tb_06.13n']),
 }
+# La misma ROM con otro nombre, según la versión de MAME (con la suma cambiada ya no la encuentra por CRC)
+OTROS={'b02_18-1.p8':['b02_18-1.m8'],'b02_17-1.m8':['b02_17-1.p8']}
+# ROM interna del 68705: MAME la pide aparte, pero está dentro del volcado del propio chip
+_B=[dict(destino='m68705p5/bootstrap.bin',crc='f70a8620',tam=2048,desde=0x785,largo=115)]
+EXTRA={'arkanoid':_B,'slapfigh':_B}
 def lee(ruta,n):
     p=os.path.join(R,ruta)
-    if p.endswith('.zip'): return zipfile.ZipFile(p).read(n)
+    if p.endswith('.zip'):
+        z=zipfile.ZipFile(p); return z.read(n if n in z.namelist() else next(m for m in z.namelist() if m.endswith('/'+n)))
     return open(os.path.join(p,n),'rb').read()
 T=open('docs/kit/hharry/JUGAR_HAMMERIN_HARRY_2J.bat',encoding='latin-1',newline='').read().replace('\r\n','\n')
 INFO={g['id']:g for g in JUEGOS}
@@ -29,8 +43,8 @@ for id in sys.argv[2:] or D:
     for n,m in fs.items():
         a,b=lee(zo,n),lee(mod,m); p=ips.make(a,b); assert ips.apply(a,p)==b
         open(f'docs/parches/{id}/{n}.ips','wb').write(p)
-        L.append(dict(rom=n,size=len(a),crc_original=ips.crc(a),crc_parcheado=ips.crc(b),ips=n+'.ips')); print(id,n,len(p),'bytes',ips.crc(b))
-    J[id]=dict(id=id,set=g['set'],ficheros=L)
+        L.append(dict(rom=n,size=len(a),crc_original=ips.crc(a),crc_parcheado=ips.crc(b),ips=n+'.ips',**({'otros_nombres':OTROS[n]} if n in OTROS else {}))); print(id,n,len(p),'bytes',ips.crc(b))
+    J[id]=dict(id=id,set=g['set'],ficheros=L,**({'extra':EXTRA[id]} if id in EXTRA else {}))
     nom=re.sub(r'[^A-Za-z0-9]+','_',g['nombre'].split('/')[0].strip()).strip('_').upper(); n=f"{g['jug']}J"; bat=f'JUGAR_{nom}_{n}.bat'
     t=T.replace("Hammerin' Harry - 2 jugadores",f"{g['nombre']} - {g['jug']} jugadores")
     v=f"{g['nombre']} para {g['jug']} jugadores"; t=t.replace("Hammerin' Harry para 2 jugadores",v).replace(' --------------------------------',' '+'-'*len(v))

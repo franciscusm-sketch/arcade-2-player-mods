@@ -1,6 +1,6 @@
 # Cómo se convierte un arcade a 2 jugadores simultáneos
 
-Resumen de lo aprendido en quince juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
+Resumen de lo aprendido en veintitrés juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
 
 ## El método
 

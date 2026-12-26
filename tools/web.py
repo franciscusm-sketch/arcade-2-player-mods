@@ -46,7 +46,7 @@ def pagina(nombre,titulo,md,juego=None):
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a>{''.join(nav)}</nav>
-<main>{body}<footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito).
+<main>{body}<footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="{REPO}">GitHub</a></footer></main>{pj}</body></html>'''
     open('docs/'+nombre,'w').write(out)
 pagina('index.html','Inicio',open('contenido/inicio.md').read())
@@ -55,6 +55,8 @@ for g in JUEGOS: pagina('juego-%s.html'%g['id'],g['nombre'],open('contenido/jueg
 pagina('guia.html','Cómo se hace',open('contenido/guia.md').read())
 pagina('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum",open('contenido/proyectos/gng-editor-spectrum.md').read())
 pagina('msx-scroll-suave.html','MSX con scroll suave',open('contenido/proyectos/msx-scroll-suave.md').read())
-p=open('prompt/PROMPT_HACK_2JUGADORES_v10.md').read()
-pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/prompt/PROMPT_HACK_2JUGADORES_v10.md) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
+import glob
+PF=max(glob.glob('prompt/PROMPT_HACK_2JUGADORES_v*.md'),key=lambda f:int(re.search(r'_v(\d+)',f)[1])).replace(os.sep,'/')
+p=open(PF,encoding='utf-8').read()
+pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/{PF}) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
 print('ok')

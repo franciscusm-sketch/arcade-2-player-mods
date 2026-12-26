@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0) and (maincpu.pw@30428 lt 3) and ((maincpu.pw@31692==0) or (maincpu.pw@31680==1))">maincpu.pw@30428=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0) and (maincpu.pw@31692==1) and (maincpu.pw@3166C==1) and (maincpu.pw@3045A lt 3)">maincpu.pw@3045A=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P1">
+    <script state="run">
+      <action condition="(maincpu.pw@31692==1)">maincpu.pw@31682=3</action>
+      <action condition="(maincpu.pw@31692==0)">maincpu.mb@4E36=60</action>
+      <action condition="(maincpu.pw@31692==1)">maincpu.mb@4E36=67</action>
+    </script>
+    <script state="off">
+      <action>maincpu.mb@4E36=67</action>
+    </script>
+  </cheat>
+  <cheat desc="Invencible P2">
+    <script state="run">
+      <action condition="(maincpu.pw@31692==1)">maincpu.pw@3166E=3</action>
+    </script>
+  </cheat>
+  <cheat desc="Bombas al maximo P1">
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0)">maincpu.pw@304D2=0A</action>
+    </script>
+  </cheat>
+  <cheat desc="Bombas al maximo P2">
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0) and (maincpu.pw@31692==1)">maincpu.pw@3163C=0A</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de P1">
+    <parameter>
+      <item value="0x0">Arma 0</item>
+      <item value="0x1">Arma 1</item>
+      <item value="0x2">Arma 2</item>
+      <item value="0x3">Arma 3</item>
+      <item value="0x4">Arma 4</item>
+      <item value="0x5">Arma 5 (la mejor)</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0)">maincpu.pw@304D4=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Arma de P2">
+    <parameter>
+      <item value="0x0">Arma 0</item>
+      <item value="0x1">Arma 1</item>
+      <item value="0x2">Arma 2</item>
+      <item value="0x3">Arma 3</item>
+      <item value="0x4">Arma 4</item>
+      <item value="0x5">Arma 5 (la mejor)</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pw@30410==5) and ((maincpu.pb@3040F band 80)==0) and (maincpu.pw@31692==1)">maincpu.pw@3163E=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action>maincpu.pw@302F8=9</action>
+    </script>
+  </cheat>
+  <cheat desc="Elegir zona inicial (activar antes de pulsar START)">
+    <parameter>
+      <item value="0x0">Zona 0</item>
+      <item value="0x1">Zona 1</item>
+      <item value="0x2">Zona 2</item>
+      <item value="0x3">Zona 3</item>
+      <item value="0x4">Zona 4</item>
+      <item value="0x5">Zona 5</item>
+      <item value="0x6">Zona 6</item>
+      <item value="0x7">Zona 7</item>
+      <item value="0x8">Zona 8</item>
+      <item value="0x9">Zona 9</item>
+      <item value="0xA">Zona 10</item>
+      <item value="0xB">Zona 11</item>
+      <item value="0xC">Zona 12</item>
+      <item value="0xD">Zona 13</item>
+      <item value="0xE">Zona 14</item>
+      <item value="0xF">Zona 15</item>
+      <item value="0x10">Zona 16</item>
+      <item value="0x11">Zona 17</item>
+      <item value="0x12">Zona 18</item>
+      <item value="0x13">Zona 19</item>
+      <item value="0x14">Zona 20</item>
+      <item value="0x15">Zona 21</item>
+      <item value="0x16">Zona 22</item>
+      <item value="0x17">Zona 23</item>
+      <item value="0x18">Zona 24</item>
+      <item value="0x19">Zona 25</item>
+      <item value="0x1A">Zona 26</item>
+      <item value="0x1B">Zona 27</item>
+      <item value="0x1C">Zona 28</item>
+      <item value="0x1D">Zona 29</item>
+      <item value="0x1E">Zona 30</item>
+      <item value="0x1F">Zona 31</item>
+      <item value="0x20">Zona 32</item>
+      <item value="0x21">Zona 33</item>
+      <item value="0x22">Zona 34</item>
+      <item value="0x23">Zona 35</item>
+      <item value="0x24">Zona 36</item>
+      <item value="0x25">Zona 37</item>
+      <item value="0x26">Zona 38</item>
+      <item value="0x27">Zona 39</item>
+      <item value="0x28">Zona 40</item>
+      <item value="0x29">Zona 41</item>
+      <item value="0x2A">Zona 42</item>
+      <item value="0x2B">Zona 43</item>
+      <item value="0x2C">Zona 44</item>
+      <item value="0x2D">Zona 45</item>
+      <item value="0x2E">Zona 46</item>
+      <item value="0x2F">Zona 47</item>
+      <item value="0x30">Zona 48</item>
+      <item value="0x31">Zona 49</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pw@30410==4)">maincpu.pw@3042C=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Saltar 5 zonas (se nota al acabar la zona actual)">
+    <script state="on">
+      <action condition="(maincpu.pw@30410==5) and (maincpu.pw@3042C lt 2C)">maincpu.pw@3042C=(maincpu.pw@3042C+5)</action>
+    </script>
+  </cheat>
+</mamecheat>

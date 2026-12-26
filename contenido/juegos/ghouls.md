@@ -4,13 +4,14 @@
 
 Dos Arthur a la vez en la segunda parte de Ghosts'n Goblins. El segundo lleva la armadura verde.
 
-> **Todavía sin jugar por el autor.** Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, [cuéntalo aquí]({{ISSUE}}).
+> **Jugado por el autor por encima, no a fondo.** Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, [cuéntalo aquí]({{ISSUE}}).
 
 {{PARCHEADOR}}
 
 | | |
 |---|---|
 | ![Ghouls'n Ghosts a dos](img/ghouls/a_dos_1.png) | ![Ghouls'n Ghosts a dos](img/ghouls/a_dos_2.png) |
+| ![Los dos en la escena inicial](img/ghouls/escena.png) | ![Los dos en la presentación](img/ghouls/presentacion.png) |
 
 ## Cómo se juega
 
@@ -25,7 +26,14 @@ Dos Arthur a la vez en la segunda parte de Ghosts'n Goblins. El segundo lleva la
 - **Enemigos en dos pasadas:** su código lee al jugador en unos 400 sitios. En vez de tocarlos uno a uno, cada enemigo corre entero con los datos del jugador al que persigue.
 - **Plataformas para dos sin reescribirlas:** la rutina original se llama dos veces, una por jugador.
 - **Las lenguas de la fase 4** arrastran a cada uno por su lado, también si están en dos de sentido contrario.
+- **P2 también en las escenas:** la presentación, la escena inicial y el mapa usan un mismo dibujante. Con un solo gancho ahí, el segundo caballero sale en todas.
 - **Un contador que parecía del jugador** era de los esqueletos: al duplicarlo, salían el doble.
+
+## Corregido tras jugarlo
+
+- Los iconos de vidas salían con dos trozos cambiados de sitio.
+- Los pedazos de la armadura de P2 y su doble de la magia de la daga salían con los colores de P1.
+- Cuando P1 se quedaba sin vidas, salía otra vez la escena inicial en vez del mapa.
 
 ## Cómo se probó
 
@@ -37,7 +45,7 @@ Dos Arthur a la vez en la segunda parte de Ghosts'n Goblins. El segundo lleva la
 
 - **Los jefes de las fases 4 y 5 y Lucifer no se han llegado a derrotar en las pruebas.** Los robots pelean con ellos sin cuelgues.
 - En la partida perdida solo firma el récord quien tiene más puntos.
-- La presentación, el mapa y el final salen con un solo Arthur.
+- El final sale con un solo Arthur: son partidas grabadas y un dibujo de fondo.
 - Los puntos de un jefe de varias partes pueden ir al más cercano y no a quien lo remata.
 
 ## Código fuente

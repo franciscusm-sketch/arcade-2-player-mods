@@ -51,3 +51,6 @@ put(0x9c66,'4eb80830',b'\x4e\xb8'+tramp('H_ENDS'))
 put(0x9ec8,'1b7c000186ce',jsr('H_ENDE'))
 put(0xb496,'1b7c0000500c',jsr('H_END'))
 put(0x493d4,'4a2d56eb660e',jmp('H_K'))     # lenguas de la fase 4
+put(0xed0c,'30290000906d3fda',jmp('H_OBJ'))    # color de los trozos de armadura
+put(0x68252,'226e00123019',jmp('H_ENT'))    # P2 en escenas y mapa
+put(0x8760,'102d887602000030',jsr('SKIP1')); put(0x4326,'102d88774600c02d8876',jsr('SKIP2'))   # P2 salta escenas

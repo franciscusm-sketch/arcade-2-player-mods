@@ -1,0 +1,87 @@
+<?xml version="1.0"?>
+<!-- Trucos de prueba para Arkanoid II a 2 jugadores (set arknoid2). Direcciones en NOTAS_JUEGO.md -->
+<mamecheat version="1">
+  <cheat desc="Vidas infinitas P1">
+    <script state="run">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E7ED==0) AND (maincpu.pb@E007 GT 0) AND (maincpu.pb@E007 LT 4) AND ((maincpu.pb@EB30==0) OR (maincpu.pb@EB31==1))">maincpu.pb@E007=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Vidas infinitas P2">
+    <script state="run">
+      <action condition="(maincpu.pb@EB30==1) AND (maincpu.pb@E7ED==0) AND (maincpu.pb@EB32==1) AND (maincpu.pb@EB33 LT 4)">maincpu.pb@EB33=4</action>
+    </script>
+  </cheat>
+  <cheat desc="Entrar y continuar sin gastar credito (deja una moneda metida)">
+    <script state="run">
+      <action condition="maincpu.pb@E005 BAND 4">maincpu.pb@E72A=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Suelo: las bolas no se pierden y el jefe no hace dano">
+    <script state="run">
+      <action>maincpu.pb@E5E6=1</action>
+    </script>
+    <script state="off">
+      <action>maincpu.pb@E5E6=0</action>
+    </script>
+  </cheat>
+  <cheat desc="Empezar en la ronda (elegir antes de pulsar START)">
+    <parameter min="1" max="34" step="1"/>
+    <script state="run">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E395==0)">maincpu.pb@E00D=(param-1)*2</action>
+    </script>
+  </cheat>
+  <cheat desc="Ronda siguiente ahora">
+    <script state="on">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E008 LT 42)">maincpu.pb@E7EE=1</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E008 LT 42)">maincpu.pb@E393=0</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E008 LT 42)">maincpu.pb@E39D=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir al primer jefe (ronda 17) ahora">
+    <script state="on">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E008=1E</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E7EE=1</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E393=0</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E39D=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Ir al ultimo jefe (ronda 34) ahora">
+    <script state="on">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E008=40</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E7EE=1</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E393=0</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0)">maincpu.pb@E39D=2</action>
+    </script>
+  </cheat>
+  <cheat desc="Dejar al jefe a un golpe">
+    <script state="on">
+      <action condition="((maincpu.pb@E008 BAND FE)==20 OR (maincpu.pb@E008 BAND FE)==42) AND (maincpu.pb@EBF8 GT 1)">maincpu.pb@EBF8=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Abrir la puerta de salida">
+    <script state="on">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E393 GT 0)">maincpu.pb@E39D=1</action>
+    </script>
+  </cheat>
+  <cheat desc="Soltar capsula">
+    <parameter>
+      <item value="0x11">D multiplica (8 bolas)</item>
+      <item value="0x12">N siempre 3 bolas</item>
+      <item value="0x1">L laser</item>
+      <item value="0x2">E ancho</item>
+      <item value="0x3">T doble Vaus</item>
+      <item value="0x6">C atrapa</item>
+      <item value="0x7">I ilusion</item>
+      <item value="0x8">R pequeno</item>
+      <item value="0xA">P vida</item>
+      <item value="0xD">M bola que rompe todo</item>
+      <item value="0xE">S lento</item>
+      <item value="0x10">B puerta</item>
+      <item value="0x13">parpadeante (sorpresa)</item>
+    </parameter>
+    <script state="change">
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E5D6==0)">maincpu.pb@E5D7=54</action>
+      <action condition="(maincpu.pb@E005 BAND 4) AND (maincpu.pb@E5CB GT 0) AND (maincpu.pb@E5D6==0)">maincpu.pb@E5D6=param</action>
+    </script>
+  </cheat>
+</mamecheat>

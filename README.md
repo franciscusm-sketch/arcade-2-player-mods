@@ -6,23 +6,31 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 
 | Juego | Jugadores | Estado |
 |---|---|---|
-| 1942 (Capcom, 1984) | 2 | Completo, sin jugar aún |
-| Cabal (TAD, 1988) | 3 | Completo, sin jugar aún (el 3.º necesita un MAME compilado) |
+| 1942 (Capcom, 1984) | 2 | Completo |
+| Arkanoid (Taito, 1986) | 2 | Completo |
+| Arkanoid II (Taito, 1987) | 2 | Completo, sin jugar aún |
+| Bionic Commando (Capcom, 1987) | 2 | Completo |
+| Black Tiger (Capcom, 1987) | 2 | Completo |
+| Cabal (TAD, 1988) | 3 | Completo (el 3.º necesita un MAME compilado) |
 | Commando (Capcom, 1985) | 2 | Completo |
+| Flying Shark (Toaplan, 1987) | 2 | Completo |
 | Ghosts'n Goblins (Capcom, 1985) | 2 | Jugable |
-| Ghouls'n Ghosts (Capcom, 1988) | 2 | Jugable, sin jugar aún |
+| Ghouls'n Ghosts (Capcom, 1988) | 2 | Jugable |
 | Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita un MAME compilado) |
-| Green Beret (Konami, 1985) | 2 | Completo, sin jugar aún |
+| Green Beret (Konami, 1985) | 2 | Completo |
 | Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |
-| R-Type (Irem, 1987) | 2 | Completo, sin jugar aún |
-| Rastan (Taito, 1987) | 2 | Completo, sin jugar aún |
+| R-Type (Irem, 1987) | 2 | Completo |
+| Rastan (Taito, 1987) | 2 | Completo |
 | RoboCop (Data East, 1988) | 2 | Jugable |
+| Rygar (Tecmo, 1986) | 2 | Completo |
 | Shinobi (Sega, 1987) | 2 | Completo |
-| Tiger Road (Capcom, 1987) | 2 | Completo, sin jugar aún |
-| Trojan (Capcom, 1986) | 2 | Completo, sin jugar aún |
+| Slap Fight (Toaplan, 1986) | 2 | Completo |
+| Solomon's Key (Tecmo, 1986) | 2 | Completo |
+| Tiger Road (Capcom, 1987) | 2 | Completo |
+| Trojan (Capcom, 1986) | 2 | Completo |
 
-*Sin jugar aún* = probado con robots, pendiente de que lo juegue una persona.
+*Sin jugar aún* = probado con robots, pendiente de que lo juegue una persona. Los demás los ha probado el autor, varios por encima.
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 

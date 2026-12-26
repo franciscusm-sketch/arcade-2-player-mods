@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slap Fight · Arcades a 2 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html" class="act">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
+<main><h1 id="slap-fight">Slap Fight</h1>
+<p><strong>Toaplan / Taito, 1986</strong> · set <code>slapfigh</code> (A77, clon de <code>alcon</code>) · Z80 a 6 MHz · versión del 25-12-2026</p>
+<p>Dos naves, la segunda celeste, en el matamarcianos de armas acoplables de Toaplan. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="slapfigh"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Slap Fight a dos" src="img/slapfigh/a_dos_1.png" /></td>
+<td><img alt="Slap Fight a dos" src="img/slapfigh/a_dos_2.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
+<li>Vidas, armas, estrellas y puntos son de cada uno. Abajo hay dos filas de armas: la última es de P1 y la de encima, de P2.</li>
+<li>Al caer uno, vuelve junto al otro con 3 segundos de inmunidad. Si caen los dos a la vez, se repite el tramo.</li>
+<li>Las balas y los kamikazes van a por el más cercano. La estrella es de quien la coge.</li>
+<li>Al final firman los dos.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Código escondido en la ROM de sonido:</strong> la principal estaba llena. El procesador de sonido copia el parche a la memoria compartida al arrancar.</li>
+<li><strong>Un juego que se vigila:</strong> relee unos 40 bytes de su propio código por todas partes y se cuelga si cambian. El montador se niega a tocarlos.</li>
+<li><strong>La otra mitad de los sprites:</strong> la placa dibuja 512 y el juego usaba 256. P2 usa los demás.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador y con P2 solo, idéntico al original:</strong> 7 partidas de 44.000 vueltas de cada tipo.</li>
+<li>60 comprobaciones de funciones y robots a dos por las 40 áreas.</li>
+<li>En MAME 0.264: 9.000 fotogramas a dos al 99,9 % de velocidad.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Se pierden el modo de servicio y el modo por turnos.</li>
+<li>El secreto de morir sin puntuar solo funciona jugando uno solo.</li>
+<li>A dos, la mini-nave aliada no se maneja con el segundo mando.</li>
+<li>MAME pide aparte una pieza interna del microcontrolador (<code>m68705p5</code>). El parcheador la saca de tu propio zip.</li>
+<li>El juego está dentro del zip de <code>alcon</code>. Si tu romset es <em>split</em>, elige <code>slapfigh.zip</code> y <code>alcon.zip</code>.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/slapfigh"><code>fuente/slapfigh</code></a>: <code>slap2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/slapfigh/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

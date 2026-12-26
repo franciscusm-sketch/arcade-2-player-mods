@@ -4,7 +4,7 @@
 
 Dos R-9 contra el imperio Bydo, cada una con su force, sus bits y su rayo. El original es **por turnos**.
 
-> **Todavía sin jugar por el autor.** Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, [cuéntalo aquí]({{ISSUE}}).
+> **Jugado por el autor por encima, no a fondo.** Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, [cuéntalo aquí]({{ISSUE}}).
 
 {{PARCHEADOR}}
 

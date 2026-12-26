@@ -43,6 +43,7 @@
 	.equ KEEP,  0xffe026	| b: SPAWN conserva armadura
 	.equ OVR,   0xffe027	| b: hay que rehacer el marcador
 	.equ SIMSV, 0xffe028	| b: SIM guardado durante el final y los creditos
+	.equ P2PRV, 0xffe029	| b: mando de P2 en la vuelta anterior (solo en el mapa)
 	.equ O939,  0xffe02a	| b[2]: [0939] del fotograma anterior (la camara original usa ese)
 	.equ FAKE,  0xffe040	| jugador ficticio de la camara ($60)
 	.equ CTX0,  0xffe100
@@ -1176,6 +1177,7 @@ START:	jsr	0x2a78
 	dbra	%d1,1b
 	move.b	#0xff,PASS
 	move.b	#0xff,STPRV
+	clr.b	P2S+0x38		| la escena inicial solo sale una vez: despues, el mapa
 	move.b	#1,PST
 	tst.b	v06cf(%a5)
 	beq.s	2f
@@ -1479,22 +1481,22 @@ RECOL:	move.w	-2(%a0),%d2
 	beq.s	1f
 	cmp.w	#0x11,%d2
 	beq.s	2f
-	cmp.w	#0x0f,%d2
+	cmp.w	#0x1c,%d2		| doble de la daga: rosa en P1, el rojo de P2 en el suyo
 	beq.s	3f
-	rts
+	rts				| los huesos ($0f), como el original
 1:	add.w	#0x1a,-2(%a0)
 	rts
 2:	add.w	#0x0a,-2(%a0)
 	rts
-3:	add.w	#0x0d,-2(%a0)
+3:	subq.w	#1,-2(%a0)
 	rts
-| colores de P2 en las paletas 1a-1c, con el brillo que lleve ahora la 0
+| colores de P2 en las paletas 1a y 1b, con el brillo que lleve ahora la 0
 PALP2:	movem.l	%d0-%d2/%a0-%a2,-(%sp)
 	lea	PALTAB(%pc),%a0
 	lea	0x910000+0x1a*32,%a1
 	move.w	0x910016,%d2
 	and.w	#0xf000,%d2
-	moveq	#47,%d1
+	moveq	#31,%d1
 1:	move.w	(%a0)+,%d0
 	or.w	%d2,%d0
 	move.w	%d0,(%a1)+
@@ -1503,7 +1505,6 @@ PALP2:	movem.l	%d0-%d2/%a0-%a2,-(%sp)
 	rts
 PALTAB:	.word 0x111,0x082,0xeca,0xb97,0x860,0x750,0x7c8,0x5a6,0x384,0xaa7,0xcc9,0xefe,0x9db,0xc60,0x06c,0x111
 	.word 0x111,0x028,0xeca,0xb97,0x860,0x750,0xf95,0xc62,0x940,0x0ab,0x06a,0xfed,0xeb8,0xa50,0x04c,0x111
-	.word 0x111,0x940,0xc60,0xe80,0x990,0xcc0,0xee0,0x666,0x777,0xbbb,0xfff,0x0df,0x0be,0x09c,0x07b,0x111
 
 | $e690: con dos jugadores no se borra el marcador al morir uno
 DEADHUD:
@@ -1513,6 +1514,159 @@ DEADHUD:
 	rts
 1:	btst	#3,8(%a0)
 	rts
+
+| $ed0c dibuja un objeto (a1). Los trozos de armadura ($c8c6) llevan los colores de su dueno
+H_OBJ:	tst.b	SIM
+	beq.s	1f
+	cmp.l	#0xc8c6,0x34(%a1)
+	beq.s	2f
+	cmp.l	#0x20228,0x30(%a1)	| doble de Arthur (magia de la daga)
+	beq.s	2f
+1:	move.w	(%a1),%d0
+	sub.w	0xbfda-0x8000(%a5),%d0
+	jmp	0xed14
+2:	move.l	%a1,%d1
+	sub.l	#0xffc05e,%d1
+	bcs.s	1b
+	cmp.l	#9*0x60,%d1
+	bcc.s	1b
+	lsr.w	#5,%d1
+	lea	OEFF,%a2
+	tst.b	(%a2,%d1.w)
+	beq.s	1b
+	move.l	%a0,-(%sp)
+	bsr.s	1b
+	move.l	(%sp)+,%a2
+3:	cmp.l	%a0,%a2
+	bcc.s	4f
+	move.l	%a0,-(%sp)
+	lea	8(%a2),%a0
+	bsr	RECOL
+	move.l	%a0,%a2
+	move.l	(%sp)+,%a0
+	bra.s	3b
+4:	rts
+
+| ==== escenas: el dibujante $68252 (a6 = figura, a4 = sprites) repite a Arthur en verde ====
+| figuras: 0 caballo, 2 y 3 caballero, 5 mapa (solo a dos); $0d rey y $0f jinete de la presentacion
+H_ENT:	move.l	18(%a6),%a1
+	moveq	#0x1f,%d2
+	and.w	4(%a1),%d2
+	moveq	#-32,%d3
+	move.b	0x1f(%a6),%d1
+	cmp.b	#0x0f,%d1
+	beq.s	2f
+	cmp.b	#0x0d,%d1
+	beq.s	2f
+	tst.b	SIM
+	beq.s	ENTO
+	tst.b	PST+1			| P2 fuera: solo P1
+	beq.s	ENTO
+	cmp.b	#5,%d1
+	beq.s	1f
+	tst.b	%d1
+	beq.s	4f
+	cmp.b	#2,%d1
+	beq.s	3f
+	cmp.b	#3,%d1
+	beq.s	3f
+ENTO:	move.l	18(%a6),%a1		| lo que habia en $68252
+	move.w	(%a1)+,%d0
+	jmp	0x68258
+1:	moveq	#MAPDX,%d3
+	bra.s	3f
+2:	cmp.b	#0x0d,%d2
+	bne.s	ENTO
+	bra.s	5f
+4:	cmp.b	#2,%d2
+	bne.s	ENTO
+	bra.s	5f
+3:	tst.b	%d2
+	bne.s	ENTO
+5:	btst	#5,5(%a1)		| mira a la izquierda: P2 va detras, a la derecha
+	beq.s	6f
+	neg.w	%d3
+6:	tst.b	SIM
+	beq.s	61f
+	tst.b	PST			| P1 fuera: solo P2, en el sitio de P1
+	bne.s	61f
+	moveq	#0,%d3
+	movem.l	%d2-%d3,-(%sp)
+	bra.s	62f
+61:	movem.l	%d2-%d3,-(%sp)
+	bsr.s	ENTO
+62:
+	move.l	%a4,%a1
+	move.l	%a1,-(%sp)
+	move.w	10(%sp),%d3
+	add.w	%d3,6(%a6)
+	bsr.s	ENTO
+	move.w	10(%sp),%d3
+	sub.w	%d3,6(%a6)
+	move.l	(%sp)+,%a1
+	movem.l	(%sp)+,%d2-%d3
+	bra.s	8f
+7:	cmp.w	#0x200,(%a1)		| lo que se sale no debe asomar por el otro lado
+	bcs.s	71f
+	clr.w	(%a1)
+71:	moveq	#0x1f,%d1
+	and.w	6(%a1),%d1
+	beq.s	72f
+	cmp.w	#0x0d,%d1
+	bne.s	73f
+72:	and.w	#0xffe0,6(%a1)
+	or.w	#0x1a,6(%a1)
+73:	addq.l	#8,%a1
+8:	cmp.l	%a4,%a1
+	bcs.s	7b
+	lea	PALTAB(%pc),%a1
+	move.w	0x910016,%d1
+	cmp.w	#0x0d,%d2
+	bne.s	9f
+	move.w	0x9101b6,%d1
+	cmp.b	#0x0f,0x1f(%a6)		| el jinete que vuelve sale en color: verde
+	bne.s	91f
+	tst.w	%d3
+	bmi.s	9f
+91:	lea	PALGRIS(%pc),%a1
+9:	and.w	#0xf000,%d1
+	lea	0x910000+0x1a*32,%a2
+	moveq	#15,%d3
+10:	move.w	(%a1)+,%d2
+	or.w	%d1,%d2
+	move.w	%d2,(%a2)+
+	dbra	%d3,10b
+	rts
+	.equ MAPDX, 9
+PALGRIS: .word 0x111,0x766,0xdcc,0xa99,0x877,0x766,0x988,0x766,0x544,0xbaa,0xdcc,0xdcc,0x988,0xa99,0x877,0x111
+
+| P2 tambien salta la escena inicial ($8760) y el mapa ($4326) con sus botones
+SKIP1:	tst.b	SIM
+	bne.s	1f
+	move.b	0x0876-0x8000(%a5),%d0
+	and.b	#0x30,%d0
+	rts
+1:	bsr.s	SKIP2			| a dos: pulsacion nueva, no boton mantenido
+	cmp.w	#0x21b,0xb62a-0x8000(%a5)	| la primera lectura solo toma nota
+	bne.s	2f
+	moveq	#0,%d0
+2:	and.b	#0x30,%d0
+	rts
+SKIP2:	move.b	0x0877-0x8000(%a5),%d0
+	not.b	%d0
+	and.b	0x0876-0x8000(%a5),%d0
+	tst.b	SIM
+	beq.s	1f
+	movem.l	%d1-%d2,-(%sp)
+	move.b	0x0678-0x8000(%a5),%d1
+	not.b	%d1
+	move.b	P2PRV,%d2
+	move.b	%d1,P2PRV
+	not.b	%d2
+	and.b	%d1,%d2
+	or.b	%d2,%d0
+	movem.l	(%sp)+,%d1-%d2
+1:	rts
 
 | ==== marcador ====
 | desplazamiento (columnas*128) del cuadro de arma en modo texto, en d1
@@ -1744,8 +1898,8 @@ HLIVES:	movem.l	%d0-%d5/%a0-%a4,-(%sp)
 	beq.s	5f
 	subq.w	#1,%d0
 	move.l	#0x26200004,(%a0)
-	move.l	#0x26210004,4(%a0)
-	move.l	#0x26300004,0x80(%a0)
+	move.l	#0x26300004,4(%a0)	| la fila siguiente es tile+$10; la columna, tile+1
+	move.l	#0x26210004,0x80(%a0)
 	move.l	#0x26310004,0x84(%a0)
 	bra.s	6f
 5:	move.l	#0x24200001,%d1

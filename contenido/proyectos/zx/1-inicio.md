@@ -12,6 +12,11 @@ Lo normal es elegir un juego y rehacerlo a mano. Este proyecto prueba otra cosa:
 </div>
 <p class="pie">El mismo instante de la misma partida de Cobra. A la izquierda, el juego original. A la derecha, el emulador ha cambiado al vuelo los personajes y el decorado por otros redibujados con IA. El juego no se ha modificado.</p>
 
+## Cobra remasterizado, en vídeo
+
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/SJXinCsjVUs" title="Cobra de ZX Spectrum remasterizado con el emulador" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Cobra con los gráficos redibujados. <a href="https://www.youtube.com/watch?v=SJXinCsjVUs">Ver en YouTube</a> · <a href="zx-remasterizar.html">Cómo se hace</a></p>
+
 ## Qué es el *color clash*
 
 El Spectrum guarda el dibujo punto a punto, pero el color no: cada cuadro de 8 × 8 puntos sólo puede tener dos. Cuando un personaje pasa por delante de un árbol, los dos comparten cuadro y el árbol se tiñe del color del personaje.
@@ -43,5 +48,5 @@ La diferencia está en el objetivo. Según su página, ZXRay mejora los gráfico
 ## Derechos
 
 - **ROM del Spectrum:** © Amstrad plc. *Amstrad have kindly given their permission for the redistribution of their copyrighted material but retain that copyright.*
-- **Cobra** (Ocean, 1986) y sus gráficos son de sus autores y titulares. Las capturas y hojas de estas páginas están sólo para explicar qué hace el emulador, porque sin un ejemplo real no se entiende. **Si eres uno de ellos y quieres que las quite, [avísame]({{ISSUE}}) y las elimino.**
+- **Cobra** (Ocean, 1986) y sus gráficos son de sus autores y titulares. Las capturas, las hojas y el vídeo de estas páginas están sólo para explicar qué hace el emulador, porque sin un ejemplo real no se entiende. **Si eres uno de ellos y quieres que las quite, [avísame]({{ISSUE}}) y las elimino.**
 - Los gráficos de las demos son propios.

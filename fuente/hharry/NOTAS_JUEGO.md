@@ -44,7 +44,7 @@ Coordenadas en 1/64 de punto, relativas a la pantalla: x de D400 a 2C00, y de E4
 - **Cámara** (`camera`, `focus`): se pone un foco en `0BF0/0BF2`, corre el guion original y se aplica a los dos lo que se haya movido. Horizontal: manda quien empuja hacia fuera; vertical: juntos, el de abajo; separados, solo lo que sobresalga. `TVX/TVY` guardan el umbral del guion para que el foco no se pase. `XLEAD`: si alguien quiere subir y el guion solo atiende la horizontal (p. ej. `0:3B2E`, tramo 4 de la fase 2), se centra en él. `3E8A/3ECE` no dejan que nadie se salga.
 - **Saltar escenas:** el juego mira `[0C0B]` (flancos del mando del jugador activo) en `0:EAEF`, `0:F2DB` (intro) y `1000:24E1`. `skb` añade los botones de los dos (`[0A]`/`[0B]`) si es partida a dos. El mapa entre fases no se puede saltar ni en el original.
 - **Trepar** exige `y >= EE00` en pantalla (`0:1BF8`): el margen de arriba de la cámara es `F200`.
-- **Fase superada** (`victory`): 1DC1 cae, 1DF5 anda, 1E4B espera al otro, 1E5A/1E79 pose a la vez. Si uno no llega en 3 s, se le pone al lado. Con `CLR`=1 no hay reuniones.
+- **Fase superada** (`victory`): 1DC1 cae, 1DF5 anda, 1E4B espera al otro, 1E5A/1E79 pose a la vez. Si uno no llega en 3 s, se le pone al lado. Con `CLR`=1 no hay reuniones. Al posar, si el otro ya posa a menos de 24 px, se aparta 28 px hacia el lado contrario al otro (antes iba hacia el lado equivocado y quedaban uno encima del otro; 22-12).
 - **Dibujo:** el cuerpo de P2 tiene un nodo propio (`N2`). En las escenas se copian los sprites de Harry con la paleta de P2.
 - **Paletas de P2:** ids BE (normal, verde), BF, C0, C1 (velocidad, morado).
 

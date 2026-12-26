@@ -1,19 +1,19 @@
 # Datos de cada juego para la web y los kits
 JUEGOS=[
  dict(id='hharry',nombre="Hammerin' Harry",anio=1990,fab='Irem',set='hharry',cpu='NEC V30 (Irem M81)',jug=2,
-      estado='Completo',nota='Probado con robots en los 45 tramos y jugado por el autor. Cámara y fin de jefe corregidos tras jugarlo.',mame='normal',fecha='21-12-2026'),
+      estado='Completo',nota='Robots en los 45 tramos y los 6 jefes. Jugado por el autor: cámara, fin de jefe y saltar escenas corregidos tras jugarlo; probado otra vez por encima.',mame='normal',fecha='21-12-2026'),
  dict(id='commando',nombre='Commando',anio=1985,fab='Capcom',set='commando',cpu='Z80 cifrado',jug=2,
       estado='Completo',nota='Jugado por el autor. Zonas 1 a 8 y final recorridas a dos.',mame='normal',fecha='21-12-2026'),
  dict(id='robocop',nombre='RoboCop',anio=1988,fab='Data East',set='robocop',cpu='68000 + HuC6280',jug=2,
       estado='Completo',nota='Robots por las 7 fases, final y récords; los jefes 2, 3, 4, 6 y 7 no los han vencido. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='21-12-2026'),
  dict(id='gng',nombre="Ghosts'n Goblins",anio=1985,fab='Capcom',set='gngb',alt='gng',cpu='6809 con bancos',jug=2,
-      estado='Jugable',nota='"Promiscuous Prin-Prin Edition". Fases 3 a 7 poco probadas.',mame='normal',fecha='20-12-2026'),
+      estado='Jugable',nota='"Promiscuous Prin-Prin Edition". Fases 3 a 7 poco probadas. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='20-12-2026'),
  dict(id='shinobi',nombre='Shinobi',anio=1987,fab='Sega',set='shinobi',cpu='68000 (System 16A)',jug=2,
-      estado='Completo',nota='Probado en todas las fases con un emulador propio. Incluye bonus a dos.',mame='normal',fecha='12-12-2026'),
+      estado='Completo',nota='Probado en todas las fases con un emulador propio. Incluye bonus a dos. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='12-12-2026'),
  dict(id='goldnaxe',nombre='Golden Axe',anio=1989,fab='Sega',set='goldnaxe1d',cpu='68000 (System 16B)',jug=3,
-      estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. En el MAME normal se juega como el original.',mame='compilar',fecha='07-12-2026'),
+      estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. En el MAME normal se juega como el original. Jugado por encima por el autor, no a fondo.',mame='compilar',fecha='07-12-2026'),
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,
-      estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos.',mame='normal',fecha='20-12-2026'),
+      estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos. Probado por encima por el autor.',mame='normal',fecha='20-12-2026'),
 ]
 # Hechos del 23 al 25-12-2026: probados con robots y jugados por encima por el autor el 25 y 26
 _P='Jugado por encima por el autor, no a fondo.'

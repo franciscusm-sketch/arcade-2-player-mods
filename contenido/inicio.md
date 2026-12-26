@@ -12,13 +12,15 @@ Todo el trabajo técnico (investigar el código del juego, programar al segundo 
 
 El objetivo es solo que cada juego **funcione bien a dos jugadores a la vez**. No se ha tocado su dificultad ni su equilibrio, así que a dos suele ser **bastante más fácil**. Tampoco se han duplicado los premios: si sale una vida extra, sale una sola, y se la lleva quien la coge.
 
+La excepción es **[Arkanoid II](juego-arknoid2.html)**, uno de los pocos en los que cambian las reglas. [Arkanoid](juego-arkanoid.html) es simplemente el de siempre con dos a la vez, cada uno con su bola; en el segundo las bolas se comparten y está pensado para cooperar.
+
 Los vídeos son poco representativos de una partida real: los ha jugado una sola persona manejando a los dos, o un robot de pruebas. Ninguno muestra a dos personas jugando de verdad a la vez.
 
 ## Los juegos
 
 {{TABLA_JUEGOS}}
 
-**Sin jugar aún** quiere decir que está probado con robots y comprobaciones automáticas, pero todavía no por una persona. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}). Los demás los ha probado el autor, varios de ellos por encima: van bastante bien, pero puede quedar algún detalle por pulir.
+Todos los ha probado el autor, varios de ellos por encima: van bastante bien, pero puede quedar algún detalle por pulir. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}).
 
 ## Cómo jugar, en 3 pasos
 

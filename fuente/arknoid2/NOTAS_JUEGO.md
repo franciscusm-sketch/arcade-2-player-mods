@@ -52,4 +52,4 @@ Bucle de partida: 5680–5715.
 - Velocidad a dos: 100 % hasta 8 bolas; con 20, 50 % (original 80 %); con 32, 50 % (original 50 %).
 
 ## Pendiente
-- Que lo juegue el usuario. No se ha abierto en GroovyMAME 0.287. Sin paquete HBMAME. Mueble de cocktail sin probar.
+- El usuario lo ha probado por encima (26-12-2026), en su GroovyMAME 0.287: bien en general, puede quedar algún fallo pequeño. Ninguno concreto apuntado. Sin paquete HBMAME. Mueble de cocktail sin probar.

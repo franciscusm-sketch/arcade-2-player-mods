@@ -58,6 +58,13 @@
 <li><strong>Lo que devuelve una rutina:</strong> si el original devolvía también el indicador Z ("ha muerto") y tu versión solo el acarreo, algo se romperá lejos de allí.</li>
 <li><strong>Rendimiento:</strong> cada intercambio cuesta. Hay que hacer pocos por fotograma.</li>
 </ul>
+<h2 id="anadir-un-jugador-o-cambiar-las-reglas">Añadir un jugador o cambiar las reglas</h2>
+<p>En casi todos los juegos basta con lo primero. Los dos Arkanoid son el mismo tipo de juego resuelto de las dos maneras:</p>
+<ul>
+<li><strong><a href="juego-arkanoid.html">Arkanoid</a>, dos partidas sobre el mismo muro:</strong> cada uno con su bola, y muere quien la pierde. El código del juego se ejecuta dos veces por fotograma, una por jugador.</li>
+<li><strong><a href="juego-arknoid2.html">Arkanoid II</a>, cooperativo:</strong> un solo grupo de bolas, y cada una es del último que la toca. Nadie muere mientras quede una, y las nuevas se reparten. El juego se ejecuta una vez y se apunta el dueño de cada bola.</li>
+</ul>
+<p>La idea vino del autor, y es de lo que la IA no decide sola: conviene pensar <strong>qué pasa cuando uno se queda sin nada y el otro sigue</strong>, antes de programar. Con un jugador, el juego sigue siendo el original en los dos casos.</p>
 <h2 id="la-lista-lo-que-siempre-hay-que-revisar">La lista: lo que siempre hay que revisar</h2>
 <p>Esto es lo que al final hubo que hacer en todos los juegos, casi siempre porque el autor lo encontró jugando.</p>
 <p><strong>Entrar y salir</strong></p>

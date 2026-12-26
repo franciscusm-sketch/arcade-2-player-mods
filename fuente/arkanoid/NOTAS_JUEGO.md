@@ -55,4 +55,4 @@ Los mapas de ronda (234 bytes) están **repartidos entre el código** y parecen 
 - Velocidad: 99,7–100 % de media; peor segundo, 97 %. Carga del 62–74 % (original, 34–45 %).
 
 ## Pendiente
-- Que lo juegue el usuario. El `.bat` es el de Ghouls'n Ghosts con otro juego; no se ha repetido la prueba con Wine. Sin paquete HBMAME.
+- El usuario lo ha probado por encima (26-12-2026): bien en general, puede quedar algún fallo pequeño. Ninguno concreto apuntado. El `.bat` es el de Ghouls'n Ghosts con otro juego; no se ha repetido la prueba con Wine. Sin paquete HBMAME.

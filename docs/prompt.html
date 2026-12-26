@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v27.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v28.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v27">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v27</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v28">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v28</h2>
 <blockquote>
-<p><strong>Versión 27, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 28, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -219,6 +219,13 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
 <p><strong>Letreros:</strong> a dos, <code>READY</code> y <code>GAME OVER</code> a secas y centrados. <code>PLAYER n</code> solo al escribir el nombre del récord.</p>
 <p><strong>Escenas sin control:</strong> P2 sale también en la presentación, las entradas (helicóptero...), los intermedios y el final.
 <strong>Saltar escenas:</strong> todo lo que P1 puede saltar o acelerar con un botón (intro, intermedios, mapas, cuentas atrás, final), P2 también, con su botón.</p>
+<p><strong>Cambiar las reglas, no solo añadir un jugador:</strong> por defecto se conserva la mecánica original y lo único que varía es la dificultad. Las reglas nuevas las pone el usuario. Si las pide, cierra antes de programar:
+de quién es cada cosa compartida, qué pasa cuando uno se queda sin nada y el otro sigue, cuándo se acaba y quién paga, a quién le toca lo nuevo que aparece, y los empates. Los dos Arkanoid son el ejemplo:</p>
+<ul>
+<li><strong>Arkanoid, a la vez sin más:</strong> cada uno con su bola; muere quien pierde las de su color y el otro sigue.</li>
+<li><strong>Arkanoid II, cooperativo:</strong> la bola es del último que la toca; con todas perdidas explotan los dos, pero solo pierde vida el que se quedó antes sin bolas de su color; las nuevas salen de colores alternos.
+Dos juegos de la misma serie pueden querer reglas distintas: no copies las de uno en el otro. Con un jugador, siempre el original.</li>
+</ul>
 <p><strong>Personalización:</strong> si el usuario pide un subtítulo de "edición", va bajo el logotipo, sin quitar los créditos originales.</p>
 <h2 id="3-herramientas">3. Herramientas</h2>
 <p>No depures solo jugando, y no empieces de cero. Por este orden:</p>
@@ -1066,10 +1073,14 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <li><code>python tools/nuevos_juegos.py &lt;carpeta ROMS&gt; &lt;id...&gt;</code> crea los IPS, el lanzador y los trucos. Después <code>python tools/web.py</code>.</li>
 <li>El global nuevo, en <code>prompt/</code>; el anterior, a <code>prompt/anteriores/</code>. La web enseña sola el de número más alto. Pon al día la tabla del <code>README.md</code>.</li>
 <li><strong>Nunca subas ROM ni nada sacado de ellas:</strong> ni <code>.lst</code>, ni volcados, ni <code>.pkl</code>, ni la carpeta <code>roms</code>. Solo IPS y código propio.
-   Si el montador necesita algo sacado de la ROM, que lo genere él, y publica el generador. <strong>Pendiente:</strong> no se pueden montar solo con lo publicado 1942, Arkanoid, Arkanoid II, Black Tiger, Commando, Green Beret, Rygar,
+   Si el montador necesita algo sacado de la ROM, que lo genere él, y publica el generador. <strong>Pendiente:</strong> no se pueden montar solo con lo publicado 1942, Black Tiger, Commando, Green Beret, Rygar,
    Slap Fight, Solomon's Key y Trojan (faltan <code>asm.py</code> y <code>z80dis.py</code>; en Commando, también <code>libre.json</code>) ni Kicker (<code>asm6809.py</code> y <code>kemu.py</code>). Lo arregla cada chat al tocar su juego.</li>
 <li>Casos que ya resuelve el parcheador: ROM con dos nombres (<code>OTROS</code>), pieza interna de un chip que está dentro del zip (<code>EXTRA</code>), set que vive dentro del zip del padre (<code>alt</code>).
-   Para saber si la web está al día con un juego: aplica los IPS publicados a la ROM original y compara los CRC con los de <code>roms</code>; compara también <code>fuente/&lt;id&gt;</code> con su carpeta.</li>
+   Para saber si la web está al día con un juego: aplica los IPS publicados a la ROM original y compara los CRC con los de <code>roms</code>; compara también <code>fuente/&lt;id&gt;</code> con su carpeta.
+   Los textos del juego que el hack reutiliza tampoco se escriben en el fuente: el montador los copia de la ROM y cambia lo que toque (<code>@bloque</code> en <code>fuente/arknoid2/build.py</code>).</li>
+<li><strong>Un juego, una página,</strong> un <code>fuente/&lt;id&gt;</code> y un parche, aunque dos compartan carpeta en <code>ROMS</code> (Arkanoid y Arkanoid II). Enlázalos entre sí y di en qué se diferencian.</li>
+<li><strong>Cada página cuenta qué cambia en la jugabilidad</strong> respecto al original: quién muere y cuándo, qué se comparte, de quién son premios y puntos. Con reglas propias, una tabla «original / a dos» y el porqué (modelo: <code>contenido/juegos/arknoid2.md</code>).</li>
+<li>La lista de juegos del formulario de fallos está en <code>.github/ISSUE_TEMPLATE/fallo.yml</code>: añade el nuevo.</li>
 <li>Estados: «sin jugar aún» si solo lo han jugado robots; sin eso cuando el usuario diga que lo ha probado.</li>
 </ol>
 <hr />
@@ -1208,11 +1219,11 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 | <strong>Black Tiger</strong> (24 dic) | Capcom, Z80 con bancos + 8751, paleta en RAM | completo con robots en las 8 fases, 8 jefes y final; probado por el usuario por encima | cámara virtual por jugador, tienda por turnos, segundo juego de sprites y color con jefes | <code>ROMS/BLACK TIGER/prompt/</code>, <code>NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Solomon's Key</strong> (24 dic) | Tecmo, Z80 a 4 MHz, NMI + cola de tareas | completo con robots en las 52 salas y final; probado por el usuario por encima; dos fallos raros corregidos el 26, sin rejugar | punteros por jugador que ocupan lo mismo, bit de dueño en la cola, rutinas del original más rápidas, carreras forzadas (<code>carrera.py</code>) | <code>ROMS/SOLOMON'S KEY/prompt/</code>, <code>NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Flying Shark</strong> (25 dic) | Toaplan (Twin Cobra), 68000 + DSP, paleta en RAM, ROM llena | completo con robots en las 50 zonas; probado por el usuario por encima | punteros por jugador, autor por hueco, pareja en escenas, IRQ sin escalón | <code>ROMS/FLYING SHARKS/FLYING_SHARKS_2J/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Arkanoid II</strong> (26 dic) | Taito, 2 Z80 con RAM compartida, PROM, 512 sprites | completo con robots en las 34 rondas, dos jefes y final; <em>sin jugar</em> | bolas compartidas con dueño, contexto pequeño de la nave, sprites de P2 desde la interrupción, copia desplazada en animaciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 2/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Arkanoid II</strong> (26 dic) | Taito, 2 Z80 con RAM compartida, PROM, 512 sprites | completo con robots en las 34 rondas, dos jefes y final; probado por el usuario por encima. <strong>Reglas cooperativas propias</strong> | bolas compartidas con dueño, contexto pequeño de la nave, sprites de P2 desde la interrupción, copia desplazada en animaciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 2/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Slap Fight</strong> (25 dic) | Toaplan, Z80 + 68705, PROM, ROM llena | completo con robots en las 40 áreas y firmas; probado por el usuario por encima | contexto alterno con cambio ligero, base de sprites variable, código guardado en la ROM de sonido, bytes vigilados | <code>ROMS/SLAP FIGHT/NOTAS_JUEGO.md</code>, <code>fuente/</code> |</p>
 <p><em>Sin jugar</em> = pendiente de que lo pruebe el usuario. Ninguno de los de esta tanda tiene paquete HBMAME.
 <strong>Balance del usuario (26-12-2026):</strong> los ha probado todos, sin jugarlos a fondo; «en general están bastante bien, a falta de pulir algunos fallitos». Los fallos concretos se miran en el chat de cada juego.
-<strong>Por hacer:</strong> pulir lo que encuentre el usuario. Confirmar que ha jugado Arkanoid II (se entregó esa misma mañana). Terminar Kicker.
+<strong>Por hacer:</strong> pulir lo que encuentre el usuario. Terminar Kicker.
 <strong>Sin prompt individual</strong> (siete): Golden Axe, Shinobi, Ghosts'n Goblins, Kicker, RoboCop, Commando y Hammerin' Harry. Sus datos están en las notas o el LEEME: créalo la próxima vez que se toquen.</p>
 <p><strong>Para empezar rápido</strong> (copia y cambia direcciones y rutas):</p>
 <table>
@@ -1441,13 +1452,19 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v26.md</code></td>
 </tr>
 <tr>
-<td><strong>v27</strong></td>
+<td>v27</td>
 <td>26-12-2026</td>
 <td>Repaso de R-Type tras probarlo: cuándo se dan por caídos los dos, cómo es una cola que aguanta, trucos y prueba de RAM, copia en otro segmento, montar solo con lo publicado</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v27.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v27.md</code></td>
+</tr>
+<tr>
+<td><strong>v28</strong></td>
+<td>26-12-2026</td>
+<td>Los dos Arkanoid tras probarlos: añadir un jugador o cambiar las reglas, contar la jugabilidad en cada página, un juego por página, textos de la ROM que copia el montador</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v28.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 27 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 28 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

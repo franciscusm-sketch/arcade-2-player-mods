@@ -1,8 +1,6 @@
 #!/usr/bin/env python3
-"""Monta rygar2p.asm sobre la ROM original. Uso: build.py <carpeta rom original> <carpeta salida>
+"""Monta ark2p.asm sobre la ROM original. Uso: build.py <carpeta rom original> <carpeta salida>
 Directivas:  @patch dir | instr original / instr original ...   (rellena con NOP)
-             @res nombre   seccion residente en RAM (RESORG); su imagen va en el banco 0Bh y la copia el arranque
-             @ban nombre   seccion que se ejecuta en la ventana F000-F7FF con el banco 0Bh (llamar con FAR)
              @sec nombre   seccion en la ROM fija (se reparte por los huecos)"""
 import sys,os,re,json,zlib
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/../tools']

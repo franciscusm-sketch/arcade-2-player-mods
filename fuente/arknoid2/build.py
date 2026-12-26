@@ -1,17 +1,21 @@
 #!/usr/bin/env python3
 """Monta ark2_2p.asm sobre la ROM original. Uso: build.py <carpeta rom original> <carpeta salida>
 Directivas:  @patch dir | instr original / instr original ...   (rellena con NOP)
-             @res nombre   seccion residente en RAM (RESORG); su imagen va en el banco 0Bh y la copia el arranque
-             @ban nombre   seccion que se ejecuta en la ventana F000-F7FF con el banco 0Bh (llamar con FAR)
-             @sec nombre   seccion en la ROM fija (se reparte por los huecos)"""
+             @sec nombre   seccion en la ROM fija (se reparte por los huecos)
+             @bloque etiqueta desde hasta desplazamiento "texto"   copia de la ROM con un texto cambiado"""
 import sys,os,re,json,zlib
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/../tools']
 import asm;from z80dis import dis
 FREE=[(0xA000,0xC000)]   # 8 KB de FF al final del banco 2, que en este juego esta siempre puesto
 COMP=0x7CBC              # byte muerto (7CBB-7CC9 no lo llama nadie) que compensa la suma del arranque
 def norm(s):return re.sub(r'0?([0-9a-f]+)h\b',lambda q:'%x'%int(q[1],16),s.strip())
+def bloques(rom,src):     # los textos del juego salen de tu ROM: aqui no se guarda ninguno
+    def f(m):
+        a,z,d=int(m[2],16),int(m[3],16),int(m[4]);c=bytearray(rom[a:z]);t=m[5].encode();c[d:d+len(t)]=t
+        return m[1]+':\n'+'\n'.join(' db '+','.join('$%02x'%x for x in c[i:i+16]) for i in range(0,len(c),16))
+    return re.sub(r'^@bloque (\w+) (\w+) (\w+) (\d+) "(.*)"$',f,src,flags=re.M)
 def build(rom,src,verbose=True):
-    org=bytes(rom);rom=bytearray(rom);L={};secs=[];cur=None
+    src=bloques(rom,src);org=bytes(rom);rom=bytearray(rom);L={};secs=[];cur=None
     for ln,raw in enumerate(src.split('\n'),1):
         l=raw.split(';')[0].rstrip()
         if not l.strip():continue

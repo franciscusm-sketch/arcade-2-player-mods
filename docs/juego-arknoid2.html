@@ -7,8 +7,9 @@
 <main><h1 id="arkanoid-ii">Arkanoid II</h1>
 <p><strong>Taito, 1987</strong> · set <code>arknoid2</code> (World) · dos Z80 a 6 MHz · versión del 26-12-2026</p>
 <p>Dos naves, la segunda turquesa, y las bolas de los dos en el mismo muro. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<p><strong>Aquí las reglas cambian de verdad.</strong> En casi todos los juegos de esta web solo se ha añadido un jugador, y lo que varía es la dificultad. Este se ha pensado para <strong>jugar en equipo</strong>: las bolas son de los dos y conviene salvar también las del otro. Si prefieres cada uno con su bola, mira <a href="juego-arkanoid.html">Arkanoid</a>.</p>
 <blockquote>
-<p><strong>Todavía sin jugar por el autor.</strong> Está probado con robots y comprobaciones automáticas en MAME, no por personas. Si encuentras un fallo, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
 </blockquote>
 <div class="parcheador" data-juego="arknoid2"></div>
 
@@ -26,26 +27,69 @@
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original y Arkanoid 1 a dos</th>
+<th>Arkanoid II a dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>De quién es la bola</td>
+<td>De quien la saca</td>
+<td><strong>Del último que la toca:</strong> cambia a su color y le da los puntos a él</td>
+</tr>
+<tr>
+<td>Cuándo se muere</td>
+<td>Al quedarte sin tus bolas</td>
+<td>Solo cuando no queda <strong>ninguna</strong> bola, de nadie. Entonces explotan las dos naves</td>
+</tr>
+<tr>
+<td>Quién pierde la vida</td>
+<td>El que se queda sin bolas</td>
+<td>Solo <strong>el que se quedó antes sin bolas de su color</strong>. El dueño de la última en caer la conserva</td>
+</tr>
+<tr>
+<td>Quedarse sin bolas</td>
+<td>Pierdes una vida</td>
+<td>Sigues jugando: toca una del compañero y vuelves a tener bola</td>
+</tr>
+<tr>
+<td>Bolas nuevas (cápsula D y otras)</td>
+<td>Todas tuyas</td>
+<td><strong>De colores alternos:</strong> una para quien cogió la cápsula, otra para el compañero, y así</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Por qué así:</strong> quedarte sin bolas no te elimina, así que hasta el último momento hay remontada; y coger la D ayuda a los dos, no solo a uno.</li>
+<li><strong>También hay algo de pique:</strong> cada bola que tocas pasa a ser tuya. Si le quitas todas al compañero, la vida la perderá él.</li>
+<li><strong>Los jefes</strong> tienen regla aparte: si un disparo alcanza a uno, explotan los dos, pero pierde la vida el alcanzado.</li>
+<li><strong>Una cápsula que hubo que cambiar:</strong> la D solo salía con una bola en juego. A dos sale también cuando hay una por jugador; si no, casi no se vería.</li>
+<li>Con un solo jugador, nada de esto se aplica: es el juego original.</li>
+</ul>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
 <li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
-<li>Una bola toma el color de la última nave que la toca, y sus puntos son para ese color.</li>
-<li>Mientras quede alguna bola no muere nadie: aunque solo queden del otro, puedes tocar una y recuperarte.</li>
-<li>Cuando cae la última, <strong>solo pierde vida quien no es del color de esa bola</strong>.</li>
-<li>Al multiplicarse, las bolas salen en colores alternos. El láser, la nave ancha y demás son solo para quien coge la cápsula.</li>
+<li>P1 es la nave naranja, con bolas amarillas. P2, la turquesa, con bolas turquesas. Cada ronda empieza con una bola para cada uno.</li>
+<li>El láser, la nave ancha y demás son solo para quien coge la cápsula.</li>
+<li>Por la puerta sale cualquiera, y cobran los dos.</li>
 <li>P1 juega con el ratón o las flechas y P2 con otro ratón o con D y G. Para continuar: fuego + START.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>Bolas con dueño:</strong> en vez de repetir el juego para cada uno, como en el primero, aquí hay un solo montón de bolas y se apunta de quién es cada una.</li>
-<li><strong>Una cápsula que no habría salido nunca:</strong> la que multiplica las bolas solo aparecía con una en juego, y a dos siempre hay al menos dos.</li>
+<li><strong>Pilas de 32 bytes:</strong> cada tarea del juego tiene muy poca memoria de trabajo, y el original ya se pasa un poco. La partida a dos lleva la suya aparte.</li>
 <li><strong>Animaciones a la vez:</strong> mientras la nave de P1 aparece o explota, la de P2 es una copia desplazada y con otro color.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
 <li><strong>A un jugador, idéntico al original</strong> en las 34 rondas y 180.000 fotogramas.</li>
 <li><strong>P2 solo contra el P1 original:</strong> 11 de 12 partidas iguales; en la otra, un fotograma de diferencia.</li>
-<li>Robots con unas 380 muertes, los dos jefes, el final y las firmas. En MAME 0.264, partida a dos.</li>
+<li>Robots con unas 380 muertes, los dos jefes, el final y las firmas. En MAME 0.264, partida a dos. También se ha abierto en GroovyMAME 0.287.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
@@ -53,5 +97,5 @@
 <li>Ya no hay partida por turnos: START 2 es siempre a la vez.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/arknoid2"><code>fuente/arknoid2</code></a>: <code>ark2_2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/arknoid2/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/arknoid2"><code>fuente/arknoid2</code></a>: <code>ark2_2p.asm</code>, <code>build.py</code> (con su ensamblador; se monta con tu propia ROM) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/arknoid2/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

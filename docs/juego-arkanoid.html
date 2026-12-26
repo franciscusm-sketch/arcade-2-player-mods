@@ -7,6 +7,7 @@
 <main><h1 id="arkanoid">Arkanoid</h1>
 <p><strong>Taito, 1986</strong> · set <code>arkanoid</code> (World, older) · Z80 a 6 MHz · versión del 25-12-2026</p>
 <p>Dos naves y dos bolas contra el mismo muro. La segunda nave es la dorada. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<p><strong>Es el Arkanoid de siempre, con dos jugando al mismo tiempo:</strong> cada uno con su bola y sus vidas. Si buscas uno en el que haya que ayudarse, mira <a href="juego-arknoid2.html">Arkanoid II</a>, que tiene otras reglas.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
 </blockquote>
@@ -26,12 +27,49 @@
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>A dos jugadores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnos</td>
+<td>Juega uno y, al morir, el otro</td>
+<td>Los dos a la vez, en el mismo muro</td>
+</tr>
+<tr>
+<td>Perder una vida</td>
+<td>Al caer tu última bola</td>
+<td>Igual: <strong>muere quien pierde las bolas de su color</strong>. Al otro no le pasa nada</td>
+</tr>
+<tr>
+<td>Después de morir</td>
+<td>La ronda vuelve a empezar con los ladrillos que quedaban</td>
+<td>La partida no se para: esa nave explota y vuelve con otra bola</td>
+</tr>
+<tr>
+<td>Bolas del compañero</td>
+<td>No hay</td>
+<td>Botan también en tu nave: puedes salvársela, pero sigue siendo suya, con sus puntos</td>
+</tr>
+<tr>
+<td>Cápsulas</td>
+<td>Para ti</td>
+<td>Solo para quien la coge</td>
+</tr>
+</tbody>
+</table>
+<p>Los niveles, los enemigos y la dificultad son los originales, así que con dos naves es más fácil.</p>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
 <li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
 <li>Cada uno tiene su bola, sus vidas, sus puntos, su cápsula activa y sus disparos. La bola de P1 brilla en azul y la de P2 en dorado.</li>
 <li>Las naves se cruzan sin chocar y las bolas botan en cualquiera de las dos: <strong>puedes salvar la bola de tu compañero</strong>. Los puntos son del dueño de la bola.</li>
-<li>Quien pierde todas sus bolas pierde una vida y vuelve al momento. La ronda sigue como estaba.</li>
 <li>La cápsula es de quien la coge. Por la puerta sale cualquiera, y cobran los dos.</li>
 <li>P1 juega con el ratón o las flechas y P2 con otro ratón o con D y G. Para continuar: fuego + START.</li>
 </ul>
@@ -55,5 +93,5 @@
 <li>MAME pide aparte una pieza interna del microcontrolador (<code>m68705p5</code>). El parcheador la saca de tu propio zip.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/arkanoid"><code>fuente/arkanoid</code></a>: <code>ark2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/arkanoid/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/arkanoid"><code>fuente/arkanoid</code></a>: <code>ark2p.asm</code>, <code>build.py</code> (con su ensamblador; se monta con tu propia ROM) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/arkanoid/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

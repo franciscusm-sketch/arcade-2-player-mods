@@ -4,6 +4,8 @@
 
 Dos naves y dos bolas contra el mismo muro. La segunda nave es la dorada. El original es **por turnos**; el parche los pone **a la vez**.
 
+**Es el Arkanoid de siempre, con dos jugando al mismo tiempo:** cada uno con su bola y sus vidas. Si buscas uno en el que haya que ayudarse, mira [Arkanoid II](juego-arknoid2.html), que tiene otras reglas.
+
 > **Jugado por el autor por encima, no a fondo.** Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, [cuéntalo aquí]({{ISSUE}}).
 
 {{PARCHEADOR}}
@@ -12,12 +14,23 @@ Dos naves y dos bolas contra el mismo muro. La segunda nave es la dorada. El ori
 |---|---|
 | ![Arkanoid a dos](img/arkanoid/a_dos_1.png) | ![Arkanoid a dos](img/arkanoid/a_dos_2.png) |
 
+## Qué cambia en la jugabilidad
+
+| | Original | A dos jugadores |
+|---|---|---|
+| Turnos | Juega uno y, al morir, el otro | Los dos a la vez, en el mismo muro |
+| Perder una vida | Al caer tu última bola | Igual: **muere quien pierde las bolas de su color**. Al otro no le pasa nada |
+| Después de morir | La ronda vuelve a empezar con los ladrillos que quedaban | La partida no se para: esa nave explota y vuelve con otra bola |
+| Bolas del compañero | No hay | Botan también en tu nave: puedes salvársela, pero sigue siendo suya, con sus puntos |
+| Cápsulas | Para ti | Solo para quien la coge |
+
+Los niveles, los enemigos y la dificultad son los originales, así que con dos naves es más fácil.
+
 ## Cómo se juega
 
 - **START 2** con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.
 - Cada uno tiene su bola, sus vidas, sus puntos, su cápsula activa y sus disparos. La bola de P1 brilla en azul y la de P2 en dorado.
 - Las naves se cruzan sin chocar y las bolas botan en cualquiera de las dos: **puedes salvar la bola de tu compañero**. Los puntos son del dueño de la bola.
-- Quien pierde todas sus bolas pierde una vida y vuelve al momento. La ronda sigue como estaba.
 - La cápsula es de quien la coge. Por la puerta sale cualquiera, y cobran los dos.
 - P1 juega con el ratón o las flechas y P2 con otro ratón o con D y G. Para continuar: fuego + START.
 
@@ -42,4 +55,4 @@ Dos naves y dos bolas contra el mismo muro. La segunda nave es la dorada. El ori
 
 ## Código fuente
 
-[`fuente/arkanoid`]({{REPO}}/tree/main/fuente/arkanoid): `ark2p.asm`, `build.py` y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/arkanoid/NOTAS_JUEGO.md).
+[`fuente/arkanoid`]({{REPO}}/tree/main/fuente/arkanoid): `ark2p.asm`, `build.py` (con su ensamblador; se monta con tu propia ROM) y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/arkanoid/NOTAS_JUEGO.md).

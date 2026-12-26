@@ -8,7 +8,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 |---|---|---|
 | 1942 (Capcom, 1984) | 2 | Completo |
 | Arkanoid (Taito, 1986) | 2 | Completo |
-| Arkanoid II (Taito, 1987) | 2 | Completo, sin jugar aún |
+| Arkanoid II (Taito, 1987) | 2 | Completo. Con reglas cooperativas propias |
 | Bionic Commando (Capcom, 1987) | 2 | Completo |
 | Black Tiger (Capcom, 1987) | 2 | Completo |
 | Cabal (TAD, 1988) | 3 | Completo (el 3.º necesita un MAME compilado) |
@@ -30,7 +30,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Tiger Road (Capcom, 1987) | 2 | Completo |
 | Trojan (Capcom, 1986) | 2 | Completo |
 
-*Sin jugar aún* = probado con robots, pendiente de que lo juegue una persona. Los demás los ha probado el autor, varios por encima.
+Todos los ha probado el autor, varios por encima. En casi todos solo cambia que se juega a la vez; en **Arkanoid II** cambian también las reglas: las bolas se comparten y nadie muere mientras quede una.
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 

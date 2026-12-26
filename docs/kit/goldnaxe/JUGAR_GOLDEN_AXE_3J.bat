@@ -43,7 +43,7 @@ if not exist "%AQUI%snap" mkdir "%AQUI%snap"
 echo.
 echo  Golden Axe para 3 jugadores
 echo  ---------------------------
-echo  Para el tercer jugador hace falta un MAME compilado con el driver goldnaxe3p.
+echo  Para el tercer jugador hace falta mamehacks.exe (se descarga en la web).
 echo  5 = moneda    1 = START P1    2 = START P2    F12 = captura
 echo.
 echo  MAME avisara de que la suma (CRC) de algunas ROM no coincide: es normal,

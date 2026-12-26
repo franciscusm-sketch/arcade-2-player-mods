@@ -11,12 +11,12 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Arkanoid II (Taito, 1987) | 2 | Completo. Con reglas cooperativas propias |
 | Bionic Commando (Capcom, 1987) | 2 | Completo |
 | Black Tiger (Capcom, 1987) | 2 | Completo |
-| Cabal (TAD, 1988) | 3 | Completo (el 3.º necesita un MAME compilado) |
+| Cabal (TAD, 1988) | 3 | Completo (el 3.º necesita [este MAME](https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-cabal.html#mame-para-tres-jugadores)) |
 | Commando (Capcom, 1985) | 2 | Completo |
 | Flying Shark (Toaplan, 1987) | 2 | Completo |
 | Ghosts'n Goblins (Capcom, 1985) | 2 | Jugable |
 | Ghouls'n Ghosts (Capcom, 1988) | 2 | Jugable |
-| Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita un MAME compilado) |
+| Golden Axe (Sega, 1989) | 3 | Completo (el 3.º necesita [este MAME](https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-goldnaxe.html#mame-para-tres-jugadores)) |
 | Green Beret (Konami, 1985) | 2 | Completo |
 | Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |

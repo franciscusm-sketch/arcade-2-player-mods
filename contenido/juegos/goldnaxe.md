@@ -9,7 +9,7 @@ Golden Axe ya era de dos jugadores a la vez. Este parche añade **un tercero**.
 
 {{PARCHEADOR}}
 
-> **Importante:** la placa original no tiene mando para un tercer jugador, así que **el MAME normal no lo lee**. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres hace falta compilar MAME (o HBMAME) con el driver `goldnaxe3p`, incluido en [`fuente/goldnaxe`]({{REPO}}/tree/main/fuente/goldnaxe).
+> **Importante:** la placa original no tiene mando para un tercer jugador, así que **el MAME normal no lo lee**. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres, [descarga el MAME ya preparado](#mame-para-tres-jugadores). También puedes compilar MAME (o HBMAME) con el driver `goldnaxe3p`, incluido en [`fuente/goldnaxe`]({{REPO}}/tree/main/fuente/goldnaxe).
 
 | | |
 |---|---|
@@ -24,6 +24,16 @@ Golden Axe ya era de dos jugadores a la vez. Este parche añade **un tercero**.
 - **Los enemigos tienen en cuenta a P3:** lo persiguen, le pegan, le ocupan los huecos de ataque. Las **38 rutinas de enemigos** que eligen a quién atacar se parchean automáticamente con un script.
 - P3 monta en las bestias, y su fuego de dragón tiene huecos propios.
 - En la presentación, P3 entra corriendo con los demás; al final, sale en la tabla de resultados.
+
+## MAME para tres jugadores
+
+**[Descargar `mamehacks` 0.289 (Windows 10 o posterior, 64 bits, 17 MB)](descargas/mamehacks_0289.zip)**. Sirve para Cabal y para Golden Axe.
+
+1. Copia `mamehacks.exe` en la carpeta de un MAME normal completo, donde está `mame.exe` con todas sus subcarpetas. No sustituye a nada: se llama distinto.
+2. Arrástralo encima del lanzador del juego. Lo recuerda para la próxima vez.
+
+Es una versión modificada y no oficial de MAME, solo con esos dos juegos: para los demás, usa el MAME normal. No lleva ninguna ROM. Windows puede avisar de que no conoce el programa, porque no está firmado.
+Dentro del zip van la licencia (GPL v2) y los cambios sobre el [código de MAME 0.289](https://github.com/mamedev/mame/tree/mame0289), para quien prefiera compilarlo.
 
 ## Lo interesante
 

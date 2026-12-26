@@ -2,7 +2,7 @@
 
 ## Lo que necesitas
 
-- **MAME** para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores).
+- **MAME** para Windows. Funciona con cualquier versión reciente (se probó con la 0.264 y posteriores). Para jugar **a tres** en Cabal y Golden Axe hace falta además [este MAME ya preparado](juego-cabal.html#mame-para-tres-jugadores).
 - **El romset original** de cada juego, en `.zip`, con el nombre que usa MAME (por ejemplo `hharry.zip`). Vale tanto un romset *merged* (el padre con sus clones dentro) como *split*.
 
 ## Parchear en el navegador

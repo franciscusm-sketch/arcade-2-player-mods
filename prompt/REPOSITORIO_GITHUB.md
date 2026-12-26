@@ -18,6 +18,7 @@ Manda la copia de `D:\CLAUDE\ROMS\prompt global`; la de `prompt/` en el reposito
 | `fuente/<id>/` | `NOTAS_JUEGO.md`, código, montador y su ensamblador | **sí**, copiado de la carpeta del juego |
 | `docs/img/<id>/` | capturas; en los Arkanoid, `a_dos_1.png` y `a_dos_2.png` (224×256) | sí |
 | `prompt/` | el global de número más alto y este fichero; los demás, en `prompt/anteriores/` | sí |
+| `docs/descargas/mamehacks_<versión>.zip` | el MAME de tres jugadores, ya compilado (Cabal y Golden Axe) | solo si cambia; ver «El MAME compilado» |
 | `README.md` | portada de GitHub, con su propia tabla de juegos | **sí** |
 | `.github/ISSUE_TEMPLATE/fallo.yml` | lista de juegos del formulario de fallos | solo juego nuevo |
 | `docs/*.html`, `docs/parches/juegos.json` | páginas y datos del parcheador | no: `tools/web.py` |
@@ -45,6 +46,32 @@ En los `.md` valen `{{PARCHEADOR}}`, `{{TABLA_JUEGOS}}`, `{{REPO}}` e `{{ISSUE}}
 6. Para ver la web publicada, WebFetch con `?v=N` al final de la dirección: sin eso puede dar la copia de hace 15 minutos, y `curl` está bloqueado en el entorno de Claude.
 
 **¿Está al día un juego?** Compara `crc_parcheado` en `docs/parches/juegos.json` con el CRC de la ROM de su carpeta, y `fuente/<id>` con su código. No hace falta más.
+
+## El MAME compilado (solo juegos de tres jugadores)
+
+**Casi nunca hay que tocarlo.** Los juegos a dos usan el MAME normal. Solo Cabal y Golden Axe necesitan `mamehacks.exe`, porque el MAME normal no lee un tercer mando. Se enlaza en sus dos páginas, en `jugar.md` y en el `README.md`.
+
+**Cuándo hay que subir uno nuevo**
+
+| Qué ha cambiado | ¿MAME nuevo? |
+|---|---|
+| Un juego a dos, o textos, trucos y lanzadores | no |
+| La ROM de Golden Axe | no: usa el set original y MAME ya avisa del CRC |
+| La ROM de Cabal | **sí, a la vez**: sus CRC van en el driver. El paquete de la web lleva los nombres originales y MAME encuentra la ROM solo por CRC; si no coincide, no arranca («NOT FOUND»). Antes, `publicar_crc.py` y recompilar |
+| El driver (mando, puertos, set) o un juego nuevo a tres | sí |
+
+**Cómo**
+
+1. El usuario ejecuta `D:\CLAUDE\MAME\compilar_mame.bat` en su PC. Sale `D:\CLAUDE\MAME\SRC\mamehacks.exe`.
+2. Comprueba dentro del `.exe` los nombres de los sets y los CRC nuevos, y que no haya rutas ni datos personales (`strings`). No necesita DLL: con `objdump -p` solo deben salir las de Windows.
+3. Haz el zip con `mamehacks.exe`, `LEEME.txt`, `COPYING.txt`, `GPL-2.0.txt` y `mame0289_3jugadores.patch`. Parte del zip publicado y cambia lo que toque. **La licencia y el parche son obligatorios** (GPL): el parche es el `diff -u` de `cabal.cpp`,
+   `segas16b.cpp` y `mame.lst` contra la versión oficial, y tiene que aplicarse limpio. Nunca metas ROM.
+4. A `docs/descargas/`. Quita el anterior con `git rm` y cambia el nombre en los enlaces (`grep -rn mamehacks_ contenido`). Cada subida suma unos 17 MB al historial para siempre: no lo subas sin necesidad. Límite de GitHub: 100 MB por fichero.
+5. Las «Releases» no se pueden crear desde el entorno de Claude (error 403); por eso va en `docs/descargas/`.
+
+**Cómo se explica al que lo descarga:** se copia en la carpeta de un MAME normal completo, junto a `mame.exe` y sus subcarpetas, y se arrastra encima del lanzador. No sustituye a `mame.exe`.
+
+Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HOME=... DISPLAY=... WINEPREFIX=... wine ...`); sin `env -i`, Wine se cae al arrancar.
 
 ## Reglas
 

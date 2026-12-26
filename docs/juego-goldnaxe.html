@@ -13,7 +13,7 @@
 <div class="parcheador" data-juego="goldnaxe"></div>
 
 <blockquote>
-<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres hace falta compilar MAME (o HBMAME) con el driver <code>goldnaxe3p</code>, incluido en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/goldnaxe"><code>fuente/goldnaxe</code></a>.</p>
+<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con el MAME de siempre, el juego parcheado funciona igual que el original. Para jugar a tres, <a href="#mame-para-tres-jugadores">descarga el MAME ya preparado</a>. También puedes compilar MAME (o HBMAME) con el driver <code>goldnaxe3p</code>, incluido en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/goldnaxe"><code>fuente/goldnaxe</code></a>.</p>
 </blockquote>
 <table>
 <thead>
@@ -42,6 +42,14 @@
 <li>P3 monta en las bestias, y su fuego de dragón tiene huecos propios.</li>
 <li>En la presentación, P3 entra corriendo con los demás; al final, sale en la tabla de resultados.</li>
 </ul>
+<h2 id="mame-para-tres-jugadores">MAME para tres jugadores</h2>
+<p><strong><a href="descargas/mamehacks_0289.zip">Descargar <code>mamehacks</code> 0.289 (Windows 10 o posterior, 64 bits, 17 MB)</a></strong>. Sirve para Cabal y para Golden Axe.</p>
+<ol>
+<li>Copia <code>mamehacks.exe</code> en la carpeta de un MAME normal completo, donde está <code>mame.exe</code> con todas sus subcarpetas. No sustituye a nada: se llama distinto.</li>
+<li>Arrástralo encima del lanzador del juego. Lo recuerda para la próxima vez.</li>
+</ol>
+<p>Es una versión modificada y no oficial de MAME, solo con esos dos juegos: para los demás, usa el MAME normal. No lleva ninguna ROM. Windows puede avisar de que no conoce el programa, porque no está firmado.
+Dentro del zip van la licencia (GPL v2) y los cambios sobre el <a href="https://github.com/mamedev/mame/tree/mame0289">código de MAME 0.289</a>, para quien prefiera compilarlo.</p>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>No basta con cambiar la ROM: hay que "cablear" al tercer jugador en MAME.</strong> El juego solo lee los mandos que existen en su mueble, y Golden Axe tiene dos. La placa System 16B sí tiene una entrada más que Golden Axe deja sin usar (en <code>$C41005</code>): es la que usa <em>Bullet</em>, el único juego de System 16B para tres jugadores. El parche lee ahí el mando de P3, pero el MAME normal no conecta nada a esa entrada. El driver <code>goldnaxe3p</code> es justo eso: le dice a MAME que esa entrada es el mando del jugador 3, y que dos bits libres son su moneda y su START.</li>

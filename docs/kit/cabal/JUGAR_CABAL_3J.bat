@@ -43,7 +43,7 @@ if not exist "%AQUI%snap" mkdir "%AQUI%snap"
 echo.
 echo  Cabal para 3 jugadores
 echo  ----------------------
-echo  Para el tercer jugador hace falta un MAME compilado con el set cabal3p.
+echo  Para el tercer jugador hace falta mamehacks.exe (se descarga en la web).
 echo  Con el MAME normal se juega a dos, como el original.
 echo  P3: 3 = START, 7 = moneda, I K J L = mover, Ctrl der, Mayus der e Intro = botones.
 echo  5 = moneda    1 = START P1    2 = START P2    F12 = captura

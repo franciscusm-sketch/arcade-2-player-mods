@@ -8,7 +8,7 @@ Cabal ya era de dos jugadores a la vez. Este parche añade **un tercero**, de am
 
 {{PARCHEADOR}}
 
-> **Importante:** la placa original no tiene mando para un tercer jugador, así que **el MAME normal no lo lee**. Con él se juega a dos, como el original. Para jugar a tres hay que [compilar MAME con el set `cabal3p`](#compilar). El lanzador detecta solo si tu MAME lo tiene.
+> **Importante:** la placa original no tiene mando para un tercer jugador, así que **el MAME normal no lo lee**. Con él se juega a dos, como el original. Para jugar a tres, [descarga el MAME ya preparado](#mame-para-tres-jugadores). El lanzador detecta solo si tu MAME vale para tres.
 
 | | |
 |---|---|
@@ -37,9 +37,19 @@ Se nota sobre todo en los jefes: tres disparando a la vez y más margen para que
 - Los créditos son comunes. P3 va de amarillo, con mira amarilla y su marcador arriba en el centro.
 - Teclas de P3 por defecto: I, K, J, L para mover; Ctrl derecho, Mayús derecha e Intro para los botones; 3 = START y 7 = moneda.
 
+## MAME para tres jugadores
+
+**[Descargar `mamehacks` 0.289 (Windows 10 o posterior, 64 bits, 17 MB)](descargas/mamehacks_0289.zip)**. Sirve para Cabal y para Golden Axe.
+
+1. Copia `mamehacks.exe` en la carpeta de un MAME normal completo, donde está `mame.exe` con todas sus subcarpetas. No sustituye a nada: se llama distinto.
+2. Arrástralo encima del lanzador del juego. Lo recuerda para la próxima vez.
+
+Es una versión modificada y no oficial de MAME, solo con esos dos juegos: para los demás, usa el MAME normal. No lleva ninguna ROM. Windows puede avisar de que no conoce el programa, porque no está firmado.
+Dentro del zip van la licencia (GPL v2) y los cambios sobre el [código de MAME 0.289](https://github.com/mamedev/mame/tree/mame0289), para quien prefiera compilarlo.
+
 ## Compilar
 
-Hace falta el código de MAME (probado con la versión 0.289) y, en Windows, MSYS2 con sus herramientas de compilación.
+Solo si no quieres usar el de la descarga, o si no tienes Windows. Hace falta el código de MAME (probado con la versión 0.289) y, en Windows, MSYS2 con sus herramientas de compilación.
 
 1. `python cabal3p.py <carpeta de MAME>` añade el set `cabal3p` y el mando de P3. No toca los sets originales, guarda copia de lo que cambia y se puede repetir.
 2. `make SUBTARGET=mamehacks SOURCES=src/mame/seibu/cabal.cpp REGENIE=1` compila un MAME pequeño, solo con este juego.
@@ -58,7 +68,7 @@ Para tener también Golden Axe en el mismo ejecutable, añade su driver a `SOURC
 - **A uno y a dos jugadores, idéntico al original**, comparando la memoria vuelta a vuelta con las mismas entradas. A dos, las 20 fases, el final y los récords.
 - Tres robots por las 20 fases y el final, al 100 % de velocidad, en un MAME 0.289 compilado en Linux.
 - Relevos, *continue* y firma de los tres.
-- Compilado y abierto también en Windows; MAME acepta los 12 trucos.
+- El `mamehacks.exe` de la descarga es el que usa el autor. MAME arranca con él, P3 entra con su moneda y su START, y acepta los 12 trucos.
 
 ## Límites conocidos
 

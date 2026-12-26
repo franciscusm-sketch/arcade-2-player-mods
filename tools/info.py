@@ -11,7 +11,7 @@ JUEGOS=[
  dict(id='shinobi',nombre='Shinobi',anio=1987,fab='Sega',set='shinobi',cpu='68000 (System 16A)',jug=2,
       estado='Completo',nota='Probado en todas las fases con un emulador propio. Incluye bonus a dos.',mame='normal',fecha='12-12-2026'),
  dict(id='goldnaxe',nombre='Golden Axe',anio=1989,fab='Sega',set='goldnaxe1d',cpu='68000 (System 16B)',jug=3,
-      estado='Completo (3 jugadores)',nota='El tercer jugador necesita un MAME compilado con su mando (driver incluido). En el MAME normal se juega como el original.',mame='compilar',fecha='07-12-2026'),
+      estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. En el MAME normal se juega como el original.',mame='compilar',fecha='07-12-2026'),
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,
       estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos.',mame='normal',fecha='20-12-2026'),
 ]
@@ -21,7 +21,7 @@ JUEGOS+=[
  dict(id='1942',nombre='1942',anio=1984,fab='Capcom',set='1942',cpu='Z80 con bancos',jug=2,
       estado='Completo',nota='Robots por las 32 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='cabal',nombre='Cabal',anio=1988,fab='TAD',set='cabal',set_mame='cabal3p',cpu='68000',jug=3,
-      estado='Completo (3 jugadores)',nota='El tercer jugador necesita un MAME compilado con el set cabal3p. '+_P,mame='compilar',fecha='23-12-2026'),
+      estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. '+_P,mame='compilar',fecha='23-12-2026'),
  dict(id='ghouls',nombre="Ghouls'n Ghosts",anio=1988,fab='Capcom',set='ghouls',cpu='68000 (CPS-1)',jug=2,
       estado='Jugable',nota='Los jefes 4, 5 y Lucifer no se han derrotado en las pruebas. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='gberet',nombre='Green Beret',anio=1985,fab='Konami',set='gberet',cpu='Z80 (Konami GX577)',jug=2,

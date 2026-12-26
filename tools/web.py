@@ -17,6 +17,7 @@ for g in JUEGOS:
       f"1. Abre {j['bat']}. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n"
       "2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n"
       "3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n"
+      +("   P3: 7 = moneda, 3 = START. Necesita un MAME compilado con su mando (ver la pagina del juego).\n" if g['jug']==3 else "")+
       "   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\n"
       f"Mas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-{g['id']}.html\n"
       f"Si encuentras un fallo:\n  {ISSUE}\n")

@@ -1,6 +1,6 @@
 # Cabal a 3 jugadores: notas del juego y del hack
 
-Estado (23-12-2026): jugable de principio a fin con 1, 2 o 3 jugadores. Falta que lo pruebe una persona. Sin paquete HBMAME.
+Estado (26-12-2026): jugable de principio a fin con 1, 2 o 3 jugadores. El usuario lo ha probado por encima: va bastante bien, puede quedar algún fallo. Sin paquete HBMAME. La ROM no ha cambiado desde el 23-12-2026.
 
 ## Cómo se usa
 1. Una vez: `MAME\compilar_mame.bat`. Aplica los parches y crea `MAME\SRC\mamehacks.exe`, que sirve para Golden Axe y Cabal.
@@ -18,7 +18,7 @@ Teclas de P3 por defecto en MAME: I K J L, Ctrl derecho, Mayús derecha, Intro; 
 - Dificultad con 3: la que el original usa con 2. Más enemigos o barra más larga están en las tablas de 2136, 3170 y 1B44.
 - P3 firma el récord después de P1 y P2, en el panel "PLAYER 1", con su mando y el rótulo "PLAYER 3".
 - COIN3 no hace sonido (no pasa por el Z80).
-- Pulsar izquierda y derecha a la vez cuelga el juego, igual que el original.
+- Izquierda y derecha a la vez cuelgan el juego, igual que el original. MAME lo filtra si no se activa `joystick_contradictory`.
 - En MAME normal, dentro del set `cabal`, la ROM funciona con P1 y P2; P3 necesita el puerto nuevo.
 
 ## Máquina
@@ -64,4 +64,5 @@ Después, `analisis/publicar_crc.py` pone los CRC nuevos en `MAME\parches\cabal3
 - P1+P2+P3 y P3 solo: las 20 fases y el final, 100 % de velocidad. P1+P3: 6 fases.
 - Relevos, CONTINUE con START3, firma de los tres.
 - En las pruebas largas las fases normales se acortan (40049=1); los jefes se matan de verdad.
-- **Sin probar:** compilación en Windows de `mamehacks.exe`, los `.bat`, el menú de trucos y el juego con personas.
+- **En el PC del usuario (24-12-2026):** `mamehacks.exe` compilado con `compilar_mame.bat`; Cabal abierto con él desde el lanzador; los 12 trucos cargan.
+- **Sin comprobar:** partida larga con tres personas, y cada truco uno a uno.

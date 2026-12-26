@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v29.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v30.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v29">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v29</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v30">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v30</h2>
 <blockquote>
-<p><strong>Versión 29, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 30, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -174,6 +174,8 @@ tocan</strong>: de ahí sale el bloque de contexto casi hecho, qué es de cada j
 <li><strong>No preguntes lo que puedas decidir:</strong> valor razonable, una línea para decirlo y sigue. Pregunta solo si cambia
   el diseño: ampliar la ROM, reglas raras de bonus, perder una función del juego que el usuario use.</li>
 <li>Una sola tanda de copia por entrega.</li>
+<li><strong>Qué ha probado ya el usuario, sin preguntarle:</strong> la fecha de <code>cfg\&lt;set&gt;.cfg</code> en la carpeta de su MAME dice cuándo cerró ese juego por última vez (y cuántas monedas echó), y <code>cheat\output.xml</code>, qué trucos entendió MAME.
+  Con <code>-nowriteconfig</code> no hay <code>.cfg</code>. Dice que se abrió, no que se jugara bien.</li>
 <li><strong>Comentarios del usuario:</strong> suelen llegar en un mensaje, en un fichero (<code>bugs/beta-testing.txt</code>) o como capturas.</li>
 <li>Si es un fichero, contesta dentro, debajo de cada punto: <code>&gt;&gt; HECHO / CORREGIDO / NO SE PUEDE / NO REPRODUCIDO</code>,
     con el porqué y la alternativa.</li>
@@ -918,7 +920,10 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <ul>
 <li>Siempre <code>D:\CLAUDE\MAME\SRC</code>, ejecutable <code>mamehacks.exe</code>. No crees otro por juego.</li>
 <li>Cada hack deja un fichero en <code>MAME\parches\</code> (modelo: <code>cabal3p.py</code>) que declara <code>FUENTES</code>, modifica el driver y <code>mame.lst</code>, se puede repetir y respeta CRLF.</li>
-<li><code>compilar_mame.bat</code> los aplica todos. <strong>Pendiente de confirmar en Windows.</strong> <code>mamehacks.exe</code> solo lleva esos drivers: para lo demás, el MAME normal.</li>
+<li><code>compilar_mame.bat</code> los aplica todos. Compilado en el PC del usuario el 24-12-2026 y Cabal abierto con él. <code>mamehacks.exe</code> solo lleva esos drivers: para lo demás, el MAME normal.</li>
+<li><strong>El lanzador de estos juegos mira antes <code>mamehacks.exe</code> que la ruta guardada.</strong> La guardada puede ser la de un MAME viejo sin el tercer mando, y entonces P3 no responde sin que nada avise (Golden Axe apuntaba a <code>goldnaxe.exe</code>).</li>
+<li><strong>Comprobar un <code>.exe</code> de Windows sin ejecutarlo:</strong> busca dentro el nombre del set y los CRC de las ROM (<code>grep -c</code> sobre el binario). Si están, lleva la versión buena del parche.</li>
+<li>El set nuevo encuentra sus ROM <strong>por CRC</strong> dentro del ZIP aunque se llamen como en el original: el mismo paquete vale para el set nuevo y, a dos, para el MAME normal.</li>
 </ul>
 <h3 id="paquete-hbmame-solo-cuando-lo-pida">Paquete HBMAME (solo cuando lo pida)</h3>
 <ul>
@@ -993,7 +998,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>Atribuir al hack un fallo sin repetirlo con la ROM original.</li>
 <li>Forzar entre dos fotogramas una variable que el juego pone a mitad de uno (fase acabada): se salta la preparación.</li>
 <li>Teletransportar al jugador sin mover la cámara ni soltar los agarres. Saltar de fase durante la presentación.</li>
-<li>Robots que pulsan izquierda y derecha a la vez: cuelgan también algunos originales.</li>
+<li>Robots que pulsan izquierda y derecha a la vez: cuelgan también algunos originales. En MAME al usuario no le pasa: lo filtra si no se activa <code>joystick_contradictory</code>, pero <code>set_value</code> desde Lua se lo salta.</li>
 <li>Tomar por cuelgue un texto largo que no se puede saltar (45 segundos en Ghouls'n Ghosts) o una carga dentro de la interrupción: mira la captura.</li>
 <li>Seguir probando una ROM vieja porque el montaje se cortó (<code>| head</code>). Regalar puntos en una prueba y dar así una vida extra. Dejar inmunidad forzada y tapar el golpe que se quería probar.</li>
 <li>Regalar puntos en una prueba de fin de partida: caen varias vidas extra y el jugador no se muere. Deja pasar unos fotogramas y pon las vidas después.</li>
@@ -1196,7 +1201,7 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 </table>
 <p>| <strong>R-Type</strong> (23 dic) | Irem M72, V30, paleta en RAM | completo con robots en las 8 fases y el final; probado por el usuario por encima; repasado el 26 con lo aprendido en los demás, sin cambios en la ROM | copia automática del código del jugador, rejilla de choques, objetivo bajo demanda, montador que genera su propio listado | <code>ROMS/R-TYPE/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Green Beret</strong> (23 dic) | Konami GX577, Z80, PROM, ROM llena | completo con robots en las 8 fases; probado por el usuario por encima | contexto con punteros, bloque de objetivo para la IA, compactar rutinas, mapa de accesos | <code>ROMS/GREEN BERET/NOTAS_JUEGO.md</code>, <code>trabajo/</code> |
-| <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots; <code>mamehacks.exe</code> sin compilar en Windows; probado por el usuario por encima | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots en las 20 fases y el final; <code>mamehacks.exe</code> compilado y abierto en Windows; probado por el usuario por encima | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>1942</strong> (24 dic) | Z80 con bancos, PROM, planificador | completo con robots en las 32 fases; probado por el usuario por encima | contexto alterno, sprites en la interrupción, formación, PROM de color, sin escalón | <code>ROMS/1942/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Trojan</strong> (24 dic) | Z80 con bancos, paleta en RAM | completo con robots en las 12 fases, jefes 1–4 vencidos; probado por el usuario por encima | código en RAM, pasadas por objetivo, objetivo = autor, pruebas unitarias | <code>ROMS/TROJAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; probado por el usuario por encima; escaleras, agarre del gigante y fin de fase corregidos el 26, sin rejugar | pasadas por objetivo, reagrupar, barra por copia de fila, robots de escaleras, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
@@ -1453,13 +1458,19 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v28.md</code></td>
 </tr>
 <tr>
-<td><strong>v29</strong></td>
+<td>v29</td>
 <td>26-12-2026</td>
 <td>Lo de la web pasa a un fichero aparte, <code>REPOSITORIO_GITHUB.md</code>, para no explorar el repositorio cada vez</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v29.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v29.md</code></td>
+</tr>
+<tr>
+<td><strong>v30</strong></td>
+<td>26-12-2026</td>
+<td>Repaso de Cabal tras probarlo: el MAME de tres jugadores ya compila en Windows, qué MAME debe elegir el lanzador, comprobar un <code>.exe</code> sin ejecutarlo, ver qué ha probado el usuario</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v30.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 29 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 30 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

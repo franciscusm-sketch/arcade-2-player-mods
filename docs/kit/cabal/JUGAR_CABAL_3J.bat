@@ -45,6 +45,7 @@ echo  Cabal para 3 jugadores
 echo  ----------------------
 echo  Para el tercer jugador hace falta un MAME compilado con el set cabal3p.
 echo  Con el MAME normal se juega a dos, como el original.
+echo  P3: 3 = START, 7 = moneda, I K J L = mover, Ctrl der, Mayus der e Intro = botones.
 echo  5 = moneda    1 = START P1    2 = START P2    F12 = captura
 echo.
 echo  MAME avisara de que la suma (CRC) de algunas ROM no coincide: es normal,

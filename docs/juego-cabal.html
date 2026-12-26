@@ -13,7 +13,7 @@
 <div class="parcheador" data-juego="cabal"></div>
 
 <blockquote>
-<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con él se juega a dos, como el original. Para jugar a tres hay que compilar MAME con el set <code>cabal3p</code>: <code>python cabal3p.py &lt;carpeta de MAME&gt;</code> lo añade al código. Está en <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/cabal"><code>fuente/cabal</code></a>. El lanzador detecta solo si tu MAME lo tiene.</p>
+<p><strong>Importante:</strong> la placa original no tiene mando para un tercer jugador, así que <strong>el MAME normal no lo lee</strong>. Con él se juega a dos, como el original. Para jugar a tres hay que <a href="#compilar">compilar MAME con el set <code>cabal3p</code></a>. El lanzador detecta solo si tu MAME lo tiene.</p>
 </blockquote>
 <table>
 <thead>
@@ -29,12 +29,83 @@
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>Con el parche</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jugadores</td>
+<td>2 a la vez</td>
+<td>3 a la vez; con uno o dos, idéntico al original</td>
+</tr>
+<tr>
+<td>Vidas, granadas, puntos y vidas extra</td>
+<td>de cada uno</td>
+<td>de cada uno, también P3</td>
+</tr>
+<tr>
+<td>Al morir</td>
+<td>reaparece y la fase sigue</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Si caen todos en un jefe</td>
+<td>la pelea empieza de nuevo</td>
+<td>igual, pero basta con que quede en pie uno de los tres</td>
+</tr>
+<tr>
+<td>Quedarse sin vidas</td>
+<td>el compañero sigue</td>
+<td>siguen los que queden; el caído vuelve con su START y un crédito</td>
+</tr>
+<tr>
+<td><em>Continue</em></td>
+<td>cuando no queda nadie</td>
+<td>igual; también vale START 3</td>
+</tr>
+<tr>
+<td>Premios</td>
+<td>del que los coge</td>
+<td>igual</td>
+</tr>
+<tr>
+<td>Puntos de un enemigo</td>
+<td>del que lo derriba</td>
+<td>igual; si dos aciertan en el mismo instante, de uno solo</td>
+</tr>
+<tr>
+<td>A quién disparan</td>
+<td>a uno de los dos o al aire</td>
+<td>a uno de los tres o al aire</td>
+</tr>
+<tr>
+<td>Dificultad</td>
+<td>sube al jugar a dos</td>
+<td>a tres, la misma que a dos</td>
+</tr>
+</tbody>
+</table>
+<p>Se nota sobre todo en los jefes: tres disparando a la vez y más margen para que quede alguien en pie.</p>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
 <li><strong>START 1</strong> empieza uno; <strong>START 2</strong>, dos (2 créditos). <strong>START 3</strong> empieza P3 solo o entra en cualquier momento, también durante el mapa.</li>
 <li>Los créditos son comunes. P3 va de amarillo, con mira amarilla y su marcador arriba en el centro.</li>
 <li>Teclas de P3 por defecto: I, K, J, L para mover; Ctrl derecho, Mayús derecha e Intro para los botones; 3 = START y 7 = moneda.</li>
 </ul>
+<h2 id="compilar">Compilar</h2>
+<p>Hace falta el código de MAME (probado con la versión 0.289) y, en Windows, MSYS2 con sus herramientas de compilación.</p>
+<ol>
+<li><code>python cabal3p.py &lt;carpeta de MAME&gt;</code> añade el set <code>cabal3p</code> y el mando de P3. No toca los sets originales, guarda copia de lo que cambia y se puede repetir.</li>
+<li><code>make SUBTARGET=mamehacks SOURCES=src/mame/seibu/cabal.cpp REGENIE=1</code> compila un MAME pequeño, solo con este juego.</li>
+<li>Arrastra el <code>mamehacks.exe</code> resultante encima del lanzador.</li>
+</ol>
+<p>Para tener también Golden Axe en el mismo ejecutable, añade su driver a <code>SOURCES</code>, separado por una coma.</p>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>El tercer jugador es una copia automática del segundo.</strong> El juego tiene una copia del código para cada jugador. Un guion copia la de P2 a la ROM libre y cambia las direcciones: 109 referencias y solo 6 retoques a mano.</li>
@@ -46,14 +117,15 @@
 <li><strong>A uno y a dos jugadores, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. A dos, las 20 fases, el final y los récords.</li>
 <li>Tres robots por las 20 fases y el final, al 100 % de velocidad, en un MAME 0.289 compilado en Linux.</li>
 <li>Relevos, <em>continue</em> y firma de los tres.</li>
+<li>Compilado y abierto también en Windows; MAME acepta los 12 trucos.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
 <li>La dificultad a tres es la que el original usa a dos.</li>
 <li>P3 firma el récord después de P1 y P2, en el panel de "PLAYER 1".</li>
 <li>La moneda de P3 no hace sonido.</li>
-<li>La compilación del driver en Windows está sin comprobar.</li>
+<li>Izquierda y derecha a la vez cuelgan el juego, también el original. MAME lo impide si no activas <code>joystick_contradictory</code>.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/cabal"><code>fuente/cabal</code></a>: <code>cabal3p.s</code>, <code>build.py</code>, <code>cabal3p.py</code> (el parche para el código de MAME) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/cabal/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/cabal"><code>fuente/cabal</code></a>: <code>cabal3p.s</code>, <code>build.py</code>, <code>cabal3p.py</code> (el parche para el código de MAME), <code>cabal3p_nuevo.bin</code> (el código ya ensamblado, para montar sin ensamblador con <code>--bin</code>) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/cabal/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

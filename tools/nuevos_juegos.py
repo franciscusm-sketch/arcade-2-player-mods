@@ -51,7 +51,7 @@ for id in sys.argv[2:] or D:
     ini=f'set "JUEGO={g["set"]}"\n'
     if g.get('set_mame'): ini=f'set "JUEGO={g["set_mame"]}"\n"%MAME%" -listfull {g["set_mame"]} >nul 2>&1\nif errorlevel 1 set "JUEGO={g["set"]}"\n'
     assert 'set "JUEGO=hharry"\n' in t; t=t.replace('set "JUEGO=hharry"\n',ini)
-    if id=='cabal': t=t.replace('echo  5 = moneda','echo  Para el tercer jugador hace falta un MAME compilado con el set cabal3p.\necho  Con el MAME normal se juega a dos, como el original.\necho  5 = moneda')
+    if id=='cabal': t=t.replace('echo  5 = moneda','echo  Para el tercer jugador hace falta un MAME compilado con el set cabal3p.\necho  Con el MAME normal se juega a dos, como el original.\necho  P3: 3 = START, 7 = moneda, I K J L = mover, Ctrl der, Mayus der e Intro = botones.\necho  5 = moneda')
     d='docs/kit/'+id; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/cheat')
     open(f'{d}/{bat}','w',newline='\r\n',encoding='latin-1').write(t)
     for s in {g['set'],g.get('set_mame') or g['set']}: shutil.copyfile(os.path.join(R,tru),f'{d}/cheat/{s}.xml')

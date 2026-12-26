@@ -234,3 +234,9 @@ como la tabla de récords `$2B00–$2B3F`, no están libres).
   (`$7721`, `$7B7E`, `$7BA6`), OUT en `$39C3` (`$773A`, `$6B57`) y parpadeo de OUT en `$6B83`.
   Cabezas de enemigos restantes en `$3E62` (`LA5E8`, cada fotograma). Con dos: P1 fila 2, P2 fila 3,
   cabezas fila 1, rótulos 1P/2P en columnas 11/10. Las columnas 22-25 las usan los iconos de vidas.
+- **Rótulos y puntos:** `$61CA` (bucle principal) hace parpadear solo el rótulo del jugador `$1C`
+  ("1P" en `$3FA0/$3F80`, "2P" en `$3D20/$3D00`). El rótulo y los puntos de P2 (`$3CE0`, con `L7031`)
+  solo los pinta `$6EF3` si `$6B` (partida alterna). El hack los pinta al entrar (`SECSC`) y deja fijo
+  cada fotograma el rótulo del secundario (`SECLBL`).
+- **Montador:** `build.py [carpeta o kicker.zip]`; funciona en la carpeta del juego y en `fuente/kicker`
+  del repositorio (todo en la misma carpeta, con `asm6809.py`, `isa6809.py` y `kemu.py`).

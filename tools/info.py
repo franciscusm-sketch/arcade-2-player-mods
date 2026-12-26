@@ -13,7 +13,7 @@ JUEGOS=[
  dict(id='goldnaxe',nombre='Golden Axe',anio=1989,fab='Sega',set='goldnaxe1d',cpu='68000 (System 16B)',jug=3,
       estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. En el MAME normal se juega como el original. Jugado por encima por el autor, no a fondo.',mame='compilar',fecha='07-12-2026'),
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,
-      estado='En pruebas',nota='Versión de prueba: los enemigos solo apuntan al principal y P2 no recoge objetos. Probado por encima por el autor.',mame='normal',fecha='20-12-2026'),
+      estado='Jugable',nota='Versión 3: dos indicadores de daño, muerte y fin de fase para los dos. Los cuchillos y el jefe solo apuntan al principal, y P2 no recoge objetos. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='26-12-2026'),
 ]
 # Hechos del 23 al 25-12-2026: probados con robots y jugados por encima por el autor el 25 y 26
 _P='Jugado por encima por el autor, no a fondo.'

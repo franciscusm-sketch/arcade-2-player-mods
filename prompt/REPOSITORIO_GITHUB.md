@@ -29,7 +29,7 @@ Manda la copia de `D:\CLAUDE\ROMS\prompt global`; la de `prompt/` en el reposito
 En los `.md` valen `{{PARCHEADOR}}`, `{{TABLA_JUEGOS}}`, `{{REPO}}` e `{{ISSUE}}`.
 
 **Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker rastan robocop rtype rygar shinobi slapfigh solomon tigeroad trojan`.
-`goldnaxe`, `shinobi`, `gng`, `kicker`, `robocop`, `commando` y `hharry` no están en `D`: si cambia su ROM, añádelos antes de generar el parche.
+`goldnaxe`, `shinobi`, `gng`, `robocop`, `commando` y `hharry` no están en `D`: si cambia su ROM, añádelos antes de generar el parche.
 
 **Secciones de una página:** entradilla, aviso de estado, vídeo si lo hay, `{{PARCHEADOR}}`, capturas, *Qué cambia en la jugabilidad*, *Cómo se juega*, *Lo interesante*, *Cómo se probó*, *Límites conocidos*, *Código fuente*. Modelo: `arknoid2.md`.
 La plantilla es un mínimo: **lo que cuente el proceso no se quita nunca al reordenar una página** (capturas de fallos antes y después, gráficas de lo medido, anécdotas con su captura).
@@ -90,4 +90,4 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 
 ## Pendiente
 
-No se montan solo con lo publicado: Black Tiger, Rygar y Solomon's Key (faltan `asm.py` y `z80dis.py`) y Kicker (`asm6809.py` y `kemu.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.
+No se montan solo con lo publicado: Black Tiger, Rygar y Solomon's Key (faltan `asm.py` y `z80dis.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.

@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v38.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v39.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v38">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v38</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v39">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v39</h2>
 <blockquote>
-<p><strong>Versión 38, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 39, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -594,7 +594,11 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
   personaje en todas, elige la que más se distinga de P1 y de los enemigos, y enséñala. Comprueba que vale en todos los bancos de
   paleta y en la presentación. Si todas las útiles dejan a P2 igual, <strong>pregunta si se puede tocar la PROM de sprites</strong>: suele tener filas sin usar y el MAME normal la acepta (1942).</li>
 <li><strong>Conserva los colores de efecto:</strong> pon el color de P2 solo al dibujar y solo si la paleta es la normal (quemarse, recibir un golpe).</li>
-<li><strong>Barra de energía de P2 sin reescribirla:</strong> guarda la fila de P1, deja pintar al original, copia la fila debajo y repón la de P1. Al mover líneas, busca restos de otros rótulos.</li>
+<li><strong>Color de P2 en un solo gancho:</strong> si varias rutinas montan la tabla de sprites (partida, inicio y fin de fase, muerte), busca la subrutina común que añade cada objeto
+  y decide ahí, por hueco e identidad (Kicker, <code>$8FC2</code>). Mapea también <strong>los colores de parpadeo</strong> (poca energía, golpe): si no, P2 parpadea con la paleta de P1 (visto por el usuario).</li>
+<li><strong>Barra de energía de P2 sin reescribirla:</strong> guarda la fila de P1, deja pintar al original, copia la fila debajo y repón la de P1. Al mover líneas, busca restos de otros rótulos.
+  Antes de elegir fila, mira en el driver <strong>qué filas del marcador son fijas</strong> y cuáles se desplazan con el fondo: en Kicker solo las 4 primeras, y el indicador ya estaba en la última.
+  Entonces sube el de P1 una fila (y lo que hubiera encima) y pon el de P2 debajo, con rótulos «1P»/«2P»; jugando solo, la disposición original.</li>
 <li><strong>Despegues y entradas con guion:</strong> el guion mueve a uno; el otro es una copia desplazada que se acerca a su sitio (resta sin signo). Cada uno toma el mando donde se le veía.
   Apaga la copia en el final y en la firma, o duplicará cursores y logotipos.</li>
 <li><strong>Pantallas sin acción:</strong> esconde los sprites de los dos, también los de P1 que ahora pinte el hack.</li>
@@ -631,7 +635,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>☐ La moneda se acepta durante la partida (monedero sin bloquear).</li>
 <li>☐ Mando, COIN y START de cada uno; créditos; juego libre; DIP de vidas, cabina y mandos (sin voltear, sin "mando único").</li>
 <li>☐ Empezar a dos, entrar a mitad, volver tras agotar vidas, <em>continue</em> con cada START.</li>
-<li>☐ Al entrar: puntos a 0, rótulo y marcador pintados.</li>
+<li>☐ Al entrar: puntos a 0, rótulo y marcador pintados. Ojo: el original puede pintarlos solo al empezar una partida alterna, y el que entra a mitad sale sin marcador hasta que puntúa (Kicker).</li>
 <li>☐ Al entrar a mitad: qué pasa con las balas que ya volaban y con las marcas de la partida anterior (los dos únicos fallos graves de Flying Shark).</li>
 <li>☐ P2 se crea con la plantilla del juego, no copiando a P1 (podría estar saltando o agarrado).</li>
 <li>☐ P2 no actúa en la demo. Al acabar, se borra su estado: la siguiente partida de uno empieza limpia, también el marcador.</li>
@@ -676,6 +680,9 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <ul>
 <li>☐ Al más cercano (mismo piso o carril primero). Balas, golpes, explosiones, vehículos y agua o fosos contra los dos.</li>
 <li>☐ Proyectiles con huecos propios; el límite de uno no frena al otro (tampoco en el bonus).</li>
+<li>☐ <strong>Temporizadores y cerrojos del jugador que el original cuenta solo para «el jugador»</strong> (golpe en curso, invulnerabilidad tras golpe, enfriamientos): con intercambio de contexto
+      o pasadas por objetivo, cuéntalos también para P2, sin duplicar los comunes que vivan en la misma rutina. Síntoma: tras el primer golpe nada le hace daño, y «depende de cómo
+      entras» porque le pasa al que hace de secundario (Kicker, visto por el usuario). Prueba: el secundario quieto entre enemigos recibe varios golpes seguidos, en cada combinación de papeles.</li>
 <li>☐ <strong>Lo que el original comprueba contra "lo propio"</strong> (tu bola, tu cuerpo, tu disparo), también contra lo del otro. En Solomon's Key se podía crear un bloque encima del compañero o de su bola de fuego: el original
       solo miraba la de quien lanza. Busca cada lectura del objeto del jugador en las rutinas que colocan o borran cosas.</li>
 <li>☐ Puntos al que lo hace: bala, granada, magia, rehén, jefe, y <strong>cada tipo de objeto recogible</strong> (en GnG los tesoros iban a P1).</li>
@@ -690,6 +697,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <ul>
 <li>☐ El jefe lo remata P2 y la escena siguiente no espera a P1. Repítelo con los dos muy separados y con el que no remata junto a la salida.</li>
 <li>☐ Cualquiera provoca la salida; los dos hacen la animación y la fase espera a ambos, con tiempo máximo.</li>
+<li>☐ <strong>Animaciones del jugador (morir, celebrar) para P2:</strong> con el intérprete de animaciones del propio juego, no con un parpadeo. Antes, mira <strong>todos</strong> los huecos que usa (en la pose
+      de fin de fase de Kicker, los brazos iban en otros dos) y cuáles ocupa la escena (la burbuja «GUTS!» usaba los del secundario). Que quede dentro de la pantalla, junto al otro.</li>
 <li>☐ Mapas, textos e intermedios: los salta cualquiera (pulsación nueva). Si el original no deja, dilo.</li>
 <li>☐ Bonus para los dos, con recursos propios, contador de cada uno y premio claro (al que más acierta; empate, a los dos).</li>
 <li>☐ <strong>P2 en todas las escenas:</strong> presentación, entrada, intermedios, final. Suele bastar una copia en espejo de los sprites con su
@@ -717,6 +726,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 </ul>
 <h2 id="7-pruebas">7. Pruebas</h2>
 <ul>
+<li><strong>Pruebas que matan a un jugador a propósito:</strong> durante las esperas, anula el daño de los demás; en cuanto los enemigos atacan de verdad, fallan al azar porque muere otro.</li>
 <li><strong>Regresión a un jugador, siempre:</strong> original y hack con las mismas entradas durante miles de fotogramas, con muertes, fin de partida
   y varias semillas; RAM, vídeo y sprites idénticos salvo lo del hack. Excluye solo lo justificado (pila, tarea en curso).</li>
 <li>Compara al empezar cada vuelta del juego, no a mitad.</li>
@@ -1206,9 +1216,9 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 <tr>
 <td><strong>Kicker</strong> (20 dic)</td>
 <td>6809, Konami, PROM</td>
-<td><strong>a medias:</strong> P2 invulnerable, sin objetos ni relevo</td>
-<td>huecos con varios bucles, sumas de arranque, puntos por tarea</td>
-<td><code>ROMS/KICKER/NOTAS_JUEGO.md</code>, <code>tools/asm6809.py</code>, <code>tools/emu/</code></td>
+<td>jugable a dos (versión 3, 26 dic); probado por el usuario por encima; proyectiles, jefe y objetos solo con el principal</td>
+<td>intercambio de contexto, temporizadores por jugador, color en la subrutina común de sprites, animaciones del juego para P2, dos indicadores en las filas fijas, sumas de arranque, puntos por tarea</td>
+<td><code>ROMS/KICKER/prompt/PROMPT_KICKER_2J.md</code>, <code>NOTAS_JUEGO.md</code>, <code>tools/</code> (núcleo 6809, ensamblador, montador, pruebas)</td>
 </tr>
 <tr>
 <td><strong>RoboCop</strong> (21 dic)</td>
@@ -1251,8 +1261,8 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 | <strong>Slap Fight</strong> (25 dic) | Toaplan, Z80 + 68705, PROM, ROM llena | completo con robots en las 40 áreas y firmas; probado por el usuario por encima; puntos que iban al otro (misiles, enemigos grandes) corregidos el 26, sin rejugar | contexto alterno con cambio ligero, base de sprites variable, código guardado en la ROM de sonido, bytes vigilados, <code>repaso.py</code> (autor de cada baja) | <code>ROMS/SLAP FIGHT/NOTAS_JUEGO.md</code>, <code>fuente/</code> |</p>
 <p><em>Sin jugar</em> = pendiente de que lo pruebe el usuario. Ninguno de los de esta tanda tiene paquete HBMAME.
 <strong>Balance del usuario (26-12-2026):</strong> los ha probado todos, sin jugarlos a fondo; «en general están bastante bien, a falta de pulir algunos fallitos». Los fallos concretos se miran en el chat de cada juego.
-<strong>Por hacer:</strong> pulir lo que encuentre el usuario. Terminar Kicker.
-<strong>Sin prompt individual</strong> (cuatro): Golden Axe, Shinobi, Ghosts'n Goblins y Kicker. Sus datos están en las notas o el LEEME: créalo la próxima vez que se toquen.</p>
+<strong>Por hacer:</strong> pulir lo que encuentre el usuario. En Kicker, proyectiles, jefe y objetos para P2.
+<strong>Sin prompt individual</strong> (tres): Golden Axe, Shinobi y Ghosts'n Goblins. Sus datos están en las notas o el LEEME: créalo la próxima vez que se toquen.</p>
 <p><strong>Para empezar rápido</strong> (copia y cambia direcciones y rutas):</p>
 <table>
 <thead>
@@ -1546,13 +1556,19 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v37.md</code></td>
 </tr>
 <tr>
-<td><strong>v38</strong></td>
+<td>v38</td>
 <td>26-12-2026</td>
 <td>Trojan: pantalla de continuar clara a dos; su código publicado se monta solo</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v38.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v38.md</code></td>
+</tr>
+<tr>
+<td><strong>v39</strong></td>
+<td>26-12-2026</td>
+<td>Kicker, versión 3 tras probarlo el usuario: temporizadores del jugador que solo cuenta el principal, color de P2 en un solo gancho (también al parpadear), animaciones del juego para P2, segundo indicador en filas fijas, marcador al entrar a mitad, pruebas con daño anulado; ya tiene prompt individual y su código publicado se monta solo</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v39.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 38 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 39 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

@@ -196,6 +196,10 @@ P2FRAME JSR    L6E7B           ; mando de P1 (original)
         CLR    <P2PEND
         JSR    P2JOIN
 .nopend LDA    <P2ACT
+        BEQ    .nolbl
+        JSR    SECLBL          ; rotulo fijo del secundario (el original solo hace parpadear el del principal)
+        LDA    <P2ACT
+.nolbl
         BNE    .act
         ; START del jugador que falta (START2, o START1 si sigue solo P2), con credito
         LDA    <$30            ; sistema (1 = pulsado)
@@ -267,6 +271,7 @@ P2JOIN  LDA    <$40            ; vidas iniciales (DIP)
         LDA    #$01
         STA    <P2ACT
         JSR    QLIVES
+        JSR    SECSC           ; sus puntos (0) en su lado del marcador
         ; sigue en P2SPAWN (mismo trozo)
 
 * crea a P2 limpio en el suelo, a la altura horizontal de P1 (como $746B crea a P1) ---
@@ -1003,3 +1008,25 @@ PTIM    LDA    <$20
         BNE    .e
 .d      CLR    $3131
 .e      RTS
+
+* --- marcador del secundario: rotulo y puntos (el original solo los pinta en partidas alternas) ---
+SECLBL  TST    <$1C            ; identidad del secundario = la otra
+        BNE    .p1
+        LDD    #$0220          ; '2P' en $3D20/$3D00
+        STA    $3D20
+        STB    $3D00
+        RTS
+.p1     LDD    #$0120          ; '1P' en $3FA0/$3F80
+        STA    $3FA0
+        STB    $3F80
+        RTS
+SECSC   PSHS   D,X,U
+        BSR    SECLBL
+        LDU    #$2BC9          ; puntos del secundario
+        LDX    #$3CE0
+        TST    <$1C
+        BEQ    .d
+        LDX    #$3F60
+.d      CLRB
+        JSR    $7031
+        PULS   D,X,U,PC

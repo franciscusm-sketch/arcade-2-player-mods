@@ -22,6 +22,7 @@ D={
  'rygar':('RYGAR/rygar.zip','RYGAR/roms/rygar','RYGAR/cheat/rygar.xml',['5.5p','cpu_5m.bin','cpu_5j.bin']),
  'slapfigh':('SLAP FIGHT/alcon.zip','SLAP FIGHT/roms/slapfigh','SLAP FIGHT/cheat/slapfigh.xml',['a77_00.8p','a77_01.8n','a77_02.12d']),
  'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),
+ 'kicker':('KICKER/kicker.zip','KICKER/out/roms/kicker','KICKER/cheat/kicker.xml',['477l03.d9','477l04.d10','477l05.d11']),
  'trojan':('TROJAN/trojan.zip','TROJAN/roms/trojan','TROJAN/cheat/trojan.xml',['tb_04.10n','tb_05.12n','tb_06.13n']),
 }
 # La misma ROM con otro nombre, según la versión de MAME (con la suma cambiada ya no la encuentra por CRC)

@@ -5,20 +5,81 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details open><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html" class="act">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
 <main><h1 id="kicker-shao-lins-road">Kicker (Shao-lin's Road)</h1>
-<p><strong>Konami, 1985</strong> · set <code>kicker</code> · 6809 a 1,5 MHz · <strong>versión de prueba</strong> del 20-12-2026</p>
-<p>El luchador de kung-fu con un compañero. Es el proyecto menos acabado: se puede jugar a dos, pero falta trabajo.</p>
+<p><strong>Konami, 1985</strong> · set <code>kicker</code> · 6809 a 1,5 MHz · versión 3 del 26-12-2026</p>
+<p>El luchador de kung-fu, ahora con un compañero a la vez. Se juega bien a dos, pero aún hay cosas del juego que solo van con un jugador: los cuchillos y el jefe solo atacan a uno, y los objetos solo los recoge ese.</p>
+<blockquote>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/uFnTsV0i_EY" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=uFnTsV0i_EY">Ver en YouTube</a></p>
+<p class="pie">Partida jugada por el autor (con una versión anterior). <a href="https://www.youtube.com/watch?v=uFnTsV0i_EY">Ver en YouTube</a></p>
 
 <div class="parcheador" data-juego="kicker"></div>
 
 <p><img alt="Partida a dos" src="img/kicker/partida2p.png" /></p>
-<h2 id="que-funciona">Qué funciona</h2>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cuándo se juega</td>
+<td>Uno y luego otro</td>
+<td>Los dos a la vez, en la misma fase</td>
+</tr>
+<tr>
+<td>A quién atacan los enemigos</td>
+<td>Al único jugador</td>
+<td>Cada uno va a por el más cercano</td>
+</tr>
+<tr>
+<td>Cuchillos, proyectiles y jefe</td>
+<td>Al jugador</td>
+<td>Solo al jugador «principal» (ver abajo)</td>
+</tr>
+<tr>
+<td>Objetos</td>
+<td>Los recoge el jugador</td>
+<td>Solo los recoge el principal</td>
+</tr>
+<tr>
+<td>Morir</td>
+<td>Se repite la fase</td>
+<td>Si el otro sigue vivo, no se repite nada: el que muere cae, pierde una vida y reaparece a su lado</td>
+</tr>
+<tr>
+<td>Puntos y vidas</td>
+<td>De cada uno</td>
+<td>De cada uno, también la vida extra por puntos</td>
+</tr>
+<tr>
+<td>Tiempo agotado</td>
+<td>Se repite la fase</td>
+<td>Igual, para los dos</td>
+</tr>
+<tr>
+<td>GAME OVER</td>
+<td>«GAME OVER PLAYER ONE/TWO»</td>
+<td>«GAME OVER» cuando no queda nadie</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>START 2 en el título o a mitad de partida mete a P2. Si P1 se queda sin vidas y P2 sigue, P1 vuelve con START 1.</li>
-<li>Un indicador de daño para cada uno.</li>
-<li>La animación de morir para los dos, cada uno con su color, y la pose de fin de fase ("GUTS!") para los dos.</li>
+<li><strong>El principal:</strong> el juego solo sabe manejar a un jugador. El hack le hace jugar dos veces por fotograma, una con cada uno, cambiando sus datos. El «principal» es el que el juego cree que está jugando: al empezar, P1; si muere con el compañero vivo, se cambian los papeles.</li>
+<li><strong>Por qué los cuchillos y objetos no van con los dos:</strong> esas rutinas miran directamente al principal y no queda mucho sitio en la ROM. Se deja como límite conocido.</li>
 </ul>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> en el título (2 créditos) empieza a dos. A mitad de partida, el que falta entra con su START y un crédito; así vuelve también quien se quedó sin vidas.</li>
+<li>P2 lleva otro color (el 4 de la paleta; gris cuando le queda un golpe y parpadea).</li>
+<li>Arriba, cada uno tiene su indicador <strong>DAMAGE</strong>: el de P1 («1P») encima y el de P2 («2P») debajo. Las vidas de P1 a la izquierda y las de P2 a la derecha.</li>
+<li>Teclas por defecto de MAME para P2: R/F/D/G, A y S; 6 moneda, 2 START.</li>
+</ul>
+<h2 id="capturas-del-proceso">Capturas del proceso</h2>
 <table>
 <thead>
 <tr>
@@ -37,25 +98,41 @@
 </tr>
 </tbody>
 </table>
-<h2 id="anecdotas-en-capturas">Anécdotas en capturas</h2>
 <p><img alt="Cambio de papeles al morir" src="img/kicker/muerte_papeles.png" /></p>
 <p class="pie">Prueba automática: el juego solo sabe manejar a "un jugador", el principal. Cuando el principal muere con el compañero vivo, se cambian los papeles: el otro pasa a principal y el que murió reaparece a su lado como secundario.</p>
 
-<p><img alt="Fallo en la pose GUTS! del segundo jugador" src="img/kicker/guts_a_dos.png" /></p>
-<p class="pie">Fallo en el fin de fase: el color y el dibujo de la pose "GUTS!" del segundo jugador salen mal.</p>
+<p><img alt="Pose GUTS! antes y después" src="img/kicker/guts_antes_despues.png" /></p>
+<p class="pie">Fin de fase. Izquierda, captura del autor con la versión 2: el segundo jugador sale cortado en el borde, sin brazos y con los colores de P1. Derecha, la versión 3: la pose completa (los brazos van en otros dos sprites), con su color y al lado del compañero.</p>
 
-<h2 id="lo-que-falta">Lo que falta</h2>
-<ul>
-<li>Los cuchillos y proyectiles enemigos y el jefe solo apuntan al jugador principal.</li>
-<li>P2 no recoge objetos.</li>
-<li>En la pose "GUTS!" del fin de fase, el segundo jugador puede salir con el color y el dibujo mal.</li>
-<li>Con mucho jaleo puede perder algún fotograma suelto.</li>
-</ul>
+<p><img alt="Muerte del segundo jugador" src="img/kicker/muerte_p2.png" /></p>
+<p class="pie">El que muere con el compañero vivo cae y se retuerce con la animación original del juego, con su color; luego desaparece y reaparece junto al otro, parpadeando unos segundos.</p>
+
+<p><img alt="Marcador a uno y a dos" src="img/kicker/dos_indicadores.png" /></p>
+<p class="pie">Arriba, el marcador original. Abajo, a dos: el indicador de P1 sube una fila y el de P2 va debajo. Solo las cuatro primeras filas de texto se quedan quietas; las de debajo se mueven con el escenario.</p>
+
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>No había sitio:</strong> para meter el código de P2 se quitó la comprobación de RAM y ROM del arranque y el modo de servicio. El arranque va directo a la demo.</li>
-<li><strong>Inmunidad eterna:</strong> el juego solo cuenta el tiempo del "golpe en curso" para el jugador principal, así que el secundario se quedaba invulnerable para siempre tras el primer golpe.</li>
+<li><strong>Inmunidad eterna:</strong> el juego solo cuenta el tiempo del "golpe en curso" para el jugador principal, así que el secundario se quedaba invulnerable para siempre tras el primer golpe. Por eso el autor veía que cambiaba «según cómo te unes»: le pasaba al que hiciera de secundario. Ahora cada uno cuenta sus temporizadores.</li>
+<li><strong>Un solo sitio para el color:</strong> varias rutinas montan la lista de sprites (partida, inicio y fin de fase, muerte), pero todas usan la misma subrutina para añadir cada objeto. El color de P2 se pone ahí, también el del parpadeo de poca energía.</li>
+<li><strong>Marcador de P2 al entrar:</strong> el original solo pinta "2P" y sus puntos en las partidas por turnos; el que entraba a mitad no tenía marcador hasta que hacía puntos.</li>
+<li><strong>Herramientas propias:</strong> no se pudo descargar un ensamblador de 6809, así que se escribieron un emulador, un ensamblador y un desensamblador para este juego.</li>
+</ul>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original</strong> (memoria y pantalla) durante 8.000 fotogramas con muertes y fin de partida.</li>
+<li>34 pruebas automáticas: muertes de cada uno en los dos papeles, cambio de papeles, game over, puntos de cada uno, entrada a mitad, fin de fase, cámara, y que el secundario quieto entre enemigos siga recibiendo golpes.</li>
+<li>Robots a dos en todas las fases guardadas: sin cuelgues; pierde 1 o 2 fotogramas de cada 100 con mucho jaleo.</li>
+<li>En GroovyMAME 0.287, jugado por encima por el autor.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Los cuchillos, proyectiles y el jefe solo apuntan al principal.</li>
+<li>P2 no recoge objetos.</li>
+<li>Si se agota el tiempo, la fase se repite para los dos, como en el original.</li>
+<li>Con mucho jaleo puede perder algún fotograma suelto.</li>
+<li>Sin modo de servicio: el interruptor de servicio no hace nada.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/kicker"><code>fuente/kicker</code></a>: <code>kicker2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/kicker/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/kicker"><code>fuente/kicker</code></a>: <code>kicker2p.asm</code>, <code>build.py</code> (con su ensamblador <code>asm6809.py</code>; se monta con tu propio <code>kicker.zip</code>: <code>python build.py kicker.zip</code>) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/kicker/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

@@ -5,16 +5,22 @@
 - Recalcula las tres sumas de ROM del arranque ($FC63/$FC65/$FC67) compensando con $FC69/$FC6A.
 - Escribe out/roms/kicker/ (set completo para MAME, con las tres ROM de programa cambiadas) y
   out/programa.bin, e imprime SHA1, ganchos y espacio libre restante.
-Uso: python3 build.py [--null]   (--null: sin hack, debe dar el original salvo nada)
+Uso: python3 build.py [ROM] [--null]
+  ROM: carpeta con las ROM originales del set kicker, o el kicker.zip de MAME (por defecto ../rom).
+  --null: sin hack, debe dar el original.
+Funciona igual en la carpeta del juego (tools/, hack/, rom/) y en fuente/kicker del repositorio (todo junto).
 """
 import hashlib
 import os
 import re
 import shutil
 import sys
+import zipfile
 
 from asm6809 import assemble
-from kemu import load_program, split_program, ROMDIR, ROOT
+from kemu import PROG_FILES, split_program, ROMDIR, ROOT
+
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 B = 0x6000
 # zonas libres confirmadas (inicio, fin inclusive)
@@ -27,8 +33,28 @@ FREE = [(0xF8E5, 0xFFEF),  # datos del modo de servicio ($F8E5) + textos de erro
 SUMS = 0xFC63
 PAD = (0xFC69, 0xFC6A)
 
-HACK = os.path.join(ROOT, 'hack', 'kicker2p.asm')
-OUT = os.path.join(ROOT, 'out')
+if os.path.exists(os.path.join(ROOT, 'hack', 'kicker2p.asm')):   # carpeta del juego
+    HACK, OUT = os.path.join(ROOT, 'hack', 'kicker2p.asm'), os.path.join(ROOT, 'out')
+else:                                                            # fuente/kicker: todo junto
+    HACK, OUT = os.path.join(HERE, 'kicker2p.asm'), os.path.join(HERE, 'out')
+
+
+def read_set(src):
+    """{nombre: bytes} de todas las ROM del set, desde una carpeta o un zip de MAME."""
+    if os.path.isdir(src):
+        return {f: open(os.path.join(src, f), 'rb').read() for f in os.listdir(src)
+                if os.path.isfile(os.path.join(src, f))}
+    with zipfile.ZipFile(src) as z:
+        return {os.path.basename(n): z.read(n) for n in z.namelist() if not n.endswith('/')}
+
+
+def program_of(rset):
+    out = bytearray()
+    for name, base, size in PROG_FILES:
+        if name not in rset or len(rset[name]) != size:
+            raise SystemExit('falta %s (%d bytes) en la ROM original' % (name, size))
+        out += rset[name]
+    return bytes(out)
 
 
 def fix_sums(p):
@@ -102,8 +128,10 @@ def pack(src):
     return out, sum(sizes), free_left, regions
 
 
-def build(null=False, quiet=False):
-    orig = load_program()
+def build(null=False, quiet=False, romsrc=ROMDIR):
+    os.makedirs(OUT, exist_ok=True)
+    rset = read_set(romsrc)
+    orig = program_of(rset)
     p = bytearray(orig)
     report = []
     if not null:
@@ -148,10 +176,8 @@ def build(null=False, quiet=False):
     os.makedirs(OUT, exist_ok=True)
     rdir = os.path.join(OUT, 'roms', 'kicker')
     os.makedirs(rdir, exist_ok=True)
-    for f in os.listdir(ROMDIR):
-        fp = os.path.join(ROMDIR, f)
-        if os.path.isfile(fp):
-            shutil.copy(fp, os.path.join(rdir, f))
+    for f, data in rset.items():
+        open(os.path.join(rdir, f), 'wb').write(data)
     for name, data in split_program(p).items():
         open(os.path.join(rdir, name), 'wb').write(data)
     open(os.path.join(OUT, 'programa.bin'), 'wb').write(p)
@@ -165,4 +191,5 @@ def build(null=False, quiet=False):
 
 
 if __name__ == '__main__':
-    build(null='--null' in sys.argv)
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    build(null='--null' in sys.argv, romsrc=args[0] if args else ROMDIR)

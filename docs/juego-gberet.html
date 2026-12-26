@@ -5,11 +5,14 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html" class="act">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="green-beret">Green Beret</h1>
-<p><strong>Konami, 1985</strong> · set <code>gberet</code> · Z80 a 3 MHz · versión del 23-12-2026</p>
-<p>También conocido como Rush'n Attack. Un segundo soldado, de blanco, con su propio cuchillo.</p>
+<p><strong>Konami, 1985</strong> · set <code>gberet</code> · Z80 a 3 MHz · versión del 26-12-2026</p>
+<p>También conocido como Rush'n Attack. Un segundo soldado, de blanco, con su propio cuchillo. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
 </blockquote>
+<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/KE6KeIRYUmo" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p class="pie">Vídeo del autor. <a href="https://www.youtube.com/watch?v=KE6KeIRYUmo">Ver en YouTube</a></p>
+
 <div class="parcheador" data-juego="gberet"></div>
 
 <table>
@@ -24,28 +27,89 @@
 <td><img alt="P2 se une a la partida" src="img/gberet/union_p2.png" /></td>
 <td><img alt="P2 con arma especial" src="img/gberet/arma6_p2.png" /></td>
 </tr>
+<tr>
+<td><img alt="Los dos entre fases" src="img/gberet/fin_fase.png" /></td>
+<td><img alt="Los dos en el rescate final" src="img/gberet/rescate.png" /></td>
+</tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<p>Las reglas son las del original; solo se añade un compañero. Lo que hubo que decidir:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al morir</td>
+<td>Se repite el tramo</td>
+<td>A los 2 segundos caes <strong>junto al compañero</strong>, en su mismo piso, con 3 segundos de inmunidad (parpadeas). Pierdes el arma especial, como en el original</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>Cada uno pierde su vida y se repite el tramo</td>
+</tr>
+<tr>
+<td>Se acaba el tiempo</td>
+<td>Pierdes la vida</td>
+<td>Caen los dos</td>
+</tr>
+<tr>
+<td>A quién atacan los enemigos</td>
+<td>Al único soldado</td>
+<td>Al que esté <strong>en su piso</strong> y, si no, al más cercano</td>
+</tr>
+<tr>
+<td>Puntos, vidas, vida extra, armas y munición</td>
+<td>Tuyos</td>
+<td><strong>De cada uno</strong>: el arma es de quien la coge</td>
+</tr>
+<tr>
+<td>Fuego amigo</td>
+<td>No hay</td>
+<td>Tampoco</td>
+</tr>
+<tr>
+<td>La pantalla</td>
+<td>Avanza contigo</td>
+<td>Avanza con el que va delante, sin dejar fuera al otro. Si el de atrás lo frena 1,5 segundos, se reúne con él sin perder vida ni arma</td>
+</tr>
+<tr>
+<td>Música de muerte</td>
+<td>En cada muerte</td>
+<td>Solo cuando no queda nadie en pie</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Por qué así:</strong> con dos soldados se cae más, y repetir el tramo cada vez castigaría al que sigue vivo.</li>
+<li>Con un solo jugador, nada de esto se aplica: es el juego original.</li>
+</ul>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
 <li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
-<li>Vidas, puntos, armas y munición son de cada uno. Sin fuego amigo.</li>
-<li>Si cae uno, a los 2 segundos cae junto al compañero, en su mismo piso, con 3 segundos de inmunidad. Pierde el arma especial.</li>
-<li>Los enemigos van a por el que esté en su piso y, si no, al más cercano.</li>
-<li>Si el de atrás frena al otro 1,5 segundos, se reúne con él. Los dos firman su récord.</li>
+<li>P1 va de verde y P2 de blanco, cada uno con su mando. La munición especial de P1 sale abajo a la izquierda y la de P2, a la derecha.</li>
+<li>Los dos salen también en la escena entre fases y en el rescate final, y los dos firman su récord.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
-<li><strong>La ROM estaba llena:</strong> 420 bytes libres para 2.100 de código. Salieron de la comprobación del arranque, de un truco oculto de teclado y de <strong>dos rutinas de dibujo reescritas más cortas</strong>.</li>
+<li><strong>La ROM estaba llena:</strong> 420 bytes libres para 2.161 de código. Salieron de la comprobación del arranque, de un truco oculto de teclado y de <strong>dos rutinas de dibujo reescritas más cortas</strong>.</li>
 <li><strong>Solo se intercambian 70 bytes:</strong> disparos y cuchillo de cada jugador se eligen con un puntero.</li>
 <li><strong>Treinta vueltas por segundo:</strong> la lógica corre un fotograma sí y otro no, así que hay el doble de tiempo.</li>
 <li><strong>Un fallo que solo vio una prueba:</strong> P2 recibía 40 puntos donde P1 recibía 200, por un registro perdido.</li>
+<li><strong>Colgado de una escalera (26-12):</strong> al reaparecer, P2 podía caer justo encima de una escalera y quedarse agarrado arriba, sin responder. Lo vio el autor jugando; ahora la caída de reaparición no se agarra a nada.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
 <li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. 98.000 vueltas.</li>
 <li><strong>P2 solo contra el P1 original:</strong> se comporta igual.</li>
-<li>40 partidas con robots, juntos y en desacuerdo, en las 8 fases. Partida a dos en MAME 0.264.</li>
+<li>Más de 200 reapariciones en las 4 pantallas, comprobando cada vez que el soldado se puede mover.</li>
+<li>40 partidas con robots, juntos y en desacuerdo, en las 8 fases. Partida a dos en MAME 0.264 sin modificar. La versión anterior, <strong>jugada por el autor</strong>; las dos correcciones del 26-12, solo probadas con robots.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
@@ -54,5 +118,5 @@
 <li>Media del 99–100 % de velocidad; con la pantalla muy llena, el peor segundo baja al 77 %.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/gberet"><code>fuente/gberet</code></a>: <code>gberet2p.asm</code>, <code>build.py</code>, <code>libre.json</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/gberet/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/gberet"><code>fuente/gberet</code></a>: <code>gberet2p.asm</code>, <code>build.py</code> (con su ensamblador <code>asm.py</code>, <code>z80dis.py</code> y la lista de huecos <code>libre.json</code>; se monta con tu propia ROM) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/gberet/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

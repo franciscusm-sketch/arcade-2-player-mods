@@ -31,7 +31,9 @@ En los `.md` valen `{{PARCHEADOR}}`, `{{TABLA_JUEGOS}}`, `{{REPO}}` e `{{ISSUE}}
 **Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker rastan robocop rtype rygar shinobi slapfigh solomon tigeroad trojan`.
 `goldnaxe`, `shinobi`, `gng`, `kicker`, `robocop`, `commando` y `hharry` no están en `D`: si cambia su ROM, añádelos antes de generar el parche.
 
-**Secciones de una página:** entradilla, aviso de estado, `{{PARCHEADOR}}`, capturas, *Qué cambia en la jugabilidad*, *Cómo se juega*, *Lo interesante*, *Cómo se probó*, *Límites conocidos*, *Código fuente*. Modelo: `arknoid2.md`.
+**Secciones de una página:** entradilla, aviso de estado, vídeo si lo hay, `{{PARCHEADOR}}`, capturas, *Qué cambia en la jugabilidad*, *Cómo se juega*, *Lo interesante*, *Cómo se probó*, *Límites conocidos*, *Código fuente*. Modelo: `arknoid2.md`.
+
+**Vídeo de YouTube:** el usuario da la dirección. Copia el bloque `<div class="yt">` y su pie de `commando.md` y cambia el identificador en los dos sitios. Desde el entorno de Claude no se puede abrir YouTube: no digas qué se ve en él.
 
 ## Pasos
 
@@ -85,4 +87,4 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 
 ## Pendiente
 
-No se montan solo con lo publicado: 1942, Black Tiger, Green Beret, Rygar, Slap Fight, Solomon's Key y Trojan (faltan `asm.py` y `z80dis.py`) y Kicker (`asm6809.py` y `kemu.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.
+No se montan solo con lo publicado: 1942, Black Tiger, Rygar, Slap Fight, Solomon's Key y Trojan (faltan `asm.py` y `z80dis.py`) y Kicker (`asm6809.py` y `kemu.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.

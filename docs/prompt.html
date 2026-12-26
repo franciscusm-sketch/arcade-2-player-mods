@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v31.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v32.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v31">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v31</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v32">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v32</h2>
 <blockquote>
-<p><strong>Versión 31, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 32, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -179,7 +179,7 @@ tocan</strong>: de ahí sale el bloque de contexto casi hecho, qué es de cada j
 <li><strong>Comentarios del usuario:</strong> suelen llegar en un mensaje, en un fichero (<code>bugs/beta-testing.txt</code>) o como capturas.</li>
 <li>Si es un fichero, contesta dentro, debajo de cada punto: <code>&gt;&gt; HECHO / CORREGIDO / NO SE PUEDE / NO REPRODUCIDO</code>,
     con el porqué y la alternativa.</li>
-<li>Las capturas sin texto también son peticiones: di cómo las has entendido.</li>
+<li>Las capturas sin texto también son peticiones: di cómo las has entendido. En Green Beret las dos que había en <code>snap</code> eran dos fallos, y a primera vista parecían normales: <strong>reproduce el momento de la captura</strong> y mira los segundos siguientes.</li>
 <li><strong>Mira su carpeta <code>snap</code> al empezar:</strong> guarda ahí capturas con F12 y a veces no lo dice. Antes de dar algo por fallo, repite la misma pantalla con la ROM original
     (en Trojan, los textos pegados al continuar eran del original; el rótulo que faltaba, nuestro).</li>
 <li>Lo que diga a mitad de trabajo entra en la misma entrega.</li>
@@ -212,7 +212,8 @@ tocan</strong>: de ahí sale el bloque de contexto casi hecho, qué es de cada j
 <p><strong>Morir</strong></p>
 <ul>
 <li>Reaparece junto al compañero <strong>sin reiniciar la fase ni la música</strong>, con <strong>unos 3 segundos de inmunidad</strong> (parpadeo).</li>
-<li>Aparece en <strong>el mismo piso</strong>, desde un poco más arriba y con la caída normal del juego. No exijas suelo firme: en una fase de ascensor no volvería nunca.</li>
+<li>Aparece en <strong>el mismo piso</strong>, desde un poco más arriba y con la caída normal del juego. No exijas suelo firme: en una fase de ascensor no volvería nunca.
+  <strong>Mientras cae no se agarra a nada:</strong> en Green Beret caía sobre el final de una escalera y se quedaba colgado arriba (visto por el usuario).</li>
 <li>Si caen los dos: cada uno pierde su vida y se repite el tramo como en el original.</li>
 </ul>
 <p><strong>Independiente para cada uno:</strong> vidas o energía, munición, arma, proyectiles en vuelo, puntos, vida extra, récord.
@@ -264,7 +265,8 @@ Dos juegos de la misma serie pueden querer reglas distintas: no copies las de un
 </li>
 <li>
 <p><strong>Si la placa se parece a la de un proyecto anterior, adapta su emulador:</strong> el de Commando pasó a 1942 y a Green Beret cambiando mapa, bancos, interrupciones y vídeo.
-   <strong>Ojo al núcleo Z80 de Rygar y anteriores:</strong> <code>BIT n,(HL)</code> volvía a escribir el valor en memoria. Con registros de E/S es grave. Corregido en <code>ARKANOID 1/fuente/tools/z80/z80.c</code> y en <code>RYGAR/fuente/tools/z80/z80.c</code> y en <code>SOLOMON'S KEY/fuente/tools/z80/z80.c</code>: parte de uno de esos. Siguen sin corregir 1942 y Black Tiger (mirado el 26-12): cópialo al tocarlos y repite sus pruebas. En Rygar y en Commando (corregido el 26-12) se repitieron las pruebas y no cambió nada.
+   <strong>Ojo al núcleo Z80 de Rygar y anteriores:</strong> <code>BIT n,(HL)</code> volvía a escribir el valor en memoria. Con registros de E/S es grave. Corregido en <code>ARKANOID 1/fuente/tools/z80/z80.c</code> y en <code>RYGAR/fuente/tools/z80/z80.c</code> y en <code>SOLOMON'S KEY/fuente/tools/z80/z80.c</code>: parte de uno de esos. Siguen sin corregir 1942 y Black Tiger (mirado el 26-12): cópialo al tocarlos y repite sus pruebas. En Rygar, Commando y Green Beret (corregidos el 26-12) se repitieron las pruebas y no cambió nada.
+   Para saber si un núcleo está corregido: en <code>z80.c</code>, la línea <code>if (reg == &amp;hl</code> lleva además <code>x_ != 1</code>.
    Al corregirlo, quita solo la <strong>escritura</strong> del final: los ciclos y las banderas de <code>BIT</code> ya estaban bien.</p>
 </li>
 <li><strong>Mapa de accesos:</strong> qué direcciones se han leído o escrito y desde dónde. De una pasada da la RAM libre, la ROM que nadie lee y el código muerto.</li>
@@ -485,7 +487,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>Mira a qué altura de pantalla deja trepar el original: el margen de arriba tiene que quedar por debajo, o el que sube se clava en la escalera.</li>
 <li><strong>Otras cámaras que funcionaron:</strong></li>
 <li>Original por umbrales (Rastan, Green Beret): a dos, mover al jugador no pide cámara. Se decide después (o al empezar la vuelta siguiente), se llama a la rutina original y se resta a los dos lo
-    avanzado, <strong>también a sus cajas de golpe</strong>. Los topes de pantalla, después de la cámara: si no, el del borde deja de empujar y no arranca.</li>
+    avanzado, <strong>también a sus cajas de golpe</strong>. Si nadie empuja, deja más margen al de atrás que cuando el de delante empuja. Los topes de pantalla, después de la cámara: si no, el del borde deja de empujar y no arranca.</li>
 <li>Original que clava al jugador en el centro (Trojan): muévelo siempre y resta después. Ojo con lo que mueve la cámara sin mover al jugador (ascensores).</li>
 <li>Original que lee la estructura del jugador (Ghouls'n Ghosts): dale un jugador ficticio solo durante esa rutina.</li>
 <li>Quien se está muriendo no cuenta para el foco. Ensancha los límites de pantalla en <strong>todas</strong> sus copias (Tiger Road tenía cuatro).</li>
@@ -557,6 +559,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
     escrito. Lista antes los tipos de figura de cada escena con una captura de lecturas; el caballo o vehículo se copia también.</li>
 <li>La paleta de P2 puede no estar cargada fuera de la partida: escríbela con el brillo de la de P1, y en escenas en sepia usa el mismo sepia más oscuro.</li>
 <li>Lo desplazado puede salirse por un borde y asomar por el otro: ocúltalo.</li>
+<li>Si el protagonista <strong>sale de la pantalla y ahí se para</strong>, su copia se queda congelada en el borde. Cuando pare, baja la separación a 0 y la copia sale también (Green Beret, <code>OFS</code>).</li>
 <li>Si la figura está hecha con <strong>fichas del fondo</strong> y no con sprites (final de Rastan), busca la rutina que pinta el bloque y llámala otra vez unas columnas al lado con otra paleta. Saca esa paleta de la
     de P1 por cálculo en cada llamada (rojo a azul, piel más oscura): así sigue los fundidos.</li>
 <li><strong>Lo que suelta el jugador</strong> (trozos de armadura, casco, arma) son objetos aparte con la paleta de P1: apunta quién los creó y recoloréalos al dibujar (Ghouls'n Ghosts, visto por el usuario).</li>
@@ -622,9 +625,9 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>☐ P2 no actúa en la demo. Al acabar, se borra su estado: la siguiente partida de uno empieza limpia, también el marcador.</li>
 <li>☐ <strong>Relevo en todos los caminos de muerte:</strong> normal, por tiempo, por caída, y cuando el último vivo cae mientras el otro espera.</li>
 <li>☐ La identidad sigue al jugador, no al hueco: mando, color y lado, tras relevo y tras <em>continue</em>.</li>
-<li>☐ <strong>El último en caer también lleva GAME OVER en su lado</strong> en la pantalla de continuar: se salta el camino del que cae antes (Trojan). Prueba los dos órdenes.</li>
+<li>☐ <strong>El último en caer también lleva GAME OVER en su lado</strong> en la pantalla de continuar: se salta el camino del que cae antes (Trojan). Prueba los dos órdenes. Si el original pone su GAME OVER en el centro acto seguido, es solo estética.</li>
 <li>☐ GAME OVER solo cuando no queda nadie. Los dos firman su récord, cada uno con su mando, y se dice de quién es el turno.</li>
-<li>☐ <strong>Firma del segundo:</strong> el juego compara con un récord ya cambiado por el primero. Prueba los dos órdenes.</li>
+<li>☐ <strong>Firma del segundo:</strong> el juego compara con un récord ya cambiado por el primero. Prueba los dos órdenes, el empate y que solo entre uno.</li>
 <li>☐ <em>Continue:</em> anota quién pulsa START <strong>antes</strong> de que el juego lo acepte (puede ser en el mismo fotograma). También con botón mantenido.</li>
 <li>☐ El modo a dos se apaga en el final y en la demo.</li>
 </ul>
@@ -639,6 +642,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>☐ Si el compañero trepa por una cuerda o escalera fija: o aparece también trepando (Rastan), o espera; pero mira que no haya tramos largos de solo trepar, o no volvería nunca.</li>
 <li>☐ <strong>Suelo que mata</strong> (fuego, pinchos, agua): prueba a reaparecer con el compañero en cada sala que lo tenga. Sin puntos de control se reaparece en la escena en que se está, y se puede caer encima (Rastan,
       visto por el usuario, sin arreglar). Idea sin probar: guardar el último sitio donde el compañero pisó suelo firme y usarlo si sigue en pantalla; si no, esperar.</li>
+<li>☐ <strong>Reaparecer encima de cada cosa que agarra</strong> (escalera, cuerda, repisa), con el compañero al lado: ¿responde el mando a los cuatro lados?</li>
 <li>☐ El agarrado se suelta con su mando. Si solo lo suelta el enemigo, también cuando este muere, sale de pantalla o el otro se le acerca más.</li>
 <li>☐ Los dos cogen la misma escalera o cuerda, con el otro al lado, delante y lejos.</li>
 <li>☐ Tiempo agotado y pausas por golpe: decide qué pasa con el otro y dilo. Prueba también con uno ya fuera o ya muriendo.</li>
@@ -731,6 +735,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li><strong>La ROM con sumas malas saca un aviso en MAME que espera una tecla:</strong> sin <code>xdotool key space</code> el guion Lua no llega a arrancar.</li>
 <li><strong>Vigilante en el estrés:</strong> que avise si nada avanza en 2.500 fotogramas (Flying Shark).</li>
 <li><strong>Mide cuánto dura cada estado de cada jugador</strong> (agarrado, trepando, cayendo) y compáralo con el original. En Tiger Road los robots decían OK con uno agarrado 8.219 fotogramas (lo normal, 72), porque el otro seguía avanzando.</li>
+<li><strong>Matar en cientos de sitios y probar el mando después</strong> (<code>escaleras.py</code> de Green Beret): cada 60 vueltas de una partida con robots, guarda el estado, mata a P2, espera a que reaparezca y pulsa los cuatro lados.
+  Si no se mueve, atasco. Sacó 8 de 231 que ningún estrés había visto: un jugador parado no bloquea nada, porque el otro sigue avanzando.</li>
 <li><strong>Robots que usan el decorado:</strong> el azar casi nunca sube una escalera. Haz uno que vaya a cada escalera, cuerda o puerta, con enemigos vivos (<code>hund.lua</code> y <code>escal2.lua</code> de Tiger Road).</li>
 <li><strong>Prueba el paquete como lo recibe otro:</strong> parchea el ZIP original en una carpeta vacía, arranca ese paquete en MAME y comprueba que los CRC que da por malos son justo los de las ROM cambiadas.</li>
 <li><strong>Monta el código como lo recibe otro:</strong> copia solo lo publicado a una carpeta vacía, monta desde el ZIP original y compara el SHA1. En R-Type faltaba el listado que lee el montador: como sale de la ROM no se publica,
@@ -960,6 +966,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>Nombres de etiqueta que son instrucciones o registros (<code>ST</code>, <code>STC</code>, <code>SPL</code>).</li>
 <li>Insertar una comprobación delante de código que esperaba un valor en un registro y no volver a cargarlo (la cámara de Trojan). Guardar un dato propio en un registro que usa la rutina llamada: mejor en RAM.</li>
 <li>Usar una rutina auxiliar del juego sin mirar qué registros gasta (en Green Beret, <code>C</code> llevaba el tipo de puntos).</li>
+<li>Cambiar el <strong>acarreo</strong> en un gancho que solo sustituye una lectura (<code>ld a,(nn)</code> no lo toca): más adelante el original hace <code>sbc</code> sin limpiarlo. Lo vio la prueba de P2 solo, por 1/256 de píxel (Green Beret).</li>
 <li>Usar un dato que se calcula en el bucle de juego en una rutina que también se llama al montar la fase.</li>
 <li>Usar como índice un campo de "sentido" o de estado sin mirar todos sus valores.</li>
 <li>Bloques que cruzan de página con <code>inc l</code>; <code>jr</code> entre trozos que el montador reparte; reescribir una zona y olvidar el salto a la rutina nueva.</li>
@@ -1204,7 +1211,7 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 </tbody>
 </table>
 <p>| <strong>R-Type</strong> (23 dic) | Irem M72, V30, paleta en RAM | completo con robots en las 8 fases y el final; probado por el usuario por encima; repasado el 26 con lo aprendido en los demás, sin cambios en la ROM | copia automática del código del jugador, rejilla de choques, objetivo bajo demanda, montador que genera su propio listado | <code>ROMS/R-TYPE/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Green Beret</strong> (23 dic) | Konami GX577, Z80, PROM, ROM llena | completo con robots en las 8 fases; probado por el usuario por encima | contexto con punteros, bloque de objetivo para la IA, compactar rutinas, mapa de accesos | <code>ROMS/GREEN BERET/NOTAS_JUEGO.md</code>, <code>trabajo/</code> |
+| <strong>Green Beret</strong> (23 dic) | Konami GX577, Z80, PROM, ROM llena | completo con robots en las 8 fases; probado por el usuario por encima; escalera al reaparecer y salto de la valla corregidos el 26, sin rejugar; con vídeo en la web | contexto con punteros, bloque de objetivo para la IA, compactar rutinas, mapa de accesos, <code>escaleras.py</code> | <code>ROMS/GREEN BERET/prompt/</code>, <code>NOTAS_JUEGO.md</code>, <code>trabajo/</code> |
 | <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots en las 20 fases y el final; <code>mamehacks.exe</code> compilado y abierto en Windows; probado por el usuario por encima | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>1942</strong> (24 dic) | Z80 con bancos, PROM, planificador | completo con robots en las 32 fases; probado por el usuario por encima | contexto alterno, sprites en la interrupción, formación, PROM de color, sin escalón | <code>ROMS/1942/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Trojan</strong> (24 dic) | Z80 con bancos, paleta en RAM | completo con robots en las 12 fases, jefes 1–4 vencidos; probado por el usuario por encima | código en RAM, pasadas por objetivo, objetivo = autor, pruebas unitarias | <code>ROMS/TROJAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
@@ -1474,13 +1481,19 @@ Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v30.md</code></td>
 </tr>
 <tr>
-<td><strong>v31</strong></td>
+<td>v31</td>
 <td>26-12-2026</td>
 <td>Repaso de Commando: ya tiene prompt individual, núcleo Z80 corregido, avisos del estrés y escrituras en ROM del original que no son fallos; su código publicado se monta solo</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v31.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v31.md</code></td>
+</tr>
+<tr>
+<td><strong>v32</strong></td>
+<td>26-12-2026</td>
+<td>Repaso de Green Beret tras probarlo: reaparecer sin agarrarse a escaleras, copia congelada en el borde, matar en cientos de sitios y probar el mando, acarreo en los ganchos, reproducir las capturas del usuario</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v32.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 31 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 32 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

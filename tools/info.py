@@ -25,7 +25,7 @@ JUEGOS+=[
  dict(id='ghouls',nombre="Ghouls'n Ghosts",anio=1988,fab='Capcom',set='ghouls',cpu='68000 (CPS-1)',jug=2,
       estado='Jugable',nota='Los jefes 4, 5 y Lucifer no se han derrotado en las pruebas. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='gberet',nombre='Green Beret',anio=1985,fab='Konami',set='gberet',cpu='Z80 (Konami GX577)',jug=2,
-      estado='Completo',nota='Robots por las 8 fases. '+_P,mame='normal',fecha='23-12-2026'),
+      estado='Completo',nota='Robots por las 8 fases. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='rtype',nombre='R-Type',anio=1987,fab='Irem',set='rtype',cpu='NEC V30 (Irem M72)',jug=2,
       estado='Completo',nota='Robots por las 8 fases y el final. '+_P,mame='normal',fecha='23-12-2026'),
  dict(id='rastan',nombre='Rastan',anio=1987,fab='Taito',set='rastan',cpu='68000',jug=2,

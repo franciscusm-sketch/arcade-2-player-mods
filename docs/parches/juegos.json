@@ -414,21 +414,21 @@
     "rom": "577l01.7c",
     "size": 16384,
     "crc_original": "41fa3e1f",
-    "crc_parcheado": "2633e919",
+    "crc_parcheado": "05a22f4f",
     "ips": "577l01.7c.ips"
    },
    {
     "rom": "577l02.8c",
     "size": 16384,
     "crc_original": "240836a5",
-    "crc_parcheado": "9150a986",
+    "crc_parcheado": "bddaa325",
     "ips": "577l02.8c.ips"
    },
    {
     "rom": "577l03.10c",
     "size": 16384,
     "crc_original": "ae29e4ff",
-    "crc_parcheado": "1f97019a",
+    "crc_parcheado": "4e04c944",
     "ips": "577l03.10c.ips"
    }
   ],

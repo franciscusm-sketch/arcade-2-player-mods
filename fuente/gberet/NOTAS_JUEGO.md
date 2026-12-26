@@ -25,7 +25,7 @@ Cambian las tres del programa: `577l03.10c`, `577l02.8c` y `577l01.7c`.
 
 ## Límites conocidos
 - Con la pantalla muy llena puede perder algún fotograma: media 99-100 % de velocidad, peor segundo 77 % (original a uno: 100 %).
-- En el fotograma en que el soldado salta la valla volteado con 6 sprites, P2 usa la misma animación con 24 px de separación.
+- El último en caer no lleva GAME OVER en su lado: sale enseguida el del centro, que es el del original.
 - El juego original no permite saltar la escena entre fases; se deja igual.
 
 ## Máquina
@@ -44,7 +44,7 @@ Color en PROM. Sprites: 48 por fotograma, lista dinámica (`DB0B` puntero, `D80C
   49D2 cuchillo y disparos, 08A6 sonido, 0886 encolar tarea, 4EC8 crear jugador.
 
 ## Hack (`trabajo/hack/gberet2p.asm`)
-- 82 parches y 2.100 bytes nuevos en huecos (`libre.json`): autotest, relleno FF, código muerto y dos rutinas de dibujo compactadas. Quedan 121.
+- 83 parches y 2.161 bytes nuevos en huecos (`libre.json`): autotest, relleno FF, código muerto y dos rutinas de dibujo compactadas. Quedan 60.
 - RAM del hack `D400-D5FF` (libre hasta `D7FF`). Contexto simétrico: el código original usa siempre `D200`; `SWAP` cambia 70 bytes con la sombra `D500`.
   Disparos, cuchillo y chispazo no se copian: se eligen con punteros (`SHP`, `KNP`, `SPK`).
 - Por vuelta: cámara, P1, SWAP, P2, enemigos, choques de P2, SWAP, choques de P1. En reposo siempre está cargado P1 (`CTX`=0).
@@ -59,5 +59,13 @@ Color en PROM. Sprites: 48 por fotograma, lista dinámica (`DB0B` puntero, `D80C
 - `funciones.py`: una comprobación por función. `estres.py`: 40 partidas con robots juntos, en desacuerdo, quieto y al azar en las 8 fases. `ritmo.py`: velocidad y perfil.
 - MAME 0.264 real: partida a dos con muertes y reenganches (`mame.lua`), y trucos activados desde el menú. Los `.bat`, con Wine.
 
+## Correcciones del 26-12-2026 (tras probarlo el usuario)
+- **P2 colgado en lo alto de una escalera al reaparecer** (usuario, 26-12; captura `snap/gberet/0000.png`). `SPAWN` lo pone a 48 px sobre su piso, justo donde acaba la escalera, y la rutina de caída `319D` lo agarraba (`2F26`).
+  `NOLAD` (gancho en `31A0`) no deja agarrarse durante las 24 primeras vueltas de inmunidad. **Conserva el acarreo:** la gravedad de `31EF` hace `sbc` sin limpiarlo.
+- **P2 congelado en el borde tras saltar la valla** (captura `0001.png`). P1 para en x=F7, fuera de la pantalla, y la copia de P2 quedaba 24 px a la izquierda. `OFS` (`D440`) baja a 0 en los pasos 5 y siguientes del estado 6.
+- Núcleo Z80 del emulador corregido (`BIT n,(HL)` escribía en memoria): la batería da lo mismo.
+- Pruebas nuevas: `escaleras.py` (229 reapariciones: 8 atascos antes, 0 después) y `repaso.py` (firma en los dos órdenes y con empate, no tocar el mando, partida limpia después, valla).
+- Colas de tareas y sonido miradas: llegan a 4 de 40 y 3 de 48 entradas. Meter y sacar usan índices distintos; no hay carrera nueva a dos.
+
 ## Pendiente
-- Que lo juegue el usuario. Paquete HBMAME, solo si lo pide.
+- Que el usuario rejuegue las dos correcciones. Paquete HBMAME, solo si lo pide.

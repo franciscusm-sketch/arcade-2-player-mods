@@ -20,6 +20,7 @@ LAG     equ $d425
 TP1     equ $d428       ; datos de P1 como objetivo (6)
 TP2     equ $d42e       ; datos de P2 como objetivo (6)
 BUF     equ $d434       ; 12 bytes
+OFS     equ $d440       ; separacion de P2 en las escenas
 SH      equ $d500       ; sombra de D200-D235
 SHIN    equ $d538       ; sombra de DBE0-DBE5
 SHDEAD  equ $d53c       ; sombra de DBE4
@@ -1116,9 +1117,24 @@ SDRX:   ld a,(TWOP)
         ld a,(PM1)
         or a
         jr z,.solo
-        ld a,(ix+3)
-        sub $18
+        ld hl,OFS               ; separacion: 24 px
+        ld a,($db12)
+        cp 6
+        jr nz,.r
+        ld a,($db14)            ; valla: P1 ya ha salido; P2 sigue hasta salir tambien
+        cp 5
+        jr c,.r
+        ld a,(hl)
+        or a
+        jr z,.s
+        dec (hl)
+        jr .s
+.r:     ld (hl),$18
+.s:     ld a,(ix+3)
+        sub (hl)
         ld (ix+3),a
+        pop hl                  ; rutina de dibujo
+        push hl
         jr nc,.c
         dec (ix+0)
 .c:     call .go
@@ -1346,4 +1362,30 @@ TGB:    db $10,$10,$10,$10,$10,$10,$10,$10,$10
 QY:     sub (ix+3)
         add a,$40
         cp $80
+        ret
+
+; al caer de una reaparicion o reunion no se agarra a las escaleras: quedaba colgado arriba (visto por el usuario, 26-12)
+@patch 31a0 | ld a,(0db69h)
+        call NOLAD
+@sec NOLAD
+        push af                 ; el original usa despues el acarreo que traia
+        ld a,(TWOP)
+        or a
+        jr z,.o
+        ld a,ixh
+        cp $d2
+        jr nz,.o
+        push hl
+        call PMX
+        inc l
+        inc l
+        ld a,(hl)
+        pop hl
+        cp INVT-24
+        jr c,.o
+        pop af
+        ld a,0
+        ret
+.o:     pop af
+        ld a,($db69)
         ret

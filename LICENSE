@@ -2,6 +2,11 @@ Código del parche, herramientas y textos de este repositorio:
 licencia MIT (ver abajo). No incluye ningún fichero de los juegos originales,
 que pertenecen a sus autores (Irem, Capcom, Data East, Sega, Konami).
 
+Excepcion: spectrum-sin-clash (docs/spectrum-sin-clash/js/roms.js) lleva la ROM
+del ZX Spectrum, (c) Amstrad plc. Amstrad have kindly given their permission for
+the redistribution of their copyrighted material but retain that copyright.
+Los graficos de Cobra en docs/img/zx-clash/ son de sus autores y titulares.
+
 Excepcion: openMSX con scroll suave (fuente/msx-scroll-suave/ y
 docs/descargas/) se distribuye bajo la GPL version 2, la licencia de openMSX.
 Ver fuente/msx-scroll-suave/GPL.txt.

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qué hace cada modo · Spectrum sin color clash · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a><details class="sub" open><summary>Spectrum sin color clash</summary><a href="zx-sin-clash.html">Qué es</a><a href="zx-usar.html">Cómo se usa</a><a href="zx-modos.html" class="act">Qué hace cada modo</a><a href="zx-remasterizar.html">Remasterizar</a><a href="zx-prompt.html">Pedírselo a una IA</a><a href="zx-problemas.html">Resolver problemas</a><a href="zx-algoritmos.html">Cómo funciona</a><a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
+<main><h1 id="que-hace-cada-modo">Qué hace cada modo</h1>
+<p>Los juegos no tratan el color todos igual, así que no hay un método que valga para todos. Unos <strong>pintan a sus personajes</strong> y manchan el decorado. Otros los dejan <strong>sin color propio</strong> y son ellos los que se tiñen. En las capturas, el original está a la izquierda y el resultado a la derecha.</p>
+<table>
+<thead>
+<tr>
+<th>Lo que ves en el juego</th>
+<th>Método</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No lo sé</td>
+<td><strong>Automático</strong></td>
+</tr>
+<tr>
+<td>El decorado cambia de color al pasar un personaje</td>
+<td><strong>1, limpiar el fondo</strong></td>
+</tr>
+<tr>
+<td>Hay objetos quietos dentro de un recuadro de color</td>
+<td><strong>2, quitar recuadros</strong></td>
+</tr>
+<tr>
+<td>Los personajes se confunden con el decorado</td>
+<td><strong>3, colorear personajes</strong></td>
+</tr>
+<tr>
+<td>Los demás fallan</td>
+<td><strong>4, memoria de color</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="automatico">Automático</h2>
+<p>Observa unos segundos si el juego da color a sus personajes. Si lo hace, usa el método 1; si no, el 3. Si resulta que casi toda la pantalla se tomaría por personaje, se queda en el 1, que es el más prudente.</p>
+<h2 id="metodo-1-limpiar-el-fondo">Método 1: limpiar el fondo</h2>
+<p>El decorado recupera su color y el personaje conserva el suyo. Para ello aprende cómo es cada cuadro cuando no hay nadie delante.</p>
+<p><img alt="Método 1 con fondo liso" src="img/zx-clash/fondo-liso.png" /></p>
+<p class="pie">Fondo liso: desaparecen los recuadros que arrastra cada personaje.</p>
+
+<p><img alt="Método 1 con personajes que se tocan" src="img/zx-clash/se-tocan.png" /></p>
+<p class="pie">Personajes que se tocan: el muro rojo deja de teñirse de azul y rosa.</p>
+
+<p><img alt="Método 1 con el mapa en movimiento" src="img/zx-clash/mapa.png" /></p>
+<p class="pie">Mapa en movimiento: lo aprendido se desplaza con el <em>scroll</em>.</p>
+
+<p><strong>Para juegos como</strong> Ghosts'n Goblins, Sabre Wulf o Who Dares Wins II. Sus versiones:</p>
+<ul>
+<li><strong>Con dibujo:</strong> alrededor del personaje se ve el dibujo del decorado, en vez de un borde liso.</li>
+<li><strong>Un color:</strong> cada personaje se queda con el color que más usa.</li>
+<li><strong>Transparente:</strong> el fondo se ve por los huecos del personaje.</li>
+<li><strong>Sencilla:</strong> sólo compara imágenes, sin analizar el programa.</li>
+</ul>
+<h2 id="metodo-2-quitar-recuadros">Método 2: quitar recuadros</h2>
+<p>Hace lo mismo que el 1 y además borra los recuadros de color que no se mueven. El método 1 los respeta, porque no puede saber si forman parte del decorado.</p>
+<p><img alt="Método 2" src="img/zx-clash/recuadros.png" /></p>
+<p class="pie">Los objetos pierden su recuadro. El que tiene un personaje delante todavía lo conserva: se quita cuando el personaje se aparta.</p>
+
+<p><strong>El riesgo</strong> es que borre algo de decorado. Las versiones «Sólo pequeños», «Normal» y «Grandes» cambian el tamaño máximo de lo que se borra.</p>
+<h2 id="metodo-3-colorear-personajes">Método 3: colorear personajes</h2>
+<p>Para juegos que dibujan a sus personajes sin color. Averigua qué parte del programa los dibuja y les pone uno.</p>
+<p><img alt="Método 3 en la demo" src="img/zx-clash/sin-color.png" /></p>
+<p class="pie">En el original, cada personaje toma el color de lo que tiene detrás. Con el método 3, todos son blancos y se distinguen.</p>
+
+<h3 id="en-un-juego-de-verdad-cobra">En un juego de verdad: Cobra</h3>
+<div class="dos">
+<p><img alt="Cobra, original" src="img/zx-clash/cobra-original.png" />
+<img alt="Cobra, método 3 con todos iguales" src="img/zx-clash/cobra-metodo3.png" />
+<img alt="Cobra, método 3 con el protagonista aparte" src="img/zx-clash/cobra-metodo3-prota.png" />
+<img alt="Cobra, método 1" src="img/zx-clash/cobra-metodo1.png" /></p>
+</div>
+<p class="pie">Arriba, el original y el método 3 en su versión «Todos igual». Abajo, «Protagonista aparte» y el método 1. En el original, el protagonista sale medio amarillo y medio azul, porque toma el color de lo que tiene detrás; al enemigo de arriba y al cochecito les pasa lo mismo. El método 1 no lo arregla, porque Cobra no da color a sus personajes.</p>
+
+<p><strong>Lo que aún falla:</strong> alguna parte de un personaje se queda a veces con el color del fondo, y pueden aparecer rayas blancas a su lado durante un momento.</p>
+<ul>
+<li><strong>Todos igual:</strong> un solo color, el que elijas. Es la versión más estable.</li>
+<li><strong>Protagonista aparte:</strong> averigua quién eres tú, porque es el que se mueve con tus teclas, y te da otro color.</li>
+<li><strong>Un color por personaje:</strong> cada tipo de personaje, el suyo.</li>
+<li><strong>Sin explorar</strong> y <strong>Todo lo que se mueve:</strong> alternativas por si las otras colorean decorado.</li>
+</ul>
+<h2 id="metodo-4-memoria-de-color">Método 4: memoria de color</h2>
+<p>Cada punto recuerda el color que tenía. No necesita aprender nada, así que funciona desde el primer instante, pero deja más rastros.</p>
+<p><img alt="Cobra con el método 4" src="img/zx-clash/cobra-metodo4.png" /></p>
+<p class="pie">El mismo momento de Cobra con el método 4. Aquí apenas cambia nada: es un último recurso.</p>
+
+<h2 id="sin-filtro">Sin filtro</h2>
+<p>El juego tal como se veía en un Spectrum. Con <strong>F1</strong> cambias entre el filtro y el original en cualquier momento.</p><p class="sigue"><a href="zx-usar.html">← Cómo se usa</a><a href="zx-remasterizar.html">Remasterizar →</a></p><footer>No incluye ningún juego. ROM del Spectrum © Amstrad plc, distribuida con su permiso. Cobra y sus gráficos son de sus autores y titulares; si quieres que se retiren, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">avisa</a>.
+Emulador hecho con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

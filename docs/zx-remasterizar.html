@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Remasterizar · Spectrum sin color clash · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a><details class="sub" open><summary>Spectrum sin color clash</summary><a href="zx-sin-clash.html">Qué es</a><a href="zx-usar.html">Cómo se usa</a><a href="zx-modos.html">Qué hace cada modo</a><a href="zx-remasterizar.html" class="act">Remasterizar</a><a href="zx-prompt.html">Pedírselo a una IA</a><a href="zx-problemas.html">Resolver problemas</a><a href="zx-algoritmos.html">Cómo funciona</a><a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
+<main><h1 id="remasterizar-un-juego">Remasterizar un juego</h1>
+<p>Mientras juegas, el emulador guarda cada postura de los personajes y va cosiendo el mapa sin nadie encima. Eso se exporta, se redibuja con cuatro veces más detalle y se vuelve a importar. <strong>El juego sigue siendo el mismo:</strong> sólo cambia lo que se ve.</p>
+<ol>
+<li><strong>Juega</strong> hasta que hayan salido los personajes y los sitios que quieras. El <a href="zx-usar.html#el-boton-turbo">Turbo</a> ayuda.</li>
+<li><strong>Exporta</strong> la hoja de sprites, el mapa o las piezas.</li>
+<li><strong>Redibuja,</strong> a mano o <a href="zx-prompt.html">con una IA</a>.</li>
+<li><strong>Importa</strong> el resultado. Se ve al momento.</li>
+</ol>
+<h2 id="la-hoja-de-sprites">La hoja de sprites</h2>
+<p><img alt="Hoja de sprites de Cobra" src="img/zx-clash/cobra-hoja.png" /></p>
+<p class="pie">Una hoja de Cobra recién exportada. Cada casilla es una postura.</p>
+
+<p><img alt="La hoja redibujada" src="img/zx-clash/cobra-hoja-remix.jpg" /></p>
+<p class="pie">Otra hoja de Cobra, redibujada con ChatGPT. Es de una versión anterior, sin letras ni números; esas hojas también se pueden importar.</p>
+
+<p><strong>Las letras y los números</strong> identifican cada casilla, como en Excel: letras para las filas y números para las columnas. Sirven para entenderse con la IA («la B3 ha salido con otra ropa») y para que el emulador te diga cuál no ha podido leer. No forman parte de los dibujos.</p>
+<blockquote>
+<p>Las capturas de Cobra están aquí sólo para explicar cómo funciona. Sus gráficos son de sus autores y titulares. Si eres uno de ellos y quieres que las quite, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">avísame</a> y las elimino.</p>
+</blockquote>
+<h2 id="para-que-sirven-los-codigos-qr">Para qué sirven los «códigos QR»</h2>
+<p>La tira de cuadritos que hay encima de cada dibujo no es un código QR de verdad, pero hace lo mismo: <strong>le dice al emulador qué dibujo es ese</strong>. Cada cuadrito es un sí o un no.</p>
+<p><img alt="Qué guarda la tira de cuadritos" src="img/zx-clash/tira.svg" /></p>
+<p class="pie">La tira real de una casilla de la hoja de arriba, ampliada.</p>
+
+<ul>
+<li><strong>Dirección del gráfico:</strong> en qué lugar de la memoria del juego está esa postura. Es su nombre. Cuando el juego vuelve a dibujar lo que hay ahí, el emulador pone tu versión.</li>
+<li><strong>Ancho y alto:</strong> cuánto recortar de la casilla, en puntos del Spectrum.</li>
+<li><strong>Punto de anclaje:</strong> dónde colocar el dibujo para que caiga justo encima del original.</li>
+<li><strong>Comprobación:</strong> una cuenta con todo lo anterior. Si la IA ha estropeado la tira, no cuadra y la casilla se descarta, en vez de colocar un dibujo equivocado.</li>
+</ul>
+<p>La tira de la esquina superior izquierda es distinta: dice cuánto miden las casillas y cuántas columnas hay. Si se estropea, el emulador lo deduce buscando las demás.</p>
+<p><strong>Por eso no se pueden tocar.</strong> Si una casilla pierde su tira, ese personaje se queda sin su dibujo. En los juegos que se reconocen por la forma, la tira lleva un número calculado a partir de la silueta en lugar de la dirección.</p>
+<h2 id="los-mapas">Los mapas</h2>
+<p><img alt="Mapa de Cobra cosido por el emulador" src="img/zx-clash/cobra-mapa.png" />
+<img alt="El mapa redibujado" src="img/zx-clash/cobra-mapa-remix.jpg" /></p>
+<p class="pie">Arriba, el mapa que ha cosido el emulador mientras se jugaba, con algún resto de personajes. Abajo, redibujado.</p>
+
+<p>Los mapas <strong>no llevan tiras</strong>. Al importar uno, el emulador lo compara con lo que ha visto y busca dónde encaja, así que puede volver con otro tamaño. El número de mapa y la posición que van en el nombre le ayudan a acertar.</p>
+<ul>
+<li><strong>Exportar todos los mapas:</strong> uno por nivel o por pantalla.</li>
+<li><strong>Exportar lo que falta:</strong> el mayor trozo que aún no has redibujado, con un poco de solape para que case.</li>
+<li><strong>Referencia de estilo:</strong> cuando ya has importado algo, cada exportación añade una lámina con el antes y el después. Dásela a la IA para que mantenga el estilo.</li>
+</ul>
+<h2 id="las-piezas">Las piezas</h2>
+<p>Hay juegos que montan sus pantallas repitiendo los mismos dibujos. «Exportar piezas» saca cada uno una sola vez, con su tira, y el emulador rehace con ellos todas las pantallas. Prueba «Piezas grandes» con Sabre Wulf, «Bloques» con Ghosts'n Goblins y «Losetas» con Goody.</p>
+<h2 id="las-carpetas-y-los-nombres">Las carpetas y los nombres</h2>
+<p>Con «Carpeta de guardado…» eliges una carpeta y el emulador crea dentro una por juego, y en cada una otra llamada <strong>Remix</strong> (en Chrome y Edge):</p>
+<pre><code>SpriteSheets/
+└── Cobra/
+    ├── Cobra - sprites.png
+    ├── Cobra - paisaje 4 x-82 y0 w1128 h144.png
+    ├── Cobra - piezas 1 de 3.png
+    └── Remix/
+        ├── Cobra - sprites - remix.png
+        ├── Cobra - sprites - remix 2.png
+        └── Cobra - paisaje 4 x-82 y0 w1128 h144 - remix.png
+</code></pre>
+<ul>
+<li><strong>En la carpeta del juego,</strong> lo que sale del emulador. No lo cambies: es tu original.</li>
+<li><strong>En Remix,</strong> lo redibujado, con <strong>el mismo nombre y « - remix» al final</strong>.</li>
+<li><strong>Otra versión:</strong> « - remix 2», « - remix 3»…</li>
+<li><strong>No cambies el principio del nombre.</strong> En los mapas, <code>4 x-82 y0 w1128 h144</code> es el número de mapa, su posición y su tamaño.</li>
+</ul>
+<p>Si hay algo en Remix, el botón de importar se abre directamente ahí. En las hojas de sprites y de piezas el nombre es sólo para ti: el emulador se guía por las tiras.</p><p class="sigue"><a href="zx-modos.html">← Qué hace cada modo</a><a href="zx-prompt.html">Pedírselo a una IA →</a></p><footer>No incluye ningún juego. ROM del Spectrum © Amstrad plc, distribuida con su permiso. Cobra y sus gráficos son de sus autores y titulares; si quieres que se retiren, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">avisa</a>.
+Emulador hecho con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

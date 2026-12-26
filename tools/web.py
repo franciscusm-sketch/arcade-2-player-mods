@@ -27,8 +27,12 @@ def tabla():
     for g in JUEGOS: f.append(f"| [{g['nombre']}](juego-{g['id']}.html) ({g['fab']}, {g['anio']}) | {g['jug']} | {g['cpu']} | {g['estado']} |")
     return '\n'.join(f)
 OTROS=[('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum"),('msx-scroll-suave.html','MSX con scroll suave')]
+# Proyecto de varias paginas: va en un desplegable propio dentro de Otros proyectos
+ZX=[('zx-sin-clash.html','Qué es','1-inicio'),('zx-usar.html','Cómo se usa','2-usar'),('zx-modos.html','Qué hace cada modo','3-modos'),('zx-remasterizar.html','Remasterizar','4-remasterizar'),
+    ('zx-prompt.html','Pedírselo a una IA','5-prompt'),('zx-problemas.html','Resolver problemas','6-problemas'),('zx-algoritmos.html','Cómo funciona','7-algoritmos')]
 MENU=[('index.html','Inicio'),('jugar.html','Jugar')]+[('juego-%s.html'%g['id'],g['nombre']) for g in JUEGOS]+[('guia.html','Cómo se hace'),('prompt.html','El prompt')]
 def pagina(nombre,titulo,md,juego=None):
+    zx=nombre in [h for h,_,_ in ZX]
     md=md.replace('{{TABLA_JUEGOS}}',tabla()).replace('{{REPO}}',REPO).replace('{{ISSUE}}',ISSUE)
     md=md.replace('{{PARCHEADOR}}','<div class="parcheador"%s></div>'%(f' data-juego="{juego}"' if juego else ''))
     body=markdown.markdown(md,extensions=['tables','fenced_code','toc','md_in_html'])
@@ -41,17 +45,19 @@ def pagina(nombre,titulo,md,juego=None):
         nav.append(f'<a href="{h}"{cls}>{html.escape(t)}</a>')
     nav.append(f'<div class="sec">Contacto</div><a href="{ISSUE}">Avisar de un fallo</a><a href="{REPO}">Código en GitHub</a>')
     nav.append('<div class="sec">Otros proyectos</div>'+''.join(f'<a href="{h}"'+(' class="act"' if h==nombre else '')+f'>{html.escape(t)}</a>' for h,t in OTROS))
+    nav.append(f'<details class="sub"{" open" if zx else ""}><summary>Spectrum sin color clash</summary>'+''.join(f'<a href="{h}"'+(' class="act"' if h==nombre else '')+f'>{html.escape(t)}</a>' for h,t,_ in ZX)+'<a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details>')
+    if zx: i=[h for h,_,_ in ZX].index(nombre); body+='<p class="sigue">'+(f'<a href="{ZX[i-1][0]}">← {ZX[i-1][1]}</a>' if i else '<span></span>')+(f'<a href="{ZX[i+1][0]}">{ZX[i+1][1]} →</a>' if i+1<len(ZX) else '')+'</p>'
+    pie='''No incluye ningún juego. ROM del Spectrum © Amstrad plc, distribuida con su permiso. Cobra y sus gráficos son de sus autores y titulares; si quieres que se retiren, <a href="%s">avisa</a>.\nEmulador hecho con Claude (Anthropic)'''%ISSUE if zx else '''Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).\nParches y herramientas hechos con Claude (Anthropic)'''
     pj='<script src="jszip.min.js"></script><script src="parcheador.js"></script>' if 'parcheador' in body else ''
     # Con el desplegable abierto, que el juego actual quede a la vista
-    ver='<script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>' if juego else ''
+    ver='<script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>' if juego or zx else ''
     out=f'''<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(titulo)} · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a>{''.join(nav)}</nav>{ver}
-<main>{body}<footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
-Parches y herramientas hechos con Claude (Anthropic) · <a href="{REPO}">GitHub</a></footer></main>{pj}</body></html>'''
+<main>{body}<footer>{pie} · <a href="{REPO}">GitHub</a></footer></main>{pj}</body></html>'''
     open('docs/'+nombre,'w').write(out)
 pagina('index.html','Inicio',open('contenido/inicio.md').read())
 pagina('jugar.html','Jugar',open('contenido/jugar.md').read())
@@ -59,6 +65,8 @@ for g in JUEGOS: pagina('juego-%s.html'%g['id'],g['nombre'],open('contenido/jueg
 pagina('guia.html','Cómo se hace',open('contenido/guia.md').read())
 pagina('gng-editor-spectrum.html',"Ghosts'n Goblins: editor y Spectrum",open('contenido/proyectos/gng-editor-spectrum.md').read())
 pagina('msx-scroll-suave.html','MSX con scroll suave',open('contenido/proyectos/msx-scroll-suave.md').read())
+PH=re.search(r'const IA = `(.*?)`;',open('docs/spectrum-sin-clash/js/app.js',encoding='utf-8').read(),re.S)[1] # el mismo texto que copia el boton del emulador
+for h,t,f in ZX: pagina(h,('Spectrum sin color clash' if f[0]=='1' else t+' · Spectrum sin color clash'),open(f'contenido/proyectos/zx/{f}.md',encoding='utf-8').read().replace('{{PROMPT_HOJA}}',PH))
 import glob
 PF=max(glob.glob('prompt/PROMPT_HACK_2JUGADORES_v*.md'),key=lambda f:int(re.search(r'_v(\d+)',f)[1])).replace(os.sep,'/')
 p=open(PF,encoding='utf-8').read()

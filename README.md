@@ -47,6 +47,7 @@ Todos los ha probado el autor, varios por encima. En casi todos solo cambia que 
 - `fuente/<juego>/`: el código de cada parche y sus notas técnicas.
 - `prompt/`: el prompt completo para convertir otro juego.
 - `docs/descargas/` y `fuente/msx-scroll-suave/`: otro proyecto, un [openMSX con scroll suave](https://franciscusm-sketch.github.io/arcade-2-player-mods/msx-scroll-suave.html) (licencia GPL v2).
+- `docs/spectrum-sin-clash/` y `contenido/proyectos/zx/`: otro proyecto, un [emulador de ZX Spectrum sin *color clash*](https://franciscusm-sketch.github.io/arcade-2-player-mods/zx-sin-clash.html). La ROM del Spectrum es © Amstrad plc, que permite distribuirla.
 - `tools/`: el parcheador de línea de órdenes y los guiones que generan la web.
 
 ## Fallos

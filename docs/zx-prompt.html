@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedírselo a una IA · Spectrum sin color clash · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a><details class="sub" open><summary>Spectrum sin color clash</summary><a href="zx-sin-clash.html">Qué es</a><a href="zx-usar.html">Cómo se usa</a><a href="zx-modos.html">Qué hace cada modo</a><a href="zx-remasterizar.html">Remasterizar</a><a href="zx-prompt.html" class="act">Pedírselo a una IA</a><a href="zx-problemas.html">Resolver problemas</a><a href="zx-algoritmos.html">Cómo funciona</a><a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
+<main><h1 id="pedirselo-a-una-ia">Pedírselo a una IA</h1>
+<p>Hace falta una IA que edite imágenes. Las hojas de estas páginas se redibujaron con ChatGPT. En el emulador, el botón <strong>«Copiar instrucciones para la IA»</strong> copia este mismo texto.</p>
+<ol>
+<li>Exporta la hoja desde el emulador.</li>
+<li>Súbela a la IA junto con las instrucciones.</li>
+<li>Guarda el resultado en la carpeta <a href="zx-remasterizar.html#las-carpetas-y-los-nombres">Remix</a> e impórtalo.</li>
+</ol>
+<h2 id="para-una-hoja-de-sprites">Para una hoja de sprites</h2>
+<pre><code class="language-text">Redibuja esta hoja de sprites de un juego de ZX Spectrum con más detalle, volumen y color. Tiene que seguir siendo el mismo personaje en cada casilla, con la misma postura.
+
+La imagen la va a leer un programa, así que la estructura no puede cambiar:
+- Entrega un PNG del mismo ancho y alto que el original. No lo escales, no lo recortes y no añadas bordes.
+- Cada dibujo se queda en su sitio, con el mismo tamaño, la misma silueta y la misma postura. No muevas, añadas, quites ni reordenes ninguno.
+- Las tiras de cuadritos blancos y negros son un código. Cópialas exactamente, píxel a píxel, sin suavizarlas ni cambiarles el color.
+- Copia también igual las letras de las filas, los números de las columnas y el texto rojo.
+- Conserva la transparencia. No pongas fondo, sombras, brillos ni halos alrededor de los dibujos.
+- Pinta sólo dentro de la silueta de cada dibujo, con los bordes nítidos.
+- El mismo personaje lleva los mismos colores y la misma luz en todas sus casillas.
+
+Antes de entregarla, comprueba que el tamaño, las posiciones, las tiras de cuadritos y la transparencia son los del original. Si no puedes garantizar algo en una casilla, déjala como estaba y dime cuál es (por ejemplo, B3).
+</code></pre>
+<h2 id="que-anadir-segun-el-caso">Qué añadir según el caso</h2>
+<p><strong>Para fijar el estilo.</strong> Cuanto más concreto, mejor:</p>
+<pre><code class="language-text">Estilo: ilustración de cómic de los años 80, luz desde arriba a la izquierda, colores vivos. El personaje de las casillas A6 a B7 es el protagonista: pelo castaño, gafas de sol y camiseta negra.
+</code></pre>
+<p><strong>Para corregir unas casillas</strong> sin rehacer el resto:</p>
+<pre><code class="language-text">En la hoja que me has dado, las casillas B3 y C7 tienen otra ropa. Corrige sólo esas dos para que coincidan con B2. El resto de la imagen tiene que quedar idéntico, incluidas las tiras de cuadritos.
+</code></pre>
+<p><strong>Para un mapa,</strong> que no lleva tiras:</p>
+<pre><code class="language-text">Redibuja este decorado de un juego de ZX Spectrum con más detalle, volumen y textura. Mantén la misma proporción de ancho y alto. Cada muro, plataforma, hueco y objeto tiene que quedar exactamente en su sitio y con su tamaño, porque el juego se va a dibujar encima. No añadas personajes ni objetos nuevos. Lo que es negro liso en el original sigue siendo negro.
+</code></pre>
+<p><strong>Si tienes una lámina de «referencia de estilo»,</strong> súbela también:</p>
+<pre><code class="language-text">La segunda imagen enseña cómo se redibujaron otras partes de este mismo juego: a la izquierda el original y a la derecha el resultado. Usa el mismo estilo, los mismos materiales y los mismos colores.
+</code></pre>
+<h2 id="consejos">Consejos</h2>
+<ul>
+<li><strong>Revisa las tiras.</strong> Es lo que más estropean las IA. Al importar, el emulador te dice qué casillas no ha podido leer.</li>
+<li><strong>Si cambia el tamaño</strong> pero conserva la proporción, el emulador intenta devolverla a su medida. Es mejor que no lo cambie.</li>
+<li><strong>Si pierde la transparencia,</strong> el emulador quita el fondo cuando es de un color liso.</li>
+<li><strong>Con muchas casillas sale peor.</strong> Si empieza a mezclar personajes, pídele que se concentre en unas filas y repite con las demás.</li>
+<li><strong>Pide otra versión en vez de insistir</strong> si el estilo no te gusta. Los retoques sobre retoques van degradando la imagen.</li>
+</ul><p class="sigue"><a href="zx-remasterizar.html">← Remasterizar</a><a href="zx-problemas.html">Resolver problemas →</a></p><footer>No incluye ningún juego. ROM del Spectrum © Amstrad plc, distribuida con su permiso. Cobra y sus gráficos son de sus autores y titulares; si quieres que se retiren, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">avisa</a>.
+Emulador hecho con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

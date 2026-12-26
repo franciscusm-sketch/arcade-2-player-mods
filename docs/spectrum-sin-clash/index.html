@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spectrum sin color clash</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<header>
+  <h1>Spectrum <span>sin color clash</span></h1>
+  <div class="bar">
+    <button id="open" class="main">Abrir juego…</button><input type="file" id="file" accept=".z80,.sna,.tap,.tzx,.zip" hidden>
+    <button id="demo" data-h="Un ejemplo sin necesidad de juego, para ver qué hace el filtro.">Demo 1</button><button id="demo2" data-h="Seis escenas, una por cada problema de color, para comparar los métodos. Puedes mover al personaje y cambiarle el aspecto.">Demo 2</button>
+    <select id="model" data-h="Modelo de Spectrum. Casi todos los juegos van en 48K." aria-label="Modelo"><option value="48">48K</option><option value="128">128K</option></select>
+    <button id="reset" data-h="Apaga y enciende el Spectrum.">Reiniciar</button><button id="pause">Pausa</button><button id="turbo" aria-pressed="false" data-h="Acelera el juego, sin sonido, y sigue capturando sprites y mapas. Un clic, al triple, que aún se puede jugar. Otro clic, todo lo que dé tu ordenador. Va mejor con vidas infinitas. También con F4.">Turbo: no</button><button id="step" data-h="Avanza un solo fotograma.">Paso</button>
+    <button id="save" data-h="Guarda la partida en este momento (F2). Dura mientras no cierres la página.">Guardar punto</button><button id="load" data-h="Vuelve al punto guardado (F3)." disabled>Volver al punto</button>
+    <button id="mute" aria-pressed="false">Sonido: sí</button>
+    <button id="help">Ayuda</button>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div class="views" id="views">
+      <figure><canvas id="scr" width="320" height="240"></canvas><figcaption id="capA">Con filtro</figcaption></figure>
+      <figure id="figB"><canvas id="orig" width="320" height="240"></canvas><figcaption>Original</figcaption></figure>
+    </div>
+    <p id="status" role="status">Abre un .z80, .sna, .tap, .tzx o .zip, o arrástralo aquí.</p>
+    <div id="scenes" class="card wide2" hidden><div id="slist" class="bar" role="radiogroup" aria-label="Escena"></div><p id="stext"></p>
+      <div class="bar"><button id="srec" class="main"></button><label class="row" data-h="El contorno negro separa al personaje del fondo. Sin él, o con sólo líneas, el filtro lo tiene más difícil.">Personajes<select id="sstyle"><option value="contorno">Rellenos con contorno negro</option><option value="macizo">Macizos, sin contorno</option><option value="linea">Sólo líneas, transparentes</option></select></label></div></div>
+    <div class="tape" id="zip" hidden><label for="zipsel">El ZIP trae varios archivos:</label><select id="zipsel"></select></div>
+    <div class="tape" id="tape" hidden><button id="tplay">Reproducir cinta</button><button id="trew">Rebobinar</button><span id="tpos"></span></div>
+    <div id="pick" class="card" hidden><p id="pickt">Elige un color para este personaje:</p><div class="sw on" id="psw"></div>
+      <label class="row" id="ponlyrow" data-h="Márcalo si al pintar un personaje cambia también otro. Así el color se aplica sólo a lo que has pulsado, no a todas sus poses.">Pintar sólo lo que he pulsado<input type="checkbox" id="ponly"></label>
+      <div class="bar"><button id="phero" hidden>Es el protagonista</button><button id="pauto">Quitar mi color</button><button id="pclose">Cerrar</button></div></div>
+    <p class="help" id="pickmsg"></p>
+    <p class="help">Teclado: letras y números igual que en el Spectrum. Mayús = CAPS SHIFT, Ctrl o Alt Gr = SYMBOL SHIFT. F1 alterna original y filtro. F4, Turbo.</p>
+  </section>
+  <aside>
+    <h2>Método</h2><div id="methods" role="radiogroup" aria-label="Método"></div>
+    <div id="versions" role="radiogroup" aria-label="Versión del método"></div>
+    <div id="colbox"><p class="note">Color de los sprites</p><div class="sw on" id="sw"></div></div>
+    <div id="herobox" hidden><p class="note">Color del protagonista. Si no acierta con él, pulsa sobre tu personaje en la imagen con filtro.</p><div class="sw on" id="sw2"></div></div>
+    <button id="gopen" class="wide" data-h="Abre una ventana con todos los filtros funcionando a la vez sobre tu juego. Sigue jugando unos segundos y pulsa el que mejor se vea.">Ver todos los filtros a la vez</button>
+    <h2>Sprites a más resolución (experimental)</h2>
+    <label class="row" data-h="Sustituye los personajes por versiones con cuatro veces más detalle. «Suavizados» lo hace solo y, si has importado una hoja, usa también tus dibujos.">Personajes<select id="hdmode"><option value="no">Como en el juego</option><option value="auto">Suavizados</option><option value="mine">Sólo mis dibujos</option></select></label>
+    <div class="bar"><button id="hdexp" data-h="Descarga una imagen PNG con todas las poses vistas hasta ahora, a cuatro veces su tamaño y con fondo transparente. Cuanto más juegues antes, más poses tendrá.">Exportar hoja</button><button id="hdimp" data-h="Carga la hoja que has redibujado. Las casillas que no hayas tocado se quedan como estaban.">Importar hoja</button><input type="file" id="hdfile" accept="image/png" hidden></div>
+    <p class="note" id="hdmsg"></p>
+    <h2>Decorado a más resolución (experimental)</h2>
+    <label class="row" data-h="Al jugar, el emulador va cosiendo el mapa sin personajes. Con esto activado usa los paisajes que hayas importado.">Usar mis paisajes<input type="checkbox" id="mpon"></label>
+    <div class="bar"><button id="mpmap" data-h="Descarga el trozo de mapa que has recorrido hasta ahora, sin personajes ni marcador, a cuatro veces su tamaño. Recorre antes todo lo que puedas.">Exportar el mapa</button><button id="mpall" data-h="Descarga de una vez todos los mapas recorridos (uno por nivel o por pantalla). Si ya has redibujado alguno, añade una lámina de referencia de estilo para la IA.">Exportar todos los mapas</button><button id="mpmiss" data-h="Descarga el mayor trozo del mapa que aún no tiene paisaje tuyo, con un poco de solape para que case con lo que ya has redibujado.">Exportar lo que falta</button><button id="mpscr" data-h="Descarga sólo lo que se ve ahora mismo del decorado. Más cómodo si vas a redibujarlo pantalla a pantalla.">Exportar esta pantalla</button><button id="mpimp" data-h="Carga el paisaje redibujado. Puedes elegir varios a la vez: se suman y cada uno se coloca en su nivel. Da igual el tamaño, el nombre o que tenga bandas alrededor: se busca solo dónde encaja.">Importar paisaje</button><input type="file" id="mpfile" accept="image/*" multiple hidden></div>
+    <p class="note" id="mpmsg"></p>
+    <label class="row" data-h="Para juegos que montan sus pantallas repitiendo las mismas piezas. «Piezas grandes» busca dibujos enteros, como las plantas de Sabre Wulf. «Bloques» busca ladrillos y losetas hechos con cuadros de 8 × 8, como en Phantomas, Ghosts'n Goblins o Rastan. «Losetas» es para juegos montados con cuadritos sueltos, como Goody: los que se repiten salen de uno en uno y los demás, agrupados en objetos. Cada una guarda sus propias hojas.">Piezas del decorado<select id="tlmode"><option value="trazos">Piezas grandes</option><option value="bloques">Bloques</option><option value="losetas">Losetas</option></select></label>
+    <div class="bar"><button id="tlexp" data-h="Descarga hojas con las piezas que se repiten: plantas, muros, puertas. Se redibujan una sola vez y el emulador monta con ellas todas las pantallas. Pasea antes por varias pantallas para que salgan más. Si ya has importado alguna, sólo exporta las que faltan.">Exportar piezas</button><button id="tlimp" data-h="Carga las hojas de piezas redibujadas. Puedes elegir varias a la vez. Se suman a las que ya tengas.">Importar piezas</button><input type="file" id="tlfile" accept="image/*" multiple hidden></div>
+    <p class="note" id="tlmsg"></p>
+    <div class="bar"><button id="dirpick" data-h="Elige dónde se guardan las hojas y los paisajes que exportes, por ejemplo la carpeta SpriteSheets dentro de juegos. Se recuerda para la próxima vez. Nunca se sobrescribe un archivo: si ya existe, se añade un número.">Carpeta de guardado…</button><button id="iacopy" data-h="Copia el texto que hay que darle a una IA junto con la hoja, para que la redibuje sin estropear las tiras de cuadritos.">Copiar instrucciones para la IA</button></div>
+    <p class="note" id="dirmsg"></p>
+    <h2>¿No se ve bien?</h2><div id="fixes">
+      <button id="relearn" data-h="El emulador olvida lo que sabe de este juego y empieza a aprender otra vez. Úsalo si se queda algo pegado en el fondo. Los colores que hayas pintado se borran.">Quedan manchas o restos</button>
+      <button id="fixcol" data-h="Hay juegos que no dan color propio a sus personajes. Esto les pone uno, el que tú elijas.">Los personajes se confunden con el fondo</button>
+      <button id="fixpaint" data-h="Pulsa el personaje en la pantalla y elige su color. Se recuerda para la próxima vez.">Un personaje tiene mal color</button>
+      <button id="fixneg" data-h="Cambia blanco por negro dentro de los personajes. Úsalo si las siluetas negras salen blancas, o al revés. Pulsa otra vez para deshacerlo.">Los personajes salen en negativo</button>
+      <button id="fixhud" data-h="Pulsa en la pantalla el borde del marcador. Esa zona se dejará siempre como el original.">El marcador sale mal</button>
+    </div>
+    <h2>Ver</h2>
+    <label class="row" data-h="Muestra a la derecha el juego tal como se veía en un Spectrum real.">Comparar con el original<input type="checkbox" id="cmp" checked></label>
+    <details><summary>Ajustes avanzados</summary>
+      <p class="note">No hace falta tocar nada de aquí. Pasa el ratón por encima de cada ajuste para saber qué hace.</p>
+      <p class="note" id="stats"></p>
+      <label class="row" data-h="Para curiosear: enseña sólo lo que el filtro cree que son sprites, o sólo el decorado que ha aprendido.">Capa<select data-o="vista"><option value="normal">Imagen final</option><option value="sprites">Sólo sprites detectados</option><option value="fondo">Sólo fondo aprendido</option></select></label>
+      <label class="row" data-h="De dónde sale el color de los personajes: del juego, uno igual para todos o uno para cada uno.">Color de los sprites<select data-o="color"><option value="juego">El del juego</option><option value="uno">Uno por sprite, el dominante</option><option value="neutro">El mismo para todos</option><option value="auto">Uno por personaje (puede cambiar)</option><option value="fijo">Fijo para todo lo que cambie</option></select></label>
+      <label class="row" data-h="Si los personajes están dibujados con línea negra sobre cuerpo claro, o al revés. Automático lo averigua jugando.">Dibujo de los personajes<select data-o="trazo"><option value="auto">Automático</option><option value="negro">Línea negra, cuerpo claro</option><option value="claro">Cuerpo claro, sin línea negra</option></select></label>
+      <label class="row" data-h="Qué se pinta donde el sprite borra una parte del decorado: el color liso del fondo, el dibujo del decorado o el color del sprite.">Píxeles que el sprite borra<select data-o="hueco"><option value="papel">Papel del fondo</option><option value="fondo">Restaurar el fondo</option><option value="tinta">Tinta del sprite (XOR)</option></select></label>
+      <label class="row" data-h="Mantiene opaco el cuerpo de los personajes. Si lo quitas, el fondo se ve a través de ellos.">Conservar el papel dentro del contorno<input type="checkbox" data-o="interior"></label>
+      <label class="row" data-h="Si el juego sólo colorea una parte del personaje, extiende ese color al resto.">Extender color a celdas sin pintar<input type="checkbox" data-o="extender"></label>
+      <label class="row" data-h="Observa qué partes del programa dibujan personajes y cuáles decorado. Es lo que más ayuda; quítalo sólo si algo sale muy mal.">Rastrear rutinas y gráficos<input type="checkbox" data-o="rastreo"></label>
+      <label class="row" data-h="Mira en la memoria del juego los gráficos que están junto a los ya conocidos, para reconocerlos la primera vez que salgan y pintar todas las poses a la vez.">Explorar gráficos en memoria<input type="checkbox" data-o="biblioteca"></label>
+      <label class="row" data-h="Recuerda la forma exacta de cada gráfico para recortarlo mejor sobre el fondo.">Aprender siluetas<input type="checkbox" data-o="siluetas"></label>
+      <label class="row" data-h="Guarda el decorado de cada pantalla. Al volver a ella no hay que aprenderlo otra vez.">Recordar pantallas visitadas<input type="checkbox" data-o="salas"></label>
+      <label class="row" data-h="Cuando dos personajes se tocan, cada uno conserva su color.">Color habitual al tocarse sprites<input type="checkbox" data-o="votar"></label>
+      <label class="row" data-h="Borra los recuadros de color que rodean a objetos o personajes parados.">Quitar cajas de papel inmóviles<input type="checkbox" data-o="cajas"></label>
+      <label class="row" data-h="Tamaño del recuadro más grande que se borra, en cuadros de 8×8. Súbelo si quedan recuadros; bájalo si desaparece decorado.">Tamaño máx. de caja<span><input type="range" min="2" max="80" data-o="cajaMax"><output></output></span></label>
+      <label class="row" data-h="Lo que sea mayor que esto no se trata como personaje. Súbelo si hay enemigos muy grandes sin corregir.">Tamaño máx. de sprite<span><input type="range" min="6" max="300" data-o="spriteMax"><output></output></span></label>
+      <label class="row" data-h="Bajo: el personaje se queda más píxeles del decorado que toca. Alto: menos.">Vecinos para solape<span><input type="range" min="1" max="8" data-o="solape"><output></output></span></label>
+      <label class="row" data-h="Cuánto debe estar algo quieto para darlo por decorado. Súbelo si un enemigo parado acaba formando parte del fondo.">Segundos quieto para ser fondo<span><input type="range" min="1" max="60" data-o="aprender"><output></output></span></label>
+      <label class="row" data-h="Filas de arriba que se dejan como el original, para marcadores.">Filas de marcador arriba<span><input type="range" min="0" max="12" data-o="filasArriba"><output></output></span></label>
+      <label class="row" data-h="Filas de abajo que se dejan como el original, para marcadores.">Filas de marcador abajo<span><input type="range" min="0" max="12" data-o="filasAbajo"><output></output></span></label>
+    </details>
+    <details open><summary>Controles y máquina</summary>
+      <label class="row" data-h="Qué teclas del Spectrum pulsan las flechas y la tecla Alt izquierda (disparo). Elige lo mismo que en el menú del juego.">Flechas y Alt izq.<select id="joy"><option value="cursor">Cursor (5678, 0)</option><option value="kempston">Kempston</option><option value="qaop">QAOP + espacio</option><option value="sinclair">Sinclair (67890)</option></select></label>
+      <label class="row" data-h="«Siguiendo el haz» es como la máquina real. Prueba la otra si ves los personajes cortados o parpadeando.">Captura de vídeo<select id="cap"><option value="beam">Siguiendo el haz</option><option value="end">Al final del fotograma</option></select></label>
+      <label class="row" data-h="Velocidad del juego.">Velocidad<select id="speed"><option value="1">Normal</option><option value="0.25">25 %</option><option value="2">200 %</option></select></label>
+      <label class="row" data-h="Carga al instante las cintas normales.">Carga instantánea de bloques estándar<input type="checkbox" id="trap" checked></label>
+      <label class="row" data-h="Acelera las cintas con carga especial.">Carga rápida de bloques turbo<input type="checkbox" id="fast" checked></label>
+    </details>
+    <h2>Perfil del juego</h2><p class="note" id="prof">Los ajustes se guardan solos para cada juego.</p>
+    <div class="bar"><button id="pexp" data-h="Guarda en un archivo los ajustes de todos tus juegos.">Exportar perfiles</button><button id="pimp" data-h="Recupera los ajustes de un archivo guardado.">Importar</button><button id="pdel" data-h="Borra lo aprendido, los colores pintados y los ajustes de este juego.">Restablecer</button><input type="file" id="pfile" accept=".json" hidden></div>
+  </aside>
+</main>
+<div id="gal" hidden role="dialog" aria-label="Todos los filtros"><div class="galh"><div><h1>Elige el que mejor se vea</h1><p class="note">El juego sigue en marcha: muévete unos segundos, porque cada filtro necesita ver el juego para aprender. Esc para salir sin cambiar nada.</p></div><button id="gclose">Cerrar</button></div><div id="ggrid"></div></div>
+<dialog id="hdlg"><h1>Cómo se usa</h1><ol>
+<li><b>Abre un juego</b> con el botón o arrástralo a la página. Si es una cinta, se carga sola.</li>
+<li><b>Elige los controles.</b> En el menú del juego escoge Cursor, Kempston o Sinclair y pon lo mismo en «Flechas y Alt izq.». Las flechas mueven y Alt izquierdo dispara.</li>
+<li><b>Juega unos segundos</b> con el método «Automático». El filtro aprende mirando, así que al principio puede fallar. La próxima vez ya lo sabrá.</li>
+<li><b>Si no te convence,</b> pulsa «Ver todos los filtros a la vez» y quédate con el que mejor se vea.</li>
+<li><b>¿Un personaje sin color?</b> Púlsalo en la pantalla y elige uno.</li></ol>
+<p class="note">Todo se guarda solo para cada juego. Pasa el ratón por encima de cualquier botón para saber qué hace.</p><button id="hclose" class="main">Entendido</button></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="js/roms.js"></script><script src="js/z80.js"></script><script src="js/spectrum.js"></script><script src="js/formats.js"></script><script src="js/declash.js"></script><script src="js/demo.js"></script><script src="js/demo2.js"></script><script src="js/hd.js"></script><script src="js/map.js"></script><script src="js/prota.js"></script><script src="js/tiles.js"></script><script src="js/app.js"></script>
+</body></html>

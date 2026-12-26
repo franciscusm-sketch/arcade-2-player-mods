@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v28.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v29.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v28">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v28</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v29">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v29</h2>
 <blockquote>
-<p><strong>Versión 28, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 29, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -31,6 +31,10 @@ Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez 
 <tr>
 <td>Este prompt, siempre el de número más alto</td>
 <td><code>D:\CLAUDE\ROMS\prompt global</code></td>
+</tr>
+<tr>
+<td>Cómo está hecho el repositorio de GitHub y cómo actualizarlo</td>
+<td><code>D:\CLAUDE\ROMS\prompt global\REPOSITORIO_GITHUB.md</code></td>
 </tr>
 <tr>
 <td>Juego: ROM original, resultado y notas</td>
@@ -60,6 +64,7 @@ Al empezar, lee en este orden:
 Otros chats pueden estar trabajando: antes de escribir en el prompt global o en la web, mira cómo están ahora.
 No toques la carpeta de otro juego. Nunca subas ROM a GitHub.
 Web: https://github.com/franciscusm-sketch/arcade-2-player-mods
+Antes de tocarla, lee D:\CLAUDE\ROMS\prompt global\REPOSITORIO_GITHUB.md en vez de explorar el repositorio.
 </code></pre>
 <p>Cómo mover o cerrar un chat y dónde apuntar los fallos: sección 11.</p>
 <p><strong>Índice:</strong> 0 ficha · 1 entrega y eficiencia · 2 reglas por defecto · 3 herramientas · 4 investigación · 5 diseño ·
@@ -1065,24 +1070,8 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <li><strong>Fallos que cuente el usuario:</strong> al individual del juego, en "Pendiente", con fecha y sus palabras, aunque no se arreglen ese día.</li>
 </ul>
 <h3 id="la-web-cuando-la-pida">La web, cuando la pida</h3>
-<p>Repositorio <code>github.com/franciscusm-sketch/arcade-2-player-mods</code> (público); la página sale de <code>docs/</code>. Todo se genera, no edites los <code>.html</code>:</p>
-<ol>
-<li>Clona y mira si <code>main</code> ha cambiado: otro chat puede haber subido algo. Vuelve a mirarlo justo antes de subir.</li>
-<li><strong>Juego nuevo:</strong> su línea en <code>tools/info.py</code> (nombre, set, estado, fecha) y en <code>tools/nuevos_juegos.py</code> (zip original, ROM modificada, trucos, ficheros que cambian); su página <code>contenido/juegos/&lt;id&gt;.md</code>,
-   <code>fuente/&lt;id&gt;/</code> (notas, código y montador) y dos capturas en <code>docs/img/&lt;id&gt;/</code>. <strong>Juego cambiado:</strong> basta con volver a generar sus parches y poner al día página, notas y fecha.</li>
-<li><code>python tools/nuevos_juegos.py &lt;carpeta ROMS&gt; &lt;id...&gt;</code> crea los IPS, el lanzador y los trucos. Después <code>python tools/web.py</code>.</li>
-<li>El global nuevo, en <code>prompt/</code>; el anterior, a <code>prompt/anteriores/</code>. La web enseña sola el de número más alto. Pon al día la tabla del <code>README.md</code>.</li>
-<li><strong>Nunca subas ROM ni nada sacado de ellas:</strong> ni <code>.lst</code>, ni volcados, ni <code>.pkl</code>, ni la carpeta <code>roms</code>. Solo IPS y código propio.
-   Si el montador necesita algo sacado de la ROM, que lo genere él, y publica el generador. <strong>Pendiente:</strong> no se pueden montar solo con lo publicado 1942, Black Tiger, Commando, Green Beret, Rygar,
-   Slap Fight, Solomon's Key y Trojan (faltan <code>asm.py</code> y <code>z80dis.py</code>; en Commando, también <code>libre.json</code>) ni Kicker (<code>asm6809.py</code> y <code>kemu.py</code>). Lo arregla cada chat al tocar su juego.</li>
-<li>Casos que ya resuelve el parcheador: ROM con dos nombres (<code>OTROS</code>), pieza interna de un chip que está dentro del zip (<code>EXTRA</code>), set que vive dentro del zip del padre (<code>alt</code>).
-   Para saber si la web está al día con un juego: aplica los IPS publicados a la ROM original y compara los CRC con los de <code>roms</code>; compara también <code>fuente/&lt;id&gt;</code> con su carpeta.
-   Los textos del juego que el hack reutiliza tampoco se escriben en el fuente: el montador los copia de la ROM y cambia lo que toque (<code>@bloque</code> en <code>fuente/arknoid2/build.py</code>).</li>
-<li><strong>Un juego, una página,</strong> un <code>fuente/&lt;id&gt;</code> y un parche, aunque dos compartan carpeta en <code>ROMS</code> (Arkanoid y Arkanoid II). Enlázalos entre sí y di en qué se diferencian.</li>
-<li><strong>Cada página cuenta qué cambia en la jugabilidad</strong> respecto al original: quién muere y cuándo, qué se comparte, de quién son premios y puntos. Con reglas propias, una tabla «original / a dos» y el porqué (modelo: <code>contenido/juegos/arknoid2.md</code>).</li>
-<li>La lista de juegos del formulario de fallos está en <code>.github/ISSUE_TEMPLATE/fallo.yml</code>: añade el nuevo.</li>
-<li>Estados: «sin jugar aún» si solo lo han jugado robots; sin eso cuando el usuario diga que lo ha probado.</li>
-</ol>
+<p>Todo está en <strong><code>D:\CLAUDE\ROMS\prompt global\REPOSITORIO_GITHUB.md</code></strong>: qué hay en cada carpeta, pasos, reglas y pendientes. Léelo solo cuando toque la web, y no explores el repositorio.
+Si cambias cómo está hecho, corrige ese fichero (y su copia en <code>prompt/</code> del repositorio), no este. <strong>Nunca subas ROM ni nada sacado de ellas.</strong></p>
 <hr />
 <h2 id="apendice-a-particularidades-por-cpu">Apéndice A. Particularidades por CPU</h2>
 <p><strong>68000</strong> (Sega System 16, Data East, Capcom, Taito, TAD)</p>
@@ -1458,13 +1447,19 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v27.md</code></td>
 </tr>
 <tr>
-<td><strong>v28</strong></td>
+<td>v28</td>
 <td>26-12-2026</td>
 <td>Los dos Arkanoid tras probarlos: añadir un jugador o cambiar las reglas, contar la jugabilidad en cada página, un juego por página, textos de la ROM que copia el montador</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v28.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v28.md</code></td>
+</tr>
+<tr>
+<td><strong>v29</strong></td>
+<td>26-12-2026</td>
+<td>Lo de la web pasa a un fichero aparte, <code>REPOSITORIO_GITHUB.md</code>, para no explorar el repositorio cada vez</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v29.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 28 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 29 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
-Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main></body></html>

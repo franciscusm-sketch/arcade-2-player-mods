@@ -1,6 +1,6 @@
 # Bionic Commando
 
-**Capcom, 1987** · set `bionicc` (Euro) · 68000 a 12 MHz · versión del 24-12-2026
+**Capcom, 1987** · set `bionicc` (Euro) · 68000 a 12 MHz · versión del 26-12-2026
 
 Dos comandos con brazo biónico. El segundo lleva la chaqueta roja, con los gráficos que Capcom ya había dibujado para él.
 
@@ -11,6 +11,8 @@ Dos comandos con brazo biónico. El segundo lleva la chaqueta roja, con los grá
 | | |
 |---|---|
 | ![Bionic Commando a dos](img/bionicc/a_dos_1.png) | ![Bionic Commando a dos](img/bionicc/a_dos_2.png) |
+
+> **Corregido el 26-12-2026** (sin rejugar aún por el autor): si el segundo jugador bajaba en paracaídas sin pulsar nada, el paracaídas se quedaba congelado en pantalla. Si te descargaste la versión anterior, vuelve a aplicar el parche a la ROM original.
 
 ## Cómo se juega
 
@@ -31,6 +33,7 @@ Dos comandos con brazo biónico. El segundo lleva la chaqueta roja, con los grá
 - **A un jugador, idéntico al original**, también en sprites y textos: 66.000 vueltas en las 5 fases.
 - **P2 solo contra el P1 original:** idéntico.
 - Salida de las 5 fases y final con los dos, con P2 solo y con uno en paracaídas. Robots en todas las fases, en MAME 0.264.
+- Bajar en paracaídas sin tocar el mando, cada uno y los dos a la vez: no queda ningún sprite olvidado.
 
 ## Límites conocidos
 

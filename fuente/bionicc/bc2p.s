@@ -205,8 +205,17 @@ chute:  move.b  #1,0x568(a5)
         move.w  0x55c(a5),0x562(a5)
         jsr     0x8844
         jsr     0x886e
+        tst.b   0x11(a0)
+        jbeq    3f
         jsr     0x8888
-        jsr     0x87f2
+        jbra    4f
+3:      move.w  0xc(a0),d0              | ultima pasada: baja solo. Sin llamar a $8888, que ahi acaba dibujando
+        sub.w   0x8ec(a5),d0            | en $FE0800, los huecos del paracaidas de P1, y nadie lo borra
+        subi.w  #0x80,d0
+        cmpi.w  #0x20,d0
+        jbcc    4f
+        move.b  #4,2(a0)
+4:      jsr     0x87f2
         move.w  (sp)+,0x562(a5)
         move.b  0x56f(a5),-(sp)
         move.b  #0x10,0x56f(a5)

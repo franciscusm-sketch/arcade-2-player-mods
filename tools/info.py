@@ -41,7 +41,7 @@ JUEGOS+=[
  dict(id='arknoid2',nombre='Arkanoid II',anio=1987,fab='Taito',set='arknoid2',cpu='2 × Z80',jug=2,
       estado='Completo, sin jugar aún',nota='Robots por las 34 rondas, los dos jefes y el final. Pendiente de que lo juegue el autor.',mame='normal',fecha='26-12-2026'),
  dict(id='bionicc',nombre='Bionic Commando',anio=1987,fab='Capcom',set='bionicc',cpu='68000',jug=2,
-      estado='Completo',nota='Robots por las 5 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 5 fases y el final. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='blktiger',nombre='Black Tiger',anio=1987,fab='Capcom',set='blktiger',cpu='Z80 con bancos',jug=2,
       estado='Completo',nota='Robots por las 8 fases; los 8 jefes vencidos. '+_P,mame='normal',fecha='24-12-2026'),
  dict(id='fshark',nombre='Flying Shark',anio=1987,fab='Toaplan',set='fshark',cpu='68000 + DSP',jug=2,

@@ -113,28 +113,28 @@
     "rom": "tse_02.1a",
     "size": 65536,
     "crc_original": "e4aeefaa",
-    "crc_parcheado": "39d26af2",
+    "crc_parcheado": "1aac0460",
     "ips": "tse_02.1a.ips"
    },
    {
     "rom": "tse_04.1b",
     "size": 65536,
     "crc_original": "d0c8ec75",
-    "crc_parcheado": "0ab60b01",
+    "crc_parcheado": "d701548c",
     "ips": "tse_04.1b.ips"
    },
    {
     "rom": "tse_03.2a",
     "size": 65536,
     "crc_original": "b2ac0a45",
-    "crc_parcheado": "fdc720af",
+    "crc_parcheado": "cb60f050",
     "ips": "tse_03.2a.ips"
    },
    {
     "rom": "tse_05.2b",
     "size": 65536,
     "crc_original": "a79cb406",
-    "crc_parcheado": "150cfb03",
+    "crc_parcheado": "cd6bf5b9",
     "ips": "tse_05.2b.ips"
    }
   ],

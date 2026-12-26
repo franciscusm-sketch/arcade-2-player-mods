@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v24.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v25.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v24">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v24</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v25">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v25</h2>
 <blockquote>
-<p><strong>Versión 24, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 25, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -690,6 +690,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
     comparación en la primera muerte. En Bionic Commando sacó dos enemigos y una plataforma que seguían mirando a P1.</li>
 <li><strong>Para saltar de fase o al jefe, usa el arranque por posición del propio juego</strong> (el que emplea al repetir tramo): teletransportar deja el fondo y el suelo sin cargar y mata o cuelga también al original.</li>
 <li><strong>Prueba unitaria de cada rutina del original que sustituyas:</strong> miles de entradas al azar, original y nueva, comparando memoria y salidas. Da los ciclos de las dos y permite optimizar sin miedo.</li>
+<li><strong>Prueba también a no hacer nada.</strong> Los robots pulsan sin parar y nunca llegan a los finales por tiempo (bajar solo del paracaídas, menús, pausas). Una pasada sin tocar el mando por cada estado con espera, con cada jugador.</li>
+<li><strong>Sprites sin dueño, en cada fotograma de los robots:</strong> si un jugador no está usando un grupo de sprites (paracaídas, explosión, brazo), ese grupo tiene que estar escondido. Cuenta los que quedan; tiene que dar 0. La prueba debe fallar con la ROM vieja.</li>
 <li><strong>Una prueba que no entra en partida también da OK.</strong> Que imprima fases, muertes y vueltas; desconfía de los ceros.</li>
 <li><strong>Muestreo que no miente:</strong> captura la RAM y pon las entradas <strong>al empezar cada vuelta de lógica</strong> (con el <code>tap</code>), no por fotograma. Casa los datos por tramo y contador
   de lógica, y reinicia el azar del robot en cada carga. Las variables de carga del fondo dependen de los ciclos: exclúyelas.
@@ -940,6 +942,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>Dar por buena la cámara con pruebas en las que los dos van juntos.</li>
 <li>Arreglar una escena y olvidar su gemela al final del juego.</li>
 <li>Restos de sprites al cortar una escena a medias.</li>
+<li>Llamar para P2 a una rutina del original que solo calcula <strong>casi siempre</strong>: en su última pasada (soltarse sola, acabar, aterrizar) dibujaba en los sprites fijos de P1 y allí se quedaban, congelados
+  (paracaídas de Bionic Commando, lo vio el usuario). Lee <strong>todas</strong> sus salidas, también las de tiempo agotado, buscando direcciones fijas de sprites, vídeo o ficha de P1.</li>
 <li>Dejar que solo P1 pueda saltar la intro y las escenas (lo vio el usuario jugando).</li>
 <li>Rehacer un icono del marcador con los trozos en el orden equivocado (fila por columna): en una captura entera no se nota. Amplía el marcador y compáralo con el original.</li>
 <li>Prometer efectos que la placa no tiene.</li>
@@ -1178,7 +1182,7 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 | <strong>Rastan</strong> (24 dic) | Taito, 68000, paleta en RAM | completo con robots, 6 jefes y final; probado por el usuario por encima | contexto generado desde una lista, cámara por umbrales, sprites sin uso real, segunda figura con fichas en el final, montaje de sprites más rápido | <code>ROMS/RASTAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Ghouls'n Ghosts</strong> (24 dic) | CPS-1, 68000 | jugado por el usuario, bien lo probado (colores, iconos, magia y mapa corregidos después); jefes 4, 5 y Lucifer sin derrotar en pruebas | pasadas por objetivo, P2 en escenas desde el dibujante, plataformas y corrientes para dos, sumas compensadas | <code>ROMS/GHOULS N GHOSTS/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Rygar</strong> (24 dic) | Tecmo, Z80 con ventana de banco, paleta en RAM | completo con robots en las 27 rondas, jefe y final; probado por el usuario por encima | punteros a ficha y cuerpo, gancho en la espera, cuerdas en pareja, código en la ventana, estados por ronda, cola de sonidos protegida (26 dic) | <code>ROMS/RYGAR/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Bionic Commando</strong> (24 dic) | Capcom, 68000 + MCU, paleta en RAM | completo con robots en las 5 fases, salidas y final; probado por el usuario por encima | despertar un modo simultáneo oculto, presentar al más cercano, paracaídas como reunión, regresión idéntica también en texto | <code>ROMS/BIONIC COMMANDO/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Bionic Commando</strong> (24 dic) | Capcom, 68000 + MCU, paleta en RAM | completo con robots en las 5 fases, salidas y final; probado por el usuario por encima; paracaídas congelado corregido el 26, sin rejugar | despertar un modo simultáneo oculto, presentar al más cercano, paracaídas como reunión, regresión idéntica también en texto | <code>ROMS/BIONIC COMMANDO/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Arkanoid</strong> (25 dic) | Taito, Z80 + 68705, PROM, 16 sprites | completo con robots en las 33 rondas, Doh y final; probado por el usuario por encima | bucle entero dos veces, plantilla, dos diales por un microcontrolador, lista de sprites con prioridades, protecciones | <code>ROMS/ARKANOID 1 y 2/ARKANOID 1/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Black Tiger</strong> (24 dic) | Capcom, Z80 con bancos + 8751, paleta en RAM | completo con robots en las 8 fases, 8 jefes y final; probado por el usuario por encima | cámara virtual por jugador, tienda por turnos, segundo juego de sprites y color con jefes | <code>ROMS/BLACK TIGER/prompt/</code>, <code>NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Solomon's Key</strong> (24 dic) | Tecmo, Z80 a 4 MHz, NMI + cola de tareas | completo con robots en las 52 salas y final; probado por el usuario por encima | punteros por jugador que ocupan lo mismo, bit de dueño en la cola, rutinas del original más rápidas | <code>ROMS/SOLOMON'S KEY/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
@@ -1398,13 +1402,19 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v23.md</code></td>
 </tr>
 <tr>
-<td><strong>v24</strong></td>
+<td>v24</td>
 <td>26-12-2026</td>
 <td>Repaso de Rygar tras probarlo: carreras entre el programa y la interrupción en las colas, cómo forzarlas en las pruebas, núcleo Z80 corregido también allí</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v24.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v24.md</code></td>
+</tr>
+<tr>
+<td><strong>v25</strong></td>
+<td>26-12-2026</td>
+<td>Repaso de Bionic Commando tras probarlo: rutinas del original que dibujan en su última pasada, probar sin tocar el mando, sprites sin dueño</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v25.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 24 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 25 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

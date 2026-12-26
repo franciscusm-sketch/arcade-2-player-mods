@@ -1,4 +1,4 @@
-# Bionic Commando, 2 jugadores simultáneos: notas técnicas (24-12-2026)
+# Bionic Commando, 2 jugadores simultáneos: notas técnicas (24-12-2026, corregido el 26-12-2026)
 
 ## Ficha
 - Set `bionicc` (Euro): `tse_02.1a`/`tse_04.1b` ($0–$1FFFF, par/impar) y `tse_03.2a`/`tse_05.2b` ($20000–$3FFFF). El ZIP es *merged*: los clones van en subcarpetas y no se tocan.
@@ -40,10 +40,12 @@ Faltaba: llamar a la rutina del jugador para P2, sus balas, el mando, vidas y pu
 - Autor: al morir un objeto, `h_own` (final de los 12 bucles de choque) apunta quién fue; `h_q` pone el bit 7 en los puntos.
 - Objetos que solo miraban a P1: `NEAR` les presenta al más cercano (intercambio de 80 bytes solo durante su rutina); trampas, puertas y plataformas se ejecutan para los dos.
 - Escenas: P1 es el actor y P2 una copia de sus sprites 24 px detrás con la paleta 7. Si solo queda P2, él hace de actor (`$568`=1). Al terminar, `regroup` los separa.
+- **Paracaídas:** el de P1 dibuja en `$FE0800` (16 sprites) y el de P2 en `$FE0880`. Los sprites no se borran solos: quien deja de dibujar tiene que limpiar su hueco (`clspr`, y `$88F4` para P1).
+  Si nadie pulsa, `$8888` suelta solo al jugador en la última pasada, y ahí **acaba dibujando ella misma en `$FE0800`**. Por eso `chute` no la llama en esa pasada (`+$11` = 0): hace la cuenta y pone el estado 4.
 - Erratas del original corregidas (solo afectan a P2): `$230EC` y `$23616`.
 
 ## Montar y probar
 - `python3 fuente/build.py` (necesita `binutils-m68k-linux-gnu`) lee `bionicc.zip` y escribe `roms/bionicc.zip`. Comprueba los bytes de los 69 ganchos.
-- `fuente/pruebas` (ajustar rutas en `run.py`): `reg.py` un jugador contra el original · `solo.py` P2 solo contra P1 original · `f1.lua` funciones · `f2.lua` reunión · `escs.py 2pcd` salidas de las 5 fases · `stress.py` robots · `tr.py` trucos.
+- `fuente/pruebas` (ajustar rutas en `run.py`): `reg.py` un jugador contra el original · `solo.py` P2 solo contra P1 original · `f1.lua` funciones · `f2.lua` reunión · `par.lua` paracaídas sin pulsar nada (ningún sprite olvidado) · `escs.py 2pcd` salidas de las 5 fases · `stress.py` robots (`restos` = fotogramas con sprites de paracaídas olvidados: tiene que ser 0) · `tr.py` trucos.
 - **Saltos falsos:** poner `532`=8 lejos de la salida, o teletransportar la cámara, cuelga también el original (el fondo se carga por columnas). Usa `595/596/598`.
 - La tarea `$40` de la entrada sigue viva unos 10 s: forzar el fin de fase antes no hace nada.

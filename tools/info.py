@@ -9,7 +9,7 @@ JUEGOS=[
  dict(id='gng',nombre="Ghosts'n Goblins",anio=1985,fab='Capcom',set='gngb',alt='gng',cpu='6809 con bancos',jug=2,
       estado='Jugable',nota='"Promiscuous Prin-Prin Edition". Fases 3 a 7 poco probadas. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='20-12-2026'),
  dict(id='shinobi',nombre='Shinobi',anio=1987,fab='Sega',set='shinobi',cpu='68000 (System 16A)',jug=2,
-      estado='Completo',nota='Probado en todas las fases con un emulador propio. Incluye bonus a dos. Jugado por encima por el autor, no a fondo.',mame='normal',fecha='12-12-2026'),
+      estado='Completo',nota='Robots en las 19 fases y el bonus a dos. Jugado por el autor: cámara, cuerpo a cuerpo de P2, premios y PERFECT del bonus corregidos tras jugarlo; probado otra vez por encima.',mame='normal',fecha='15-12-2026'),
  dict(id='goldnaxe',nombre='Golden Axe',anio=1989,fab='Sega',set='goldnaxe1d',cpu='68000 (System 16B)',jug=3,
       estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. En el MAME normal se juega como el original. Jugado por encima por el autor, no a fondo.',mame='compilar',fecha='07-12-2026'),
  dict(id='kicker',nombre='Kicker / Shao-lin\'s Road',anio=1985,fab='Konami',set='kicker',cpu='6809 Konami-1',jug=2,

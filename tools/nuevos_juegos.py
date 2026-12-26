@@ -24,6 +24,7 @@ D={
  'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),
  'kicker':('KICKER/kicker.zip','KICKER/out/roms/kicker','KICKER/cheat/kicker.xml',['477l03.d9','477l04.d10','477l05.d11']),
  'trojan':('TROJAN/trojan.zip','TROJAN/roms/trojan','TROJAN/cheat/trojan.xml',['tb_04.10n','tb_05.12n','tb_06.13n']),
+ 'shinobi':('Shinobi/shinobi.zip','Shinobi/trabajo/salida/shinobi','Shinobi/trabajo/cheat/shinobi.xml',['epr-12008.26','epr-12009.25','epr-12010.43','epr-12011.42']),
 }
 # La misma ROM con otro nombre, según la versión de MAME (con la suma cambiada ya no la encuentra por CRC)
 OTROS={'b02_18-1.p8':['b02_18-1.m8'],'b02_17-1.m8':['b02_17-1.p8']}

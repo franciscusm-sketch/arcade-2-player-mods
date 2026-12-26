@@ -55,6 +55,9 @@ salida0     equ $eba0       ; 32 bytes: la paleta 61 tal como la dejó recolorea
 salida1     equ $ebc0       ; 32 bytes: ídem para la paleta 62
 fuente0     equ $ebe0       ; paleta de origen de la última recoloreada en la 61 (cache0 + $1a0)
 fuente1     equ $ec00       ; ídem para la 62 (cache1 + $1a0)
+inm_jug     equ $ec04       ; fotogramas de inmunidad al reaparecer: el jugador del hueco principal
+inm_p2      equ $ec05       ; ... y el del segundo
+copias_t    equ $ec06       ; fotogramas que quedan para buscar copias de la magia
 lanzados    equ $ec02       ; 2 bytes (dirección par: se borra con clr.w): shurikens en vuelo de cada jugador en el bonus a dos (1 = P1, 2 = P2)
 p2_bonus    equ $e934       ; 1 = P2 juega la fase de bonificación
 bonus_c109  equ $e935       ; contadores compartidos del bonus (viven en el objeto $C0C0)
@@ -104,6 +107,15 @@ golpeado    equ $e990       ; 64 bytes: por hueco de objeto, quién le dio el ú
 
             org $00b290                 ; enemigo que esquiva shurikens: mira también los del segundo
             jsr     armas_vistas        ; era lea $c0c0.w,a5 / moveq #3,d0
+
+            org $000d86                 ; premios de fin de fase (magia sin usar, sin shurikens): los dos
+            jsr     premios_fase        ; era jsr $339e.l
+
+            org $000de2                 ; puntos por tiempo sobrante: también para el segundo
+            jsr     bonus_tiempo        ; era jsr $31d4.l
+
+            org $00b258                 ; ¿enemigo al alcance del ataque cuerpo a cuerpo? de los dos
+            jmp     melee_cerca
 
             org $004e70                 ; el jugador saca un arma (shuriken, espada...)
             jsr     hook_arma           ; era movea.l $d77c.w,a5 / tst.w ($0,a5)
@@ -157,14 +169,14 @@ golpeado    equ $e990       ; 64 bytes: por hueco de objeto, quién le dio el ú
             org $012844                 ; se lanza un shuriken en el bonus: recordar de quién es
             jsr     bonus_lanza         ; era moveq #-$60,d0 / jsr $2e1c.l
             nop
-            org $012768                 ; bonus a dos: hasta 5 shurikens en vuelo por jugador (9 huecos)
+            org $012768                 ; bonus a dos: hasta 4 shurikens en vuelo por jugador (7 huecos)
             jsr     bonus_limite        ; era cmpi.b #5,$c110.w / beq $127a2 / lea $c120.w,a5 / moveq #4,d2
             bne.s   $0127a2
             nop
             nop
             nop
 
-            org $012e44                 ; bonus a dos: los ninjas miran los 9 huecos de shurikens
+            org $012e44                 ; bonus a dos: los ninjas miran los 7 huecos de shurikens
             jsr     bonus_cuenta        ; era moveq #0,d2 / move.b $c110.w,d2 / bmi $12f00
             bmi.w   $012f00
 
@@ -257,10 +269,16 @@ hook_objetos:
             beq.s   .nb
             clr.b   p2_bonus.w
             bsr     borrar_caches
-.nb         jsr     $0034de             ; objetos del juego (P1 incluido)
+.nb         tst.b   inm_jug.w           ; inmunidad tras reaparecer
+            beq.s   .i1
+            subq.b  #1, inm_jug.w
+.i1         tst.b   inm_p2.w
+            beq.s   .i2
+            subq.b  #1, inm_p2.w
+.i2         jsr     $0034de             ; objetos del juego (P1 incluido)
             bsr     comprobar_start2
             tst.b   p2_activo.w
-            beq.s   .fin
+            beq     .fin
             btst    #4, F026.w          ; salida de la fase: P2 hace también la animación
             beq.s   .jugar
             bsr     p2_caido  
@@ -268,6 +286,7 @@ hook_objetos:
             move.b  #1, p2_golpe.w      ; (bit 4 de F026 dentro de su contexto)
             move.b  JUG+$20.w, P2OBJ+$20.w  ; mismo tipo de salida
 .jugar      bsr     p2_frame
+            bsr     camara_p1_caido
             tst.b   p2_muerto.w
             beq.s   .vivo
             bsr     p2_vida_perdida
@@ -736,6 +755,7 @@ hook_vida_p1:
             bls.s   .relevo
             subq.b  #1, GLOB+$10.w
             bsr     p1_reaparecer
+            move.b  #180, inm_jug.w     ; 3 segundos de inmunidad
             jsr     $0032e0             ; vidas en el marcador
             bsr     musica_fase
             move    #4, ccr
@@ -804,6 +824,7 @@ p2_vida_perdida:
             subq.b  #1, P2G+$10.w
             beq.s   .fuera
             bsr     p2_iniciar
+            move.b  #180, inm_p2.w      ; 3 segundos de inmunidad
             jsr     $0032e0             ; vidas en el marcador
             bra     musica_fase
 .fuera      bsr     musica_fase
@@ -829,6 +850,18 @@ p2_marcador:
 .d          jmp     $0032a6
 
 ; ---------------------------------------------------------------- cámara
+; Con el principal cayendo su código no mueve la cámara: se mueve aquí, con el segundo
+camara_p1_caido:
+            cmpi.b  #$10, JUG+$5d.w
+            bne.s   .r
+            bsr     p2_caido
+            bne.s   .r
+            movem.l d0-d7/a0-a6, -(sp)
+            lea     JUG.w, a6
+            jsr     $00565a
+            movem.l (sp)+, d0-d7/a0-a6
+.r          rts
+
 hook_camara:
             move.w  $c(a6), d0
             move.w  #$80, d1
@@ -862,9 +895,9 @@ hook_camara:
 .solo2      lea     P2OBJ.w, a0
 .solo       move.w  $0c(a0), d2
             move.w  d2, d1
-            subi.w  #$130, d1
-            move.w  d1, cam_lo.w
-            subi.w  #$10, d2
+            subi.w  #$a0, d1            ; el que queda mueve la cámara al salir de $30-$A0 en pantalla
+            move.w  d1, cam_lo.w        ; (el código del jugador no le deja pasar de $B6)
+            subi.w  #$30, d2
             move.w  d2, cam_hi.w
             move.b  #1, cam_ok.w
             move.w  CAMX.w, d0          ; objetivo: donde está
@@ -983,7 +1016,10 @@ camara_post:
             bne.s   .w
             move.w  cam_lo.w, d0
             cmp.w   cam_hi.w, d0
-            bgt.s   .w                  ; demasiado separados: no se puede
+            ble.s   .cabe
+            move.w  $f082.w, d1         ; no caben los dos: la cámara no se mueve (nadie empuja al
+            bra.s   .w                  ; otro; el de delante se queda en el borde)
+.cabe
             cmp.w   d0, d1
             bge.s   .a
             move.w  d0, d1
@@ -1202,18 +1238,34 @@ colision_hay_p2:
             bne.s   colision_dos
 .orig       jmp     $011fec             ; sin P2: como el original
 colision_dos:
-            tst.b   cambiados.w         ; con campos intercambiados, deshacer mientras tanto
+            move.w  $0c(a6), d0         ; atacante lejos de los dos (más de lo que alcanza cualquier
+            sub.w   JUG+$0c.w, d0       ; caja de colisión): nada que comprobar ni intercambiar
+            bpl.s   .x1
+            neg.w   d0
+.x1         cmpi.w  #$100, d0
+            bcs.s   .cerca
+            move.w  $0c(a6), d0
+            sub.w   P2OBJ+$0c.w, d0
+            bpl.s   .x2
+            neg.w   d0
+.x2         cmpi.w  #$100, d0
+            bcc.s   .lejos
+.cerca      tst.b   cambiados.w         ; con campos intercambiados, deshacer mientras tanto
             beq.s   .s1
             movem.l d1/a0-a1, -(sp)
             bsr     intercambiar_campos
             movem.l (sp)+, d1/a0-a1
 .s1         move.w  d1, -(sp)
+            tst.b   inm_jug.w           ; recién reaparecido: inmune
+            bne.s   .inm1
             moveq   #0, d0              ; un solo objetivo
             jsr     $011fec             ; P1 (o su acompañante)
-            move.w  (sp)+, d1
+.inm1       move.w  (sp)+, d1
             btst    #2, (a6)            ; el atacante ya golpeó: no sigue
             bne.s   .s2
             tst.b   p2_golpe.w          ; P2 cayendo
+            bne.s   .s2
+            tst.b   inm_p2.w            ; recién reaparecido: inmune
             bne.s   .s2
             cmpi.b  #$10, P2OBJ+$5d.w
             beq.s   .s2
@@ -1232,7 +1284,8 @@ colision_dos:
             movem.l a0-a1, -(sp)
             bsr     intercambiar_campos
             movem.l (sp)+, a0-a1
-.s3         rts
+.s3
+.lejos      rts
 
 ; ---------------------------------------------------------------- quién golpeó a quién
 ; d0 <- nº de hueco de la dirección a0 (objetos $C000 + n*$60)
@@ -1323,6 +1376,86 @@ armas_vistas:
             moveq   #7, d0
 .r          rts
 
+; El enemigo (a6) mira si está dentro de la caja de ataque cuerpo a cuerpo del jugador ($D790-$D797,
+; mismo piso) y lo cuenta en $D798, que el jugador mira para atacar de cerca en vez de lanzar. El
+; original solo miraba a P1: ahora también la caja de P2 (P2G+$50) y su contador (P2G+$58).
+melee_cerca:
+            movem.l d0/a0-a2, -(sp)
+            lea     $d790.w, a1
+            lea     $d798.w, a2
+            lea     JUG.w, a0
+            tst.b   cambiados.w         ; con los campos cambiados, el piso de P1 está en P2OBJ
+            beq.s   .p1
+            lea     P2OBJ.w, a0
+.p1         bsr.s   .prueba
+            tst.b   p2_activo.w
+            beq.s   .fin
+            tst.b   en_p2.w
+            bne.s   .fin
+            lea     P2G+$50.w, a1
+            lea     P2G+$58.w, a2
+            lea     P2OBJ.w, a0
+            tst.b   cambiados.w
+            beq.s   .p2
+            lea     JUG.w, a0
+.p2         bsr.s   .prueba
+.fin        movem.l (sp)+, d0/a0-a2
+            rts
+.prueba     move.b  $2e(a0), d0         ; como el original ($B258)
+            cmp.b   $2e(a6), d0
+            bne.s   .r
+            move.w  6(a1), d0
+            cmp.w   $3a(a6), d0
+            bcs.s   .r
+            move.w  $3c(a6), d0
+            cmp.w   4(a1), d0
+            bcs.s   .r
+            move.w  2(a1), d0
+            cmp.w   $36(a6), d0
+            bcs.s   .r
+            move.w  $38(a6), d0
+            cmp.w   (a1), d0
+            bcs.s   .r
+            addq.b  #1, (a2)
+.r          rts
+
+; Premios de fin de fase ($339E, con su texto): 5000 si no usó la magia y 20000 si no se lanzó
+; ningún shuriken ($F08E, común). El original solo para el principal; el segundo, según su magia.
+premios_fase:
+            move.b  p2_activo.w, -(sp)
+            clr.b   p2_activo.w         ; los puntos del original, para el principal
+            jsr     $00339e
+            move.b  (sp)+, p2_activo.w
+            beq.s   .r
+            bsr     cambiar_globales
+            bchg    #1, F026.w
+            tst.b   $d778.w             ; (ahora la del segundo)
+            beq.s   .m
+            move.l  #$5000, $d744.w
+            jsr     $0031de
+.m          tst.b   $f08e.w
+            bne.s   .s
+            move.l  #$20000, $d744.w
+            jsr     $0031de
+.s          bchg    #1, F026.w
+            bsr     cambiar_globales
+.r          rts
+
+; Puntos por el tiempo sobrante al terminar la fase: para los dos
+bonus_tiempo:
+            btst    #0, F026.w
+            bne.s   .r
+            jsr     $0031de             ; el principal (sin mirar quién dio el último golpe)
+            tst.b   p2_activo.w
+            beq.s   .r
+            move.l  #$30, $d744.w
+            bsr     cambiar_globales    ; y el segundo
+            bchg    #1, F026.w
+            jsr     $0031de
+            bchg    #1, F026.w
+            bsr     cambiar_globales
+.r          rts
+
 ; ---------------------------------------------------------------- puntos
 hook_puntos:
             btst    #0, F026.w          ; (instrucción original) en la demo no se puntúa
@@ -1393,8 +1526,10 @@ salto_mando:
             movea.l #$c41007, a0
 .a          move.b  (a0), d0
             tst.b   p2_activo.w
+            bne.s   .dos
+            btst    #2, F026.w          ; primera presentación tras START2: P2 aún no está activo
             beq.s   .n
-            and.b   $c41003, d0         ; a dos: el botón de cualquiera de los dos
+.dos        and.b   $c41003, d0         ; a dos: el botón de cualquiera de los dos
             and.b   $c41007, d0
 .n          not.b   d0
             rts
@@ -1817,6 +1952,30 @@ bonus_p2:
 ; Durante una magia, el sprite de sombra que oscurece la pantalla (61, lista 3) solo oscurece lo
 ; que se dibuja antes que él. Los sprites 62/63 del segundo jugador van detrás y no se oscurecían:
 ; mientras dura la magia pasan a la lista 2 (se dibuja antes que la 3) y al acabar vuelven.
+; Inmunidad tras reaparecer: el jugador parpadea (fuera de las listas de sprites 4 de cada 8
+; fotogramas; su código lo vuelve a poner en cada fotograma)
+parpadeo:
+            tst.b   en_p2.w
+            bne.s   .r
+            move.b  inm_jug.w, d0
+            lea     JUG.w, a0
+            bsr.s   .uno
+            move.b  inm_p2.w, d0
+            lea     P2OBJ.w, a0
+.uno        btst    #2, d0
+            beq.s   .r
+            moveq   #0, d1
+            move.b  $08(a0), d1         ; cuerpo
+            bsr.s   .quita
+            move.b  $68(a0), d1         ; acompañante
+.quita      lea     $ef00.w, a1
+            st      (a1,d1.w)
+            st      $40(a1,d1.w)
+            lea     $ef80.w, a1
+            st      (a1,d1.w)
+            st      $40(a1,d1.w)
+.r          rts
+
 lista_magia:
             lea     $efc0+62.w, a0      ; lista 3
             lea     $ef80+62.w, a1      ; lista 2
@@ -1861,9 +2020,16 @@ irq_colores:
             bra.s   .rec
 .p2         tst.b   p2_activo.w
             beq     .fin
-.rec        bsr     lista_magia
+.rec        bsr     parpadeo
+            bsr     lista_magia
             bsr     origen_dos
             bsr     recolorear_dos
+            tst.b   $d78e.w             ; copias de la magia: durante ella y 4 s después
+            beq.s   .ct
+            move.b  #240, copias_t.w
+.ct         tst.b   copias_t.w
+            beq     .fin
+            subq.b  #1, copias_t.w
             bsr     recolorear_copias
             bra.s   .fin
 .bonus      tst.b   en_p2.w             ; a mitad de un intercambio: otro fotograma
@@ -1944,11 +2110,11 @@ bonus_limite:
             beq.s   .no
 .si         ori     #4, ccr
             rts
-.dos        moveq   #8, d2              ; dos: 9 huecos, 5 por jugador
-            moveq   #0, d0
+.dos        moveq   #6, d2              ; dos: 7 huecos ($C120-$C360; del $C3C0 en adelante son
+            moveq   #0, d0              ; los ninjas y los abanicos de PERFECT), 4 por jugador
             move.b  en_p2.w, d0
             lea     lanzados.w, a0
-            cmpi.b  #5, (a0,d0.w)
+            cmpi.b  #4, (a0,d0.w)
             bcs.s   .si
 .no         andi    #$fb, ccr
             rts
@@ -1960,7 +2126,7 @@ bonus_cuenta:
             moveq   #0, d2
             move.b  $c110.w, d2
             rts
-.dos        moveq   #8, d2              ; los 9: con dos jugadores no tienen por qué estar seguidos
+.dos        moveq   #6, d2              ; los 7: con dos jugadores no tienen por qué estar seguidos
             rts
 
 ; a6 = shuriken que termina

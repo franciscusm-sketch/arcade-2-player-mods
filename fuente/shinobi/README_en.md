@@ -28,13 +28,15 @@ A hack of Sega's **Shinobi** (System 16A) that turns the alternating two-player 
 - **HUD.** Player 1's score and lives are on the left, and Player 2's are on the right, using the score positions of the original alternating mode.
 - **Player 2's colours.** Player 2 wears a red suit in every pose. Whatever palette Player 2's sprites use is recoloured at run time into sprite palette 61 or 62. Grey and blue become red, and skin and effects such as the yellow lightning are kept. To free those two palettes, the game's sprite palette cache uses 61 entries instead of 63.
 - **Ninja magic.** Magic effects always follow the player who cast them, and enemies killed by magic score for that player.
-- **Respawn.** A player who loses a life while the partner is still alive reappears next to the partner, on the same floor and standing on solid ground.
+- **Respawn.** A player who loses a life while the partner is still alive reappears next to the partner, on the same floor and standing on solid ground, with 3 seconds of invulnerability.
+- **Close-range attacks.** Kick, punch and sword work for both players.
+- **End of stage.** Both players get the time bonus and the no-magic and no-shuriken bonuses.
 - **Weapons.** Each player has their own four shurikens in flight.
-- **Camera.** It follows the midpoint of both players, horizontally and vertically, and never pushes anyone off screen. While a player is down, it stays still.
+- **Camera.** It follows the midpoint of both players, horizontally and vertically, and never pushes anyone off screen. If the players are too far apart to fit, it stays still. If Player 1 is down, Player 2 still moves it.
 - **Ninja magic.** It freezes the other player as well as the enemies. The copies it creates keep the caster's colours, and both players darken with the magic flash.
-- **Between stages.** Either player's button skips the wait and the mission screen.
+- **Between stages.** Either player's button skips the wait and the mission screen, including the first one after START2.
 - **Music.** When one player dies while the other is still standing, the stage music keeps playing and the normal hit sound replaces the death tune. The music only stops, as in the original, when nobody is left standing.
-- **Bonus stage for two.** In the shuriken bonus stage both players throw at once. Player 1's hands start on the left, and Player 2's hands, with a red sleeve, start on the right. Each player scores for their own hits, and a counter under each player's lives shows how many ninjas they have hit. If the stage is cleared, the extra life goes to the player who hit more ninjas, or to both on a tie. If they fail, nobody gets it.
+- **Bonus stage for two.** In the shuriken bonus stage both players throw at once. Player 1's hands start on the left, and Player 2's hands, with a red sleeve, start on the right. Each player can have up to four shurikens in flight. Each player scores for their own hits, and a counter under each player's lives shows how many ninjas they have hit. If the stage is cleared, the extra life goes to the player who hit more ninjas, or to both on a tie. If they fail, nobody gets it.
 
 With one player, the game behaves exactly like the original. This was checked with automated comparisons of the whole work RAM against the original program.
 

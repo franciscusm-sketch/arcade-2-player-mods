@@ -19,6 +19,7 @@ Teclas de P2 por defecto en MAME: R F D G (direcciones), A S Q (botones), 2 = ST
 2. `emulador\probar_hack.bat`: pruebas automáticas en el emulador mínimo
 3. `trabajo\probar_en_mame.bat`: juego real en MAME (con `debug` abre el depurador)
 4. `python trabajo\herramientas\crear_paquete_hbmame.py`: regenera `hbmame\shinobi2p\` y `hbmame\shinobi2p_hbmame.zip`
+   (**el paquete de `hbmame\` es del 12-12 y no lleva los arreglos posteriores**: regenerarlo solo cuando se pida)
 
 ## Qué hace
 - **Empezar y entrar:** START2 en el título empieza una partida a dos (2 créditos, como el original).
@@ -43,20 +44,26 @@ Teclas de P2 por defecto en MAME: R F D G (direcciones), A S Q (botones), 2 = ST
   entrar por la puerta del fondo) y la fase termina cuando acaban ambos.
 - **Relevo:** si P1 pierde su última vida y P2 sigue jugando, P2 pasa al hueco principal (con su mando, su
   color y su marcador) y P1 puede volver con START1 y un crédito.
-- **Fase de bonus a dos:** los dos lanzan shurikens a la vez, cada uno con sus 5 en vuelo. Las manos de P1 empiezan a la izquierda y las
+- **Fase de bonus a dos:** los dos lanzan shurikens a la vez, cada uno con hasta 4 en vuelo (7 huecos en total, que no son de los ninjas ni de los abanicos del PERFECT). Las manos de P1 empiezan a la izquierda y las
   de P2, con la manga roja, a la derecha. Cada uno puntúa por sus aciertos y bajo sus vidas se ve un contador
   con los ninjas que lleva ("1P 07", "2P 05"). Si la superan, la vida extra es para el que más ninjas derribó
   (para los dos si empatan); si fallan, nadie la gana.
 - **Música:** si muere uno y el otro sigue en pie, la música de la fase continúa (suena el golpe en vez de la
   melodía de muerte). Solo se para, como en el original, cuando ya no queda nadie en pie.
 - **Cámara:** sigue el punto medio de los dos, también en vertical, y nunca saca a nadie de la pantalla en
-  horizontal: el que va delante se para en el borde en vez de empujar al otro. En vertical intenta que quepan
+  horizontal: el que va delante se para en el borde en vez de empujar al otro; si no caben los dos, la cámara
+  se queda quieta. Si el principal cae, el otro sigue moviendo la cámara. En vertical intenta que quepan
   los dos; si están en pisos separados más de una pantalla, manda el principal.
 - **Magia:** congela a los enemigos y también al otro jugador mientras dura (como en el original, que no tenía
   a nadie más). Sus efectos (símbolos, rayos, remolino) y sus copias siguen al que la lanzó; las copias salen
   con su color. Con el parpadeo oscuro de la magia se oscurecen los dos jugadores, como en el original. Los
   enemigos que mata dan los puntos al que la lanzó.
-- **Entre fases:** la espera y la ficha de la misión se saltan con el botón de cualquiera de los dos.
+- **Entre fases:** la espera y la ficha de la misión se saltan con el botón de cualquiera de los dos, también la
+  primera presentación tras START2 (P2 aún no está activo en ella).
+- **Cuerpo a cuerpo:** patada, puñetazo y katana salen para los dos (el juego miraba solo si había enemigos al
+  alcance de P1).
+- **Fin de fase:** los dos cobran el tiempo sobrante y los premios de 5.000 (sin magia) y 20.000 (sin shurikens).
+- **Al reaparecer:** 3 segundos de inmunidad con parpadeo.
 - **Marcador:** P1 a la izquierda y P2 a la derecha (las posiciones del modo alterno original), cada uno con
   sus vidas.
 - **Con un solo jugador el juego es idéntico al original** (comprobado con `emulador\regresion.py`: la RAM
@@ -68,9 +75,10 @@ Teclas de P2 por defecto en MAME: R F D G (direcciones), A S Q (botones), 2 = ST
   Pruebas automáticas: `prueba_p2.py`, `prueba_salida.py`, `prueba_bonus.py`, `prueba_musica.py`,
   `prueba_colores.py`, `prueba_reaparecer.py`, `regresion.py`, `estres_2p.py` (las 19 fases jugando al azar: nadie fuera de pantalla y
   fotogramas perdidos), `vigilar_ram_hack.py` y `mapa_ram.py`. `rutas_fases.py` crea los estados de cada fase.
-  **Falta probarlo en MAME de verdad.**
+  Probado por el usuario en MAME (sin jugarlo a fondo, 26-12-2026); fallos que contó corregidos hasta el 15-12.
 - Ralentizaciones: jugando a lo loco (los dos disparando, saltando y lanzando magias sin parar) se pierde un
-  22% de los fotogramas; el juego original con un jugador, en las mismas fases, pierde un 18%.
+  17% de los fotogramas (22% antes de optimizar el 13-12); el juego original con un jugador, en las mismas
+  fases, pierde un 18%.
 - Si el principal lanza una magia mientras la cámara aún no le ha alcanzado en vertical, la cámara se queda
   quieta durante la magia (el original no la mueve en ese estado).
   `perfil.py` muestra en qué rutinas se va el tiempo.

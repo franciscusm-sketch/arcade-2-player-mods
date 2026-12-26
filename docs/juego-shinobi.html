@@ -5,10 +5,13 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details open><summary class="sec">Juegos (23)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html" class="act">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
 <main><h1 id="shinobi">Shinobi</h1>
-<p><strong>Sega, 1987</strong> · set <code>shinobi</code> · 68000 (System 16A) · versión del 12-12-2026</p>
-<p>Un segundo Joe Musashi, de rojo, con el código completo del primero: andar, saltar entre pisos, shuriken, cuerpo a cuerpo, magia ninja y arma potenciada.</p>
+<p><strong>Sega, 1987</strong> · set <code>shinobi</code> · 68000 (System 16A) · versión del 15-12-2026</p>
+<p>Un segundo Joe Musashi, de rojo, con el código completo del primero: andar, saltar entre pisos, shuriken, cuerpo a cuerpo, magia ninja y arma potenciada. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/s1DdTJdI3yw" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
-<p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=s1DdTJdI3yw">Ver en YouTube</a></p>
+<p class="pie">Partida jugada por el autor, con una versión anterior. <a href="https://www.youtube.com/watch?v=s1DdTJdI3yw">Ver en YouTube</a></p>
 
 <div class="parcheador" data-juego="shinobi"></div>
 
@@ -30,35 +33,119 @@
 </tr>
 </tbody>
 </table>
-<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shurikens en vuelo</td>
+<td>4</td>
+<td><strong>4 cada uno</strong> (antes del parche los compartían y uno se quedaba sin disparar)</td>
+</tr>
+<tr>
+<td>A quién atacan los enemigos</td>
+<td>Al único jugador</td>
+<td>Al más cercano, prefiriendo al de su mismo piso</td>
+</tr>
+<tr>
+<td>Morir</td>
+<td>Se reinicia la fase</td>
+<td>Si el otro sigue en pie, reapareces a su lado sin reiniciar nada, con 3 s de inmunidad</td>
+</tr>
+<tr>
+<td>Rehenes</td>
+<td>Premio para ti</td>
+<td>Los rescata cualquiera; puntos y premio para quien lo rescata</td>
+</tr>
+<tr>
+<td>Premios de fin de fase (tiempo, sin magia, sin shurikens)</td>
+<td>Para ti</td>
+<td>Para los dos, cada uno según lo suyo</td>
+</tr>
+<tr>
+<td>Magia ninja</td>
+<td>Congela a los enemigos</td>
+<td>Congela también <strong>al compañero</strong> mientras dura; los enemigos que mata dan puntos al que la lanzó</td>
+</tr>
+<tr>
+<td>Bonus de los shurikens</td>
+<td>5 en vuelo; vida extra si los derribas a todos</td>
+<td>Los dos a la vez, <strong>hasta 4 cada uno</strong>, con su contador; la vida extra, para el que más derriba (los dos si empatan)</td>
+</tr>
+<tr>
+<td>Se acaba el tiempo</td>
+<td>Pierdes una vida</td>
+<td>Solo la pierde el principal, como en el original</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>START 2</strong> en el título: los dos (2 créditos). En partida, P2 entra junto a P1.</li>
-<li>Cada uno con <strong>sus 4 shurikens en vuelo</strong> (en el original eran 4 para todos y uno se quedaba sin disparar), sus vidas, puntos, magia y arma.</li>
-<li>Los enemigos apuntan al más cercano y prefieren al que está en su mismo piso.</li>
-<li>Los rehenes los rescata cualquiera; el premio es para quien lo rescata.</li>
-<li>Al morir, reaparece en su piso y sobre el suelo, con la altura sacada de los datos de la fase (no de la del compañero, que puede estar saltando).</li>
-<li><strong>Final de fase:</strong> los dos hacen la animación de salida.</li>
-<li><strong>Bonus a dos:</strong> cada uno lanza sus shurikens, con un contador propio. La vida extra, para el que más ninjas derriba.</li>
-<li>La espera entre fases y la ficha de la misión se saltan con el botón de cualquiera.</li>
+<li>Con un solo jugador es el juego original: la memoria sale idéntica, byte a byte.</li>
+</ul>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 2</strong> en el título: los dos (2 créditos). En partida, P2 entra junto a P1 con su START y un crédito, y así vuelve también si agota las vidas.</li>
+<li><strong>Pantalla:</strong> la cámara sigue el punto medio de los dos y nunca saca a nadie. Si no caben, se queda quieta y el de delante se para en el borde.</li>
+<li><strong>Final de fase:</strong> abre la salida cualquiera; los dos hacen la animación y la fase termina cuando acaban ambos.</li>
+<li><strong>Relevo:</strong> si P1 pierde su última vida y P2 sigue, P2 pasa al hueco principal con su mando, su color y su marcador.</li>
+<li>La espera entre fases y la ficha de la misión se saltan con el botón de cualquiera, también la primera, justo después de START 2.</li>
+<li><strong>Música:</strong> si cae uno y el otro sigue en pie, la música de la fase continúa.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>Shinobi no necesita tocar MAME,</strong> a diferencia de Golden Axe a tres. El mando de P2 ya existía en la placa System 16A: el original solo lo leía en el mueble de mesa (<em>cocktail</em>), en el turno del segundo jugador. El parche lo lee siempre, y MAME ya lo tiene conectado.</li>
-<li>Fue el primer juego con <strong>intercambio de contexto</strong>: la misma rutina del jugador se ejecuta dos veces, cambiando sus datos entre medias.</li>
-<li><strong>La magia congela también al compañero,</strong> igual que congela a los enemigos. Sus efectos siguen al que la lanzó.</li>
-<li><strong>Relevo:</strong> si P1 pierde su última vida y P2 sigue, P2 pasa al hueco principal con su mando, su color y su marcador.</li>
-<li>A un jugador, la RAM sale idéntica byte a byte a la del original.</li>
+<li>Fue el primer juego con <strong>intercambio de contexto</strong>: la misma rutina del jugador se ejecuta dos veces, cambiando sus datos entre medias. Los enemigos que apuntan a P2 cambian solo los campos que leen (14), y las armas y la magia de cada uno, 5.</li>
+<li><strong>El color rojo se hace al vuelo:</strong> la paleta que use P2 en cada momento se recolorea en la interrupción, justo antes de copiar los sprites.</li>
+<li><strong>Reaparecer sobre el suelo:</strong> la altura sale de los datos de los pisos de la fase, no de la del compañero, que puede estar saltando o cayendo a un foso.</li>
+</ul>
+<h2 id="fallos-encontrados-jugando">Fallos encontrados jugando</h2>
+<p>Después de la primera versión, el autor lo jugó y fue contando fallos; casi todos se reprodujeron en un emulador propio antes de arreglarlos.</p>
+<table>
+<thead>
+<tr>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="PERFEC atascado" src="img/shinobi/perfect_antes.jpg" /></td>
+<td><img alt="PERFECT completo" src="img/shinobi/perfect_despues.png" /></td>
+</tr>
+</tbody>
+</table>
+<p class="pie">Captura del autor (izquierda): al completar el bonus a dos, «PERFEC» sin la T y el juego parado. Para que cada uno tuviera 5 shurikens, el parche usaba 9 huecos de objetos, y los dos últimos eran los de los abanicos del PERFECT. A veces un abanico caía ahí, desaparecía, y el juego esperaba para siempre al séptimo. Ahora son 7 huecos y 4 por jugador (derecha, prueba automática).</p>
+
+<ul>
+<li><strong>Al pasar del jefe al bonus, la partida volvía a la demo.</strong> Una variable de 16 bits en dirección impar: el 68000 real se cuelga y el emulador de pruebas no lo veía. Desde entonces el emulador también se para en esos casos.</li>
+<li><strong>El ninja rojo reaparecía debajo del suelo</strong> al copiar la altura del compañero, que estaba cayendo.</li>
+<li><strong>P1 empujaba a P2 con la cámara, pero no al revés:</strong> cuando no cabían los dos, la cámara volvía a seguir a P1.</li>
+<li><strong>P2 no tenía patada, puñetazo ni katana:</strong> el juego decide el ataque cuerpo a cuerpo mirando si hay enemigos al alcance, y solo lo miraba para P1.</li>
+<li>Solo P1 cobraba el tiempo sobrante, y solo P1 podía saltar la primera presentación.</li>
 </ul>
 <h2 id="anecdotas-en-capturas">Anécdotas en capturas</h2>
 <p><img alt="P2 saliendo de la fase" src="img/shinobi/salida_p2.png" /></p>
 <p class="pie">Prueba automática de la salida de una fase, fotograma a fotograma: el ninja rojo hace la misma animación que el original, y la fase no termina hasta que acaban los dos.</p>
 
-<h2 id="limites">Límites</h2>
+<h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
-<li>Jugando a lo loco se pierde un 22 % de los fotogramas (el original, a uno y en las mismas fases, pierde un 18 %).</li>
+<li>Emulador propio de la System 16A (C y Python, con el núcleo 68000 de MAME), con errores de dirección activados.</li>
+<li>Robots por las 19 fases de las 5 misiones, por sus puertas reales, el bonus a dos (también el final perfecto con los dos disparando), salidas, muertes en cientos de sitios, relevo y entradas.</li>
+<li>Prueba de que nadie empuja al otro, de saltar cada espera con el botón de P2 y de que a un jugador la memoria sale idéntica a la del original.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Jugando a lo loco (los dos disparando, saltando y lanzando magias sin parar) se pierde un 17 % de los fotogramas; el original, a uno y en las mismas fases, pierde un 18 %.</li>
 <li>Si se acaba el tiempo, solo pierde vida el jugador principal, como en el original.</li>
 <li>La pausa de 16 fotogramas al recibir un golpe congela toda la pantalla.</li>
+<li>Los colores de las copias de la magia no siempre salen perfectos.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/shinobi"><code>fuente/shinobi</code></a>: <code>hack2j.s</code> (ensamblador 68000), <code>asm68k.py</code> (un ensamblador escrito para el proyecto), el driver para HBMAME y la documentación (<a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/shinobi/LEEME_2JUGADORES.md"><code>LEEME_2JUGADORES.md</code></a>).</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/shinobi"><code>fuente/shinobi</code></a>: <code>hack2j.s</code> (ensamblador 68000), <code>asm68k.py</code> (un ensamblador escrito para el proyecto) y <code>build.py</code>, que lo monta con tu <code>shinobi.zip</code>: <code>python3 build.py shinobi.zip</code>. También el driver para HBMAME, las notas del juego (<a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/shinobi/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>) y la documentación (<a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/shinobi/LEEME_2JUGADORES.md"><code>LEEME_2JUGADORES.md</code></a>).</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

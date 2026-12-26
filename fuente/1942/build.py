@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Monta 1942_2p.asm sobre la ROM original (set 1942, Revision B). Uso: build.py <carpeta rom original> <carpeta salida>"""
+"""Monta 1942_2p.asm sobre la ROM original (set 1942, Revision B). Uso: build.py <1942.zip o carpeta con la ROM original> <carpeta de salida>"""
 import sys,os,re,json,zlib,hashlib
 H=os.path.dirname(os.path.abspath(__file__));sys.path[:0]=[H,H+'/tools']
 import asm;from z80dis import dis
@@ -86,13 +86,17 @@ def prom(p):
     return bytes(p)
 crc=lambda b:'%08x'%zlib.crc32(b)
 def main(o,d,verbose=True,src=None):
-    r={n:open(os.path.join(o,n),'rb').read() for n in CRC}
+    if o.lower().endswith('.zip'):            # el zip tal cual (tambien si es 'merged': los clones van en subcarpetas)
+        import zipfile
+        z=zipfile.ZipFile(o);todo={n:z.read(n) for n in z.namelist() if '/' not in n}
+    else:todo={n:open(os.path.join(o,n),'rb').read() for n in os.listdir(o)}
+    r={n:todo[n] for n in CRC}
     for n,c in CRC.items():assert crc(r[n])==c,'%s no es la de 1942 (Revision B)'%n
     f,b,L=build(r['srb-03.m3']+r['srb-04.m4'],r['srb-05.m5'],src or open(H+'/1942_2p.asm',encoding='utf-8').read(),verbose)
     out={'srb-03.m3':f[:0x4000],'srb-04.m4':f[0x4000:],'srb-05.m5':b,'sb-8.k3':prom(r['sb-8.k3'])}
     os.makedirs(d,exist_ok=True)
-    for n in os.listdir(o):
-        b=out.get(n) or open(os.path.join(o,n),'rb').read();open(os.path.join(d,n),'wb').write(b)
+    for n in todo:
+        b=out.get(n) or todo[n];open(os.path.join(d,n),'wb').write(b)
         if n in out and verbose:print(n,crc(b),hashlib.sha1(b).hexdigest())
     json.dump(L,open(H+'/simbolos.json','w'),indent=0)
 if __name__=='__main__':main(*sys.argv[1:3])

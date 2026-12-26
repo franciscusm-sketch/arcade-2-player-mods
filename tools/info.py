@@ -19,7 +19,7 @@ JUEGOS=[
 _P='Jugado por encima por el autor, no a fondo.'
 JUEGOS+=[
  dict(id='1942',nombre='1942',anio=1984,fab='Capcom',set='1942',cpu='Z80 con bancos',jug=2,
-      estado='Completo',nota='Robots por las 32 fases y el final. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 32 fases y el final. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='cabal',nombre='Cabal',anio=1988,fab='TAD',set='cabal',set_mame='cabal3p',cpu='68000',jug=3,
       estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. '+_P,mame='compilar',fecha='23-12-2026'),
  dict(id='ghouls',nombre="Ghouls'n Ghosts",anio=1988,fab='Capcom',set='ghouls',cpu='68000 (CPS-1)',jug=2,

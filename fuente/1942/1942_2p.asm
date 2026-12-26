@@ -57,6 +57,8 @@ WB2   equ $eb80        ; sprites virtuales de los disparos de las escoltas de P2
   ld ($e222),hl
   ld ($e220),hl
   ld de,$e241
+@patch 00d5 | ld l,b / rst 28
+  dw $ee48             ; la tarea 1 usa la pila de las 7 y 8, que nadie arranca: a dos le quedaban 2 bytes
 @patch 0187 | and 1f
   and $5f
 @patch 1185 | and 1f
@@ -124,10 +126,14 @@ WB2   equ $eb80        ; sprites virtuales de los disparos de las escoltas de P2
   jp EWAIT
 @patch 3341 | ld a,01 / ld (e0a5),a
   jp HITL
+@patch 3592 | call 12d1
+  call PTSH
 @patch 3396 | ld a,(e0a5)
   jp BODY
 @patch 3425 | ld b,03 / ld iy,e260
   jp SHOTS
+@patch 6483 | call 12d1
+  call PTSF
 @patch 6730 | ld a,01 / ld (e0a5),a
   call DEATH0
 @patch 6795 | ld (e260),a / ld (e270),a / ld (e280),a
@@ -720,18 +726,8 @@ ISP2:                   ; NZ = el cargado es P2
   dec a
   ret nz
   ld iy,(XSBUL)
-  ld a,($e100)
-  cpl
-  and 1
-  ld (AUTH),a
   ld b,3
-  call $342b
-  push af
-  ld a,($e100)
-  and 1
-  ld (AUTH),a
-  pop af
-  ret
+  jp $342b
 @fix OALIVE             ; Z = el otro esta vivo y es vulnerable
   ld a,(TWOP)
   or a
@@ -2248,3 +2244,66 @@ ENDF:                   ; pantallas finales: se acabo la formacion
   ld (FOLLOW),a
   ld (DXL),a
   jp CLRV
+
+; ---- autor de cada baja. La tarea del jugador puede interrumpir a la de enemigos y cambiar el cargado, asi que el autor
+;      sale de la bala (IY) y los puntos se dan con las interrupciones cerradas
+PTSH:                   ; HL = puntos, IX = enemigo, IY = bala
+  ld a,(TWOP)
+  or a
+  jp z,$12d1
+  di
+  push hl
+  push iy
+  pop de
+  ld a,d
+  cp $e3
+  jr nc,.choque
+  cp $e1
+  jr z,.p2
+  ld a,e
+  cp $60
+  jr c,.p2
+  xor a
+  jr .g
+.p2:
+  ld a,1
+  jr .g
+.choque:                ; murio al chocar: es de quien se ha llevado el golpe
+  ld a,(OHIT)
+  ld hl,$e100
+  xor (hl)
+  and 1
+.g:
+  call KADR
+  ld (hl),a
+PTSA:
+  ld (AUTH),a
+  pop hl
+  call $12d1
+  call AUTHL
+  ei
+  ret
+PTSF:                   ; premio de la formacion: para quien derribo el ultimo
+  ld a,(TWOP)
+  or a
+  jp z,$12d1
+  di
+  push hl
+  call KADR
+  ld a,(hl)
+  jr PTSA
+KADR:                   ; HL = casilla del enemigo IX en la tabla de autores (ED58-ED87, pila de la tarea 11, sin uso)
+  push ix
+  pop hl
+  add hl,hl
+  add hl,hl
+  add hl,hl
+  add hl,hl
+  ld l,h
+  ld h,a
+  ld a,l
+  add a,$18
+  ld l,a
+  ld a,h
+  ld h,$ed
+  ret

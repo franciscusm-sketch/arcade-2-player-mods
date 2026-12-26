@@ -87,4 +87,4 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 
 ## Pendiente
 
-No se montan solo con lo publicado: 1942, Black Tiger, Rygar, Slap Fight, Solomon's Key y Trojan (faltan `asm.py` y `z80dis.py`) y Kicker (`asm6809.py` y `kemu.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.
+No se montan solo con lo publicado: Black Tiger, Rygar, Slap Fight, Solomon's Key y Trojan (faltan `asm.py` y `z80dis.py`) y Kicker (`asm6809.py` y `kemu.py`). Lo arregla cada chat al tocar su juego: basta ponerlos junto a `build.py`, y se borra de esta lista.

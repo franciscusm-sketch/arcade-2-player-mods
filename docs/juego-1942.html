@@ -5,7 +5,7 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html" class="act">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="1942">1942</h1>
-<p><strong>Capcom, 1984</strong> · set <code>1942</code> (Revision B) · Z80 a 3 MHz con bancos · versión del 24-12-2026</p>
+<p><strong>Capcom, 1984</strong> · set <code>1942</code> (Revision B) · Z80 a 3 MHz con bancos · versión del 26-12-2026</p>
 <p>Un segundo Super Ace, de verde, volando al lado del primero. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
@@ -26,12 +26,62 @@
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original, por turnos</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al caer uno</td>
+<td>Se para la partida y se repite el tramo</td>
+<td>El otro sigue. Reaparece a su lado con 3 segundos de inmunidad y sin disparo doble ni escoltas</td>
+</tr>
+<tr>
+<td>Cuándo se repite el tramo</td>
+<td>En cada muerte</td>
+<td>Solo si caen <strong>los dos</strong>: cada uno pierde una vida</td>
+</tr>
+<tr>
+<td>Vidas, rizos y armas</td>
+<td>De quien tiene el turno</td>
+<td>De cada uno. Las mejoras son <strong>de quien las coge</strong></td>
+</tr>
+<tr>
+<td>Puntos</td>
+<td>De quien tiene el turno</td>
+<td>De quien dispara la bala. El premio de la formación roja, de quien derriba al último</td>
+</tr>
+<tr>
+<td>Premio de fin de fase</td>
+<td>Porcentaje de aciertos y rizos sobrantes</td>
+<td>El del porcentaje, para los dos; el de los rizos, cada uno los suyos</td>
+</tr>
+<tr>
+<td>Enemigos</td>
+<td>Van a por ti</td>
+<td>Van a por el que tengan más cerca en horizontal</td>
+</tr>
+<tr>
+<td>Fin de partida</td>
+<td>Al acabarse tus vidas</td>
+<td>Cuando no queda nadie. Entretanto, el que falta puede volver con su START y un crédito, con los puntos a 0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Repartirse la pantalla compensa:</strong> cada enemigo elige al más cercano en horizontal, así que separados os lleváis la mitad cada uno.</li>
+<li>Hay el mismo número de enemigos que en el original, para el doble de disparos.</li>
+<li>Con un solo jugador, nada de esto se aplica: es el juego original.</li>
+</ul>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
 <li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
-<li>Vidas, rizos, disparo doble, escoltas, puntos y vida extra son de cada uno. Sin fuego amigo.</li>
-<li>Si cae uno, el otro sigue; reaparece a su lado con 3 segundos de inmunidad. Si caen los dos, se repite el tramo.</li>
-<li>Los enemigos van a por el que tienen más cerca en horizontal.</li>
+<li>Sin fuego amigo. La vida extra se gana con los puntos de cada uno.</li>
 <li>Despegan y aterrizan en formación. Los dos firman su récord, cada uno con su mando.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
@@ -39,21 +89,27 @@
 <li><strong>Un solo cambio de contexto por fotograma:</strong> los enemigos "ven" a un jugador en los fotogramas pares y al otro en los impares. Balas, choques y disparos se comprueban siempre para los dos.</li>
 <li><strong>P2 se dibuja en la interrupción,</strong> en los huecos de sprite que hayan quedado libres en ese fotograma.</li>
 <li><strong>El verde no existía:</strong> se usaron dos filas vacías de la PROM de color. Es el único juego de la web en que se cambia algo más que el programa.</li>
-<li><strong>2.800 bytes de ruido:</strong> el final de una ROM no estaba lleno de <code>FF</code>, sino de datos al azar que nadie lee. Ahí va el código nuevo.</li>
+<li>
+<p><strong>2.800 bytes de ruido:</strong> el final de una ROM no estaba lleno de <code>FF</code>, sino de datos al azar que nadie lee. Ahí va el código nuevo.</p>
+</li>
+<li>
+<p><strong>Los puntos iban a veces al otro:</strong> la tarea que mueve los aviones puede interrumpir a la de los enemigos justo en mitad de un derribo. Pasaba en 3 de cada 1.000 con la pantalla llena, y ningún robot avisaba. Ahora el dueño se saca de la propia bala.</p>
+</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
-<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. Partidas de 150.000 a 200.000 fotogramas, 26 fases.</li>
-<li><strong>P2 solo contra el P1 original:</strong> se comporta igual.</li>
-<li>Robots por las 32 fases y el final. Partida a dos en MAME 0.264.</li>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. Dos partidas de 200.000 fotogramas, 26 fases.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual mientras sigue vivo.</li>
+<li>Robots por las 32 fases y el final. Reaparecer y mover el avión en 118 sitios distintos, y 10 casos de firma de récord. Partida a dos en MAME 0.264.</li>
+<li>El autor jugó por encima la versión del 24-12. La del 26-12, con el reparto de puntos arreglado, la han jugado solo robots.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
 <li>Hay enemigos del mismo verde que P2.</li>
 <li>Quien vuelve con otro crédito empieza a 0 y no firma los puntos de antes.</li>
 <li>Con una sola escolta viva al acabar la fase, a dos vuelven las dos.</li>
-<li>Con los dos disparando sin parar, los enemigos van al 99 % de velocidad de media; el peor segundo, al 77 %.</li>
+<li>Con los dos disparando sin parar, los enemigos van al 99 % de velocidad de media; el peor segundo, entre el 63 y el 90 % según la partida.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/1942"><code>fuente/1942</code></a>: <code>1942_2p.asm</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/1942/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/1942"><code>fuente/1942</code></a>: <code>1942_2p.asm</code>, <code>build.py</code> (con su ensamblador; se monta con tu propia ROM: <code>python3 build.py 1942.zip salida</code>), las pruebas y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/1942/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

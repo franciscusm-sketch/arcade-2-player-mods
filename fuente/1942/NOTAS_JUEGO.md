@@ -1,6 +1,6 @@
 # 1942 (Capcom, 1984) a 2 jugadores simultáneos: notas
 
-Set `1942` (Revision B). MAME sin modificar, mismos nombres y tamaños. Cambian `srb-03.m3`, `srb-04.m4`, `srb-05.m5` (programa) y
+**Versión del 26-12-2026.** Set `1942` (Revision B). MAME sin modificar, mismos nombres y tamaños. Cambian `srb-03.m3`, `srb-04.m4`, `srb-05.m5` (programa) y
 `sb-8.k3` (PROM de color de sprites: filas 8 y 9, que el juego no usa, para el avión verde de P2; aprobado por el usuario).
 
 ## Uso
@@ -21,7 +21,7 @@ Set `1942` (Revision B). MAME sin modificar, mismos nombres y tamaños. Cambian 
 - Quien vuelve con otro crédito empieza a 0 y pierde la firma de su puntuación anterior.
 - A dos, con una sola escolta viva al acabar la fase, vuelven las dos en la siguiente.
 - Si faltan huecos de sprite, algún disparo de P2 puede no dibujarse un fotograma.
-- Carga: aviones al 100 %; enemigos al 99-99,8 % de media, peor segundo ~77-82 % con dos robots disparando siempre.
+- Carga: aviones al 100 %; enemigos al 99-99,8 % de media, peor segundo 63-90 % según la partida, con dos robots disparando siempre.
 
 ## Máquina
 Z80 a 3 MHz (50.304 ciclos/fotograma), sin cifrar. IM 0: `rst 10h` línea 240 (copia EB00-EB7F a CC00), `rst 08h` línea 109 (sonido).
@@ -40,17 +40,21 @@ Arranque: XOR de 0000-BFFF = byte `001C`; `build.py` lo compensa.
 - Sprites hardware: 0-15 toda la pantalla; 16-23 y 24-31 solo una mitad cada uno (izquierda/derecha una vez girada).
 
 ## Hack (`fuente/1942_2p.asm`, montador `build.py`)
-- Contexto simétrico: el cargado vive en las variables originales; el otro en `XS` (E720), `XSW` (EC68), `XSP` (E780). Un solo cambio por fotograma:
+- Contexto alterno: el cargado vive en las variables originales; el otro en `XS` (E720), `XSW` (EC68), `XSP` (E780). Un solo cambio por fotograma:
   se hacen las dos pasadas y la tarea de enemigos ve a uno en los pares y al otro en los impares. Balas, cuerpos y disparos se comprueban para los dos siempre.
 - Variables por jugador `E0B0-E0B8`; comunes `E0C8-E0DF` y `E0F2-E0F7`. Disparos de P2 en `E180-E20F`; la cola de sonido pasa de E200 a E240.
 - Sprites de P2 colocados en la interrupción sobre los huecos libres de ese fotograma (`OV`). Pila propia en E224-E23F.
+- **Autor de cada baja** (`PTSH`, `PTSF`, 26-12): la tarea del jugador interrumpe a la de enemigos y cambia el cargado a mitad de un choque. El autor sale de la tabla de la bala (IY), se
+  apunta por enemigo en `ED58-ED87` (pila de la tarea 11, sin uso) y los puntos se dan con las interrupciones cerradas. El premio de la formación roja va a quien derribó el último.
+- **Pila de la tarea 1** en `EDE8-EE48` (las de las 7 y 8, que nadie arranca): a dos le quedaban 2 bytes de 48. Tabla de pilas en `00D3`.
 - `EWAIT`: si la vuelta de enemigos se pasa del fotograma por poco, la siguiente no espera otro entero.
 - ROM: 7190-71FF, 7430-77FF y 6955-698D (fija); B500-BFFF de srb-05 (relleno que nadie lee). Libre: ver lo que imprime `build.py`.
 
-## Pruebas (Linux o WSL: `bash fuente/montar.sh`; luego `python3 fuente/pruebas/...`)
-- `reg2.py`: a un jugador, idéntico al original (RAM, vídeo, sprites) en 3 partidas de 150.000-200.000 fotogramas, 26 fases. Con CPU acelerada: a velocidad
-  normal el azar depende de los ciclos.
-- `solo3.py`: P2 solo contra P1 en la ROM original, 40.000 fotogramas: iguales hasta la muerte final.
-- `func.py`: 30 comprobaciones. `stress.py`: robots al azar con muertes, relevos y entradas (480.000 fotogramas), y las 32 fases y el final.
-- MAME 0.264 real: partida a dos, fin de partida, firmas y trucos. Los `.bat`, con Wine y un MAME ficticio.
-- Sin probar: GroovyMAME 0.287 del usuario y una partida humana.
+## Montar y probar (Linux o WSL)
+- Solo montar: `python3 build.py 1942.zip salida` (con `asm.py` y `z80dis.py` al lado; no hace falta nada más). Todo, con emulador: `bash fuente/montar.sh` y luego `python3 fuente/pruebas/...`
+- `reg2.py`: a un jugador, idéntico al original (RAM, vídeo, sprites), 2 partidas de 200.000 fotogramas, 26 fases. Con CPU acelerada: a velocidad normal el azar depende de los ciclos.
+- `solo3.py`: P2 solo contra P1 en la ROM original, 40.000 fotogramas. Diferencias conocidas: color de la explosión y a dónde apuntan los enemigos cuando ya no queda nadie.
+- `func.py`: 30 comprobaciones. `repaso.py`: autor de golpes y puntos, sprites sin dueño y pilas (con la versión del 24-12 da puntos mal repartidos). `repaso2.py`: reaparecer y mando en 118 sitios,
+  partidas sin tocar nada, 10 casos de firma y el final con cada uno de guía. `stress.py`: robots con muertes y entradas, y las 32 fases y el final. `ritmo2.py`: velocidad.
+- MAME 0.264 real: partida a dos, fin de partida y trucos. Los `.bat`, con Wine y un MAME ficticio.
+- Jugado por el usuario por encima en GroovyMAME 0.287 (versión del 24-12), sin fallos concretos. La del 26-12 la han jugado solo robots.

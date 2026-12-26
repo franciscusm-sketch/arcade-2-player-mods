@@ -7,21 +7,21 @@
     "rom": "srb-03.m3",
     "size": 16384,
     "crc_original": "d9dafcc3",
-    "crc_parcheado": "05280dbd",
+    "crc_parcheado": "e9592f5c",
     "ips": "srb-03.m3.ips"
    },
    {
     "rom": "srb-04.m4",
     "size": 16384,
     "crc_original": "da0cf924",
-    "crc_parcheado": "37a07bdd",
+    "crc_parcheado": "425fc1b2",
     "ips": "srb-04.m4.ips"
    },
    {
     "rom": "srb-05.m5",
     "size": 16384,
     "crc_original": "d102911c",
-    "crc_parcheado": "c735544a",
+    "crc_parcheado": "757a888c",
     "ips": "srb-05.m5.ips"
    },
    {

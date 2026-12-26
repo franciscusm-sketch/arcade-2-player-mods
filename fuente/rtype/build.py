@@ -14,6 +14,10 @@ for n,a,crc in F:
     r[a:(a&~1)+0x20000:2]=d
 org=bytes(r)
 os.chdir(AQ)
+if not os.path.exists('game.lst'):   # el listado sale de tu ROM; no se publica
+    import tempfile
+    t=os.path.join(tempfile.gettempdir(),'rtype_orig.bin'); open(t,'wb').write(org)
+    subprocess.check_call([sys.executable,'rec2.py',t,'game.lst'])
 subprocess.check_call(['nasm','-f','bin','-o','rt2p.bin','rt2p.asm'])
 B=open('rt2p.bin','rb').read(); SY={}
 for l in open('rt2p.map'):

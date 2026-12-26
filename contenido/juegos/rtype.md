@@ -27,6 +27,8 @@ Dos R-9 contra el imperio Bydo, cada una con su force, sus bits y su rayo. El or
 - **75 sitios** donde un enemigo mira al jugador leen ahora al objetivo más cercano, que solo se calcula cuando alguien pregunta.
 - **Una rejilla de 16 × 16 casillas** descarta los choques imposibles.
 - **El código nuevo caía detrás del programa de sonido,** que el juego copia entero al arrancar: hubo que limitar esa copia.
+- **¿Cuándo han caído las dos?** En el segundo golpe, no al acabar la explosión. Si la primera vuelve mientras la segunda aún explota, la partida sigue con el avance y la música ya parados.
+- **Las naves de P2 se dibujan detrás.** Los únicos sprites libres quedan por debajo de los enemigos: se montan ahí y, si queda sitio, se suben delante al cerrar cada fotograma.
 
 ## Cómo se probó
 
@@ -34,6 +36,7 @@ Dos R-9 contra el imperio Bydo, cada una con su force, sus bits y su rayo. El or
 - **P2 solo contra el P1 original:** se comporta igual. En las 8 fases.
 - Dos robots por las 8 fases, el final y parte de la segunda vuelta, con los jefes matados de verdad, en MAME 0.264.
 - Unas 390 muertes, entrando y saliendo, sin ningún bloqueo.
+- Repaso del 26-12-2026 con lo aprendido en los demás juegos: GAME OVER del último en caer, firma del récord en los dos órdenes y una partida entera sin tocar los mandos. Todo bien, así que el parche no cambia.
 
 ## Límites conocidos
 
@@ -43,4 +46,6 @@ Dos R-9 contra el imperio Bydo, cada una con su force, sus bits y su rayo. El or
 
 ## Código fuente
 
-[`fuente/rtype`]({{REPO}}/tree/main/fuente/rtype): `rt2p.asm`, `build.py`, `paleta.py` y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/rtype/NOTAS_JUEGO.md).
+[`fuente/rtype`]({{REPO}}/tree/main/fuente/rtype): `rt2p.asm`, `build.py`, `paleta.py`, las pruebas y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/rtype/NOTAS_JUEGO.md).
+
+Se monta solo con eso y tu ROM: `python3 build.py rtype.zip salida` (necesita `nasm` y el módulo `capstone` de Python). La primera vez desensambla el juego, porque ese listado sale de la ROM y no se publica.

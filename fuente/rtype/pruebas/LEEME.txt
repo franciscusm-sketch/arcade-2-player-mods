@@ -1,0 +1,12 @@
+Pruebas (MAME de Linux 0.264 + Lua + Python con numpy, Pillow y capstone). Las rutas estan
+puestas a /home/claude/rt: roms = original, h2 = modificada, work = esta carpeta (con
+game.lst y v30d.py de ../ y orig.bin, el programa original montado en 256 KB).
+  reg.py N "[cp,...]" "[(semilla,invulnerable),...]"    un jugador, original contra hack
+  solo2.py (igual)                                      P2 solo contra el P1 original
+  fun.lua ext.lua sc.lua   comprobaciones por funcion   (python3 run.py fun.lua)
+  full.lua muertes.lua     dos robots: todo el juego / con muertes de verdad
+  bench.sh cp ...          carga por vuelta (T=0 ROM=roms: el original)
+  prof.py cp dos fotograma ciclos por rutina
+  cht.py                   prueba los trucos
+  nuevas.lua               GAME OVER del ultimo, firma en los dos ordenes, partida sin tocar nada
+  (el desensamblador, rec2.py, esta ahora en ../)

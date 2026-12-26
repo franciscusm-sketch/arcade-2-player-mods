@@ -60,7 +60,8 @@ Un objeto cambia de estado escribiendo la dirección de su rutina en `[bp]`.
 ## Pruebas (`fuente/pruebas`, MAME de Linux con guiones Lua)
 - `reg.py`: un jugador, original contra hack, RAM y sprites en cada vuelta, desde los 16 puntos de control.
 - `solo2.py`: P2 solo en el hack contra P1 en el original.
-- `fun.lua`, `ext.lua`, `sc.lua`: una comprobación por función. `full.lua`: dos robots por todo el juego. `bench.lua`, `prof.py`: carga. `ch.lua`: trucos.
+- `fun.lua`, `ext.lua`, `sc.lua`: una comprobación por función. `full.lua`: dos robots por todo el juego. `bench.lua`, `prof.py`: carga. `ch.lua`: trucos. `nuevas.lua`: GAME OVER del último, firma en los dos órdenes, partida sin tocar nada.
+- `fuente/rec2.py` genera `game.lst` desde la ROM original; `build.py` lo llama si falta.
 - El DIP "Invulnerability" del propio juego hace que un robot al azar se pase las 8 fases: la mejor prueba de estrés.
 
 ## Diferencias de un jugador que no son fallos

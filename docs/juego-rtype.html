@@ -44,6 +44,8 @@
 <li><strong>75 sitios</strong> donde un enemigo mira al jugador leen ahora al objetivo más cercano, que solo se calcula cuando alguien pregunta.</li>
 <li><strong>Una rejilla de 16 × 16 casillas</strong> descarta los choques imposibles.</li>
 <li><strong>El código nuevo caía detrás del programa de sonido,</strong> que el juego copia entero al arrancar: hubo que limitar esa copia.</li>
+<li><strong>¿Cuándo han caído las dos?</strong> En el segundo golpe, no al acabar la explosión. Si la primera vuelve mientras la segunda aún explota, la partida sigue con el avance y la música ya parados.</li>
+<li><strong>Las naves de P2 se dibujan detrás.</strong> Los únicos sprites libres quedan por debajo de los enemigos: se montan ahí y, si queda sitio, se suben delante al cerrar cada fotograma.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
@@ -51,6 +53,7 @@
 <li><strong>P2 solo contra el P1 original:</strong> se comporta igual. En las 8 fases.</li>
 <li>Dos robots por las 8 fases, el final y parte de la segunda vuelta, con los jefes matados de verdad, en MAME 0.264.</li>
 <li>Unas 390 muertes, entrando y saliendo, sin ningún bloqueo.</li>
+<li>Repaso del 26-12-2026 con lo aprendido en los demás juegos: GAME OVER del último en caer, firma del récord en los dos órdenes y una partida entera sin tocar los mandos. Todo bien, así que el parche no cambia.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
@@ -59,5 +62,6 @@
 <li>Los puntos de quien vuelve con otro crédito empiezan de cero.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/rtype"><code>fuente/rtype</code></a>: <code>rt2p.asm</code>, <code>build.py</code>, <code>paleta.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/rtype/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/rtype"><code>fuente/rtype</code></a>: <code>rt2p.asm</code>, <code>build.py</code>, <code>paleta.py</code>, las pruebas y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/rtype/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p>
+<p>Se monta solo con eso y tu ROM: <code>python3 build.py rtype.zip salida</code> (necesita <code>nasm</code> y el módulo <code>capstone</code> de Python). La primera vez desensambla el juego, porque ese listado sale de la ROM y no se publica.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

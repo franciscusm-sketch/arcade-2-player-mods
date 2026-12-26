@@ -42,6 +42,7 @@ call(0x1e5c,'303c00174eb80dc4','h_1e5c',1); call(0x1ea2,'70003600343c0081','h_1e
 call(0x1e88,'303c00184eb80dc4','h_1e88',1); call(0x1f2a,'70003600343c0281','h_1f2a',1); call(0x1f72,'207c00fec14860e8','h_1f72',1)
 call(0xc1a,'610000c4303c001c','h_bon0'); call(0xc4e,'61000090303c001c','h_bon0')
 call(0xc46,'610011204ef82bbc','h_bon1',1); call(0xc7a,'610010ec4ef82bbc','h_bon1',1)
+for a,x in((0x18766,'42'),(0x1878a,'1e'),(0x187b0,'f8'),(0x187e2,'c6')): call(a,'532e002466'+x,'h_gig')
 call(0x34702,'4a2d008c6622','h_blink')
 bsr(0x31fd2,'6100003a','h_pl'); bsr(0x31fba,'610000a8','h_wp'); bsr(0x31fe6,'610000be','h_sh'); bsr(0x31fea,'6100013a','h_fin')
 # monedero abierto durante la partida (el original lo bloquea): $5138 -> $5146

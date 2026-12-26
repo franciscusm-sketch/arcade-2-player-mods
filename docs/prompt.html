@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v22.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v23.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v22">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v22</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v23">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v23</h2>
 <blockquote>
-<p><strong>Versión 22, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 23, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -212,7 +212,8 @@ Los dos cogen objetos, activan mecanismos y plataformas, provocan el fin de fase
 Fuego amigo solo si el original lo tiene.</p>
 <p><strong>Pantalla:</strong> la cámara sigue al que empuja hacia fuera (5a); nadie queda fuera. <strong>Rezagado:</strong> si uno frena el avance 0,6 s o queda fuera
 0,75–1,5 s (muros, ascensores, plataformas), se reúne con el otro con inmunidad y sin perder vida. Sin esto, dos
-jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde está la salida, se mueve <strong>el que esté más lejos de ella</strong>. También cuando el otro trepa por una cuerda.</p>
+jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde está la salida, se mueve <strong>el que esté más lejos de ella</strong>. También cuando el otro trepa por una cuerda.
+<strong>Nunca durante una escena de victoria o de salida:</strong> en Tiger Road se la quitaba al ganador y la fase no terminaba.</p>
 <p><strong>Premios de fin de fase, de tiempo y mejoras permanentes:</strong> para los dos.</p>
 <p><strong>Letreros:</strong> a dos, <code>READY</code> y <code>GAME OVER</code> a secas y centrados. <code>PLAYER n</code> solo al escribir el nombre del récord.</p>
 <p><strong>Escenas sin control:</strong> P2 sale también en la presentación, las entradas (helicóptero...), los intermedios y el final.
@@ -298,6 +299,7 @@ jugadores pueden bloquear la partida para siempre. Si el juego guarda dónde est
   (en Kicker, el de objetos recogibles trataba a P2 como un premio).</li>
 <li><strong>Variables "del jugador" que no lo son:</strong> si solo las toca la rutina de un enemigo, son suyas. En Ghouls'n Ghosts, un contador de esqueletos metido en el contexto duplicaba enemigos.</li>
 <li><strong>¿Una sola rutina de colisiones?</strong> Basta con llamarla una vez por jugador. Lista también los enemigos que <strong>escriben</strong> en el jugador (agarres, arrastres): son los que se rompen a dos.</li>
+<li><strong>¿Qué listas gasta la rutina del jugador al recorrerlas?</strong> (contador que baja, puntero que avanza). Llamada dos veces, el segundo la encuentra vacía: en Tiger Road solo uno podía coger la escalera. Guárdala y reponla antes de cada jugador.</li>
 <li><strong>Tipo de entrada de cada tramo</strong> (andar, volar, caer, trepar): suele haber una tabla, y P2 tiene que crearse en ese modo.</li>
 <li><strong>Paleta libre:</strong> mídela en <strong>todas</strong> las fases y busca en todas las tablas de color del programa. La $B de Rastan parecía libre y se usaba en tres rondas.
   Mídela también con <strong>cada arma, magia y transformación</strong>: en Ghouls'n Ghosts, la $1C solo la usaba una magia y P2 se la pisaba.</li>
@@ -416,7 +418,10 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 </table>
 <ul>
 <li><strong>Pasadas por objetivo, detalles:</strong></li>
-<li>Cada objeto lleva su objetivo en un byte: el más cercano, revisado cada 8–16 fotogramas, con histéresis de 24–32 px. <strong>No cambia mientras ese jugador vaya montado, agarrado o arrastrado</strong> por él.</li>
+<li>Cada objeto lleva su objetivo en un byte: el más cercano, revisado cada 8–16 fotogramas, con histéresis de 24–32 px. <strong>No cambia mientras ese jugador vaya montado, agarrado o arrastrado</strong> por él.
+    La histéresis no basta: bloquéalo de verdad. En Tiger Road el gigante cambiaba de objetivo, dejaba al primero agarrado para siempre y golpeaba al otro, con cuelgue si subía una escalera.</li>
+<li><strong>Agarres que solo suelta el enemigo:</strong> antes de mover o golpear a su presa, que compruebe que aún la tiene. Añade un vigilante que la suelte pasado el tiempo normal: el enemigo puede desaparecer porque el otro jugador mueve la cámara.</li>
+<li><strong>Escaleras, cuerdas y puertas son de los dos:</strong> no las repartas por objetivo.</li>
 <li>En cada pasada van los enemigos de ese jugador, enteros, y sus colisiones con <strong>todos</strong>. Los disparos de los dos, antes que cualquier enemigo.</li>
 <li>Escribe tus propios bucles y llama a las tablas de rutinas del original. Con un jugador corre el código original intacto.</li>
 <li>Si un objeto padre descuenta a sus partes de un contador de vivos, párate en el fin de la tabla y no en el contador.</li>
@@ -606,7 +611,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>☐ Si el compañero trepa por una cuerda o escalera fija: o aparece también trepando (Rastan), o espera; pero mira que no haya tramos largos de solo trepar, o no volvería nunca.</li>
 <li>☐ <strong>Suelo que mata</strong> (fuego, pinchos, agua): prueba a reaparecer con el compañero en cada sala que lo tenga. Sin puntos de control se reaparece en la escena en que se está, y se puede caer encima (Rastan,
       visto por el usuario, sin arreglar). Idea sin probar: guardar el último sitio donde el compañero pisó suelo firme y usarlo si sigue en pantalla; si no, esperar.</li>
-<li>☐ El agarrado se suelta con su mando.</li>
+<li>☐ El agarrado se suelta con su mando. Si solo lo suelta el enemigo, también cuando este muere, sale de pantalla o el otro se le acerca más.</li>
+<li>☐ Los dos cogen la misma escalera o cuerda, con el otro al lado, delante y lejos.</li>
 <li>☐ Tiempo agotado y pausas por golpe: decide qué pasa con el otro y dilo. Prueba también con uno ya fuera o ya muriendo.</li>
 </ul>
 <p><strong>Cámara</strong></p>
@@ -634,7 +640,7 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 </ul>
 <p><strong>Fases y pantallas</strong></p>
 <ul>
-<li>☐ El jefe lo remata P2 y la escena siguiente no espera a P1.</li>
+<li>☐ El jefe lo remata P2 y la escena siguiente no espera a P1. Repítelo con los dos muy separados y con el que no remata junto a la salida.</li>
 <li>☐ Cualquiera provoca la salida; los dos hacen la animación y la fase espera a ambos, con tiempo máximo.</li>
 <li>☐ Mapas, textos e intermedios: los salta cualquiera (pulsación nueva). Si el original no deja, dilo.</li>
 <li>☐ Bonus para los dos, con recursos propios, contador de cada uno y premio claro (al que más acierta; empate, a los dos).</li>
@@ -691,6 +697,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li><strong>La regresión, también a velocidad real:</strong> la acelerada decía IGUAL y a velocidad normal salió un cuelgue, porque las partidas son otras y cogieron otra cápsula.</li>
 <li><strong>La ROM con sumas malas saca un aviso en MAME que espera una tecla:</strong> sin <code>xdotool key space</code> el guion Lua no llega a arrancar.</li>
 <li><strong>Vigilante en el estrés:</strong> que avise si nada avanza en 2.500 fotogramas (Flying Shark).</li>
+<li><strong>Mide cuánto dura cada estado de cada jugador</strong> (agarrado, trepando, cayendo) y compáralo con el original. En Tiger Road los robots decían OK con uno agarrado 8.219 fotogramas (lo normal, 72), porque el otro seguía avanzando.</li>
+<li><strong>Robots que usan el decorado:</strong> el azar casi nunca sube una escalera. Haz uno que vaya a cada escalera, cuerda o puerta, con enemigos vivos (<code>hund.lua</code> y <code>escal2.lua</code> de Tiger Road).</li>
 <li><strong>Prueba el paquete como lo recibe otro:</strong> parchea el ZIP original en una carpeta vacía, arranca ese paquete en MAME y comprueba que los CRC que da por malos son justo los de las ROM cambiadas.</li>
 <li>Si algo difiere, traza las dos versiones en esa vuelta y busca la primera instrucción distinta.</li>
 <li><strong>Si tocas código después de la batería, repítela sobre la ROM que vas a entregar.</strong> Lo probado es ese fichero, no el de hace dos cambios.</li>
@@ -1159,7 +1167,7 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 | <strong>Cabal, 3J</strong> (23 dic) | TAD/Seibu, 68000, paleta en RAM | completo con robots; <code>mamehacks.exe</code> sin compilar en Windows; probado por el usuario por encima | copia automática de P2, puerto nuevo, récord de P3, un MAME para todos | <code>ROMS/CABAL/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>1942</strong> (24 dic) | Z80 con bancos, PROM, planificador | completo con robots en las 32 fases; probado por el usuario por encima | contexto alterno, sprites en la interrupción, formación, PROM de color, sin escalón | <code>ROMS/1942/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Trojan</strong> (24 dic) | Z80 con bancos, paleta en RAM | completo con robots en las 12 fases, jefes 1–4 vencidos; probado por el usuario por encima | código en RAM, pasadas por objetivo, objetivo = autor, pruebas unitarias | <code>ROMS/TROJAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
-| <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; probado por el usuario por encima | pasadas por objetivo, reagrupar, barra por copia de fila, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
+| <strong>Tiger Road</strong> (24 dic) | 68000, paleta en RAM | completo con robots, jefes y final; probado por el usuario por encima; escaleras, agarre del gigante y fin de fase corregidos el 26, sin rejugar | pasadas por objetivo, reagrupar, barra por copia de fila, robots de escaleras, desensamblador 68000 | <code>ROMS/TIGER ROAD/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Rastan</strong> (24 dic) | Taito, 68000, paleta en RAM | completo con robots, 6 jefes y final; probado por el usuario por encima | contexto generado desde una lista, cámara por umbrales, sprites sin uso real, segunda figura con fichas en el final, montaje de sprites más rápido | <code>ROMS/RASTAN/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Ghouls'n Ghosts</strong> (24 dic) | CPS-1, 68000 | jugado por el usuario, bien lo probado (colores, iconos, magia y mapa corregidos después); jefes 4, 5 y Lucifer sin derrotar en pruebas | pasadas por objetivo, P2 en escenas desde el dibujante, plataformas y corrientes para dos, sumas compensadas | <code>ROMS/GHOULS N GHOSTS/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
 | <strong>Rygar</strong> (24 dic) | Tecmo, Z80 con ventana de banco, paleta en RAM | completo con robots en las 27 rondas, jefe y final; probado por el usuario por encima | punteros a ficha y cuerpo, gancho en la espera, cuerdas en pareja, código en la ventana, estados por ronda | <code>ROMS/RYGAR/NOTAS_JUEGO.md</code>, <code>fuente/</code> |
@@ -1371,13 +1379,19 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v21.md</code></td>
 </tr>
 <tr>
-<td><strong>v22</strong></td>
+<td>v22</td>
 <td>26-12-2026</td>
 <td>Repaso de Black Tiger: fallos dormidos del original, comparar el dibujo de los jefes, sumas de protección de Capcom; ya tiene prompt individual</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v22.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v22.md</code></td>
+</tr>
+<tr>
+<td><strong>v23</strong></td>
+<td>26-12-2026</td>
+<td>Repaso de Tiger Road tras probarlo: listas que gasta el jugador, agarres con cerrojo y vigilante, victoria intocable, medir la duración de cada estado</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v23.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 22 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 23 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

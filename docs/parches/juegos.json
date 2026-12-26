@@ -814,14 +814,14 @@
     "rom": "tre_02.6j",
     "size": 131072,
     "crc_original": "c394add0",
-    "crc_parcheado": "87d6eb7a",
+    "crc_parcheado": "71fcb686",
     "ips": "tre_02.6j.ips"
    },
    {
     "rom": "tre_04.6k",
     "size": 131072,
     "crc_original": "73bfbf4a",
-    "crc_parcheado": "fc342773",
+    "crc_parcheado": "c26ed8b7",
     "ips": "tre_04.6k.ips"
    }
   ],

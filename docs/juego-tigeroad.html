@@ -5,10 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html" class="act">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="tiger-road">Tiger Road</h1>
-<p><strong>Capcom, 1987</strong> · set <code>tigeroad</code> (US) · 68000 a 10 MHz · versión del 24-12-2026</p>
+<p><strong>Capcom, 1987</strong> · set <code>tigeroad</code> (US) · 68000 a 10 MHz · versión del 26-12-2026</p>
 <p>Dos monjes con hacha. El segundo lleva pantalón verde y, al volar, capa morada.</p>
 <blockquote>
 <p><strong>Jugado por el autor por encima, no a fondo.</strong> Va bastante bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+<p><strong>Corregido el 26-12-2026</strong> (sin rejugar aún por el autor): los dos pueden coger las escaleras, el gigante de la fase 1 ya no deja a nadie agarrado para siempre ni cuelga el juego, y la fase termina aunque estéis separados al morir el jefe. Si te descargaste la versión anterior, vuelve a parchear.</p>
 </blockquote>
 <div class="parcheador" data-juego="tigeroad"></div>
 
@@ -43,12 +44,15 @@
 <li><strong>Solo 2 cambios de jugador por fotograma:</strong> primero juegan P1 y los enemigos que van a por él; después, P2 y los suyos.</li>
 <li><strong>El monedero estaba bloqueado:</strong> el original no acepta monedas durante la partida. Se dejó abierto para poder entrar a mitad.</li>
 <li><strong>La barra de P2 la pinta el original:</strong> se guarda la fila de P1, se deja pintar, se copia debajo y se repone.</li>
+<li><strong>Una lista que se gasta:</strong> el jugador va tachando las escaleras al mirarlas. Con dos, el segundo encontraba la lista vacía y no podía subir.</li>
+<li><strong>El gigante distraído:</strong> agarraba a uno, le quedaba más cerca el otro y cambiaba de objetivo. El primero se quedaba en el aire sin que nadie lo soltara. Los robots no lo notaron, porque el otro seguía jugando.</li>
 <li><strong>Quien abre la salida manda:</strong> el código que viene después solo mira a un jugador, así que tiene que ser ese.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
-<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. 90.000 vueltas (con el monedero abierto en las dos).</li>
+<li><strong>A un jugador, idéntico al original</strong>, comparando la memoria vuelta a vuelta con las mismas entradas. 90.000 vueltas en la primera versión y unas 43.000 en la corregida, con el monedero abierto en las dos; en una partida difiere una vuelta suelta, en la tarea que escribe los textos.</li>
 <li>Dos robots por todos los tramos, los jefes de las cinco fases, el entrenamiento y el final, en MAME 0.264.</li>
+<li>Cada escalera de la fase 1 con los dos jugadores y el otro en 10 posiciones: 160 casos, todos bien (antes, 119).</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
@@ -57,5 +61,5 @@
 <li>A un jugador hay una diferencia: el monedero queda abierto.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/tigeroad"><code>fuente/tigeroad</code></a>: <code>tr2p.s</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/tigeroad/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/tigeroad"><code>fuente/tigeroad</code></a>: <code>tr2p.s</code>, <code>build.py</code>, <code>pruebas/</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/tigeroad/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

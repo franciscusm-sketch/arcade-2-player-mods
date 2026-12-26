@@ -1,4 +1,4 @@
-# Tiger Road, 2 jugadores simultáneos: notas técnicas (24-12-2026)
+# Tiger Road, 2 jugadores simultáneos: notas técnicas (24-12-2026, corregido el 26-12-2026)
 
 ## Ficha
 - Set `tigeroad` (programa `tre_02.6j` par + `tre_04.6k` impar, 256 KB). 68000 a 10 MHz sin cifrar, 166.000 ciclos por fotograma. Z80 de sonido por latch. **Sin** protección.
@@ -36,10 +36,19 @@
 - Puntos: bit 8 de la tarea = jugador. Marcador de P2: se pinta en la fila de P1, se copia a la suya y se repone.
 - Quien provoca la salida (`CD`) o el fin de fase (`C9`) pasa a ser el cargado.
 
-## Código
-`$34F84-$35FFF` y `$C0-$3FF` (vectores sin usar). `python3 fuente/build.py` (necesita `binutils-m68k-linux-gnu`) lee `tigeroad.zip` y escribe `roms/tigeroad.zip`; comprueba los bytes originales de los 40 ganchos.
+## Corregido el 26-12-2026 (tras probarlo el usuario)
+- **Escaleras** (`$144C`, solo eso hay en esa lista): la rutina del jugador **gasta** la lista `$53/$56` al recorrerla, y además cada escalera iba solo con el jugador más cercano. El otro no podía subir. Ahora se registran todas una vez y la lista se repone antes de cada jugador (`phase`, `esp/esn`).
+- **Gigante de 0.1** (`$18xxx`, `$3F(a6)` = agarrando): es el único que suelta a su presa, escribiendo 2 en `$621`. Cambiaba de objetivo a mitad del agarre, así que el agarrado se quedaba así para siempre y el golpe iba al otro; si este subía una escalera (`$61F`=8), salía con `$620`=4 y el juego se colgaba en `$AAD2`. Arreglo en tres partes:
+  - `tag`: quien tiene de objetivo a un agarrado (`$61F`=`$A`) no cambia.
+  - `h_gig` (`$18766`, `$1878A`, `$187B0`, `$187E2`): si el cargado ya no está agarrado, el gigante lo deja.
+  - `suelta`: a los 100 fotogramas sin que nadie lo suelte (lo normal son 72), cae solo.
+- **Victoria** (`$61E`=`$A`): la pone el jefe solo al jugador cargado. La reunión del rezagado se la quitaba si estaban separados, y la fase no acababa. `lejos` no actúa durante la victoria, y el otro no puede usar la salida (`phase`, `$D8`).
 
-## Pruebas (carpeta `fuente/pruebas`; ajustar las rutas de `run.py`)
+## Código
+`$34F84-$35FFF` y `$C0-$3FF` (vectores sin usar). `python3 fuente/build.py` (necesita `binutils-m68k-linux-gnu`) lee `tigeroad.zip` y escribe `roms/tigeroad.zip`; comprueba los bytes originales de los 44 ganchos.
+
+## Pruebas (carpeta `fuente/pruebas`; las rutas salen solas de la carpeta del juego)
 - `reg.py`: un jugador contra el original (con el monedero abierto), RAM + sprites + texto. Idéntico en 90.000 vueltas.
 - `fun.lua`: vidas, relevo, continue, récord, entrada a mitad, tiempo. `stress.py`: robots. `ruta.py`: jefes, victoria, entrenamiento y final.
+- `escaleras.py`: cada escalera de 0.1 con P1 y con P2 y el otro en 10 posiciones (160 casos). `hund.py`: robots con enemigos por las escaleras; mide el agarre más largo. `camara.py`: el quieto no se mueve.
 - **Saltos falsos**: entrar directo a 0.7, 1.10, 2.7 o 3.18 cuelga también el original (falta el diálogo del jefe). Tramos válidos: 0.0-0.7, 1.0-1.10, 2.0-2.7, 3.0-3.18, 4.0-4.3.

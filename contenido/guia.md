@@ -67,7 +67,8 @@ Esto es lo que al final hubo que hacer en todos los juegos, casi siempre porque 
 **Enemigos**
 
 - Cada enemigo apunta al jugador más cercano (al del mismo piso primero). Balas, golpes, trampas y fosos afectan a los dos.
-- Plataformas, ascensores y vehículos llevan a los dos.
+- Plataformas, ascensores y vehículos llevan a los dos. Escaleras y cuerdas, las puede coger cualquiera.
+- **El que agarra no se distrae:** si un enemigo sujeta a uno, no cambia de objetivo hasta soltarlo (Tiger Road).
 
 **Fases y escenas**
 

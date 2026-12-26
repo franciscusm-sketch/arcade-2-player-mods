@@ -1,0 +1,4 @@
+#!/bin/bash
+# v ini fin : listado compacto
+awk -v a=$1 -v b=$2 'function h(s,  i,n,c){n=0;s=tolower(s);for(i=1;i<=length(s);i++){c=index("0123456789abcdef",substr(s,i,1))-1;n=n*16+c}return n}
+/^;/{r=$0;next} /^[0-9a-f]+:/{x=h(substr($1,1,length($1)-1)); if(x>=h(a)&&x<h(b)){s=$0;gsub(/\(a5\)/,"",s);gsub(/lea\.l/,"lea",s);gsub(/movea/,"mova",s); if(r!=""){sub(/; (data )?/,"",r);s=s"   ;"substr(r,1,46)} print s} r=""}' /tmp/tr_out/g.lst

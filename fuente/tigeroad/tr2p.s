@@ -22,6 +22,9 @@
         .equ fy,    V+28
         .equ ph,    V+30
         .equ bsc,   V+32           | puntos antes del bonus
+        .equ esp,   V+36           | .w lista de escaleras de la primera pasada
+        .equ esn,   V+38           | .b cuantas
+        .equ hl,    V+40           | .b x2: fotogramas que lleva cada uno agarrado por el gigante
         .equ OS,    V+0x40         | 0x150
         .equ OG,    V+0x190        | 0x40
         .equ TB,    V+0x1d0        | 0x21a: bit0 objetivo, bit2 golpeado, bit3 por quien
@@ -261,6 +264,7 @@ h_play: tst.b   0x8d(a5)
 1:      jsr     0x2d16.w
         jmp     0x2c33c
 play2:  jbsr    joins
+        jbsr    suelta
         jbsr    sto
         move.b  0x17(a5),d0             | si no venimos del fotograma anterior, se reagrupan
         move.b  d0,d1
@@ -315,6 +319,44 @@ arrive: tst.b   2(a1)
         move.b  #1,(a1)
         jbra    spawn
 9:      rts
+
+| El gigante es el unico que suelta a quien agarra. Si desaparece (camara, muerte), se le suelta aqui.
+suelta: tst.b   vis(a5)
+        jbeq    9f
+        moveq   #0,d0
+        move.b  cur(a5),d0
+        lea     PL(a5),a0
+        jbsr    1f
+        eori.b  #1,d0
+        lea     OS(a5),a0
+1:      lea     hl(a5),a1
+        adda.w  d0,a1
+        cmpi.b  #0xa,3(a0)
+        jbne    2f
+        cmpi.b  #8,4(a0)
+        jbcs    2f
+        tst.b   5(a0)
+        jbne    2f
+        addq.b  #1,(a1)
+        cmpi.b  #100,(a1)               | un agarre normal dura 72
+        jbcs    9f
+        move.b  #0xa,4(a0)
+        move.b  #2,5(a0)                | cae desde un poco mas arriba, para no quedar dentro del suelo
+        addi.w  #0x28,0xa(a0)
+2:      clr.b   (a1)
+9:      rts
+
+h_gig:  subq.b  #1,0x24(a6)             | pasos del agarre del gigante
+        jbeq    1f
+        addq.l  #4,sp
+        rts
+1:      tst.b   vis(a5)
+        jbeq    2f
+        cmpi.b  #0xa,PL+3(a5)           | ya no lo tiene: que no mueva ni golpee al que este cargado
+        jbeq    2f
+        addq.l  #4,sp
+        jmp     0x1883e
+2:      rts
 
 joins:  jbsr    sto
         tst.b   (a1)
@@ -560,9 +602,26 @@ chkcd:  tst.b   0xcd(a5)                | salida, o fin de fase por jefe
         .endm
 
 phase:  jbsr    inp
-        LOOP 0x144c,12,0x20,b_e4d0
+        tst.b   ph(a5)                  | escaleras: son de los dos. La rutina del jugador gasta la lista ($53)
+        jbne    2f
+        lea     0x144c(a5),a6
+        moveq   #11,d7
+1:      tst.b   (a6)
+        jbeq    3f
+        jbsr    b_e4d0
+3:      lea     0x20(a6),a6
+        dbra    d7,1b
+        move.w  0x56(a5),esp(a5)
+        move.b  0x53(a5),esn(a5)
+2:      move.w  esp(a5),0x56(a5)
+        move.b  esn(a5),0x53(a5)
         LOOP 0x210c,2,0x40,b_231a
-        jsr     0x80d0
+        move.b  0xd8(a5),-(sp)
+        cmpi.b  #0xa,OS+2(a5)           | el otro esta en la escena de victoria: este no puede salir
+        jbne    1f
+        move.b  #1,0xd8(a5)
+1:      jsr     0x80d0
+        move.b  (sp)+,0xd8(a5)
         tst.b   0xc8(a5)
         jbeq    1f
         clr.b   0xc8(a5)
@@ -635,6 +694,14 @@ tag:    move.w  a6,d0
         add.b   d7,d0
         andi.b  #7,d0
         jbne    9f
+        lea     PL+3(a5),a1             | si su objetivo esta agarrado, no lo suelta por otro
+        move.b  cur(a5),d0
+        eor.b   d1,d0
+        btst    #0,d0
+        jbeq    1f
+        lea     OS+3(a5),a1
+1:      cmpi.b  #0xa,(a1)
+        jbeq    9f
         move.w  6(a6),d0
         move.w  d0,d2
         sub.w   PL+6(a5),d0
@@ -789,7 +856,11 @@ camara: move.w  PL+0x25-1(a5),d6        | byte bajo = $25 (en el suelo)
         jbra    setpx
 
 | rezagado: demasiado separados 1 s -> el que esta mas lejos de la salida se reune con el otro
-lejos:  lea     PL(a5),a0
+lejos:  cmpi.b  #0xa,PL+2(a5)           | escena de victoria: no se interrumpe
+        jbeq    8f
+        cmpi.b  #0xa,OS+2(a5)
+        jbeq    8f
+        lea     PL(a5),a0
         jbsr    mur
         jbeq    8f
         lea     OS(a5),a0

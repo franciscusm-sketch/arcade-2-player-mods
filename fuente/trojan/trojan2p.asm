@@ -2537,6 +2537,82 @@ REVIVE: ld b,2
  jp $0E5B
 .o: ld a,($C019)
  ret
+; pantalla de continuar a dos: el original pone siempre PUSH START y no borra INSERT COIN al meter la moneda
+@patch 0e3f | ld de,00008h / call 00048h
+ call R_PUS
+@res R_PUS
+ ld a,(TWOP)
+ and a
+ jr nz,.t
+ ld de,8
+ jp $0048
+.t: pop hl
+ jp $0E50
+@patch 0ef8 | ld a,(0c10eh) / and a
+ call R_CTN
+@res R_CTN
+ ld a,(TWOP)
+ and a
+ jr z,.o
+ call B0SEL
+ call CTX
+.o: ld a,($C10E)
+ and a
+ ret
+@sec CTX
+ ld a,($C019)          ; 1 = es el paso previo a la firma de P2
+ and a
+ ret nz
+ ld a,($C002)
+ and 7
+ ret nz
+ ld b,2                ; b = letrero de los dos lados: 0 y 2 GAME OVER, 1 START
+ ld a,($F80C)
+ rlca
+ jr nc,.l              ; sin continuar (DIP): solo GAME OVER
+ ld de,TCOI
+ ld a,($C030)
+ and a
+ jr z,.t
+ ld de,TPUS
+ ld a,($C002)
+ rlca
+ rlca
+ and 1
+ ld b,a
+.t: push bc
+ ld c,3
+ ld hl,$E226
+ call PRT
+ ld hl,$E2AB
+ ld de,TCRE
+ call PRT
+ ld a,($C030)
+ rrca
+ rrca
+ rrca
+ rrca
+ call .n
+ ld a,($C030)
+ call .n
+ pop bc
+.l: ld hl,$E069
+ ld de,TP1
+ call PON
+ ld hl,$E077
+ ld de,TP2
+ jp PON
+.n: and $0F
+ or $30
+ ld (hl),a
+ set 2,h
+ ld (hl),c
+ res 2,h
+ inc hl
+ ret
+TCOI: db "    INSERT COIN    @"
+TPUS: db "PUSH 1P OR 2P START@"
+TCRE: db "CREDIT @"
 @patch 0f46 | call 00f52h
  call R_CONT
 @res R_CONT
@@ -2829,7 +2905,7 @@ HUD2: ld a,(ACT0)
  jr nz,.f2
  ld hl,$E069
  ld de,TP1
- call .pon
+ call PON
 .f2: ld a,(ACT1)
  and a
  ret nz
@@ -2838,7 +2914,7 @@ HUD2: ld a,(ACT0)
  ret z
  ld hl,$E077
  ld de,TP2
-.pon: bit 0,b
+PON: bit 0,b
  jr nz,.z
  ld de,TGO
 .z: push hl

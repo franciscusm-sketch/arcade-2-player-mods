@@ -1,6 +1,6 @@
 # Trojan
 
-**Capcom, 1986** · set `trojan` (US set 1) · Z80 a 3 MHz con bancos · versión del 24-12-2026
+**Capcom, 1986** · set `trojan` (US set 1) · Z80 a 3 MHz con bancos · versión del 26-12-2026
 
 Dos guerreros con espada y escudo en las calles en ruinas. El original es **por turnos**; el parche los pone **a la vez**.
 
@@ -13,6 +13,19 @@ Dos guerreros con espada y escudo en las calles en ruinas. El original es **por 
 | ![Zona 1 a dos](img/trojan/zona1_a_dos.png) | ![Zona 2 a dos](img/trojan/zona2_a_dos.png) |
 | ![Zona 3 a dos](img/trojan/zona3_a_dos.png) | ![Zona 6 a dos](img/trojan/zona6_a_dos.png) |
 
+## Qué cambia en la jugabilidad
+
+| | Original | A dos |
+|---|---|---|
+| Turnos | uno detrás de otro | los dos a la vez |
+| Al caer uno | se repite el tramo | el otro sigue y el caído vuelve a su lado, con unos 3 segundos de inmunidad |
+| Al caer los dos | – | se repite el tramo |
+| Vidas, energía, puntos y vida extra | de cada uno | de cada uno |
+| Créditos | comunes | comunes; la pantalla de continuar dice cuántos quedan |
+| Puntos de un enemigo | del que juega | de quien lo mata |
+| Premios de fin de fase | del que juega | para los dos |
+| Continuar | sigue el que perdió | sigue quien pulse su START; el otro puede entrar después con otro crédito |
+
 ## Cómo se juega
 
 - **START 2** con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.
@@ -21,6 +34,14 @@ Dos guerreros con espada y escudo en las calles en ruinas. El original es **por 
 - La pantalla avanza con el que va delante. Si el otro se queda fuera o frena el avance, se reúne con él sin perder vida.
 - Los premios de fin de fase son para los dos. Cada enemigo va a por uno de los dos, y los dos firman su récord.
 - P2 va de rojo y dorado. No hay fuego amigo.
+
+## La pantalla de continuar
+
+El original escribe siempre PUSH START BUTTON, aunque no queden créditos. INSERT COIN solo sale si no hay ninguno, pero no se borra al meter la moneda, y acaban los dos mensajes a la vez. A dos no se sabía quién podía seguir. Ahora sale un solo mensaje, los créditos que quedan y un letrero en cada lado. A un jugador se deja como estaba.
+
+| Antes | Sin créditos | Con un crédito |
+|---|---|---|
+| ![Los dos mensajes a la vez](img/trojan/continuar_antes.png) | ![Insert coin, credit 00](img/trojan/continuar_sin.png) | ![Push 1P or 2P start, credit 01](img/trojan/continuar_con.png) |
 
 ## Lo interesante
 
@@ -37,11 +58,7 @@ Dos guerreros con espada y escudo en las calles en ruinas. El original es **por 
 - **A un jugador, idéntico al original**, comparando la memoria vuelta a vuelta con las mismas entradas. 5 partidas de 25.000 fotogramas.
 - **P2 solo contra el P1 original:** se comporta igual. En 15 de 18 partidas; en las otras 3, solo cambia una fracción de píxel de un enemigo.
 - Dos robots por las 12 fases, el final y la segunda vuelta. Partida a dos en MAME 0.264.
-- El autor lo ha jugado por encima en GroovyMAME 0.287, en Windows.
-
-## Pendiente de arreglar
-
-- **Al último en caer no le sale GAME OVER en su lado** en la pantalla de continuar: su barra se queda vacía, sin rótulo. No afecta a la partida.
+- El autor lo ha jugado por encima en GroovyMAME 0.287, en Windows. La pantalla de continuar nueva está probada con guiones, también en MAME 0.264.
 
 ## Límites conocidos
 
@@ -52,4 +69,4 @@ Dos guerreros con espada y escudo en las calles en ruinas. El original es **por 
 
 ## Código fuente
 
-[`fuente/trojan`]({{REPO}}/tree/main/fuente/trojan): `trojan2p.asm`, `build.py` y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/trojan/NOTAS_JUEGO.md).
+[`fuente/trojan`]({{REPO}}/tree/main/fuente/trojan): `trojan2p.asm`, `build.py`, su ensamblador (`asm.py`, `z80dis.py`) y [`NOTAS_JUEGO.md`]({{REPO}}/blob/main/fuente/trojan/NOTAS_JUEGO.md).

@@ -844,21 +844,21 @@
     "rom": "tb_04.10n",
     "size": 32768,
     "crc_original": "c1bbeb4e",
-    "crc_parcheado": "4633233a",
+    "crc_parcheado": "bb29ccc8",
     "ips": "tb_04.10n.ips"
    },
    {
     "rom": "tb_05.12n",
     "size": 32768,
     "crc_original": "9273b264",
-    "crc_parcheado": "285274e1",
+    "crc_parcheado": "ea060598",
     "ips": "tb_05.12n.ips"
    },
    {
     "rom": "tb_06.13n",
     "size": 32768,
     "crc_original": "d49592ef",
-    "crc_parcheado": "141a0aea",
+    "crc_parcheado": "d5204c90",
     "ips": "tb_06.13n.ips"
    }
   ],

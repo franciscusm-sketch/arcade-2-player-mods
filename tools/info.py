@@ -33,7 +33,7 @@ JUEGOS+=[
  dict(id='tigeroad',nombre='Tiger Road',anio=1987,fab='Capcom',set='tigeroad',cpu='68000',jug=2,
       estado='Completo',nota='Robots por todos los tramos, jefes y final. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='trojan',nombre='Trojan',anio=1986,fab='Capcom',set='trojan',cpu='Z80 con bancos',jug=2,
-      estado='Completo',nota='Robots por las 12 fases; jefes 1 a 4 vencidos. '+_P,mame='normal',fecha='24-12-2026'),
+      estado='Completo',nota='Robots por las 12 fases; jefes 1 a 4 vencidos. '+_P,mame='normal',fecha='26-12-2026'),
 ]
 JUEGOS+=[
  dict(id='arkanoid',nombre='Arkanoid',anio=1986,fab='Taito',set='arkanoid',cpu='Z80 + 68705',jug=2,

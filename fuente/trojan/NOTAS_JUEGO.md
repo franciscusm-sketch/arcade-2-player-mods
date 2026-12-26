@@ -22,13 +22,15 @@ son copias de las dos primeras con el nombre que usaba MAME 0.264.
 - Rutinas: 0DA4 jugando, 2185 jugador, 2B30 enemigos, 1DB2 y 6D18 objetos, 12A4 colisiones (4 fases, una por fotograma), 69B4 cámara, 28BF mapa, 2729 dibujo, 3ACE crear enemigos, 0048 encolar tarea, 7C27/7CAB fin de fase.
 
 ## El hack (`fuente/hack/trojan2p.asm`)
-- 41 parches. El código se ejecuta en RAM: `D800-DCFF` (ganchos, copiado al arrancar), `D140-D77B` y `CEA0-CF57` (motor, copiado al empezar partida: la demo pisa D000-D7FF).
-  Lo que se usa poco va en huecos del banco 0. Las imágenes del motor, en huecos del banco 3. Quedan 290 bytes de ROM y 135 + 13 de RAM.
+- 43 parches. El código se ejecuta en RAM: `D800-DCFF` (ganchos, copiado al arrancar), `D140-D77B` y `CEA0-CF57` (motor, copiado al empezar partida: la demo pisa D000-D7FF).
+  Lo que se usa poco va en huecos del banco 0. Las imágenes del motor, en huecos del banco 3. Quedan 105 bytes de ROM y 102 + 13 de RAM.
 - **Contexto simétrico:** el jugador cargado (`CUR`) está en sus direcciones de siempre; el otro, en `SH0`/`SH1` (60 bytes). Dos cambios por fotograma: jugador A, jugador B, pasada de B, pasada de A.
 - **Pasada:** cada enemigo la recibe solo en la de su objetivo (byte +63; al morir guarda quién lo mató). Las colisiones, en las dos. Los objetos, enteros en una.
 - **Puntos:** bit 7 del parámetro de la tarea 5.
 - **Cámara:** el jugador siempre se mueve y luego se restan los píxeles de la cámara a los dos. Si va uno solo, el camino del original.
 - **Sprites de P2:** en el hueco de un enemigo libre; si no hay, búfer `PB` y copia a sprites ocultos. Paleta 7, o la 3 en las fases 11 y 12.
+- **Pantalla de continuar a dos** (`CTX`, desde `0EF8`): se repinta cada 8 fotogramas según los créditos (`C030`). Sin créditos, INSERT COIN; con ellos, PUSH 1P OR 2P START. Debajo, CREDIT nn.
+  En los dos lados, GAME OVER, que alterna con 1P START / 2P START si hay créditos. A un jugador queda como el original: pone siempre PUSH START y no borra INSERT COIN al meter la moneda.
 - **Más rápidas que las del original (solo a dos, mismo resultado, comprobado con `unit.py`):** dibujo del muñeco, enemigos, colisión con el mapa y borrado de fichas.
 
 ## Trampas de este juego
@@ -40,10 +42,10 @@ son copias de las dos primeras con el nombre que usaba MAME 0.264.
 ## Pruebas (`fuente/`: `bash montar.sh`, `bash probar.sh`)
 - Uno solo: 5 partidas de 25.000 fotogramas con RAM, vídeo y sprites idénticos al original.
 - P2 solo contra P1 original: 18 partidas en las 6 zonas (unas 94.000 vueltas); iguales, salvo una fracción de píxel de un enemigo en la zona 2.
+- `cont.py`: pantalla de continuar, 9 comprobaciones (los dos órdenes de caída, moneda durante la cuenta, seguir con cada START, cuenta agotada).
 - 32 comprobaciones de funciones; 24 partidas de robots de 22.000 fotogramas por las 12 fases, el final y la segunda vuelta, sin escrituras fuera de sitio.
 - Jefes de las fases 1 a 4 vencidos por robots a dos con la energía rellenada. Los demás, solo vistos.
 - MAME 0.264 real: partida a dos. Jugado por encima por el usuario en GroovyMAME 0.287 de Windows. En 0.289 no se ha probado.
 
 ## Pendiente
-- Al último en caer no le sale GAME OVER en su lado en la pantalla de continuar (solo falta el rótulo).
 - P2 en la presentación, el mapa entre fases y el final. Jugar entera la segunda mitad con dos personas. Paquete HBMAME, si se pide.

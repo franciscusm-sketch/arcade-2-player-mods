@@ -31,6 +31,8 @@ Así P2 anda, salta, muere, celebra y coge objetos **con el código original**, 
 
 **La alternativa: copiar el código.** Si sobra ROM, un guion copia todas las rutinas del jugador y les cambia las direcciones. No hay que cambiar de contexto nunca. Así se hicieron R-Type (418 instrucciones cambiadas) y el tercer jugador de Cabal.
 
+**Lo más barato: otra ficha.** Si el juego ya es para dos y su código trabaja con un puntero a la ficha del jugador, P3 es una ficha más. Solo hay que arreglar los sitios que piensan «si no es P1, es P2». Así se hizo [Super Pang](juego-spang.html).
+
 Ojo con:
 
 - **Lo que no está en el bloque:** listas de "quién está montado en qué plataforma" o de cajas sólidas que guardan la dirección del jugador.
@@ -116,7 +118,7 @@ Seguir el **punto medio** de los dos parece lo lógico y es lo que peor funciona
 - **Código en la RAM:** si la placa puede ejecutarlo (Trojan), se copia ahí al arrancar y se llama desde cualquier banco.
 - **Relleno que no lo es, y al revés:** en Trojan, unos `FF` eran el final de un texto; en 1942, 2.800 bytes que parecían datos eran ruido.
 - **RAM libre:** no vale con verla vacía al principio. Hay que vigilarla durante partidas enteras, con todas las fases. Ojo también con lo que el juego **borra al cargar cada fase** (Hammerin' Harry borra un bloque entero).
-- Las instrucciones cifradas (Commando, Kicker) obligan a cifrar también el código nuevo, solo los bytes que se ejecutan.
+- Las instrucciones cifradas (Commando, Kicker, Super Pang) obligan a cifrar también el código nuevo, solo los bytes que se ejecutan.
 
 ## Rendimiento
 
@@ -137,6 +139,7 @@ Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.
 | Ghouls'n Ghosts | 68000 | 95–99 % |
 | Tiger Road | 68000 | sin pérdidas, salvo un pico aislado |
 | Cabal, a tres | 68000 | 100 % |
+| Super Pang, a tres | Z80 cifrado, el original usa el 62–66 % | 99,9 % |
 | Bionic Commando | 68000 | 98–100 %, peor segundo 58 % |
 | Black Tiger | Z80 | 92–98 %, a ratos 60 % con la pantalla muy cargada |
 | Flying Shark | 68000, el original usa el 40–58 % | 98–100 %, 96–97 % en lo más cargado |
@@ -165,7 +168,7 @@ Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria
 
 ## Trabajar en varios juegos a la vez
 
-Con veintitrés juegos, organizarse importa tanto como el código:
+Con veinticuatro juegos, organizarse importa tanto como el código:
 
 - **Un solo proyecto y un chat por juego.** Cada chat lee al empezar el prompt global y el de su juego.
 - **Lo que manda está en el disco, no en el chat:** código, montador, pruebas, notas y fallos pendientes. Así un chat nuevo puede seguir donde lo dejó otro.

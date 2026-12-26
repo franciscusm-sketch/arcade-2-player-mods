@@ -1,0 +1,160 @@
+<?xml version="1.0"?>
+<!-- Super Pang a 3 jugadores: trucos de prueba. Todos con condicion para no tocar la prueba de RAM del arranque -->
+<mamecheat version="1">
+  <cheat desc="Creditos infinitos">
+    <script state="run">
+      <action condition="(maincpu.pb@e080!=0) AND (maincpu.pb@fcff &lt; 8)">maincpu.pb@fce2=09</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e200!=0) AND (maincpu.pb@e260!=0)">maincpu.pb@e260=04</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND ((maincpu.pb@e200==1) OR (maincpu.pb@e200==3) OR (maincpu.pb@e200==4))">maincpu.pb@e200=04,maincpu.pb@e224=d2,maincpu.pb@e201=01</action>
+    </script>
+  </cheat>
+  <cheat desc="P1 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="2">Doble</item>
+      <item value="4">Gancho fijo (power)</item>
+      <item value="6">Vulcan</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e200!=0) AND (maincpu.pb@e200!=0)">maincpu.pb@e257=(maincpu.pb@e257 BAND f8)+param</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e280!=0) AND (maincpu.pb@e2e0!=0)">maincpu.pb@e2e0=04</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND ((maincpu.pb@e280==1) OR (maincpu.pb@e280==3) OR (maincpu.pb@e280==4))">maincpu.pb@e280=04,maincpu.pb@e2a4=d2,maincpu.pb@e281=01</action>
+    </script>
+  </cheat>
+  <cheat desc="P2 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="2">Doble</item>
+      <item value="4">Gancho fijo (power)</item>
+      <item value="6">Vulcan</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e280!=0) AND (maincpu.pb@e280!=0)">maincpu.pb@e2d7=(maincpu.pb@e2d7 BAND f8)+param</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 vidas infinitas">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e300!=0) AND (maincpu.pb@e360!=0)">maincpu.pb@e360=04</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 invencible">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND ((maincpu.pb@e300==1) OR (maincpu.pb@e300==3) OR (maincpu.pb@e300==4))">maincpu.pb@e300=04,maincpu.pb@e324=d2,maincpu.pb@e301=01</action>
+    </script>
+  </cheat>
+  <cheat desc="P3 arma">
+    <parameter>
+      <item value="0">Arpon</item>
+      <item value="2">Doble</item>
+      <item value="4">Gancho fijo (power)</item>
+      <item value="6">Vulcan</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e300!=0) AND (maincpu.pb@e300!=0)">maincpu.pb@e357=(maincpu.pb@e357 BAND f8)+param</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito (Tour)">
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pb@e1c0=20</action>
+    </script>
+  </cheat>
+  <cheat desc="Elegir la fase siguiente (Tour): se aplica al terminar la actual">
+    <parameter>
+      <item value="0">Fase 2</item>
+      <item value="1">Fase 3</item>
+      <item value="2">Fase 4</item>
+      <item value="3">Fase 5</item>
+      <item value="4">Fase 6</item>
+      <item value="5">Fase 7</item>
+      <item value="6">Fase 8</item>
+      <item value="7">Fase 9</item>
+      <item value="8">Fase 10</item>
+      <item value="9">Fase 11</item>
+      <item value="10">Fase 12</item>
+      <item value="11">Fase 13</item>
+      <item value="12">Fase 14</item>
+      <item value="13">Fase 15</item>
+      <item value="14">Fase 16</item>
+      <item value="15">Fase 17</item>
+      <item value="16">Fase 18</item>
+      <item value="17">Fase 19</item>
+      <item value="18">Fase 20</item>
+      <item value="19">Fase 21</item>
+      <item value="20">Fase 22</item>
+      <item value="21">Fase 23</item>
+      <item value="22">Fase 24</item>
+      <item value="23">Fase 25</item>
+      <item value="24">Fase 26</item>
+      <item value="25">Fase 27</item>
+      <item value="26">Fase 28</item>
+      <item value="27">Fase 29</item>
+      <item value="28">Fase 30</item>
+      <item value="29">Fase 31</item>
+      <item value="30">Fase 32</item>
+      <item value="31">Fase 33</item>
+      <item value="32">Fase 34</item>
+      <item value="33">Fase 35</item>
+      <item value="34">Fase 36</item>
+      <item value="35">Fase 37</item>
+      <item value="36">Fase 38</item>
+      <item value="37">Fase 39</item>
+      <item value="38">Fase 40</item>
+    </parameter>
+    <script state="run">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==12) AND (maincpu.pb@e081==2)">maincpu.pb@e099=param</action>
+    </script>
+  </cheat>
+  <cheat desc="Terminar la fase ahora (Tour)">
+    <script state="on">
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pb@e0a0=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ea00=0,maincpu.pb@ea1b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ea20=0,maincpu.pb@ea3b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ea40=0,maincpu.pb@ea5b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ea60=0,maincpu.pb@ea7b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ea80=0,maincpu.pb@ea9b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eaa0=0,maincpu.pb@eabb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eac0=0,maincpu.pb@eadb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eae0=0,maincpu.pb@eafb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eb00=0,maincpu.pb@eb1b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eb20=0,maincpu.pb@eb3b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eb40=0,maincpu.pb@eb5b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eb60=0,maincpu.pb@eb7b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eb80=0,maincpu.pb@eb9b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eba0=0,maincpu.pb@ebbb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ebc0=0,maincpu.pb@ebdb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ebe0=0,maincpu.pb@ebfb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ec00=0,maincpu.pb@ec1b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ec20=0,maincpu.pb@ec3b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ec40=0,maincpu.pb@ec5b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ec60=0,maincpu.pb@ec7b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ec80=0,maincpu.pb@ec9b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eca0=0,maincpu.pb@ecbb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ecc0=0,maincpu.pb@ecdb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ece0=0,maincpu.pb@ecfb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ed00=0,maincpu.pb@ed1b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ed20=0,maincpu.pb@ed3b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ed40=0,maincpu.pb@ed5b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ed60=0,maincpu.pb@ed7b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ed80=0,maincpu.pb@ed9b=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@eda0=0,maincpu.pb@edbb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@edc0=0,maincpu.pb@eddb=0</action>
+      <action condition="(maincpu.pb@e08a==1) AND (maincpu.pb@e09a==0) AND (maincpu.pb@e080==8) AND (maincpu.pb@e081==0)">maincpu.pd@ede0=0,maincpu.pb@edfb=0</action>
+    </script>
+  </cheat>
+</mamecheat>

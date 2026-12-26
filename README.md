@@ -27,10 +27,11 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Shinobi (Sega, 1987) | 2 | Completo |
 | Slap Fight (Toaplan, 1986) | 2 | Completo |
 | Solomon's Key (Tecmo, 1986) | 2 | Completo |
+| Super Pang (Mitchell / Capcom, 1990) | 3 | Completo, sin jugar aún (el 3.º necesita [este MAME](https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-spang.html#mame-para-tres-jugadores)) |
 | Tiger Road (Capcom, 1987) | 2 | Completo |
 | Trojan (Capcom, 1986) | 2 | Completo |
 
-Todos los ha probado el autor, varios por encima. En casi todos solo cambia que se juega a la vez; en **Arkanoid II** cambian también las reglas: las bolas se comparten y nadie muere mientras quede una.
+Todos los ha probado el autor, varios por encima, menos Super Pang, que es nuevo. En casi todos solo cambia que se juega a la vez; en **Arkanoid II** cambian también las reglas: las bolas se comparten y nadie muere mientras quede una.
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 

@@ -4,7 +4,7 @@
 
 Super Pang ya era de dos jugadores a la vez. Este parche añade **un tercero**, de verde, en sus dos modos: **Tour** (la historia, pantalla a pantalla) y **Panic** (no paran de salir globos).
 
-> **Sin jugar aún por personas.** Lo han probado robots en las 40 fases y en Panic. Si encuentras un fallo, [cuéntalo aquí]({{ISSUE}}).
+> **Jugado por el autor muy por encima.** Lo poco que probó iba bien, pero puede quedar algún fallo por pulir. Si encuentras uno, [cuéntalo aquí]({{ISSUE}}).
 
 {{PARCHEADOR}}
 

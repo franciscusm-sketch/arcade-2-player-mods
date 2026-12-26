@@ -49,7 +49,7 @@ JUEGOS+=[
  dict(id='rygar',nombre='Rygar',anio=1986,fab='Tecmo',set='rygar',cpu='Z80 con bancos',jug=2,
       estado='Completo',nota='Robots por las 27 rondas y el final. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='spang',nombre='Super Pang',anio=1990,fab='Mitchell / Capcom',set='spang',set_mame='spang3p',cpu='Z80 cifrado (Mitchell)',jug=3,
-      estado='Completo (3 jugadores), sin jugar aún',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. Robots por las 40 fases y el modo Panic.',mame='compilar',fecha='26-12-2026'),
+      estado='Completo (3 jugadores)',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. Robots por las 40 fases y el modo Panic. '+_P,mame='compilar',fecha='26-12-2026'),
  dict(id='slapfigh',nombre='Slap Fight',anio=1986,fab='Toaplan',set='slapfigh',alt='alcon',cpu='Z80 + 68705',jug=2,
       estado='Completo',nota='Robots por las 40 áreas. '+_P,mame='normal',fecha='26-12-2026'),
  dict(id='solomon',nombre="Solomon's Key",anio=1986,fab='Tecmo',set='solomon',cpu='Z80',jug=2,

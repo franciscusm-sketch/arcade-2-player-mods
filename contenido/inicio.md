@@ -20,7 +20,7 @@ Los vídeos son poco representativos de una partida real: los ha jugado una sola
 
 {{TABLA_JUEGOS}}
 
-Todos los ha probado el autor, varios de ellos por encima, menos [Super Pang](juego-spang.html), que es nuevo: van bastante bien, pero puede quedar algún detalle por pulir. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}).
+Todos los ha probado el autor, varios de ellos por encima: van bastante bien, pero puede quedar algún detalle por pulir. Ahí es donde más ayuda [avisar de un fallo]({{ISSUE}}).
 
 ## Cómo jugar, en 3 pasos
 

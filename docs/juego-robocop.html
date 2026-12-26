@@ -6,7 +6,10 @@
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html" class="act">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="robocop">RoboCop</h1>
 <p><strong>Data East, 1988</strong> · set <code>robocop</code> (World, rev. 4) · 68000 a 10 MHz + HuC6280 · versión del 21-12-2026</p>
-<p>Dos RoboCop a la vez; el segundo, dorado.</p>
+<p>Dos RoboCop a la vez; el segundo, dorado. El original es <strong>por turnos</strong>; el parche los pone <strong>a la vez</strong>.</p>
+<blockquote>
+<p><strong>Jugado por el autor por encima, no a fondo.</strong> Va muy bien, pero puede quedar algún fallo por pulir. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
 <div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/42g7b3zj9ZU" title="Vídeo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>
 <p class="pie">Partida jugada por el autor. <a href="https://www.youtube.com/watch?v=42g7b3zj9ZU">Ver en YouTube</a></p>
 
@@ -26,27 +29,93 @@
 </tr>
 </tbody>
 </table>
-<h2 id="como-se-juega-a-dos">Cómo se juega a dos</h2>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quién juega</td>
+<td>Uno, y el otro espera su turno</td>
+<td>Los dos a la vez, cada uno con su mando</td>
+</tr>
+<tr>
+<td>Energía, arma, munición y puntos</td>
+<td>Del que juega</td>
+<td><strong>De cada uno</strong>, con su marcador: J1 a la izquierda, J2 a la derecha</td>
+</tr>
+<tr>
+<td>Al quedarse sin energía</td>
+<td><em>Continue</em> o fin de partida</td>
+<td><strong>El otro sigue</strong>, sin cortar la música ni volver atrás. El caído vuelve con su START y un crédito, junto al compañero</td>
+</tr>
+<tr>
+<td>GAME OVER</td>
+<td>Al caer el que juega</td>
+<td>Solo cuando caen <strong>los dos</strong>. En el <em>continue</em> vale el START de cualquiera</td>
+</tr>
+<tr>
+<td>Tiempo de la fase</td>
+<td>Uno</td>
+<td><strong>Uno para los dos</strong></td>
+</tr>
+<tr>
+<td>Fin de fase</td>
+<td>Lo provoca el jugador</td>
+<td>Lo provoca cualquiera, y la fase espera unos 3 s a que el otro enfunde también</td>
+</tr>
+<tr>
+<td>Bonus de tiro</td>
+<td>Una mira</td>
+<td><strong>Dos miras.</strong> Los aciertos cuentan juntos y el premio de energía y puntos es para los dos</td>
+</tr>
+<tr>
+<td>Enemigos</td>
+<td>Van a por el jugador</td>
+<td>Van a por <strong>el más cercano</strong>; si te agarran, no cambian de presa</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li><strong>START 2</strong> con 2 créditos: los dos. En partida, el START del que falta le mete por 1 crédito, junto al compañero y con inmunidad.</li>
-<li>Energía, arma, munición, puntos y marcador de cada uno (J1 a la izquierda, J2 a la derecha).</li>
-<li>Si muere uno, el otro sigue sin tocar la música ni la fase. GAME OVER solo cuando caen los dos; cada uno firma su récord.</li>
-<li>Los textos se saltan con el botón de cualquiera. A dos pone READY? sin PLAYER 1.</li>
-<li><strong>Bonus de tiro con dos miras</strong>, aciertos en común y premio para los dos.</li>
-<li>Si alguien se queda fuera por arriba o por abajo 1,6 s (ascensores), se reúne con el otro.</li>
+<li><strong>Por qué así:</strong> RoboCop no tiene vidas, solo energía y <em>continue</em>; por eso el que cae vuelve con un crédito y no se pierde la partida del otro.</li>
+<li><strong>Al volver</strong>, el jugador tiene 2,8 s de inmunidad y conserva sus puntos.</li>
+<li><strong>Las armas</strong> que caen son para quien las coge. Los ascensores y plataformas llevan a los dos, juntos o por separado.</li>
+<li><strong>La cámara</strong> va al punto medio y no empuja a nadie fuera por los lados. Si uno se queda fuera por arriba o por abajo (ascensores) más de 1,6 s, aparece junto al otro.</li>
+<li>Con un solo jugador, nada de esto se aplica: es el juego original.</li>
+</ul>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 1</strong> empieza solo. <strong>START 2</strong> con 2 créditos, los dos. En partida, el START del que falta le mete por 1 crédito.</li>
+<li>Los textos y escenas se saltan con el botón de cualquiera. A dos, los rótulos dicen solo READY? y GAME OVER, sin número de jugador.</li>
+<li>Al acabar, cada uno firma su récord con su mando.</li>
+<li><code>PROBAR_CON_TRUCOS.bat</code> abre el juego con trucos (TAB &gt; Cheat): energía infinita de cada jugador, tiempo, créditos, armas e ir a cualquier fase.</li>
 </ul>
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
 <li><strong>La "protección" ayudó.</strong> Un segundo procesador (HuC6280) le dice al 68000 qué rutinas ejecutar en cada vuelta, con índices a una tabla. Cambiar punteros de esa tabla es el gancho ideal: una de las entradas era un <code>rts</code> libre.</li>
 <li>El HuC6280 también comprueba las balas enemigas contra el jugador. Para el jugador 2 se repite esa cuenta en el 68000 con las mismas tablas.</li>
-<li><strong>Paleta prestada en cada fotograma:</strong> la paleta de J2 se elige entre las que ningún otro sprite está usando en ese momento y se devuelve al soltarla. La primera opción era la del ED-209, el jefe de la fase 1.</li>
+<li><strong>Paleta prestada en cada fotograma:</strong> la de J2 se elige entre las que ningún otro sprite usa en ese momento, y se devuelve al soltarla. La primera versión usaba una fija que resultó ser la del ED-209, el jefe de la fase 1, y salía dorado (lo vio el autor jugando).</li>
 <li>El bucle principal espera 2 interrupciones por vuelta: sobra procesador.</li>
 </ul>
-<h2 id="limites">Límites</h2>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, idéntico al original:</strong> 6.133 vueltas con las mismas entradas dan la misma memoria y los mismos textos. Solo cambia que parpadea PUSH START en el hueco de J2 si sobran créditos.</li>
+<li>Robots a dos por las 7 fases y los dos bonus, más de 100.000 fotogramas sin cuelgues; vencieron a los jefes de las fases 1 y 5. Final del juego, créditos y récords de los dos, comprobados.</li>
+<li><strong>Colores:</strong> la paleta de cada sprite enemigo se comparó con la del juego original en todas las fases: cero diferencias.</li>
+<li>Música vigilada al morir cada uno: sigue sonando hasta que caen los dos.</li>
+<li>En MAME 0.289 sin modificar (compilado solo con este juego). Después, <strong>jugado por el autor</strong> en su MAME.</li>
+</ul>
+<h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
 <li>Al volver a entrar, el jugador conserva sus puntos.</li>
-<li>La grúa y los jefes de las fases 2, 3, 4, 6 y 7 no los ha vencido el robot de prueba: es lo primero que hay que mirar jugando.</li>
+<li>La grúa y los jefes de las fases 2, 3, 4, 6 y 7 no los han vencido los robots: los ha visto el autor jugando, pero no a fondo.</li>
+<li>Ya no hay partida por turnos: START 2 es siempre a la vez.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/robocop"><code>fuente/robocop</code></a>: <code>robo2p.s</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/robocop/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/robocop"><code>fuente/robocop</code></a>: <code>robo2p.s</code>, <code>build.py</code> (se monta con tu propia ROM; necesita las binutils de 68000) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/robocop/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

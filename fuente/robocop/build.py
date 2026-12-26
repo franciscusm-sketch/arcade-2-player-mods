@@ -1,4 +1,7 @@
-# Uso: python3 build.py  (necesita binutils-m68k-linux-gnu). Lee ../robocop.zip y escribe ../roms/robocop.zip
+# Monta RoboCop a 2 jugadores con TU robocop.zip original (set robocop, World rev. 4).
+# Uso: python3 build.py [robocop.zip original] [carpeta de salida]
+#   por defecto lee ./robocop.zip (o ../robocop.zip) y escribe roms/robocop.zip junto al original.
+# Necesita las binutils de 68000: en Linux o WSL, `sudo apt install binutils-m68k-linux-gnu`.
 import subprocess,struct,zipfile,sys,os,tempfile
 H=os.path.dirname(os.path.abspath(__file__)); R=os.path.dirname(H); BASE=0x3c400; T=tempfile.mkdtemp()
 def sh(*a): subprocess.run(a,check=True)
@@ -6,7 +9,10 @@ sh('m68k-linux-gnu-as','-m68000','--register-prefix-optional','--warn','-o',T+'/
 sh('m68k-linux-gnu-ld','-Ttext',hex(BASE),'-e','_start','-o',T+'/h.elf',T+'/h.o')
 sh('m68k-linux-gnu-objcopy','-O','binary',T+'/h.elf',T+'/h.bin')
 S={l.split()[2]:int(l.split()[0],16) for l in subprocess.check_output(['m68k-linux-gnu-nm',T+'/h.elf'],text=True).splitlines()}
-zi=zipfile.ZipFile(R+'/robocop.zip')
+ORIG=sys.argv[1] if len(sys.argv)>1 else next((x for x in (os.path.join(os.getcwd(),'robocop.zip'),H+'/robocop.zip',R+'/robocop.zip') if os.path.exists(x)),None)
+if not ORIG: sys.exit('No encuentro robocop.zip: pasalo como primer argumento')
+SAL=sys.argv[2] if len(sys.argv)>2 else os.path.join(os.path.dirname(os.path.abspath(ORIG)),'roms')
+zi=zipfile.ZipFile(ORIG)
 def ent(a,b):
     x=bytearray(0x20000); x[0::2]=zi.read(a); x[1::2]=zi.read(b); return bytes(x)
 o=ent('ep05-4.11c','ep01-4.11b')+ent('ep04-3','ep00-3'); p=bytearray(o); c=open(T+'/h.bin','rb').read()
@@ -52,10 +58,10 @@ call(0x1114,pcj(0x1114,0x1310),'h_vbl')
 patch(0x361a,o[0x361a:0x3624].hex(),b'\x4e\xb9'+A('h_rdmain')+b'\x4e\xba'+struct.pack('>H',0x3aea-0x3622))
 call(0x35c8,'4ebae2d8 4ebaea88','h_rdbon'); call(0x3a06,'4ebae190 303c0047','h_rdy')
 # ROM: mismos nombres y tamanos que el original
-os.makedirs(R+'/roms',exist_ok=True)
-zo=zipfile.ZipFile(R+'/roms/robocop.zip','w',zipfile.ZIP_DEFLATED)
+os.makedirs(SAL,exist_ok=True)
+zo=zipfile.ZipFile(SAL+'/robocop.zip','w',zipfile.ZIP_DEFLATED)
 new={'ep05-4.11c':p[0:0x20000:2],'ep01-4.11b':p[1:0x20000:2],'ep04-3':p[0x20000::2],'ep00-3':p[0x20001::2]}
 for i in zi.infolist():
     if '/' in i.filename: continue
     zo.writestr(zipfile.ZipInfo(i.filename,(1988,1,1,0,0,0)),bytes(new.get(i.filename,zi.read(i.filename))),zipfile.ZIP_DEFLATED)
-zo.close(); print('codigo %d bytes, libres %d, parches %d'%(len(c),0x40000-BASE-len(c),n))
+zo.close(); print('escrito',SAL+'/robocop.zip'); print('codigo %d bytes, libres %d, parches %d'%(len(c),0x40000-BASE-len(c),n))

@@ -1,7 +1,8 @@
 # RoboCop (Data East, 1988) a 2 jugadores simultáneos: notas
 
 **Set:** `robocop` (World, rev. 4). Programa: `ep05-4.11c` (par) + `ep01-4.11b` (impar) en `$00000`, `ep04-3` + `ep00-3` en `$20000`.
-**Estado:** jugable de principio a fin en las pruebas automáticas (MAME 0.289 reducido, sin vídeo ni sonido). Falta jugarlo en el MAME de verdad.
+**Estado (26-12-2026):** completo. Robots por las 7 fases, final y récords; el usuario lo ha jugado por encima y solo encontró el jefe de la fase 1 recoloreado (corregido el 21-12 con la paleta por fotograma). Los jefes de las fases 2, 3, 4, 6 y 7 y la grúa no los han vencido los robots.
+**Cómo seguir:** `prompt/PROMPT_ROBOCOP_2J.md`. Montar: `python3 trabajo/build.py` (lee `robocop.zip` y escribe `roms/robocop.zip`).
 
 ## Cómo se comporta
 - START1 = uno solo. START2 = los dos (2 créditos). En partida, el START del que falta le mete por 1 crédito, junto al compañero y con 80 vueltas (2,8 s) de inmunidad.

@@ -22,7 +22,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | En pruebas |
 | R-Type (Irem, 1987) | 2 | Completo |
 | Rastan (Taito, 1987) | 2 | Completo |
-| RoboCop (Data East, 1988) | 2 | Jugable |
+| RoboCop (Data East, 1988) | 2 | Completo |
 | Rygar (Tecmo, 1986) | 2 | Completo |
 | Shinobi (Sega, 1987) | 2 | Completo |
 | Slap Fight (Toaplan, 1986) | 2 | Completo |

@@ -83,6 +83,7 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 - **Cada página cuenta qué cambia en la jugabilidad:** quién muere y cuándo, qué se comparte, de quién son premios y puntos. Con reglas propias, tabla «original / a dos» y el porqué.
 - **Estado:** «sin jugar aún» si solo lo han jugado robots. Se quita cuando el usuario diga que lo ha probado.
 - El código publicado debe montarse solo, con la ROM del que lo baja. Pruébalo desde `fuente/<id>`.
+- **Los lanzadores de `docs/kit/` no llevan la ruta por defecto** (`DEFECTO`, la del MAME del usuario): es de su PC. Los de la carpeta de cada juego, sí.
 - El parcheador ya resuelve: ROM con dos nombres (`OTROS`), pieza interna de un chip que va dentro del zip (`EXTRA`) y set que vive en el zip del padre (`alt` en `info.py`).
 
 ## Pendiente

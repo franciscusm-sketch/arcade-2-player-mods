@@ -23,6 +23,8 @@ El paquete trae:
 
 Si tu romset es *split* (el clon por un lado y el juego padre por otro), elige **los dos zip** a la vez. Es el caso de Ghosts'n Goblins (`gngb.zip` + `gng.zip`) y Golden Axe (`goldnaxe1d.zip` + `goldnaxe.zip`).
 
+**Magician Lord** es de Neo Geo y necesita además la BIOS, `neogeo.zip`. Elígela junto a `maglord.zip`, o tenla en la carpeta `roms` de tu MAME.
+
 ## Controles
 
 | | Jugador 1 | Jugador 2 |

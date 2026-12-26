@@ -28,7 +28,7 @@ Manda la copia de `D:\CLAUDE\ROMS\prompt global`; la de `prompt/` en el reposito
 
 En los `.md` valen `{{PARCHEADOR}}`, `{{TABLA_JUEGOS}}`, `{{REPO}}` e `{{ISSUE}}`.
 
-**Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker pang rastan robocop rtype rygar shinobi slapfigh solomon spang tigeroad trojan`.
+**Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker maglord pang rastan robocop rtype rygar shinobi slapfigh solomon spang tigeroad trojan`.
 `goldnaxe`, `gng`, `robocop`, `commando` y `hharry` no están en `D`: si cambia su ROM, añádelos antes de generar el parche.
 
 **Secciones de una página:** entradilla, aviso de estado, vídeo si lo hay, `{{PARCHEADOR}}`, capturas, *Qué cambia en la jugabilidad*, *Cómo se juega*, *Lo interesante*, *Cómo se probó*, *Límites conocidos*, *Código fuente*. Modelo: `arknoid2.md`.
@@ -92,6 +92,7 @@ Para probarlo aquí sin Windows: Wine con el entorno limpio (`env -i PATH=... HO
 - El código publicado debe montarse solo, con la ROM del que lo baja. Pruébalo desde `fuente/<id>`.
 - **Los lanzadores de `docs/kit/` no llevan la ruta por defecto** (`DEFECTO`, la del MAME del usuario): es de su PC. Los de la carpeta de cada juego, sí.
 - El parcheador ya resuelve: ROM con dos nombres (`OTROS`), pieza interna de un chip que va dentro del zip (`EXTRA`) y set que vive en el zip del padre (`alt` en `info.py`).
+- **Neo Geo** (`maglord`; lista `NEOGEO` de `nuevos_juegos.py`): hace falta la BIOS, `neogeo.zip`, que no se toca. El lanzador la busca en el paquete y en el `roms` del MAME del usuario; quien elige los dos zip en el parcheador la lleva dentro. Dilo en la página, junto a `{{PARCHEADOR}}`.
 - **Varias versiones de un juego** (Ghosts'n Goblins: P2 morado o con los colores de P1):
   - **En `juegos.json`:** la entrada del juego lleva `variantes`, una lista de `{nombre, carpeta, bat, ficheros}`. `ficheros` solo trae las ROM que cambian respecto a la versión principal, con `crc_original`, `crc_parcheado` e `ips` (los IPS van en `docs/parches/<id>/<carpeta>/`).
   - **El parcheador:** mete cada versión en su carpeta de ROM dentro del paquete.

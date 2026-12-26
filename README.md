@@ -20,6 +20,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Green Beret (Konami, 1985) | 2 | Completo |
 | Hammerin' Harry (Irem, 1990) | 2 | Completo |
 | Kicker / Shao-lin's Road (Konami, 1985) | 2 | Jugable |
+| Magician Lord (Alpha Denshi / SNK, 1990) | 2 | Completo, sin jugar aún |
 | Pang (Mitchell, 1989) | 3 | Completo, sin jugar aún (el 3.º necesita [este MAME](https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-pang.html#mame-para-tres-jugadores)) |
 | R-Type (Irem, 1987) | 2 | Completo |
 | Rastan (Taito, 1987) | 2 | Completo |
@@ -32,7 +33,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | Tiger Road (Capcom, 1987) | 2 | Completo |
 | Trojan (Capcom, 1986) | 2 | Completo |
 
-Todos los ha probado el autor, varios por encima. En casi todos solo cambia que se juega a la vez; en **Arkanoid II** cambian también las reglas: las bolas se comparten y nadie muere mientras quede una.
+Los ha probado el autor, varios por encima, menos los que dicen «sin jugar aún»: esos solo los han jugado robots. En casi todos solo cambia que se juega a la vez; en **Arkanoid II** cambian también las reglas: las bolas se comparten y nadie muere mientras quede una.
 
 ![Hammerin' Harry a dos](docs/img/hharry/juego_a_dos.png)
 

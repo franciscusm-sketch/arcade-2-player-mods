@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magician Lord · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details open><summary class="sec">Juegos (26)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-maglord.html" class="act">Magician Lord</a><a href="juego-pang.html">Pang</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-spang.html">Super Pang</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a><details class="sub"><summary>Spectrum sin color clash</summary><a href="zx-sin-clash.html">Qué es</a><a href="zx-usar.html">Cómo se usa</a><a href="zx-modos.html">Qué hace cada modo</a><a href="zx-remasterizar.html">Remasterizar</a><a href="zx-prompt.html">Pedírselo a una IA</a><a href="zx-problemas.html">Resolver problemas</a><a href="zx-algoritmos.html">Cómo funciona</a><a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
+<main><h1 id="magician-lord">Magician Lord</h1>
+<p><strong>Alpha Denshi / SNK, 1990</strong> · Neo Geo, set <code>maglord</code> · 68000 a 12 MHz · versión del 26-12-2026</p>
+<p>Dos magos a la vez, donde antes se jugaba por turnos. El segundo va de rojo, y cada una de sus seis transformaciones tiene también su propio color. Es el primer juego de Neo Geo de esta web.</p>
+<blockquote>
+<p><strong>Sin jugar aún.</strong> De momento solo lo han jugado robots, así que puede haber fallos que ninguna prueba ha visto. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="maglord"></div>
+
+<blockquote>
+<p><strong>Elige dos zip a la vez:</strong> <code>maglord.zip</code> y <code>neogeo.zip</code> (la BIOS de Neo Geo, la misma para todos sus juegos). El parche no toca la BIOS, pero sin ella no arranca. Si ya la tienes en la carpeta <code>roms</code> de tu MAME, basta con <code>maglord.zip</code>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Castillo, a dos" src="img/maglord/a_dos_1.png" /></td>
+<td><img alt="Fase 3, a dos" src="img/maglord/a_dos_2.png" /></td>
+</tr>
+<tr>
+<td><img alt="Palacio, a dos" src="img/maglord/a_dos_3.png" /></td>
+<td><img alt="Uno de los jefes, a dos" src="img/maglord/jefe.png" /></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Las siete formas de P1 y P2" src="img/maglord/transformaciones.png" /></p>
+<p class="pie">El mago y las seis transformaciones: a la izquierda de cada pareja, P1; a la derecha, P2. Los colores de P2 los calcula el montador a partir de los originales.</p>
+
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnos</td>
+<td>alternos</td>
+<td>los dos a la vez; con uno, la misma partida que el original</td>
+</tr>
+<tr>
+<td>Vidas, energía, fuerza, orbes y puntos</td>
+<td>de cada uno</td>
+<td>de cada uno; los puntos, para quien dispara</td>
+</tr>
+<tr>
+<td>Si cae uno</td>
+<td>se vuelve al último punto de control</td>
+<td>reaparece junto al otro en 1 a 3 segundos, con un momento de inmunidad y la fuerza a cero</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>se vuelve al último punto de control</td>
+</tr>
+<tr>
+<td>Quedarse sin vidas</td>
+<td>turno del otro, o <em>continue</em></td>
+<td>el otro sigue; se vuelve con START y un crédito</td>
+</tr>
+<tr>
+<td>Enemigos</td>
+<td>van a por el jugador</td>
+<td>van a por el más cercano</td>
+</tr>
+<tr>
+<td>Puertas, elevadores y libros</td>
+<td>los usa el jugador</td>
+<td>los usa cualquiera, y el otro va con él</td>
+</tr>
+<tr>
+<td>Cámara</td>
+<td>sigue al jugador</td>
+<td>va al punto medio; en vertical manda el de abajo</td>
+</tr>
+</tbody>
+</table>
+<p>La dificultad es la misma, así que a dos es más fácil.</p>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 1</strong> empieza uno; <strong>START 2</strong>, dos (gasta dos créditos).</li>
+<li>El que falta entra cuando quiera con su START y un crédito.</li>
+<li>Si uno frena al otro contra el borde de la pantalla casi un segundo, o se queda fuera por arriba, aparece junto a su compañero.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Los dos jugaban ya en la primera ROM.</strong> En este juego casi todo son objetos con su propia rutina: jugador, disparos, enemigos. Basta con apuntar de quién es cada uno al crearlo y cargar los datos de su dueño, 14 bytes, antes de moverlo.</li>
+<li><strong>Quien toca la puerta manda.</strong> El código de puertas, elevadores y libros solo mira a un jugador. En vez de reescribirlo, el que la toca pasa a ser «el jugador» y el código original vale tal cual.</li>
+<li><strong>Un menú secreto como solar.</strong> La ROM lleva dentro un menú de depuración que en la máquina no puede salir. Sus 4 KB son ahora el código del segundo jugador.</li>
+<li><strong>El marcador se mueve solo.</strong> Todos los rótulos salen por la misma rutina. Con sumarle un desplazamiento, el marcador de P2 lo escribe el original.</li>
+<li><strong>El listado no lo contaba todo.</strong> Al desensamblar faltaban unas 9.000 instrucciones de enemigos, y con ellas una veintena de sitios que miraban solo a P1. Aparecieron buscando sus bytes directamente.</li>
+</ul>
+<h2 id="fallos-por-el-camino">Fallos por el camino</h2>
+<p>Todos los encontraron los robots, y todos están corregidos.</p>
+<p><strong>La puerta que se tragaba a los magos.</strong> Mientras se cruza una puerta, el juego pone una marca de «escena, sin mandos». Si la cruzaba P2, la marca se guardaba solo en uno de los dos, y al otro lado no volvía el control.</p>
+<table>
+<thead>
+<tr>
+<th>Antes</th>
+<th>Después</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Al otro lado de la puerta no hay nadie" src="img/maglord/puerta_antes.png" /></td>
+<td><img alt="Los dos al otro lado" src="img/maglord/puerta_despues.png" /></td>
+</tr>
+</tbody>
+</table>
+<p class="pie">La misma puerta con los mismos mandos. Para la imagen de la izquierda se ha quitado el arreglo de la versión final: es una sola instrucción.</p>
+
+<p><strong>El muerto que no terminaba de morir.</strong> A quien se sale de la pantalla se le congela, para que no caiga donde no hay suelo. Si salía justo mientras moría, su muerte no acababa nunca y la partida se quedaba esperando.</p>
+<p><strong>El disparo de más.</strong> Si un jugador dispara y no queda sitio para otro disparo, el juego lo deja pasar. Pero cuatro de los personajes volvían mal de esa rutina y el programa saltaba a cualquier parte. El fallo está en el original, donde no llega a darse; con dos disparando, sí.</p>
+<p><strong>Rescatado del foso.</strong> Juntar a los jugadores cuando uno se queda atrás está bien, salvo si el de abajo está cayendo a un foso: el otro aparecía a su lado, en el aire, y caían los dos.</p>
+<p><strong>El que se quedó en tierra.</strong> Tras vencer al jefe 7, el jugador sale volando detrás de él. Volaba uno y el otro se quedaba mirando.</p>
+<p><strong>La fiesta después del final.</strong> Al terminar el juego, P1 volvía al título y P2 seguía jugando solo.</p>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, la misma memoria que el original</strong> vuelta a vuelta, con las mismas entradas: 72.000 vueltas en seis partidas, de la fase 1 a la 6. Las fases 7 y 8 no se han comparado.</li>
+<li><strong>Dos robots,</strong> unas 180.000 vueltas por las 8 fases; las últimas 55.000, con la versión publicada, sin cuelgues.</li>
+<li>Puertas cruzadas por cada jugador, y jefes 1 a 7 vencidos a disparos. Para no alargar la prueba, los jefes empezaban casi sin energía. Con el jefe final se aguantó hasta agotar el tiempo; después, el final completo.</li>
+<li>Entrar a mitad, <em>GAME OVER</em> de uno, caída de los dos, continuar con cada START y récord de los dos.</li>
+<li><strong>Velocidad:</strong> 100 % en las 8 fases.</li>
+</ul>
+<p>Todo en MAME 0.264.</p>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Falta una partida con personas, y escuchar el sonido: las pruebas van en silencio.</li>
+<li>Las fases se han recorrido con robots y volando de puerta en puerta, no jugando cada camino entero.</li>
+<li>Quien reaparece sale encima de su compañero.</li>
+<li>La tarjeta de memoria guarda solo a uno de los dos.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/maglord"><code>fuente/maglord</code></a>: <code>ml2p.s</code> (el código nuevo), <code>ganchos.py</code> (los parches), <code>build.py</code> (el montador), <code>pruebas/</code> (los robots) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/maglord/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.
+Se monta con tu propia ROM: <code>SRCZIP=maglord.zip DSTZIP=salida.zip python3 build.py</code>. Necesita <code>binutils-m68k-linux-gnu</code>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Alpha Denshi, Capcom, Data East, Irem, Konami, Sega, SNK, TAD, Taito, Tecmo, Toaplan).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

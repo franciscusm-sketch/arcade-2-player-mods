@@ -25,6 +25,7 @@ D={
  'slapfigh':('SLAP FIGHT/alcon.zip','SLAP FIGHT/roms/slapfigh','SLAP FIGHT/cheat/slapfigh.xml',['a77_00.8p','a77_01.8n','a77_02.12d']),
  'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),
  'kicker':('KICKER/kicker.zip','KICKER/out/roms/kicker','KICKER/cheat/kicker.xml',['477l03.d9','477l04.d10','477l05.d11']),
+ 'maglord':('MAGICIAN LORD/maglord.zip','MAGICIAN LORD/roms/maglord.zip','MAGICIAN LORD/cheat/maglord.xml',['005-pg1.p1']),
  'trojan':('TROJAN/trojan.zip','TROJAN/roms/trojan','TROJAN/cheat/trojan.xml',['tb_04.10n','tb_05.12n','tb_06.13n']),
  'shinobi':('Shinobi/shinobi.zip','Shinobi/trabajo/salida/shinobi','Shinobi/trabajo/cheat/shinobi.xml',['epr-12008.26','epr-12009.25','epr-12010.43','epr-12011.42']),
 }
@@ -34,6 +35,7 @@ OTROS={'b02_18-1.p8':['b02_18-1.m8'],'b02_17-1.m8':['b02_17-1.p8']}
 _B=[dict(destino='m68705p5/bootstrap.bin',crc='f70a8620',tam=2048,desde=0x785,largo=115)]
 EXTRA={'arkanoid':_B,'slapfigh':_B}
 SON=('pang','spang')   # placa de Mitchell: P3 con un boton y tabla del chip de musica
+NEOGEO=('maglord',)     # la BIOS (neogeo.zip) puede estar en el paquete o en el MAME del usuario
 def lee(ruta,n):
     p=os.path.join(R,ruta)
     if p.endswith('.zip'):
@@ -58,6 +60,7 @@ for id in sys.argv[2:] or D:
     assert 'set "JUEGO=hharry"\n' in t; t=t.replace('set "JUEGO=hharry"\n',ini)
     if g.get('set_mame'): t=t.replace('echo  5 = moneda','echo  Para el tercer jugador hace falta mamehacks.exe (se descarga en la web).\necho  Con el MAME normal se juega a dos, como el original.\necho  P3: 3 = START, 7 = moneda, I K J L = mover, Ctrl der, Mayus der e Intro = botones.\necho  5 = moneda')
     if id in SON: t=t.replace(', Mayus der e Intro = botones',' = disparar').replace('-rompath "%AQUI%roms"','-rompath "%AQUI%roms;%DIRM%roms;%AQUI%roms_sonido"')
+    if id in NEOGEO: t=t.replace('-rompath "%AQUI%roms"','-rompath "%AQUI%roms;%DIRM%roms"')
     d='docs/kit/'+id; shutil.rmtree(d,ignore_errors=True); os.makedirs(d+'/cheat')
     open(f'{d}/{bat}','w',newline='\r\n',encoding='latin-1').write(t)
     for s in {g['set'],g.get('set_mame') or g['set']}: shutil.copyfile(os.path.join(R,tru),f'{d}/cheat/{s}.xml')

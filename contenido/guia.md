@@ -1,6 +1,6 @@
 # Cómo se convierte un arcade a 2 jugadores simultáneos
 
-Resumen de lo aprendido en veintitrés juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
+Resumen de lo aprendido en veintiséis juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
 
 ## El método
 
@@ -139,6 +139,7 @@ Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.
 | Ghouls'n Ghosts | 68000 | 95–99 % |
 | Tiger Road | 68000 | sin pérdidas, salvo un pico aislado |
 | Cabal, a tres | 68000 | 100 % |
+| Magician Lord | 68000 | 100 % |
 | Pang, a tres | Z80 cifrado | pierde lo mismo que el original, el 1,4 % |
 | Super Pang, a tres | Z80 cifrado, el original usa el 62–66 % | 99,9 % |
 | Bionic Commando | 68000 | 98–100 %, peor segundo 58 % |
@@ -169,7 +170,7 @@ Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria
 
 ## Trabajar en varios juegos a la vez
 
-Con veinticuatro juegos, organizarse importa tanto como el código:
+Con veintiséis juegos, organizarse importa tanto como el código:
 
 - **Un solo proyecto y un chat por juego.** Cada chat lee al empezar el prompt global y el de su juego.
 - **Lo que manda está en el disco, no en el chat:** código, montador, pruebas, notas y fallos pendientes. Así un chat nuevo puede seguir donde lo dejó otro.

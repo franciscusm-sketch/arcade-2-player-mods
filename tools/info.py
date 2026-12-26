@@ -48,6 +48,8 @@ JUEGOS+=[
       estado='Completo',nota='Robots por todas las zonas. '+_P,mame='normal',fecha='25-12-2026'),
  dict(id='rygar',nombre='Rygar',anio=1986,fab='Tecmo',set='rygar',cpu='Z80 con bancos',jug=2,
       estado='Completo',nota='Robots por las 27 rondas y el final. '+_P,mame='normal',fecha='26-12-2026'),
+ dict(id='maglord',nombre='Magician Lord',anio=1990,fab='Alpha Denshi / SNK',set='maglord',cpu='68000 (Neo Geo)',jug=2,
+      estado='Completo, sin jugar aún',nota='Elige también neogeo.zip, la BIOS. Robots por las 8 fases y el final; falta que lo jueguen personas.',mame='normal',fecha='26-12-2026'),
  dict(id='pang',nombre='Pang',anio=1989,fab='Mitchell',set='pang',set_mame='pang3p',cpu='Z80 cifrado (Mitchell)',jug=3,
       estado='Completo (3 jugadores), sin jugar aún',nota='El tercer jugador necesita el MAME preparado que se descarga en su página. Robots por las 50 fases y el final; falta que lo jueguen personas.',mame='compilar',fecha='26-12-2026'),
  dict(id='spang',nombre='Super Pang',anio=1990,fab='Mitchell / Capcom',set='spang',set_mame='spang3p',cpu='Z80 cifrado (Mitchell)',jug=3,

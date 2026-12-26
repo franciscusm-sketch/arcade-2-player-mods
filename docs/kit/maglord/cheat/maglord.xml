@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!-- Magician Lord, 2 jugadores simultaneos. Todos comprueban que hay partida en marcha (modo 2 de la BIOS y estado 1 del juego). -->
+<mamecheat version="1">
+  <cheat desc="P1 vidas infinitas"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@103B00=9</action></script></cheat>
+  <cheat desc="P1 invencible"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1) AND (maincpu.pb@103B09!=FF)">maincpu.pb@103B09=F1</action></script><script state="off"><action condition="maincpu.pb@103B09!=FF">maincpu.pb@103B09=0</action></script></cheat>
+  <cheat desc="P1 energia infinita"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1) AND (maincpu.pb@103B07!=0)">maincpu.pb@103B07=3</action></script></cheat>
+  <cheat desc="P1 fuerza al maximo"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@103B04=2</action></script></cheat>
+  <cheat desc=" "/>
+  <cheat desc="P2 vidas infinitas"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@103C00=9</action></script></cheat>
+  <cheat desc="P2 invencible"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1) AND (maincpu.pb@103C09!=FF)">maincpu.pb@103C09=F1</action></script><script state="off"><action condition="maincpu.pb@103C09!=FF">maincpu.pb@103C09=0</action></script></cheat>
+  <cheat desc="P2 energia infinita"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1) AND (maincpu.pb@103C07!=0)">maincpu.pb@103C07=3</action></script></cheat>
+  <cheat desc="P2 fuerza al maximo"><script state="run"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@103C04=2</action></script></cheat>
+  <cheat desc=" "/>
+  <cheat desc="Pasar a la fase siguiente"><script state="on"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@100C04=2</action></script></cheat>
+  <cheat desc="Ir a la fase">
+    <parameter min="1" max="8" step="1"/>
+    <script state="change"><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@100C05=(param-2)&amp;7</action><action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1)">maincpu.pb@100C04=2</action></script>
+  </cheat>
+  <cheat desc="Ir al jefe de la fase"><script state="on">
+    <action condition="(maincpu.pb@10FDAF==2) AND (maincpu.pb@100C04==1) AND (maincpu.pb@100C05 LT 7)">temp0=1</action>
+    <action condition="temp0==1">maincpu.pd@100C24=0</action><action condition="temp0==1">maincpu.pd@103B10=0</action><action condition="temp0==1">maincpu.pd@103C10=0</action>
+    <action condition="temp0==1">maincpu.pb@100C05=maincpu.pb@100C05|8</action><action condition="temp0==1">maincpu.pb@100C04=0</action><action>temp0=0</action>
+  </script></cheat>
+</mamecheat>

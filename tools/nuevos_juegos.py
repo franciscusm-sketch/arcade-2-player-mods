@@ -18,7 +18,7 @@ D={
  'arknoid2':('ARKANOID 1 y 2/arknoid2.zip','ARKANOID 1 y 2/ARKANOID 2/roms/arknoid2','ARKANOID 1 y 2/ARKANOID 2/cheat/arknoid2.xml',['b08__05.11c']),
  'bionicc':('BIONIC COMMANDO/bionicc.zip','BIONIC COMMANDO/roms/bionicc.zip','BIONIC COMMANDO/cheat/bionicc.xml',['tse_02.1a','tse_04.1b','tse_03.2a','tse_05.2b']),
  'blktiger':('BLACK TIGER/blktiger.zip','BLACK TIGER/roms/blktiger.zip','BLACK TIGER/cheat/blktiger.xml',['bdu-01a.5e','bdu-02a.6e','bdu-03a.8e']),
- 'fshark':('FLYING SHARKS/fshark.zip','FLYING SHARKS/FLYING_SHARKS_2J/roms/fshark','FLYING SHARKS/FLYING_SHARKS_2J/cheat/fshark.xml',['b02_18-1.p8','b02_17-1.m8']),
+ 'fshark':('FLYING SHARKS/fshark.zip','FLYING SHARKS/roms/fshark','FLYING SHARKS/cheat/fshark.xml',['b02_18-1.p8','b02_17-1.m8']),
  'rygar':('RYGAR/rygar.zip','RYGAR/roms/rygar','RYGAR/cheat/rygar.xml',['5.5p','cpu_5m.bin','cpu_5j.bin']),
  'slapfigh':('SLAP FIGHT/alcon.zip','SLAP FIGHT/roms/slapfigh','SLAP FIGHT/cheat/slapfigh.xml',['a77_00.8p','a77_01.8n','a77_02.12d']),
  'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),

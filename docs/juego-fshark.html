@@ -21,37 +21,123 @@
 </thead>
 <tbody>
 <tr>
-<td><img alt="Flying Shark a dos" src="img/fshark/a_dos_1.png" /></td>
-<td><img alt="Flying Shark a dos" src="img/fshark/a_dos_2.png" /></td>
+<td><img alt="Los dos biplanos en la pista de salida" src="img/fshark/a_dos_1.png" /></td>
+<td><img alt="Los dos biplanos sobre un poblado con tanques" src="img/fshark/a_dos_2.png" /></td>
 </tr>
 </tbody>
 </table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<p>Las reglas son las del original; solo se añade un compañero. Lo que hubo que decidir:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original (por turnos)</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Al morir</td>
+<td>Se corta la música y se repite el tramo</td>
+<td>Reapareces <strong>junto al compañero</strong>, con 3 segundos de inmunidad (parpadeas). La partida y la música siguen</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>Cada uno pierde su vida y se repite el tramo, como en el original</td>
+</tr>
+<tr>
+<td>A quién apuntan los enemigos</td>
+<td>Al único avión</td>
+<td><strong>Al más cercano</strong></td>
+</tr>
+<tr>
+<td>Puntos</td>
+<td>Tuyos</td>
+<td>De quien <strong>da el último golpe</strong>, también en las explosiones en cadena</td>
+</tr>
+<tr>
+<td>Bombas, arma y vidas extra</td>
+<td>Tuyas</td>
+<td><strong>De quien coge el objeto</strong></td>
+</tr>
+<tr>
+<td>Qué premios salen</td>
+<td>Según tu arma y tus bombas</td>
+<td>Según las <strong>del que menos tiene</strong></td>
+</tr>
+<tr>
+<td>Aterrizaje</td>
+<td>Aterrizas y cobras las bombas que te quedan</td>
+<td>Bajan <strong>en pareja</strong> y cada uno cobra las suyas (en pantalla sale el recuento de uno)</td>
+</tr>
+<tr>
+<td>Fuego amigo</td>
+<td>No hay</td>
+<td>Tampoco</td>
+</tr>
+<tr>
+<td>Sin vidas</td>
+<td>Fin de tu partida</td>
+<td>Quedas fuera, pero vuelves con tu START y un crédito, con 0 puntos</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Por qué así:</strong> repetir el tramo cada vez que cae uno castigaría al que sigue volando.</li>
+<li><strong>Los premios miran al que menos tiene</strong> porque, si mandara el que va mejor armado, el otro se quedaría sin mejoras.</li>
+<li>Con un solo jugador nada de esto se aplica: es el juego original.</li>
+</ul>
 <h2 id="como-se-juega">Cómo se juega</h2>
 <ul>
-<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito, y así vuelve también quien agota las vidas.</li>
-<li>Vidas, bombas, arma, disparos y puntos son de cada uno.</li>
-<li>Si cae uno, reaparece junto al otro con 3 segundos de inmunidad. Si caen los dos, se repite el tramo.</li>
-<li>Despegan y aterrizan en pareja, y cada uno cobra sus bombas.</li>
+<li><strong>START 2</strong> con 2 créditos empieza a dos. El que falta entra a mitad de partida con su START y un crédito.</li>
+<li>P1 es el avión azul; P2, el naranja, cada uno con su mando.</li>
+<li>Abajo, las vidas en la primera fila y las bombas en la segunda: P1 a la izquierda, P2 a la derecha.</li>
+<li>En la cuenta de <em>continue</em> sigue el que pulse su START; el otro puede entrar después.</li>
 <li>Si los dos hacen récord, firma primero P1 y después P2.</li>
 </ul>
+<p><img alt="Las dos firmas" src="img/fshark/firmas.png" /></p>
+<p class="pie">Los dos han hecho récord: primero firma el jugador 1 y después el 2.</p>
+
 <h2 id="lo-interesante">Lo interesante</h2>
 <ul>
-<li><strong>Pareja de vuelo:</strong> en despegues y aterrizajes manda uno con el código original y el otro le acompaña.</li>
+<li><strong>Pareja de vuelo:</strong> en despegues y aterrizajes manda uno, con el código original, y el otro le acompaña a 40 píxeles. Así no hubo que rehacer la escena.</li>
 <li><strong>Sin el escalón de velocidad:</strong> si una vuelta se pasaba de tiempo, el original perdía un fotograma entero. A dos se pasó de perder un 25 % en los picos a un 2–4 %.</li>
-<li><strong>ROM llena:</strong> el sitio sale de las pantallas de servicio, que se pierden.</li>
+<li><strong>ROM llena:</strong> los 4 KB de código nuevo ocupan el sitio de las pantallas de servicio, la prueba de memoria y textos que esta versión nunca enseña. Quedan 94 bytes libres.</li>
+<li><strong>El juego se vigila a sí mismo:</strong> relee 20 palabras sueltas de su código y suma toda la ROM a trozos mientras juegas. Si algo no cuadra, se estropea minutos después. El montador se niega a tocar esas palabras.</li>
+</ul>
+<p><img alt="Aproximación, pista y despegue en pareja" src="img/fshark/aterrizaje.png" /></p>
+<p class="pie">Aterrizaje a dos: se acercan juntos, ruedan por la pista y vuelven a despegar.</p>
+
+<h2 id="fallos-por-el-camino">Fallos por el camino</h2>
+<p><img alt="El suelo antes y después" src="img/fshark/fondo_antes_despues.png" /></p>
+<p class="pie">El primer arranque a dos (izquierda): los aviones volaban, pero el suelo eran rayas. Al quitar la prueba de memoria se borró también una tabla de 12 bytes que estaba en medio y decía de qué banco sale el fondo. También se separaron más los aviones, que salían pegados.</p>
+
+<p><img alt="El recuento antes y después" src="img/fshark/recuento_antes_despues.png" /></p>
+<p class="pie">El recuento de bombas del aterrizaje no acababa nunca y regalaba puntos sin parar: P1 iba por 167.960 (izquierda). Aprovechaba unos registros que dejaba preparados la rutina del marcador, y esa rutina ya no se ejecutaba.</p>
+
+<p>Otros dos no se ven en una captura y los encontraron las pruebas automáticas:</p>
+<ul>
+<li><strong>Balas congeladas:</strong> al entrar P2 a mitad de partida, los disparos que ya estaban en el aire se quedaban quietos para siempre. Era un atajo para ganar velocidad que no contaba con ellos.</li>
+<li><strong>Aviones sin mando:</strong> si acababa una partida a dos y la siguiente la empezaba uno solo, al entrar el segundo los dos aviones dejaban de responder. Quedaba puesta una marca de la partida anterior.</li>
 </ul>
 <h2 id="como-se-probo">Cómo se probó</h2>
 <ul>
-<li><strong>A un jugador, idéntico al original</strong> en 12.000 vueltas, con muertes y <em>continue</em>.</li>
-<li><strong>P2 solo contra el P1 original:</strong> iguales durante las tres vidas.</li>
-<li>Dos vueltas a dos por todas las zonas, en MAME 0.264. Velocidad del 98–100 %; en lo más cargado, 96–97 %.</li>
+<li><strong>A un jugador, idéntico al original:</strong> 12.000 vueltas con muertes y <em>continue</em>, y otras 60.000 por las 50 zonas, dan la misma memoria y los mismos sprites.</li>
+<li><strong>P2 solo contra el P1 original:</strong> la misma partida durante las tres vidas.</li>
+<li>22 comprobaciones de funciones, y dos robots por las 50 zonas y parte de la segunda ronda.</li>
+<li><strong>Velocidad:</strong> 98–100 % a dos; en lo más cargado, 96–97 %.</li>
+<li>Todo en MAME 0.264 sin modificar. Después, <strong>probado por el autor</strong> en su MAME.</li>
 </ul>
 <h2 id="limites-conocidos">Límites conocidos</h2>
 <ul>
-<li>Se pierden las pantallas de servicio y la prueba de memoria del arranque.</li>
-<li>Quien vuelve tras quedarse sin vidas empieza de 0.</li>
+<li>Se pierden las pantallas de servicio (rejilla y lista de DIP) y la prueba de memoria del arranque. Los DIP siguen funcionando desde el menú de MAME.</li>
+<li>Quien vuelve tras quedarse sin vidas empieza de 0, y los puntos de antes no se firman.</li>
 <li>Se dibujan como mucho 7 bombas por jugador, aunque puedes llevar 10.</li>
+<li>Ya no hay partida por turnos: START 2 es siempre a la vez.</li>
 </ul>
 <h2 id="codigo-fuente">Código fuente</h2>
-<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/fshark"><code>fuente/fshark</code></a>: <code>fs2p.s</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/fshark/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/fshark"><code>fuente/fshark</code></a>: <code>fs2p.s</code>, <code>build.py</code> y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/fshark/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p>
+<p>Para montarlo hace falta <code>binutils-m68k-linux-gnu</code>: descomprime tu <code>fshark.zip</code> en una carpeta y ejecuta <code>python3 build.py &lt;esa carpeta&gt; &lt;salida&gt;</code>. Comprueba que la ROM es la World.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

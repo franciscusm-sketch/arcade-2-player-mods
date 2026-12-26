@@ -16,7 +16,7 @@ Manda la copia de `D:\CLAUDE\ROMS\prompt global`; la de `prompt/` en el reposito
 | `tools/info.py` | nombre, año, set, CPU, estado, nota y fecha de cada juego: de aquí salen el menú y la tabla de la portada | **sí** |
 | `tools/nuevos_juegos.py` | diccionario `D`: zip original, ROM modificada, trucos y ficheros que cambian | solo juego nuevo o rutas |
 | `fuente/<id>/` | `NOTAS_JUEGO.md`, código, montador y su ensamblador | **sí**, copiado de la carpeta del juego |
-| `docs/img/<id>/` | capturas; en los Arkanoid, `a_dos_1.png` y `a_dos_2.png` (224×256) | sí |
+| `docs/img/<id>/` | capturas; en los Arkanoid, `a_dos_1.png` y `a_dos_2.png` (224×256). Ábrelas antes de subirlas: tienen que verse los dos jugadores | sí |
 | `prompt/` | el global de número más alto y este fichero; los demás, en `prompt/anteriores/` | sí |
 | `docs/descargas/mamehacks_<versión>.zip` | el MAME de tres jugadores, ya compilado (Cabal y Golden Axe) | solo si cambia; ver «El MAME compilado» |
 | `README.md` | portada de GitHub, con su propia tabla de juegos | **sí** |

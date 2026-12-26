@@ -1,4 +1,4 @@
-# Flying Shark a 2 jugadores: notas técnicas (25-12-2026)
+# Flying Shark a 2 jugadores: notas técnicas (26-12-2026)
 
 Set `fshark` (World). Driver `src/mame/toaplan/twincobr.cpp`. Montador: `fuente/build.py`. Código: `fuente/fs2p.s`.
 
@@ -36,14 +36,14 @@ Libre: 31a60–31f00 y 33a64–33fff (medido en dos vueltas completas). Pila: ha
 - **Rendimiento, solo a dos:** el avance de cada bala se calcula una vez (`VEC`) y, si una vuelta se pasa de tiempo, la siguiente empieza sin esperar otro fotograma (`IRQH`, `WAITH`).
 - **Color de P2:** paleta 28h (libre), la de P1 con rojo y azul cambiados. Se escribe al arrancar.
 
-## Probado (MAME 0.264, ROM definitiva salvo donde se dice)
-- Un jugador contra la original: RAM y sprites idénticos en 12.000 vueltas con muertes, fin de partida y continuación. Con la versión anterior a los dos últimos arreglos, también 60.000 vueltas por todas las zonas.
-- P2 solo contra P1 en la original: iguales durante las tres vidas, tres semillas (versión casi final).
-- 22 comprobaciones de funciones (`func.lua`), P2 entrando con balas en vuelo, dos vueltas por todas las zonas a dos, aterrizajes con muertes al azar.
+## Probado (MAME 0.264, con la ROM definitiva)
+- Un jugador contra la original: RAM y sprites idénticos en 12.000 vueltas con muertes, fin de partida y continuación. Y en 60.000 vueltas invencible, por las 50 zonas y parte de la segunda ronda (comparando una de cada cinco). Solo difieren al empezar unas direcciones del mapa que deja la demo.
+- P2 solo contra P1 en la original: iguales durante las tres vidas, con tres semillas; en una, un avión enemigo sale distinto dos vueltas (su azar mira la X de P1).
+- 22 comprobaciones de funciones (`func.lua`), P2 entrando con balas en vuelo, las 50 zonas a dos y parte de la segunda ronda, aterrizajes con muertes al azar.
 - Velocidad a dos: 98–100 %; en lo más cargado (zonas 42–44), 96–97 % (peor tramo de 4,5 s).
 
 ## Límites y pendientes
-- **Sin probar:** en GroovyMAME 0.287 de Windows, los `.bat` y jugando una persona.
+- El usuario lo ha probado en su GroovyMAME 0.287, por encima (26-12-2026). Falta jugarlo a fondo.
 - Quien vuelve con START empieza con los puntos a 0; los anteriores no se firman.
 - Se dibujan como mucho 7 bombas por jugador (se pueden tener 10).
 - El decorado de impactos en edificios sigue al jugador más cercano, no al que dispara.

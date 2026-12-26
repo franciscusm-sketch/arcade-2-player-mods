@@ -25,6 +25,7 @@ Parches para jugar a la vez, en el MAME normal, a recreativas que originalmente 
 | R-Type (Irem, 1987) | 2 | Completo |
 | Rastan (Taito, 1987) | 2 | Completo |
 | RoboCop (Data East, 1988) | 2 | Completo |
+| Rolling Thunder (Namco, 1986) | 2 | Completo, sin jugar aún |
 | Rygar (Tecmo, 1986) | 2 | Completo |
 | Shinobi (Sega, 1987) | 2 | Completo |
 | Slap Fight (Toaplan, 1986) | 2 | Completo |

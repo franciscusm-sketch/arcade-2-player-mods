@@ -28,7 +28,7 @@ Manda la copia de `D:\CLAUDE\ROMS\prompt global`; la de `prompt/` en el reposito
 
 En los `.md` valen `{{PARCHEADOR}}`, `{{TABLA_JUEGOS}}`, `{{REPO}}` e `{{ISSUE}}`.
 
-**Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker maglord pang rastan robocop rtype rygar shinobi slapfigh solomon spang tigeroad trojan`.
+**Id de los juegos:** `1942 arkanoid arknoid2 bionicc blktiger cabal commando fshark gberet ghouls gng goldnaxe hharry kicker maglord pang rastan robocop rthunder rtype rygar shinobi slapfigh solomon spang tigeroad trojan`.
 `goldnaxe`, `gng`, `robocop`, `commando` y `hharry` no están en `D`: si cambia su ROM, añádelos antes de generar el parche.
 
 **Secciones de una página:** entradilla, aviso de estado, vídeo si lo hay, `{{PARCHEADOR}}`, capturas, *Qué cambia en la jugabilidad*, *Cómo se juega*, *Lo interesante*, *Cómo se probó*, *Límites conocidos*, *Código fuente*. Modelo: `arknoid2.md`.

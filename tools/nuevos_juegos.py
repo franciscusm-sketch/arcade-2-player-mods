@@ -26,6 +26,7 @@ D={
  'solomon':("SOLOMON'S KEY/solomon.zip","SOLOMON'S KEY/SOLOMON_2P/roms/solomon","SOLOMON'S KEY/SOLOMON_2P/cheat/solomon.xml",['6.3f','7.3h','8.3jk']),
  'kicker':('KICKER/kicker.zip','KICKER/out/roms/kicker','KICKER/cheat/kicker.xml',['477l03.d9','477l04.d10','477l05.d11']),
  'maglord':('MAGICIAN LORD/maglord.zip','MAGICIAN LORD/roms/maglord.zip','MAGICIAN LORD/cheat/maglord.xml',['005-pg1.p1']),
+ 'rthunder':('ROLLING THUNDER/rthunder.zip','ROLLING THUNDER/roms/rthunder.zip','ROLLING THUNDER/cheat/rthunder.xml',['rt3_1b.9c','rt3_2b.12c','rt3_4.6b']),
  'trojan':('TROJAN/trojan.zip','TROJAN/roms/trojan','TROJAN/cheat/trojan.xml',['tb_04.10n','tb_05.12n','tb_06.13n']),
  'shinobi':('Shinobi/shinobi.zip','Shinobi/trabajo/salida/shinobi','Shinobi/trabajo/cheat/shinobi.xml',['epr-12008.26','epr-12009.25','epr-12010.43','epr-12011.42']),
 }

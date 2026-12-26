@@ -7,7 +7,7 @@ body:
     id: juego
     attributes:
       label: Juego
-      options: ["1942", "Arkanoid", "Arkanoid II", "Bionic Commando", "Black Tiger", "Cabal (3 jugadores)", "Commando", "Flying Shark", "Ghosts'n Goblins", "Ghouls'n Ghosts", "Golden Axe (3 jugadores)", "Green Beret", "Hammerin' Harry", "Kicker", "Magician Lord", "Pang (3 jugadores)", "R-Type", "Rastan", "RoboCop", "Rygar", "Shinobi", "Slap Fight", "Solomon's Key", "Super Pang (3 jugadores)", "Tiger Road", "Trojan"]
+      options: ["1942", "Arkanoid", "Arkanoid II", "Bionic Commando", "Black Tiger", "Cabal (3 jugadores)", "Commando", "Flying Shark", "Ghosts'n Goblins", "Ghouls'n Ghosts", "Golden Axe (3 jugadores)", "Green Beret", "Hammerin' Harry", "Kicker", "Magician Lord", "Pang (3 jugadores)", "R-Type", "Rastan", "RoboCop", "Rolling Thunder", "Rygar", "Shinobi", "Slap Fight", "Solomon's Key", "Super Pang (3 jugadores)", "Tiger Road", "Trojan"]
     validations: {required: true}
   - type: textarea
     id: que

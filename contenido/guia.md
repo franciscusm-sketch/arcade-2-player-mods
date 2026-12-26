@@ -1,6 +1,6 @@
 # Cómo se convierte un arcade a 2 jugadores simultáneos
 
-Resumen de lo aprendido en veintiséis juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
+Resumen de lo aprendido en veintisiete juegos, con cinco procesadores distintos. Los juegos cambian, pero **lo que hay que revisar es casi siempre lo mismo**. El detalle completo está en [el prompt](prompt.html); aquí va lo esencial.
 
 ## El método
 
@@ -29,7 +29,7 @@ Así P2 anda, salta, muere, celebra y coge objetos **con el código original**, 
 | Los enemigos leen un bloque pequeño (posición y estado) que se rellena para cada uno | 2 | Green Beret, Rastan, Hammerin' Harry |
 | Los enemigos ven a cada jugador en fotogramas alternos | 1 | 1942 |
 
-**La alternativa: copiar el código.** Si sobra ROM, un guion copia todas las rutinas del jugador y les cambia las direcciones. No hay que cambiar de contexto nunca. Así se hicieron R-Type (418 instrucciones cambiadas) y el tercer jugador de Cabal.
+**La alternativa: copiar el código.** Si sobra ROM, un guion copia todas las rutinas del jugador y les cambia las direcciones. No hay que cambiar de contexto nunca. Así se hicieron R-Type (418 instrucciones cambiadas) y el tercer jugador de Cabal. En [Rolling Thunder](juego-rthunder.html) se copian solo las rutinas que miran a P1 en una dirección fija; el resto se ejecuta dos veces.
 
 **Lo más barato: otra ficha.** Si el juego ya es para dos y su código trabaja con un puntero a la ficha del jugador, P3 es una ficha más. Solo hay que arreglar los sitios que piensan «si no es P1, es P2». Así se hicieron [Super Pang](juego-spang.html) y [Pang](juego-pang.html).
 
@@ -140,6 +140,7 @@ Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.
 | Tiger Road | 68000 | sin pérdidas, salvo un pico aislado |
 | Cabal, a tres | 68000 | 100 % |
 | Magician Lord | 68000 | 100 % |
+| Rolling Thunder | 2 × 6809, el original pierde hasta el 19 % | 99–100 %, 93–95 % en lo más cargado |
 | Pang, a tres | Z80 cifrado | pierde lo mismo que el original, el 1,4 % |
 | Super Pang, a tres | Z80 cifrado, el original usa el 62–66 % | 99,9 % |
 | Bionic Commando | 68000 | 98–100 %, peor segundo 58 % |
@@ -166,11 +167,12 @@ Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria
 - **Robots en desacuerdo:** uno avanza y otro quieto, cada uno para un lado, uno trepando. **Dos robots que avanzan juntos no ven nada:** así pasó Hammerin' Harry sus 45 tramos con la cámara rota.
 - **Jefes matados de verdad:** se baja la vida del jefe a 1 y se deja que el golpe y el fin de fase sean los del juego. Forzar el fin de fase a mano se salta justo lo que falla.
 - **Mirar las capturas uno mismo,** ampliadas. Fallos de color y restos de sprites solo se ven así.
+- **Contar los arranques.** Si la máquina se cuelga, su perro guardián la reinicia, el robot empieza otra partida y todo parece ir bien (Rolling Thunder).
 - **Cuando una prueba falla, sospecha también de la prueba:** repítela con la ROM original.
 
 ## Trabajar en varios juegos a la vez
 
-Con veintiséis juegos, organizarse importa tanto como el código:
+Con veintisiete juegos, organizarse importa tanto como el código:
 
 - **Un solo proyecto y un chat por juego.** Cada chat lee al empezar el prompt global y el de su juego.
 - **Lo que manda está en el disco, no en el chat:** código, montador, pruebas, notas y fallos pendientes. Así un chat nuevo puede seguir donde lo dejó otro.

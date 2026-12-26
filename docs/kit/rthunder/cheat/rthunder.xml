@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mamecheat version="1">
+  <cheat desc="Hombres infinitos P1">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and ((cpu1.pb@56EA==0) or (cpu1.pb@56EB!=0))">cpu1.pb@56C0=03</action></script>
+  </cheat>
+  <cheat desc="Hombres infinitos P2">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and (cpu1.pb@56EA==1) and (cpu1.pb@56EC!=0)">cpu1.pb@54A0=03</action></script>
+  </cheat>
+  <cheat desc="Invencible P1 (partida a dos)">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@56EA==1) and (cpu1.pb@56EB==1)">cpu1.pb@56EF=03</action></script>
+  </cheat>
+  <cheat desc="Invencible P2 (partida a dos)">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@56EA==1) and (cpu1.pb@56EC==1)">cpu1.pb@56F0=03</action></script>
+  </cheat>
+  <cheat desc="Energia infinita P1 (las balas matan igual)">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">cpu1.pb@56C1=40</action></script>
+  </cheat>
+  <cheat desc="Energia infinita P2 (las balas matan igual)">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and (cpu1.pb@56EA==1)">cpu1.pb@56DC=40</action></script>
+  </cheat>
+  <cheat desc="Balas infinitas P1">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">cpu1.pw@56CA=0099</action></script>
+  </cheat>
+  <cheat desc="Balas infinitas P2">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and (cpu1.pb@56EA==1)">cpu1.pw@56D3=0099</action></script>
+  </cheat>
+  <cheat desc="Ametralladora infinita P1">
+    <script state="run">
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">cpu1.pb@56CE=01</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">cpu1.pw@56CC=0099</action>
+    </script>
+  </cheat>
+  <cheat desc="Ametralladora infinita P2">
+    <script state="run">
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and (cpu1.pb@56EA==1)">cpu1.pb@56D7=01</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8) and (cpu1.pb@56EA==1)">cpu1.pw@56D5=0099</action>
+    </script>
+  </cheat>
+  <cheat desc="Tiempo infinito">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">cpu1.pw@5611=0120</action></script>
+  </cheat>
+  <cheat desc="Empezar en el area (activar antes de START)">
+    <parameter>
+      <item value="0x0">Historia 1 - Area 1</item>
+      <item value="0x1">Historia 1 - Area 2</item>
+      <item value="0x2">Historia 1 - Area 3</item>
+      <item value="0x3">Historia 1 - Area 4</item>
+      <item value="0x4">Historia 1 - Area 5</item>
+      <item value="0x5">Historia 2 - Area 6</item>
+      <item value="0x6">Historia 2 - Area 7</item>
+      <item value="0x7">Historia 2 - Area 8</item>
+      <item value="0x8">Historia 2 - Area 9</item>
+      <item value="0x9">Historia 2 - Area 10 (Maboo)</item>
+    </parameter>
+    <script state="run">
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2) and (cpu1.pb@5606!=0)">cpu1.pb@56C2=param/5</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2) and (cpu1.pb@5606!=0)">cpu1.pb@56C3=param/5+1</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2) and (cpu1.pb@5606!=0)">cpu1.pb@56C4=param%5</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2) and (cpu1.pb@5606!=0)">cpu1.pb@56C5=param+1+((param==9)*6)</action>
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2) and (cpu1.pb@5606!=0)">cpu1.pb@56D1=param+1</action>
+    </script>
+  </cheat>
+  <cheat desc="Empezar en la mitad del area (activar antes de START)">
+    <script state="run"><action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==2)">cpu1.pb@56CF=01</action></script>
+  </cheat>
+  <cheat desc="Saltar al area siguiente (jugando)" tempvariables="1">
+    <script state="on">
+      <action condition="(cpu1.pb@5602==6) and (cpu1.pb@5604==8)">temp0=1</action>
+      <action condition="(cpu1.pb@5602!=6) or (cpu1.pb@5604!=8)">temp0=0</action>
+      <action condition="(temp0==1)">cpu1.pb@5606=00</action>
+      <action condition="(temp0==1)">cpu1.pb@5607=00</action>
+      <action condition="(temp0==1)">cpu1.pb@5605=0x0b</action>
+      <action condition="(temp0==1)">cpu1.pb@5604=0x0b</action>
+    </script>
+  </cheat>
+</mamecheat>

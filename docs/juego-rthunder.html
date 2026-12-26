@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rolling Thunder · Arcades a 2 o 3 jugadores</title><link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>🕹</text></svg>"></head>
+<body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
+<nav><a class="logo" href="index.html">ARCADES<br><span>A 2 O 3 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><details open><summary class="sec">Juegos (27)</summary><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-maglord.html">Magician Lord</a><a href="juego-pang.html">Pang</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rthunder.html" class="act">Rolling Thunder</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-spang.html">Super Pang</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a></details><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a><details class="sub"><summary>Spectrum sin color clash</summary><a href="zx-sin-clash.html">Qué es</a><a href="zx-usar.html">Cómo se usa</a><a href="zx-modos.html">Qué hace cada modo</a><a href="zx-remasterizar.html">Remasterizar</a><a href="zx-prompt.html">Pedírselo a una IA</a><a href="zx-problemas.html">Resolver problemas</a><a href="zx-algoritmos.html">Cómo funciona</a><a href="spectrum-sin-clash/index.html">Abrir el emulador</a></details></nav><script>(function(){var n=document.querySelector("nav"),a=n.querySelector("a.act");if(a&&a.offsetTop+a.offsetHeight>n.clientHeight)n.scrollTop=a.offsetTop-n.clientHeight/2})()</script>
+<main><h1 id="rolling-thunder">Rolling Thunder</h1>
+<p><strong>Namco, 1986</strong> · set <code>rthunder</code> (rev 3) · 2 × 6809 a 1,536 MHz (placa Namco System 86) · versión del 26-12-2026</p>
+<p>Dos agentes a la vez contra Geldra, donde antes se jugaba por turnos. P1 lleva camisa roja; P2, azul.</p>
+<blockquote>
+<p><strong>Sin jugar aún.</strong> De momento solo lo han jugado robots, así que puede haber fallos que ninguna prueba ha visto. Si encuentras uno, <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">cuéntalo aquí</a>.</p>
+</blockquote>
+<div class="parcheador" data-juego="rthunder"></div>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Área 1, a dos" src="img/rthunder/a_dos_1.png" /></td>
+<td><img alt="Área 2, a dos" src="img/rthunder/a_dos_2.png" /></td>
+</tr>
+<tr>
+<td><img alt="Área 3, a dos" src="img/rthunder/a_dos_3.png" /></td>
+<td><img alt="Área 5, a dos" src="img/rthunder/a_dos_4.png" /></td>
+</tr>
+</tbody>
+</table>
+<h2 id="que-cambia-en-la-jugabilidad">Qué cambia en la jugabilidad</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Original</th>
+<th>A dos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turnos</td>
+<td>alternos</td>
+<td>los dos a la vez; con uno, la misma partida que el original</td>
+</tr>
+<tr>
+<td>Vidas, energía, balas, ametralladora y puntos</td>
+<td>de cada uno</td>
+<td>de cada uno; los puntos, para quien dispara</td>
+</tr>
+<tr>
+<td>Si cae uno</td>
+<td>se repite el tramo</td>
+<td>vuelve junto al otro al cabo de 1 segundo, con 3 de inmunidad</td>
+</tr>
+<tr>
+<td>Si caen los dos</td>
+<td>—</td>
+<td>se repite el tramo</td>
+</tr>
+<tr>
+<td>Quedarse sin vidas</td>
+<td>turno del otro, o continuar</td>
+<td>el otro sigue; se vuelve con START y un crédito</td>
+</tr>
+<tr>
+<td>Enemigos</td>
+<td>van a por el jugador</td>
+<td>van a por el más cercano</td>
+</tr>
+<tr>
+<td>Puertas y munición</td>
+<td>las usa el jugador</td>
+<td>entra uno cada vez, y la munición es de quien la coge</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>del jugador</td>
+<td>el mismo para los dos</td>
+</tr>
+<tr>
+<td>Cámara</td>
+<td>sigue al jugador</td>
+<td>no deja a nadie fuera de la pantalla</td>
+</tr>
+</tbody>
+</table>
+<p>La dificultad es la misma, así que a dos es más fácil.</p>
+<h2 id="como-se-juega">Cómo se juega</h2>
+<ul>
+<li><strong>START 1</strong> empieza uno; <strong>START 2</strong>, dos (gasta dos créditos).</li>
+<li>El que falta entra cuando quiera con su START y un crédito.</li>
+<li>Si uno frena al otro contra el borde 0,7 segundos, aparece junto a su compañero. Si cada uno tira para su lado, no pasa nada: la cámara se queda quieta.</li>
+<li>Al acabar firman los dos, y continúa quien pulse su START.</li>
+</ul>
+<h2 id="lo-interesante">Lo interesante</h2>
+<ul>
+<li><strong>Dos procesadores que se esperan.</strong> Uno mueve a los jugadores y otro lleva el marcador y parte de los enemigos, y se turnan sesenta veces por segundo. P2 usa el código de P1, y sus datos solo se cambian mientras el otro procesador está parado.</li>
+<li><strong>La cámara solo sabe decir «no».</strong> Antes de mover el fondo, el juego pregunta si queda mapa. Si avanzar dejaría fuera al compañero, ahora contesta que no queda, y el jugador anda por la pantalla como al final del área.</li>
+<li><strong>Una compra que nadie usaba.</strong> El microcontrolador de las monedas ya sabía cobrar créditos en plena partida, pero el juego nunca se lo pide. Cobraba 3; con 9 bytes cobra 1, y así entra el segundo jugador.</li>
+<li><strong>P2 es el último enemigo.</strong> Ocupa la ficha 39 y última de la tabla de enemigos, que ahora solo reparte las demás.</li>
+<li><strong>El fotograma perdido.</strong> Si una vuelta se alarga, el original borra el aviso del fotograma siguiente y lo pierde entero. A dos, el aviso se atiende al entrar: en la zona más cargada, de un 30 % de fotogramas perdidos se pasó a un 6 %.</li>
+</ul>
+<h2 id="fallos-por-el-camino">Fallos por el camino</h2>
+<p>Todos los encontraron las pruebas, y todos están corregidos.</p>
+<p><strong>El reinicio silencioso.</strong> La máquina se reiniciaba sola de vez en cuando, y como el robot volvía a empezar la partida, parecía que todo iba bien. Se vio al contar cuántas veces arrancaba.</p>
+<p><strong>Uno de los reinicios ya estaba en el original.</strong> Los enemigos se crean por pasos. Si el fotograma cambia justo a mitad, el juego ve uno a medio hacer, lo borra y pierde la cuenta. Es rarísimo, pero ahora no puede pasar, tampoco con un jugador.</p>
+<p><strong>Un enemigo en el sitio de P2.</strong> Con la tabla llena, un enemigo se quedaba con la ficha de P2 mientras este esperaba para volver.</p>
+<p><strong>Dos en la misma puerta.</strong> Si entraban a la vez a por munición, se la cruzaban. Por eso ahora entra uno cada vez.</p>
+<h2 id="como-se-probo">Cómo se probó</h2>
+<ul>
+<li><strong>A un jugador, comparado con el original</strong> con las mismas entradas: igual, salvo de 1 a 3 momentos por cada 4.000 en que un enemigo o un trozo de fondo se carga un fotograma antes.</li>
+<li><strong>P2 solo contra el P1 original:</strong> se comporta igual en las 10 áreas.</li>
+<li><strong>Dos robots</strong> por las 10 áreas, el jefe final, el final y la vuelta al título.</li>
+<li><strong>36 partidas largas a dos,</strong> sin cuelgues ni reinicios.</li>
+<li>Entrar a mitad, caer uno, caer los dos, firmar y continuar con cada START.</li>
+<li><strong>Velocidad:</strong> 99–100 %; en lo más cargado del área 6, 93–95 %. Ahí el original, con uno, baja al 81 %.</li>
+</ul>
+<p>Todo en MAME 0.264.</p>
+<h2 id="limites-conocidos">Límites conocidos</h2>
+<ul>
+<li>Falta una partida con personas, y escuchar el sonido: las pruebas van en silencio.</li>
+<li>Los robots no llegaron a la salida de las áreas 4, 7 y 8; con un solo jugador tampoco. La 2 y la 10 las acabaron empezando a mitad.</li>
+<li>La cara de P2 sale oscura. Los colores están en una memoria fija de la placa, y ese es el juego de colores que mejor le queda.</li>
+</ul>
+<h2 id="codigo-fuente">Código fuente</h2>
+<p><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/fuente/rthunder"><code>fuente/rthunder</code></a>: <code>cpu1.asm</code> y <code>cpu2.asm</code> (el código nuevo de cada procesador), <code>build.py</code> (el montador), <code>tools/</code> (ensamblador y desensamblador), <code>pruebas/</code> (los robots) y <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/fuente/rthunder/NOTAS_JUEGO.md"><code>NOTAS_JUEGO.md</code></a>.</p>
+<p>Se monta con eso y tu ROM: <code>python3 build.py rthunder.zip salida</code>. Solo necesita Python.</p><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Alpha Denshi, Capcom, Data East, Irem, Konami, Namco, Sega, SNK, TAD, Taito, Tecmo, Toaplan).
+Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

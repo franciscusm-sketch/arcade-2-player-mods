@@ -1,0 +1,1 @@
+dofile('work/lib.lua') run(function() for k=1,8 do wait(1500) local h=0 for a=0x4400,0x48ff do h=(h*31+r(a))%4294967291 end pr('f%d %02x/%02x %08x x%04x',frame(),r(0x5602),r(0x5604),h,r16(0x440a)) end quit() end)

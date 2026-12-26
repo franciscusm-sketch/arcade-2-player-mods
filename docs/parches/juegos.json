@@ -721,6 +721,43 @@
   "leeme": "RoboCop (Data East, 1988) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_ROBOCOP_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-robocop.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
  },
  {
+  "id": "rthunder",
+  "set": "rthunder",
+  "ficheros": [
+   {
+    "rom": "rt3_1b.9c",
+    "size": 32768,
+    "crc_original": "7d252a1b",
+    "crc_parcheado": "f335d57d",
+    "ips": "rt3_1b.9c.ips"
+   },
+   {
+    "rom": "rt3_2b.12c",
+    "size": 32768,
+    "crc_original": "a7ea46ee",
+    "crc_parcheado": "ded59421",
+    "ips": "rt3_2b.12c.ips"
+   },
+   {
+    "rom": "rt3_4.6b",
+    "size": 32768,
+    "crc_original": "00cf293f",
+    "crc_parcheado": "a86739e9",
+    "ips": "rt3_4.6b.ips"
+   }
+  ],
+  "nombre": "Rolling Thunder",
+  "alt": null,
+  "kit": [
+   "JUGAR_ROLLING_THUNDER_2J.bat",
+   "PROBAR_CON_TRUCOS.bat",
+   "cheat/rthunder.xml"
+  ],
+  "bat": "JUGAR_ROLLING_THUNDER_2J.bat",
+  "carpeta": "Rolling_Thunder_2J",
+  "leeme": "Rolling Thunder (Namco, 1986) para 2 jugadores a la vez\n============================================================\n\n1. Abre JUGAR_ROLLING_THUNDER_2J.bat. La primera vez te pide donde esta mame.exe: arrastralo a la ventana\n   y pulsa INTRO. Lo recuerda en mame_ruta.txt.\n2. MAME avisa de que la suma (CRC) de algunas ROM no coincide: es normal, son las\n   modificadas. Pulsa una tecla.\n3. 5 = moneda P1, 6 = moneda P2, 1 = START P1, 2 = START P2. START 2 con 2 creditos\n   empieza a dos; el que falta entra a mitad de partida con su START.\n   PROBAR_CON_TRUCOS.bat: igual, con trucos (TAB > Cheat dentro del juego).\n\nMas informacion, capturas y fallos conocidos:\n  https://franciscusm-sketch.github.io/arcade-2-player-mods/juego-rthunder.html\nSi encuentras un fallo:\n  https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml\n"
+ },
+ {
   "id": "rygar",
   "set": "rygar",
   "ficheros": [

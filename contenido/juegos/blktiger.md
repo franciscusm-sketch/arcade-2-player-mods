@@ -24,7 +24,8 @@ Dos bárbaros con mayal y cuchillos. El segundo va de verde. El original es **po
 ## Lo interesante
 
 - **Una cámara para cada uno:** en el original no se mueve el jugador, sino el fondo. Cada bárbaro cree tener su propia cámara y la de verdad es la media.
-- **Colores prestados que tenían dueño:** la paleta de P2 parecía libre en las 8 fases, pero la usan los jefes grandes. Con ellos, P2 cambia a otra.
+- **Colores prestados que tenían dueño:** la paleta de P2 parecía libre en las 8 fases, pero la usan los jefes grandes. Con ellos, P2 cambia a otra. Los robots mataron a los 8 jefes sin notarlo: se vio al mirar las capturas.
+- **Un fallo dormido del original:** a veces cambia el comportamiento de un objeto que ya no existe y toca al que ocupa su sitio. A dos salía más; está protegido solo en ese modo.
 - **Casi sin sitio:** quedan 117 bytes libres en la parte fija de la ROM.
 
 ## Cómo se probó
@@ -32,6 +33,7 @@ Dos bárbaros con mayal y cuchillos. El segundo va de verde. El original es **po
 - **A un jugador, idéntico al original** en 16 partidas de 12.000 fotogramas.
 - Robots en todas las zonas de las 8 fases, y los 8 jefes vencidos por P1 y por P2, en un emulador propio.
 - En MAME 0.264: partida a dos, mandos y un jefe.
+- El autor, por encima, en su GroovyMAME 0.287. Falta una partida completa jugada a mano.
 
 ## Límites conocidos
 

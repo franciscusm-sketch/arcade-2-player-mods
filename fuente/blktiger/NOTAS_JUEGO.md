@@ -26,7 +26,7 @@ Objetos: `F520` (33 × 32 bytes), `F940` (15 × 48), jefes `FB60` (modo 2) y `FA
 - RAM del hack: `F0A0-F39F`, `E600-E71F`, `EA70-EA9F`. ROM libre: 117 bytes fijos y 288 en el banco 7.
 
 ## Fallos encontrados por el camino
-- Sprites `FF9C-FFC3` y paleta 7 parecían libres en las 8 fases: los usan los jefes grandes.
+- Sprites `FF9C-FFC3` y paleta 7 parecían libres en las 8 fases: los usan los jefes grandes. Los robots mataron a los 8 jefes sin avisar de que se dibujaban a medias; se vio en las capturas (`paletas.py`).
 - Plantillas de objetos copiadas con el banco equivocado (en los choques hay que poner el del objeto).
 - Valor absoluto con el acarreo en vez del signo: el límite de separación no funcionaba con coordenadas negativas.
 - Fallo del original en `0:B4C9` (cambia el guion de un hueco ya reutilizado): protegido solo a dos.
@@ -35,4 +35,5 @@ Objetos: `F520` (33 × 32 bytes), `F940` (15 × 48), jefes `FB60` (modo 2) y `FA
 `reg.py` un jugador contra la original · `funciones.py`, `func2.py` reglas · `zonas.py` robots por zona · `jefes.py` · `paletas.py` · `trucos.py` · `cam.py` · `ritmo.py`, `carga.py` velocidad · `mame_real.lua`.
 
 ## Pendiente
-Prueba del usuario jugando. Paquete HBMAME, solo si lo pide.
+El usuario lo ha probado por encima en su GroovyMAME 0.287 (26-12-2026): bien, a falta de pulir fallos que aún no ha concretado.
+Paquete HBMAME, solo si lo pide. Cómo seguir, decisiones y dónde mirar según el fallo: `prompt/PROMPT_BLACK_TIGER_2J.md`.

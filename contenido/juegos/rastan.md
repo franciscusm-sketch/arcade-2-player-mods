@@ -36,6 +36,10 @@ Dos bárbaros, uno de rojo y otro de azul. El original es **por turnos**; el par
 - **P2 solo contra el P1 original:** se comporta igual. En 49 de 50 recorridos; en el otro, el mando del robot entró un fotograma antes.
 - Las 6 rondas a dos con robots, los 6 jefes (con la vida rebajada) y el final, en MAME 0.264.
 
+## Pendiente de arreglar
+
+- **Se puede reaparecer encima del fuego.** En la escena con mucho fuego abajo, quien vuelve tras morir puede caer sobre él. El juego a dos no usa puntos de control: se reaparece en la misma escena, y ahí existe ese riesgo.
+
 ## Límites conocidos
 
 - En las zonas más cargadas (cueva de la ronda 5) baja al 95 % de velocidad.

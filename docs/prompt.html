@@ -5,11 +5,11 @@
 <body><input type="checkbox" id="mn"><label for="mn" class="hamb">☰ Menú</label>
 <nav><a class="logo" href="index.html">ARCADES<br><span>A 2 JUGADORES</span></a><a href="index.html">Inicio</a><a href="jugar.html">Jugar</a><div class="sec">Juegos</div><a href="juego-1942.html">1942</a><a href="juego-arkanoid.html">Arkanoid</a><a href="juego-arknoid2.html">Arkanoid II</a><a href="juego-bionicc.html">Bionic Commando</a><a href="juego-blktiger.html">Black Tiger</a><a href="juego-cabal.html">Cabal</a><a href="juego-commando.html">Commando</a><a href="juego-fshark.html">Flying Shark</a><a href="juego-gng.html">Ghosts&#x27;n Goblins</a><a href="juego-ghouls.html">Ghouls&#x27;n Ghosts</a><a href="juego-goldnaxe.html">Golden Axe</a><a href="juego-gberet.html">Green Beret</a><a href="juego-hharry.html">Hammerin&#x27; Harry</a><a href="juego-kicker.html">Kicker / Shao-lin&#x27;s Road</a><a href="juego-rtype.html">R-Type</a><a href="juego-rastan.html">Rastan</a><a href="juego-robocop.html">RoboCop</a><a href="juego-rygar.html">Rygar</a><a href="juego-shinobi.html">Shinobi</a><a href="juego-slapfigh.html">Slap Fight</a><a href="juego-solomon.html">Solomon&#x27;s Key</a><a href="juego-tigeroad.html">Tiger Road</a><a href="juego-trojan.html">Trojan</a><div class="sec">Para replicarlo</div><a href="guia.html">Cómo se hace</a><a href="prompt.html" class="act">El prompt</a><div class="sec">Contacto</div><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/issues/new?template=fallo.yml">Avisar de un fallo</a><a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">Código en GitHub</a><div class="sec">Otros proyectos</div><a href="gng-editor-spectrum.html">Ghosts&#x27;n Goblins: editor y Spectrum</a><a href="msx-scroll-suave.html">MSX con scroll suave</a></nav>
 <main><h1 id="el-prompt">El prompt</h1>
-<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v19.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
+<p>Estas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/blob/main/prompt/PROMPT_HACK_2JUGADORES_v20.md">Descargar el fichero</a> · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods/tree/main/prompt">versiones anteriores</a>.</p>
 <div class="prompt">
-<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v19">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v19</h2>
+<h2 id="prompt-maestro-convertir-un-juego-arcade-en-2-jugadores-simultaneos-mame-hbmame-v20">Prompt maestro: convertir un juego arcade en 2 jugadores simultáneos (MAME / HBMAME) — v20</h2>
 <blockquote>
-<p><strong>Versión 19, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
+<p><strong>Versión 20, 26-12-2026. Es el prompt GLOBAL: solo método y lo que sirve para cualquier juego.</strong> Reúne lo aprendido en 23 juegos (apéndice B).
 Sustituye a todas las anteriores. La 9 no existe: varios juegos hechos a la vez crearon cada uno la suya y se retiraron; aquí están unidas.</p>
 <p><strong>Carpetas fijas (no hace falta preguntarlas; si alguna no está conectada, pide acceso):</strong></p>
 <table>
@@ -51,6 +51,17 @@ anterior (apéndice B). Casi cada línea fue un fallo real, muchas veces encontr
 Lo que depende del procesador está en el apéndice A.</p>
 <p>Los datos concretos de cada juego (direcciones, rutinas) están en su <code>NOTAS_JUEGO.md</code>, no aquí.</p>
 </blockquote>
+<h2 id="instrucciones-del-proyecto-comun-arcade-rom-mods">Instrucciones del proyecto común «Arcade ROM mods»</h2>
+<p>Valen para todos los chats del proyecto, uno por juego. Es también el texto que va en las instrucciones del proyecto en Claude: es corto a propósito, porque el método está en este prompt y copiarlo allí daría dos versiones.</p>
+<pre><code>Modificamos juegos arcade para 2 o 3 jugadores simultáneos en el MAME normal. Un chat por juego. Habla en español.
+Al empezar, lee en este orden:
+1. D:\CLAUDE\ROMS\prompt global\PROMPT_HACK_2JUGADORES_vN.md, el de número más alto.
+2. D:\CLAUDE\ROMS\&lt;JUEGO&gt;\prompt\PROMPT_&lt;JUEGO&gt;_2J.md y NOTAS_JUEGO.md, si existen.
+Otros chats pueden estar trabajando: antes de escribir en el prompt global o en la web, mira cómo están ahora.
+No toques la carpeta de otro juego. Nunca subas ROM a GitHub.
+Web: https://github.com/franciscusm-sketch/arcade-2-player-mods
+</code></pre>
+<p>Cómo mover o cerrar un chat y dónde apuntar los fallos: sección 11.</p>
 <p><strong>Índice:</strong> 0 ficha · 1 entrega y eficiencia · 2 reglas por defecto · 3 herramientas · 4 investigación · 5 diseño ·
 6 lista de comprobación · 7 pruebas · 8 rendimiento · 9 <code>.bat</code> y paquete · 10 errores · 11 prompts individuales y global ·
 A procesadores · B proyectos</p>
@@ -587,6 +598,8 @@ que no tenga su pareja de P2. Lo que falte se rellena por tipos:</p>
 <li>☐ Al empezar fase, P2 en sitio seguro y en el modo del tramo (andar, volar, caer).</li>
 <li>☐ No reaparece mientras el compañero cae por un pozo, se balancea o está a mitad de una maniobra. En vuelo, limita la altura.</li>
 <li>☐ Si el compañero trepa por una cuerda o escalera fija: o aparece también trepando (Rastan), o espera; pero mira que no haya tramos largos de solo trepar, o no volvería nunca.</li>
+<li>☐ <strong>Suelo que mata</strong> (fuego, pinchos, agua): prueba a reaparecer con el compañero en cada sala que lo tenga. Sin puntos de control se reaparece en la escena en que se está, y se puede caer encima (Rastan,
+      visto por el usuario, sin arreglar). Idea sin probar: guardar el último sitio donde el compañero pisó suelo firme y usarlo si sigue en pantalla; si no, esperar.</li>
 <li>☐ El agarrado se suelta con su mando.</li>
 <li>☐ Tiempo agotado y pausas por golpe: decide qué pasa con el otro y dilo. Prueba también con uno ya fuera o ya muriendo.</li>
 </ul>
@@ -996,15 +1009,7 @@ web y si aparece lo de tu juego. Añade solo lo que falte y dilo así. No subas 
 <p><strong>3. Di al usuario</strong> el número nuevo y qué cambia.</p>
 <h3 id="el-proyecto-comun-arcade-rom-mods">El proyecto común «Arcade ROM mods»</h3>
 <p>Un proyecto y un chat por juego, con el nombre del juego. <strong>Lo que manda está en el disco, no en los chats:</strong> un chat nuevo o movido tiene que poder seguir solo con las carpetas.</p>
-<p>Texto para las instrucciones del proyecto (es corto a propósito: el método está aquí y no hay que copiarlo allí, o habría dos versiones):</p>
-<pre><code>Modificamos juegos arcade para 2 o 3 jugadores simultáneos en el MAME normal. Un chat por juego. Habla en español.
-Al empezar, lee en este orden:
-1. D:\CLAUDE\ROMS\prompt global\PROMPT_HACK_2JUGADORES_vN.md, el de número más alto.
-2. D:\CLAUDE\ROMS\&lt;JUEGO&gt;\prompt\PROMPT_&lt;JUEGO&gt;_2J.md y NOTAS_JUEGO.md, si existen.
-Otros chats pueden estar trabajando: antes de escribir en el prompt global o en la web, mira cómo están ahora.
-No toques la carpeta de otro juego. Nunca subas ROM a GitHub.
-Web: https://github.com/franciscusm-sketch/arcade-2-player-mods
-</code></pre>
+<p>El texto de las instrucciones del proyecto está al principio de este prompt. Si cambia allí, avisa al usuario para que lo cambie también en el proyecto.</p>
 <ul>
 <li><strong>Antes de mover o cerrar un chat:</strong> ¿están en su carpeta el código, el montador, las pruebas, <code>NOTAS_JUEGO.md</code> y los fallos que el usuario contó allí? Lo que solo esté en el chat, al individual.</li>
 <li><strong>Las carpetas <code>prompt</code> de algunos juegos guardan copias viejas del global</strong> (v4 a v8): no las uses. Vale solo la de <code>prompt global</code>.</li>
@@ -1341,13 +1346,19 @@ Web: https://github.com/franciscusm-sketch/arcade-2-player-mods
 <td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v18.md</code></td>
 </tr>
 <tr>
-<td><strong>v19</strong></td>
+<td>v19</td>
 <td>26-12-2026</td>
 <td>Proyecto «Arcade ROM mods»: instrucciones, mover chats y encargos repetidos en varios chats. Repaso de Rastan: figuras de fondo, topes, desfase en las pruebas. Corregidas una regla partida y otra contradictoria</td>
-<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v19.md</code></td>
+<td><code>ROMS/prompt global/anteriores/PROMPT_HACK_2JUGADORES_v19.md</code></td>
+</tr>
+<tr>
+<td><strong>v20</strong></td>
+<td>26-12-2026</td>
+<td>Las instrucciones del proyecto común pasan al principio. Reaparecer sobre suelo que mata (Rastan)</td>
+<td><code>ROMS/prompt global/PROMPT_HACK_2JUGADORES_v20.md</code></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Fin del prompt — versión 19 (26-12-2026)</strong></p>
+<p><strong>Fin del prompt — versión 20 (26-12-2026)</strong></p>
 </div><footer>Parches sin ningún fichero del juego: necesitas tu propia copia de las ROM. Los juegos son de sus autores (Capcom, Data East, Irem, Konami, Sega, TAD, Taito, Tecmo, Toaplan).
 Parches y herramientas hechos con Claude (Anthropic) · <a href="https://github.com/franciscusm-sketch/arcade-2-player-mods">GitHub</a></footer></main><script src="jszip.min.js"></script><script src="parcheador.js"></script></body></html>

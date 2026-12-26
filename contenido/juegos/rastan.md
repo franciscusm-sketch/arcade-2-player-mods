@@ -26,6 +26,8 @@ Dos bárbaros, uno de rojo y otro de azul. El original es **por turnos**; el par
 - **Con uno solo vivo corre la rutina original completa.** Por eso P2 solo juega igual que P1.
 - **Sprites con dueño que no pintan nada:** los de P2 usan los huecos del rótulo GAME OVER de la demo y otros que tapaban líneas fuera de la pantalla.
 - **Un cuelgue que venía del original:** abría las interrupciones un instante antes de salir de la suya. Con más carga, se anidaban y desbordaban la pila.
+- **El segundo Rastan del final no es un sprite:** la figura está hecha con piezas del fondo. Se llama otra vez a la rutina que la pinta, diez columnas a la izquierda, con una paleta calculada a partir de la de P1.
+- **Un tope puesto demasiado pronto:** al principio, el jugador que llegaba al borde dejaba de empujar y la cámara no arrancaba nunca. El límite de pantalla tiene que aplicarse después de mover la cámara.
 - **El montador escribe código:** genera el cambio de jugador a partir de una lista de variables.
 
 ## Cómo se probó

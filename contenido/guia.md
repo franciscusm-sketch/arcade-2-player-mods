@@ -127,6 +127,13 @@ Un segundo jugador es más trabajo para un procesador que a veces ya iba justo.
 | Ghouls'n Ghosts | 68000 | 95–99 % |
 | Tiger Road | 68000 | sin pérdidas, salvo un pico aislado |
 | Cabal, a tres | 68000 | 100 % |
+| Bionic Commando | 68000 | 98–100 %, peor segundo 58 % |
+| Black Tiger | Z80 | 92–98 %, a ratos 60 % con la pantalla muy cargada |
+| Flying Shark | 68000, el original usa el 40–58 % | 98–100 %, 96–97 % en lo más cargado |
+| Slap Fight | Z80, el original usa el 43 % | 99,5–100 % |
+| Solomon's Key | Z80 | menos del 0,1 % de fotogramas perdidos |
+| Arkanoid | Z80, el original usa el 34–45 % | 99,7–100 % |
+| Arkanoid II | 2 × Z80 | 100 % hasta 8 bolas; con 20, 50 % (el original, 80 %) |
 
 - **Mide el original en su peor momento** antes de diseñar nada.
 - **Perfila por rutina** contando ciclos (MAME con Lua lo permite). En Hammerin' Harry, por orden: intercambios de contexto (14 por fotograma → 5), un solo barrido de colisiones con las dos cajas, no comprobar golpes si nadie golpea y un centinela al final del bucle de sólidos.
@@ -145,6 +152,15 @@ Todo automático, con MAME y guiones Lua: el guion pulsa botones, lee la memoria
 - **Jefes matados de verdad:** se baja la vida del jefe a 1 y se deja que el golpe y el fin de fase sean los del juego. Forzar el fin de fase a mano se salta justo lo que falla.
 - **Mirar las capturas uno mismo,** ampliadas. Fallos de color y restos de sprites solo se ven así.
 - **Cuando una prueba falla, sospecha también de la prueba:** repítela con la ROM original.
+
+## Trabajar en varios juegos a la vez
+
+Con veintitrés juegos, organizarse importa tanto como el código:
+
+- **Un solo proyecto y un chat por juego.** Cada chat lee al empezar el prompt global y el de su juego.
+- **Lo que manda está en el disco, no en el chat:** código, montador, pruebas, notas y fallos pendientes. Así un chat nuevo puede seguir donde lo dejó otro.
+- **Un prompt global numerado** con lo que sirve para cualquier juego, y **uno individual corto** con lo de cada uno. Cuando varios chats crearon a la vez su propia versión 9, hubo que retirarlas todas y unirlas en la 10.
+- **Mirar antes de escribir:** otro chat puede haber cambiado ya el prompt o la web.
 
 ## Errores y curiosidades
 

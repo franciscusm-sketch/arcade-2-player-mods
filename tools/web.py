@@ -58,5 +58,15 @@ pagina('msx-scroll-suave.html','MSX con scroll suave',open('contenido/proyectos/
 import glob
 PF=max(glob.glob('prompt/PROMPT_HACK_2JUGADORES_v*.md'),key=lambda f:int(re.search(r'_v(\d+)',f)[1])).replace(os.sep,'/')
 p=open(PF,encoding='utf-8').read()
+def listas(t):
+    # Markdown exige una linea en blanco antes de una lista; en el prompt van pegadas al rotulo.
+    o=[];cod=False;ant=''
+    for l in t.split('\n'):
+        if l.lstrip().startswith('```'): cod=not cod
+        elif not cod and re.match(r'(- |\d+\. )',l) and ant.strip() and not re.match(r'(\s|- |\d+\. )',ant): o.append('')
+        if not cod: l=re.sub(r'^- \[ \] ','- ☐ ',l)
+        o.append(l); ant=l
+    return '\n'.join(o)
+p=listas(p)
 pagina('prompt.html','El prompt',f"# El prompt\n\nEstas son las instrucciones que se le dan a la IA al empezar un juego nuevo, junto con el código de MAME y la ROM. Ha ido creciendo con cada juego: casi cada línea viene de un fallo real. [Descargar el fichero]({REPO}/blob/main/{PF}) · [versiones anteriores]({REPO}/tree/main/prompt).\n\n<div class=\"prompt\" markdown=\"1\">\n\n"+re.sub(r'^# ',r'## ',p,flags=re.M)+"\n\n</div>\n")
 print('ok')

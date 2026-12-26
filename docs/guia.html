@@ -200,6 +200,41 @@
 <td>68000</td>
 <td>100 %</td>
 </tr>
+<tr>
+<td>Bionic Commando</td>
+<td>68000</td>
+<td>98–100 %, peor segundo 58 %</td>
+</tr>
+<tr>
+<td>Black Tiger</td>
+<td>Z80</td>
+<td>92–98 %, a ratos 60 % con la pantalla muy cargada</td>
+</tr>
+<tr>
+<td>Flying Shark</td>
+<td>68000, el original usa el 40–58 %</td>
+<td>98–100 %, 96–97 % en lo más cargado</td>
+</tr>
+<tr>
+<td>Slap Fight</td>
+<td>Z80, el original usa el 43 %</td>
+<td>99,5–100 %</td>
+</tr>
+<tr>
+<td>Solomon's Key</td>
+<td>Z80</td>
+<td>menos del 0,1 % de fotogramas perdidos</td>
+</tr>
+<tr>
+<td>Arkanoid</td>
+<td>Z80, el original usa el 34–45 %</td>
+<td>99,7–100 %</td>
+</tr>
+<tr>
+<td>Arkanoid II</td>
+<td>2 × Z80</td>
+<td>100 % hasta 8 bolas; con 20, 50 % (el original, 80 %)</td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -219,6 +254,14 @@
 <li><strong>Jefes matados de verdad:</strong> se baja la vida del jefe a 1 y se deja que el golpe y el fin de fase sean los del juego. Forzar el fin de fase a mano se salta justo lo que falla.</li>
 <li><strong>Mirar las capturas uno mismo,</strong> ampliadas. Fallos de color y restos de sprites solo se ven así.</li>
 <li><strong>Cuando una prueba falla, sospecha también de la prueba:</strong> repítela con la ROM original.</li>
+</ul>
+<h2 id="trabajar-en-varios-juegos-a-la-vez">Trabajar en varios juegos a la vez</h2>
+<p>Con veintitrés juegos, organizarse importa tanto como el código:</p>
+<ul>
+<li><strong>Un solo proyecto y un chat por juego.</strong> Cada chat lee al empezar el prompt global y el de su juego.</li>
+<li><strong>Lo que manda está en el disco, no en el chat:</strong> código, montador, pruebas, notas y fallos pendientes. Así un chat nuevo puede seguir donde lo dejó otro.</li>
+<li><strong>Un prompt global numerado</strong> con lo que sirve para cualquier juego, y <strong>uno individual corto</strong> con lo de cada uno. Cuando varios chats crearon a la vez su propia versión 9, hubo que retirarlas todas y unirlas en la 10.</li>
+<li><strong>Mirar antes de escribir:</strong> otro chat puede haber cambiado ya el prompt o la web.</li>
 </ul>
 <h2 id="errores-y-curiosidades">Errores y curiosidades</h2>
 <ul>
